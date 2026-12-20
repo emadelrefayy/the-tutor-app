@@ -110,6 +110,11 @@ class Strings {
       'مش قادرين نسأل السيرفر دلوقتي، فالأرقام دي اللي على الموبايل بس — ممكن يكون فيه أكتر.';
   static const String termOne = 'الترم الأول';
   static const String termTwo = 'الترم الثاني';
+  static const String packGradeChanged =
+      'صفك على السيرفر مختلف عن الصف اللي في التطبيق، فمحتوى صفك ما نزلش. اعمل خروج وادخل تاني، وهينزل محتوى صفك الصح.';
+  static const String packDownloadFailed =
+      'مش قادرين ننزّل محتوى صفك دلوقتي. جرّب تاني لما النت يرجع.';
+  static const String packRetry = 'جرّب تاني';
   static const String offeringsLanguageStandIn =
       'النسخة الإنجليزية لسه مش متوفرة — دي العربي';
 

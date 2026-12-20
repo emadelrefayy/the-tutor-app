@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:exam_night/core/di/providers.dart';
+import 'package:exam_night/core/errors/app_failure.dart';
 import 'package:exam_night/core/l10n/strings.dart';
 import 'package:exam_night/core/storage/key_value_store.dart';
 import 'package:exam_night/core/theme/app_theme.dart';
@@ -36,7 +37,9 @@ void main() {
     );
   });
 
-  List<Override> overrides({required int grade, ContentPack? withPack}) => [
+  List<Override> overrides(
+          {required int grade, ContentPack? withPack, Object? packError}) =>
+      [
         keyValueStoreProvider.overrideWithValue(store),
         currentSessionProvider.overrideWithValue(
           StudentSession(
@@ -47,7 +50,10 @@ void main() {
             signedInAt: DateTime.utc(2026, 12, 19),
           ),
         ),
-        contentPackProvider.overrideWith((ref) async => withPack ?? pack),
+        contentPackProvider.overrideWith((ref) async {
+          if (packError != null) throw packError;
+          return withPack ?? pack;
+        }),
         charactersProvider.overrideWith((ref) async => pack.characters),
         // The picker asks the server whether a newer pack exists. A test says
         // no, rather than reaching for a network that is not there.
@@ -55,9 +61,13 @@ void main() {
       ];
 
   Widget wrap(Widget child,
-      {required int grade, ContentPack? withPack, bool scroll = true}) {
+      {required int grade,
+      ContentPack? withPack,
+      Object? packError,
+      bool scroll = true}) {
     return ProviderScope(
-      overrides: overrides(grade: grade, withPack: withPack),
+      overrides:
+          overrides(grade: grade, withPack: withPack, packError: packError),
       child: MaterialApp(
         theme: AppTheme.light(),
         locale: const Locale('ar'),
@@ -177,6 +187,44 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(Strings.gradeLocked), findsOneWidget);
     expect(find.text(Strings.gradeMine), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a grade that changed on the server asks for a new sign-in',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(wrap(
+      const SubjectPickerCard(),
+      grade: 4,
+      packError: const AppFailure(FailureCode.notAllowed),
+    ));
+    await tester.pumpAndSettle();
+
+    // Not a raw exception, and not "wrong key": the fix is a new sign-in.
+    expect(find.text(Strings.packGradeChanged), findsOneWidget);
+    expect(find.text(Strings.packRetry), findsOneWidget);
+    expect(find.textContaining('AppFailure'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a download that failed says so and offers a retry',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(wrap(
+      const SubjectPickerCard(),
+      grade: 4,
+      packError: const AppFailure(FailureCode.network),
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text(Strings.packDownloadFailed), findsOneWidget);
+    expect(find.text(Strings.packRetry), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/errors/app_failure.dart';
 import '../../../core/l10n/strings.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../play/domain/play_request.dart';
@@ -52,7 +53,11 @@ class SubjectPickerCard extends ConsumerWidget {
         padding: const EdgeInsets.all(20),
         child: pack.when(
           loading: () => const LinearProgressIndicator(),
-          error: (error, _) => Text('$error'),
+          // A failed download is not the student's fault and not something a
+          // raw exception should explain. The common case is a grade that
+          // changed on the server after this phone signed in, and the fix for
+          // that is to sign in again.
+          error: (error, _) => _PackError(error: error),
           data: (data) => _Body(
             pack: data,
             grade: grade,
@@ -66,6 +71,41 @@ class SubjectPickerCard extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What the card says when the pack could not be fetched.
+class _PackError extends ConsumerWidget {
+  const _PackError({required this.error});
+
+  final Object error;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final failure =
+        error is AppFailure ? error as AppFailure : AppFailure.fromServer(error);
+    final gradeChanged = failure.code == FailureCode.notAllowed;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          gradeChanged ? Strings.packGradeChanged : Strings.packDownloadFailed,
+          style: theme.textTheme.bodyMedium,
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () {
+            // Ask again from scratch: the cached failure is not an answer.
+            ref.invalidate(contentPackProvider);
+            ref.invalidate(contentRefreshProvider);
+          },
+          icon: const Icon(Icons.refresh_rounded, size: 18),
+          label: const Text(Strings.packRetry),
+        ),
+      ],
     );
   }
 }
