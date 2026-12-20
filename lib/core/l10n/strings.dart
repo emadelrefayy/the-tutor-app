@@ -70,6 +70,32 @@ class Strings {
   static const String playTermOne = 'الترم الأول';
   static const String playTermTwo = 'الترم الثاني';
   static const String playCheck = 'تحقّق';
+  static const String playPickSubject = 'اختار مادة من تحت وابدأ جولة.';
+  static const String playOtherSubject = 'مادة تانية';
+
+  // The school year screen
+  static const String gradeTitle = 'السنة الدراسية';
+  static const String gradeMine = 'صفّك';
+  static const String gradePickNote =
+      'أسئلة صفك هي اللي على الموبايل. الصف بيجي من السيرفر، ولو مش مظبوط كلّم المدرّس يعدّله.';
+  static const String gradeLocked = 'الصف بيتحدد من المدرّس مش من الموبايل.';
+  static const String gradeSubjects = 'مواد';
+  static const String gradeQuestions = 'سؤال';
+
+  /// The six grades, in the words the students use.
+  static const List<String> gradeNames = [
+    'الصف الأول',
+    'الصف الثاني',
+    'الصف الثالث',
+    'الصف الرابع',
+    'الصف الخامس',
+    'الصف السادس',
+  ];
+
+  static String gradeName(int grade) =>
+      grade >= 1 && grade <= gradeNames.length
+          ? gradeNames[grade - 1]
+          : 'الصف $grade';
 
   // Subjects the grade studies, and what is still on its way
   static const String offeringsTitle = 'مواد';
@@ -84,6 +110,8 @@ class Strings {
       'مش قادرين نسأل السيرفر دلوقتي، فالأرقام دي اللي على الموبايل بس — ممكن يكون فيه أكتر.';
   static const String termOne = 'الترم الأول';
   static const String termTwo = 'الترم الثاني';
+  static const String offeringsLanguageStandIn =
+      'النسخة الإنجليزية لسه مش متوفرة — دي العربي';
 
   // Board
   static const String boardTitle = 'الترتيب';

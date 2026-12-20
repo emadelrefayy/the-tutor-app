@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../play/domain/play_request.dart';
+import '../../play/presentation/play_controller.dart';
+import '../../play/presentation/round_screen.dart';
 import '../../school/domain/school_type.dart';
 import '../../school/presentation/school_type_controller.dart';
 import '../domain/content_pack.dart';
@@ -21,14 +24,15 @@ enum OfferingSync {
   offline,
 }
 
-/// What the student's grade studies, term by term.
+/// The subjects of the student's grade, and the way into a round.
 ///
-/// Every subject the grade takes is listed with the number of questions the
-/// pack holds. A subject with none yet says "قريبًا" rather than vanishing:
-/// the bank is planned, not broken, and the label goes away by itself when the
-/// questions arrive.
-class SubjectOfferingsCard extends ConsumerWidget {
-  const SubjectOfferingsCard({super.key});
+/// This is the game's front door: the student taps a subject and a term, and
+/// the round opens on questions from that subject only. A subject with no
+/// questions yet says "قريبًا" instead of vanishing, so a missing bank reads as
+/// a plan, not as a bug — and the day its file is loaded the pill turns into a
+/// button with no code change.
+class SubjectPickerCard extends ConsumerWidget {
+  const SubjectPickerCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -66,7 +70,7 @@ class SubjectOfferingsCard extends ConsumerWidget {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends ConsumerWidget {
   const _Body({
     required this.pack,
     required this.grade,
@@ -84,10 +88,30 @@ class _Body extends StatelessWidget {
   /// and the card says so where the English bank has not arrived yet.
   final bool languageSchool;
 
+  /// Opens a round for one subject and term.
+  void _startRound(
+    BuildContext context,
+    WidgetRef ref,
+    SubjectOffering offering,
+  ) {
+    ref.read(playControllerProvider.notifier).start(
+          PlayRequest(
+            grade: offering.grade,
+            subjectId: offering.subjectId,
+            term: offering.term,
+          ),
+        );
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => RoundScreen(subjectName: offering.subjectName),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final offerings = offeringsFor(pack, grade);
-    // One row per subject, one column per term.
+    // One row per subject, one button per term.
     final subjects = <String, List<SubjectOffering>>{};
     for (final offering in offerings) {
       subjects.putIfAbsent(offering.subjectId, () => []).add(offering);
@@ -97,7 +121,7 @@ class _Body extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '${Strings.offeringsTitle} ${Strings.boardGrade} $grade',
+          '${Strings.offeringsTitle} ${Strings.gradeName(grade)}',
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: 4),
@@ -119,23 +143,28 @@ class _Body extends StatelessWidget {
               children: [
                 Text(entry.value.first.subjectName,
                     style: theme.textTheme.bodyLarge),
-                if (languageSchool &&
-                    pack.isArabicStandIn(entry.key, grade))
+                if (languageSchool && pack.isArabicStandIn(entry.key, grade))
                   Text(
-                    'النسخة الإنجليزية لسه مش متوفرة — دي العربي',
+                    Strings.offeringsLanguageStandIn,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
                 const SizedBox(height: 4),
-                // Two pills side by side, and they wrap on a narrow phone
-                // instead of pushing the name off the card.
+                // One button per term, and they wrap on a narrow phone instead
+                // of pushing the subject name off the card.
                 Wrap(
                   spacing: 8,
                   runSpacing: 4,
                   children: [
                     for (final offering in entry.value)
-                      _TermPill(offering: offering, sync: sync),
+                      _TermButton(
+                        offering: offering,
+                        sync: sync,
+                        onTap: offering.isComingSoon
+                            ? null
+                            : () => _startRound(context, ref, offering),
+                      ),
                   ],
                 ),
               ],
@@ -146,11 +175,18 @@ class _Body extends StatelessWidget {
   }
 }
 
-class _TermPill extends StatelessWidget {
-  const _TermPill({required this.offering, required this.sync});
+/// One term of one subject: a button that starts the round, or a quiet label
+/// saying why it cannot start yet.
+class _TermButton extends StatelessWidget {
+  const _TermButton({
+    required this.offering,
+    required this.sync,
+    required this.onTap,
+  });
 
   final SubjectOffering offering;
   final OfferingSync sync;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -171,25 +207,36 @@ class _TermPill extends StatelessWidget {
         ? theme.colorScheme.onSurfaceVariant
         : theme.colorScheme.onSecondaryContainer;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(term, style: theme.textTheme.labelMedium?.copyWith(color: foreground)),
-          const SizedBox(width: 6),
-          Text(
-            coming ? emptyLabel : '${offering.questionCount}',
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: foreground,
-              fontWeight: FontWeight.w700,
-            ),
+    final label = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(term,
+            style: theme.textTheme.labelMedium?.copyWith(color: foreground)),
+        const SizedBox(width: 6),
+        Text(
+          coming ? emptyLabel : '${offering.questionCount}',
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: foreground,
+            fontWeight: FontWeight.w700,
           ),
+        ),
+        if (!coming) ...[
+          const SizedBox(width: 4),
+          Icon(Icons.play_arrow_rounded, size: 16, color: foreground),
         ],
+      ],
+    );
+
+    return Material(
+      color: background,
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          child: label,
+        ),
       ),
     );
   }

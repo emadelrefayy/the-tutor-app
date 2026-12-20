@@ -19,10 +19,12 @@ class PlayView extends ConsumerWidget {
     final pack = ref.watch(schoolPackProvider);
     final round = ref.watch(playControllerProvider);
 
-    // A cold open: the pack arrives after the controller was created.
+    // A round is built when the student picks a subject. If the pack was still
+    // loading at that moment, it is built here instead of showing an empty
+    // round that looks broken.
     pack.whenData((data) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref.read(playControllerProvider.notifier).startWithPack(data);
+        ref.read(playControllerProvider.notifier).ensureStarted(data);
       });
     });
 
@@ -39,7 +41,7 @@ class PlayView extends ConsumerWidget {
       return Card(
         child: Padding(
           padding: const EdgeInsets.all(20),
-          child: Text(Strings.playEmpty),
+          child: Text(Strings.playPickSubject),
         ),
       );
     }
@@ -92,7 +94,7 @@ class _QuestionCard extends ConsumerWidget {
     final mood = moodForRound(round);
     // Only the terms that hold questions for this grade are offered: a term
     // with nothing in it would open an empty round.
-    final terms = ref.read(playControllerProvider.notifier).termsForGrade();
+    final terms = ref.read(playControllerProvider.notifier).termsForRequest();
 
     return Card(
       child: Padding(
@@ -396,6 +398,13 @@ class _FinishedCard extends ConsumerWidget {
               onPressed: () =>
                   ref.read(playControllerProvider.notifier).restart(),
               child: const Text(Strings.playAgain),
+            ),
+            const SizedBox(height: 4),
+            // Back to the subjects: a student who finishes one subject often
+            // wants another, not the same five questions again.
+            TextButton(
+              onPressed: () => Navigator.of(context).maybePop(),
+              child: const Text(Strings.playOtherSubject),
             ),
           ],
         ),

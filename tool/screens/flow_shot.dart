@@ -222,16 +222,22 @@ void main() {
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         teacherRepositoryProvider.overrideWithValue(_FakeTeacher()),
         teacherKeyProvider.overrideWith((ref) => 'key'),
+        contentRefreshProvider.overrideWith((ref) async => false),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),
     ));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_01_home.png');
 
-    // The play card sits under the balance and content cards: scroll to it.
+    // The subjects card sits under the balance and content cards: scroll to it.
     await tester.drag(find.byType(ListView).first, const Offset(0, -420));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_02_question_choice.png');
+    await _shoot(tester, '/downloads/flow_02_subjects.png');
+
+    // The student picks a subject and a term; that opens the round.
+    await tester.tap(find.text('الترم الأول').first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_03_round_choice.png');
     // Read the round from the controller: the term switch is also an ink-well,
     // so tapping "the first one" would switch terms instead of answering.
     RoundState? round() => ProviderScope.containerOf(
@@ -240,7 +246,12 @@ void main() {
 
     Future<void> answerOne() async {
       final state = round();
-      if (state == null || state.current == null || state.isFinished) return;
+      if (state == null ||
+          state.current == null ||
+          state.isFinished ||
+          state.isAnswered) {
+        return;
+      }
       final question = state.current!;
       if (question.kind == QuestionKind.written) {
         await _shoot(tester, '/downloads/flow_05_written.png');
@@ -257,12 +268,12 @@ void main() {
     }
 
     await answerOne();
-    await _shoot(tester, '/downloads/flow_03_answered_wrong.png');
+    await _shoot(tester, '/downloads/flow_04_answered_wrong.png');
     final next = find.text('السؤال اللي بعده');
     if (next.evaluate().isNotEmpty) await tester.tap(next.first);
     await tester.pumpAndSettle();
     await answerOne();
-    await _shoot(tester, '/downloads/flow_04_answered_right.png');
+    await _shoot(tester, '/downloads/flow_05_answered_right.png');
 
     for (int i = 0; i < 14; i++) {
       if (round()?.isFinished ?? true) break;
@@ -278,26 +289,43 @@ void main() {
       await tester.tap(finish.first);
       await tester.pumpAndSettle();
     }
-    await _shoot(tester, '/downloads/flow_07_round_end.png');
+    await _shoot(tester, '/downloads/flow_08_round_end.png');
+
+    // Back to the subjects, then the school-year screen from the grade chip.
+    final another = find.text('مادة تانية');
+    if (another.evaluate().isNotEmpty) {
+      await tester.tap(another.first);
+      await tester.pumpAndSettle();
+    }
+    // Back on the page, scroll up to the school-year pill and open it.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('السنة الدراسية: الصف الرابع'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_15_grade.png');
+    // The grade screen pops itself: pageBack looks for a widget type this
+    // Material back button is not.
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.leaderboard_outlined));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_08_leaderboard.png');
+    await _shoot(tester, '/downloads/flow_09_leaderboard.png');
 
     await tester.tap(find.byIcon(Icons.emoji_people_outlined));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_09_characters.png');
+    await _shoot(tester, '/downloads/flow_10_characters.png');
 
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_10_me.png');
+    await _shoot(tester, '/downloads/flow_11_me.png');
 
     await tester.tap(find.text('لوحة المدرّس'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'key');
     await tester.tap(find.text('افتح اللوحة'));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_11_dashboard_students.png');
+    await _shoot(tester, '/downloads/flow_12_dashboard_students.png');
 
     expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(minutes: 5)));
@@ -323,14 +351,15 @@ void main() {
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         teacherRepositoryProvider.overrideWithValue(_FakeTeacher()),
         teacherKeyProvider.overrideWith((ref) => 'key'),
+        contentRefreshProvider.overrideWith((ref) async => false),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),
     ));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_12_language_starter.png');
+    await _shoot(tester, '/downloads/flow_13_language_starter.png');
     await tester.drag(find.byType(ListView).first, const Offset(0, -900));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_13_language_subjects.png');
+    await _shoot(tester, '/downloads/flow_14_language_subjects.png');
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   testWidgets('the door: the login screen, and what a wrong PIN says',

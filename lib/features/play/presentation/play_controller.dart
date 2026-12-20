@@ -6,9 +6,14 @@ import '../../characters/presentation/characters_controller.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../domain/attempt_outcome.dart';
+import '../domain/play_request.dart';
 import '../domain/round_state.dart';
 
 /// Drives one round of practice.
+///
+/// A round starts only when the student picks a subject: there is no round
+/// until they ask for one, so opening the app never shows questions from a
+/// subject they did not choose.
 ///
 /// The questions come from the content pack on the device, so a round starts
 /// offline. The scoring does not: every answer is sent to `submit_attempt`, and
@@ -17,53 +22,72 @@ import '../domain/round_state.dart';
 /// because a point this app invented would be a point the server never agreed
 /// to.
 class PlayController extends StateNotifier<RoundState?> {
-  PlayController(this._ref) : super(null) {
-    _start();
-  }
+  PlayController(this._ref) : super(null);
 
   final Ref _ref;
 
   /// How many questions a practice round asks.
   static const int roundSize = 5;
 
-  void _start() {
-    final session = _ref.read(currentSessionProvider);
-    if (session == null) return;
-    final pack = _ref.read(contentPackProvider).valueOrNull;
-    if (pack == null) return;
-    _build(pack, session.grade);
+  PlayRequest? _request;
+
+  /// The subject and term this round belongs to, or null before one is picked.
+  PlayRequest? get request => _request;
+
+  /// The pack the round draws from: the same one the picker counted with, so
+  /// the number the student saw is the number they play.
+  ContentPack? get _pack =>
+      _ref.read(schoolPackProvider).valueOrNull ??
+      _ref.read(contentPackProvider).valueOrNull;
+
+  /// Starts a round for one subject and term.
+  void start(PlayRequest request) {
+    _request = request;
+    final pack = _pack;
+    if (pack == null) {
+      // The pack is still loading; the round screen calls [ensureStarted] when
+      // it arrives, so the student sees a progress bar, not an empty round.
+      state = null;
+      return;
+    }
+    _build(pack, request);
   }
 
-  void _build(ContentPack pack, int grade, {int? term}) {
-    // One term per round, never a mix of the two: the pack holds both, and the
-    // round opens on the term that has content for this grade.
-    final chosen = term ?? pack.defaultTermFor(grade) ?? 1;
-    final questions =
-        pack.playableFor(grade: grade, term: chosen).take(roundSize).toList();
-    state = RoundState(questions: questions, term: chosen);
+  void _build(ContentPack pack, PlayRequest request) {
+    final questions = pack
+        .playableFor(
+          grade: request.grade,
+          term: request.term,
+          subjectId: request.subjectId,
+        )
+        .take(roundSize)
+        .toList();
+    state = RoundState(questions: questions, term: request.term);
   }
 
-  /// The terms this grade can actually play, in order.
-  List<int> termsForGrade() {
-    final session = _ref.read(currentSessionProvider);
-    final pack = _ref.read(contentPackProvider).valueOrNull;
-    if (session == null || pack == null) return const [];
-    return pack.termsFor(session.grade);
+  /// Called by the round screen when the pack arrives after the pick.
+  void ensureStarted(ContentPack pack) {
+    final request = _request;
+    if (request == null || state != null) return;
+    _build(pack, request);
   }
 
-  /// Switches the round to another term and starts it again.
+  /// The terms this subject actually has questions for, in order. A term with
+  /// nothing in it is not offered: opening it would show an empty round.
+  List<int> termsForRequest() {
+    final request = _request;
+    final pack = _pack;
+    if (request == null || pack == null) return const [];
+    return pack.termsFor(request.grade, subjectId: request.subjectId);
+  }
+
+  /// Switches the round to another term of the same subject and starts again.
   void switchTerm(int term) {
-    final session = _ref.read(currentSessionProvider);
-    final pack = _ref.read(contentPackProvider).valueOrNull;
-    if (session == null || pack == null) return;
-    _build(pack, session.grade, term: term);
-  }
-
-  /// Called when the pack arrives, so a round can start on a cold open.
-  void startWithPack(ContentPack pack) {
-    final session = _ref.read(currentSessionProvider);
-    if (session == null || state != null) return;
-    _build(pack, session.grade);
+    final request = _request;
+    final pack = _pack;
+    if (request == null || pack == null) return;
+    _request = request.copyWith(term: term);
+    _build(pack, _request!);
   }
 
   /// The help rules out one wrong option. What it costs is the server's
@@ -156,7 +180,14 @@ class PlayController extends StateNotifier<RoundState?> {
     state = current.copyWith(index: current.index + 1, clearAnswer: true);
   }
 
+  /// Plays the same subject and term again from the first question.
   void restart() {
+    final request = _request;
+    final pack = _pack;
+    if (request != null && pack != null) {
+      _build(pack, request);
+      return;
+    }
     final current = state;
     if (current == null) return;
     state = RoundState(questions: current.questions);

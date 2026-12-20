@@ -14,6 +14,8 @@ import 'package:exam_night/features/content/domain/written_safety.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
 import 'package:exam_night/core/di/providers.dart';
 import 'package:exam_night/features/play/domain/attempt_outcome.dart';
+import 'package:exam_night/features/play/domain/play_request.dart';
+import 'package:exam_night/features/play/presentation/play_controller.dart';
 import 'package:exam_night/features/play/presentation/play_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -46,6 +48,29 @@ class _FakeSubmitter implements AttemptSubmitter {
   }
 }
 
+/// Starts a round the way the subject picker does, once the pack is on screen.
+///
+/// The round is no longer built by itself: a student has to pick a subject
+/// first, so a test has to pick one too.
+class _StartRound extends ConsumerWidget {
+  const _StartRound({required this.request, required this.child});
+
+  final PlayRequest request;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(schoolPackProvider).whenData((_) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (ref.read(playControllerProvider) == null) {
+          ref.read(playControllerProvider.notifier).start(request);
+        }
+      });
+    });
+    return child;
+  }
+}
+
 void main() {
   late ContentPack pack;
   late KeyValueStore store;
@@ -60,11 +85,11 @@ void main() {
     );
   });
 
-
   Widget wrap({
     AttemptSubmitter? submitter,
     ContentPack? withPack,
     int grade = 1,
+    required PlayRequest request,
   }) {
     return ProviderScope(
       overrides: [
@@ -96,14 +121,22 @@ void main() {
         ],
         builder: (context, inner) =>
             Directionality(textDirection: TextDirection.rtl, child: inner!),
-        home: const Scaffold(
+        home: Scaffold(
           body: SingleChildScrollView(
-            padding: EdgeInsets.all(16),
-            child: PlayView(),
+            padding: const EdgeInsets.all(16),
+            child: _StartRound(request: request, child: const PlayView()),
           ),
         ),
       ),
     );
+  }
+
+  /// The first subject of a grade and term that really has something to play.
+  String firstPlayableSubject(ContentPack source,
+      {required int grade, int term = 1}) {
+    return source.questions
+        .firstWhere((q) => q.grade == grade && q.term == term)
+        .subjectId;
   }
 
   testWidgets('the practice round asks, answers, and reacts', (tester) async {
@@ -118,7 +151,12 @@ void main() {
       duplicate: false,
       capped: false,
     ));
-    await tester.pumpWidget(wrap(submitter: submitter));
+
+    final subject = firstPlayableSubject(pack, grade: 1);
+    await tester.pumpWidget(wrap(
+      submitter: submitter,
+      request: PlayRequest(grade: 1, subjectId: subject, term: 1),
+    ));
     await tester.pumpAndSettle();
 
     expect(find.textContaining(Strings.playQuestionOf), findsOneWidget);
@@ -148,16 +186,17 @@ void main() {
             q.grade == 4 &&
             q.kind == QuestionKind.written &&
             writtenAnswerIsSafe(q.acceptedAnswers))
-        .take(5)
         .toList();
     expect(written, isNotEmpty);
+    // One subject, because a round is one subject now.
+    final subject = written.first.subjectId;
     final writtenPack = ContentPack(
       version: pack.version,
       label: pack.label,
       schemaVersion: pack.schemaVersion,
       publishedAt: pack.publishedAt,
       subjects: pack.subjects,
-      questions: written,
+      questions: written.where((q) => q.subjectId == subject).toList(),
       characters: pack.characters,
     );
 
@@ -168,9 +207,12 @@ void main() {
       duplicate: false,
       capped: false,
     ));
-    await tester.pumpWidget(
-      wrap(submitter: submitter, withPack: writtenPack, grade: 4),
-    );
+    await tester.pumpWidget(wrap(
+      submitter: submitter,
+      withPack: writtenPack,
+      grade: 4,
+      request: PlayRequest(grade: 4, subjectId: subject, term: 1),
+    ));
     await tester.pumpAndSettle();
 
     // A written question shows a box and a check button, not options.
@@ -211,11 +253,16 @@ void main() {
       characters: pack.characters,
     );
 
-    await tester.pumpWidget(wrap(withPack: writtenOnly, grade: 1));
+    await tester.pumpWidget(wrap(
+      withPack: writtenOnly,
+      grade: 1,
+      request: const PlayRequest(grade: 1, subjectId: 'arabic', term: 1),
+    ));
     await tester.pumpAndSettle();
 
     expect(find.byType(TextField), findsNothing,
         reason: 'a grade-one student is never asked to type');
+    expect(find.text(Strings.playNoContentForGrade), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -225,14 +272,22 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(wrap());
+    // Arabic in grade one has both terms, so the switch is offered.
+    await tester.pumpWidget(wrap(
+      request: const PlayRequest(grade: 1, subjectId: 'arabic', term: 1),
+    ));
     await tester.pumpAndSettle();
 
-    // Grade one has both terms, so the switch is offered and opens on term one.
     expect(find.text(Strings.playTermOne), findsOneWidget);
     expect(find.text(Strings.playTermTwo), findsOneWidget);
-    expect(find.text(pack.questions.firstWhere((q) => q.term == 1).prompt),
-        findsOneWidget);
+    final termOnePrompt = pack.questions
+        .firstWhere((q) =>
+            q.grade == 1 &&
+            q.subjectId == 'arabic' &&
+            q.term == 1 &&
+            q.kind == QuestionKind.choice)
+        .prompt;
+    expect(find.text(termOnePrompt), findsOneWidget);
 
     await tester.tap(find.text(Strings.playTermTwo));
     await tester.pumpAndSettle();
@@ -240,7 +295,11 @@ void main() {
     // The term-two bank is a different set of questions, and it is now on
     // screen instead of the term-one one.
     final termTwoPrompt = pack.questions
-        .firstWhere((q) => q.grade == 1 && q.term == 2)
+        .firstWhere((q) =>
+            q.grade == 1 &&
+            q.subjectId == 'arabic' &&
+            q.term == 2 &&
+            q.kind == QuestionKind.choice)
         .prompt;
     expect(find.text(termTwoPrompt), findsOneWidget);
     expect(tester.takeException(), isNull);
