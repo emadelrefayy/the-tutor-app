@@ -1,0 +1,237 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:exam_night/core/l10n/strings.dart';
+import 'package:exam_night/core/theme/app_theme.dart';
+import 'package:exam_night/features/auth/domain/student_session.dart';
+import 'package:exam_night/features/auth/presentation/auth_controller.dart';
+import 'package:exam_night/features/characters/presentation/characters_controller.dart';
+import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/features/content/domain/written_safety.dart';
+import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
+import 'package:exam_night/core/di/providers.dart';
+import 'package:exam_night/features/play/domain/attempt_outcome.dart';
+import 'package:exam_night/features/play/presentation/play_view.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Stands in for the network. The server is the only thing that scores, so a
+/// test says what it would have said.
+class _FakeSubmitter implements AttemptSubmitter {
+  _FakeSubmitter(this.outcome);
+
+  final AttemptOutcome outcome;
+  int calls = 0;
+  int? lastChosenIndex;
+  String? lastWrittenAnswer;
+
+  @override
+  Future<AttemptOutcome> submit({
+    required String token,
+    required String questionId,
+    required bool hintUsed,
+    int? chosenIndex,
+    String? writtenAnswer,
+  }) async {
+    calls++;
+    lastChosenIndex = chosenIndex;
+    lastWrittenAnswer = writtenAnswer;
+    return outcome;
+  }
+}
+
+void main() {
+  late ContentPack pack;
+
+  setUpAll(() async {
+    pack = ContentPack.fromJson(
+      jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+  });
+
+
+  Widget wrap({
+    AttemptSubmitter? submitter,
+    ContentPack? withPack,
+    int grade = 1,
+  }) {
+    return ProviderScope(
+      overrides: [
+        currentSessionProvider.overrideWithValue(
+          StudentSession(
+            token: 't',
+            studentId: 's',
+            displayName: 'روما',
+            grade: grade,
+            signedInAt: DateTime.utc(2026, 12, 19),
+          ),
+        ),
+        contentPackProvider.overrideWith((ref) async => withPack ?? pack),
+        charactersProvider.overrideWith((ref) async => pack.characters),
+        if (submitter != null)
+          attemptSubmitterProvider.overrideWithValue(submitter),
+      ],
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        locale: const Locale('ar'),
+        supportedLocales: const [Locale('ar')],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        builder: (context, inner) =>
+            Directionality(textDirection: TextDirection.rtl, child: inner!),
+        home: const Scaffold(
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: PlayView(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  testWidgets('the practice round asks, answers, and reacts', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    final submitter = _FakeSubmitter(const AttemptOutcome(
+      saved: true,
+      correct: false,
+      points: 0,
+      duplicate: false,
+      capped: false,
+    ));
+    await tester.pumpWidget(wrap(submitter: submitter));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining(Strings.playQuestionOf), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // Tap the last option: on the starter question that is a wrong answer.
+    final options = find.byType(InkWell);
+    await tester.tap(options.last);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining(Strings.playWrong), findsOneWidget);
+    expect(submitter.calls, 1, reason: 'the answer goes to the server');
+    expect(find.textContaining('مافيش نقاط'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a written question is typed, and the server judges it',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    // A pack of written questions only, from grade four: below that the round
+    // never serves one, so the rule is not what this test is about.
+    final written = pack.questions
+        .where((q) =>
+            q.grade == 4 &&
+            q.kind == QuestionKind.written &&
+            writtenAnswerIsSafe(q.acceptedAnswers))
+        .take(5)
+        .toList();
+    expect(written, isNotEmpty);
+    final writtenPack = ContentPack(
+      version: pack.version,
+      label: pack.label,
+      schemaVersion: pack.schemaVersion,
+      publishedAt: pack.publishedAt,
+      subjects: pack.subjects,
+      questions: written,
+      characters: pack.characters,
+    );
+
+    final submitter = _FakeSubmitter(const AttemptOutcome(
+      saved: true,
+      correct: true,
+      points: 10,
+      duplicate: false,
+      capped: false,
+    ));
+    await tester.pumpWidget(
+      wrap(submitter: submitter, withPack: writtenPack, grade: 4),
+    );
+    await tester.pumpAndSettle();
+
+    // A written question shows a box and a check button, not options.
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text(Strings.playCheck), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.enterText(find.byType(TextField), '  إجابة الطالب  ');
+    await tester.tap(find.text(Strings.playCheck));
+    await tester.pumpAndSettle();
+
+    expect(submitter.calls, 1, reason: 'the answer goes to the server');
+    expect(submitter.lastWrittenAnswer, 'إجابة الطالب',
+        reason: 'what was typed is what is sent');
+    expect(submitter.lastChosenIndex, isNull,
+        reason: 'a written answer picks no option');
+    expect(find.textContaining('+10'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('grade one is never asked to type, even with written questions',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    // A pack that is nothing but written questions, served to a grade-one
+    // student: the round must find nothing to show rather than a typing box.
+    final writtenOnly = ContentPack(
+      version: pack.version,
+      label: pack.label,
+      schemaVersion: pack.schemaVersion,
+      publishedAt: pack.publishedAt,
+      subjects: pack.subjects,
+      questions: pack.questions
+          .where((q) => q.grade == 1 && q.kind == QuestionKind.written)
+          .toList(),
+      characters: pack.characters,
+    );
+
+    await tester.pumpWidget(wrap(withPack: writtenOnly, grade: 1));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TextField), findsNothing,
+        reason: 'a grade-one student is never asked to type');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the round opens on a term with content, and can switch',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(wrap());
+    await tester.pumpAndSettle();
+
+    // Grade one has both terms, so the switch is offered and opens on term one.
+    expect(find.text(Strings.playTermOne), findsOneWidget);
+    expect(find.text(Strings.playTermTwo), findsOneWidget);
+    expect(find.text(pack.questions.firstWhere((q) => q.term == 1).prompt),
+        findsOneWidget);
+
+    await tester.tap(find.text(Strings.playTermTwo));
+    await tester.pumpAndSettle();
+
+    // The term-two bank is a different set of questions, and it is now on
+    // screen instead of the term-one one.
+    final termTwoPrompt = pack.questions
+        .firstWhere((q) => q.grade == 1 && q.term == 2)
+        .prompt;
+    expect(find.text(termTwoPrompt), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

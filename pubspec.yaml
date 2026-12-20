@@ -1,0 +1,51 @@
+name: exam_night
+description: "Exam-night game: offline-first quiz game for grades 1-6."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+
+  # Backend
+  supabase_flutter: ^2.8.0
+
+  # Offline storage
+  shared_preferences: ^2.3.2
+  path_provider: ^2.1.4
+
+  # Character animations (each state has an optional .json file)
+  lottie: ^3.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    # Arabic and Latin in one family, so a number, a letter and an Arabic word
+    # never come from three different fonts on three different phones.
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+
+  assets:
+    - assets/content/
+    - assets/characters/
+    - assets/characters/mouka/
+    - assets/characters/roma/
+    - assets/characters/salim/
+    - assets/characters/yahya/
