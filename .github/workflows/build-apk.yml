@@ -1,0 +1,58 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Analyze, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Check the code
+        run: flutter analyze
+
+      - name: Run the tests
+        run: flutter test
+
+      # The two backend values come from repository secrets, so the repo itself
+      # never carries a project URL. Add them under
+      # Settings -> Secrets and variables -> Actions:
+      #   SUPABASE_URL, SUPABASE_ANON_KEY
+      # Without them the build still succeeds and the app shows the "not
+      # configured" screen.
+      - name: Build the release APK
+        run: |
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
+            --dart-define=SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}"
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-tutor-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
