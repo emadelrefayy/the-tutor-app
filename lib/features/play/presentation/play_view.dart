@@ -1,0 +1,443 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/l10n/strings.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../characters/domain/character.dart';
+import '../../characters/presentation/character_view.dart';
+import '../../content/domain/content_pack.dart';
+import '../../content/presentation/content_pack_controller.dart';
+import '../domain/round_state.dart';
+import 'play_controller.dart';
+
+/// One practice round with the character reacting to each answer.
+class PlayView extends ConsumerWidget {
+  const PlayView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final pack = ref.watch(contentPackProvider);
+    final round = ref.watch(playControllerProvider);
+
+    // A cold open: the pack arrives after the controller was created.
+    pack.whenData((data) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(playControllerProvider.notifier).startWithPack(data);
+      });
+    });
+
+    if (pack.isLoading) {
+      return const Card(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: LinearProgressIndicator(),
+        ),
+      );
+    }
+
+    if (round == null) {
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Text(Strings.playEmpty),
+        ),
+      );
+    }
+
+    if (round.questions.isEmpty) {
+      // A grade whose bank has not arrived yet. Saying so is kinder than an
+      // empty round that looks broken.
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                Strings.playNoContentForGrade,
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                Strings.playNoContentForGradeNote,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (round.isFinished) {
+      return _FinishedCard(round: round);
+    }
+
+    return _QuestionCard(round: round);
+  }
+}
+
+class _QuestionCard extends ConsumerWidget {
+  const _QuestionCard({required this.round});
+
+  final RoundState round;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final question = round.current!;
+    final character = ref.watch(roundCharacterProvider).valueOrNull;
+    final mood = moodForRound(round);
+    // Only the terms that hold questions for this grade are offered: a term
+    // with nothing in it would open an empty round.
+    final terms = ref.read(playControllerProvider.notifier).termsForGrade();
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (terms.length > 1)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: SegmentedButton<int>(
+                  segments: [
+                    for (final term in terms)
+                      ButtonSegment<int>(
+                        value: term,
+                        label: Text(_termLabel(term)),
+                      ),
+                  ],
+                  selected: {round.term},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (selection) => ref
+                      .read(playControllerProvider.notifier)
+                      .switchTerm(selection.first),
+                ),
+              ),
+            Row(
+              children: [
+                Text(
+                  '${Strings.playQuestionOf} ${round.index + 1} ${Strings.playOf} ${round.questions.length}',
+                  style: theme.textTheme.labelLarge,
+                ),
+                const Spacer(),
+                // العلامة أيقونة مش حرف: خط التطبيق مش فيه ✓، والحرف الغريب
+                // بيطلع مربع فاضي على أجهزة كتير.
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '${round.correct}',
+                      style: theme.textTheme.labelLarge
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(
+                      Icons.check_circle_rounded,
+                      size: 18,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Center(
+              child: character == null
+                  ? const SizedBox(height: 120, width: 120)
+                  : CharacterView(character: character, mood: mood, size: 120),
+            ),
+            const SizedBox(height: 8),
+            if (character != null && character.personality.isNotEmpty)
+              Text(
+                character.personality,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            const SizedBox(height: 16),
+            Text(
+              question.prompt,
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 16),
+            if (question.kind == QuestionKind.choice &&
+                !round.isAnswered &&
+                !round.hintUsed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: OutlinedButton.icon(
+                  onPressed: () =>
+                      ref.read(playControllerProvider.notifier).useHint(),
+                  icon: const Icon(Icons.lightbulb_outline, size: 18),
+                  label: const Text(Strings.playHint),
+                ),
+              ),
+            if (round.hintUsed && !round.isAnswered)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  Strings.playHintNote,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+              ),
+            if (question.kind == QuestionKind.written)
+              _WrittenAnswerField(
+                // A new question starts with an empty box.
+                key: ValueKey(question.id),
+                enabled: !round.isAnswered,
+                onSubmit: (text) => ref
+                    .read(playControllerProvider.notifier)
+                    .answerWritten(text),
+              )
+            else ...[
+              for (var option = 0; option < question.options.length; option++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: _OptionButton(
+                    label: question.options[option],
+                    state: _optionState(question.correctIndex, option, round),
+                    onTap: round.isAnswered || option == round.eliminated
+                        ? null
+                        : () => ref
+                            .read(playControllerProvider.notifier)
+                            .answer(option),
+                  ),
+                ),
+            ],
+            if (round.isAnswered) ...[
+              const SizedBox(height: 8),
+              Text(
+                round.lastWasCorrect ? Strings.playCorrect : Strings.playWrong,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: round.lastWasCorrect
+                      ? AppTheme.seed
+                      : theme.colorScheme.error,
+                ),
+              ),
+              if (question.explanation.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                Text(question.explanation, style: theme.textTheme.bodyMedium),
+              ],
+              const SizedBox(height: 6),
+              if (round.submitting)
+                Text(
+                  Strings.playSaving,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                )
+              else if (round.outcome != null)
+                Text(
+                  attemptMessage(round.outcome!),
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                ),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: () =>
+                    ref.read(playControllerProvider.notifier).next(),
+                child: Text(
+                  round.index + 1 >= round.questions.length
+                      ? Strings.playFinish
+                      : Strings.playNext,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  _OptionState _optionState(int correctIndex, int option, RoundState round) {
+    if (!round.isAnswered && option == round.eliminated) {
+      return _OptionState.eliminated;
+    }
+    if (!round.isAnswered) return _OptionState.idle;
+    if (option == correctIndex) return _OptionState.correct;
+    if (option == round.selected) return _OptionState.wrong;
+    return _OptionState.idle;
+  }
+}
+
+enum _OptionState { idle, correct, wrong, eliminated }
+
+/// The two term names, in the words the app uses everywhere.
+String _termLabel(int term) =>
+    term == 1 ? Strings.playTermOne : Strings.playTermTwo;
+
+class _OptionButton extends StatelessWidget {
+  const _OptionButton({
+    required this.label,
+    required this.state,
+    required this.onTap,
+  });
+
+  final String label;
+  final _OptionState state;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final Color background;
+    final Color border;
+    switch (state) {
+      case _OptionState.correct:
+        background = AppTheme.seed.withValues(alpha: 0.14);
+        border = AppTheme.seed;
+      case _OptionState.wrong:
+        background = theme.colorScheme.errorContainer;
+        border = theme.colorScheme.error;
+      case _OptionState.eliminated:
+        background = theme.colorScheme.surfaceContainerHighest;
+        border = theme.colorScheme.outlineVariant;
+      case _OptionState.idle:
+        background = theme.colorScheme.surface;
+        border = theme.colorScheme.outlineVariant;
+    }
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: border),
+        ),
+        child: Text(
+          label,
+          style: state == _OptionState.eliminated
+              ? theme.textTheme.bodyLarge?.copyWith(
+                  decoration: TextDecoration.lineThrough,
+                  color: theme.colorScheme.onSurfaceVariant,
+                )
+              : theme.textTheme.bodyLarge,
+        ),
+      ),
+    );
+  }
+}
+
+class _FinishedCard extends ConsumerWidget {
+  const _FinishedCard({required this.round});
+
+  final RoundState round;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final character = ref.watch(roundCharacterProvider).valueOrNull;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            if (character != null)
+              CharacterView(
+                character: character,
+                mood: CharacterMood.celebrating,
+                size: 140,
+              ),
+            const SizedBox(height: 12),
+            Text(
+              Strings.playFinish,
+              style: theme.textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${Strings.playScore} ${round.correct} ${Strings.playOf} ${round.questions.length}',
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${Strings.playServerPoints}: ${round.earned}',
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
+            ),
+            const SizedBox(height: 16),
+            FilledButton(
+              onPressed: () =>
+                  ref.read(playControllerProvider.notifier).restart(),
+              child: const Text(Strings.playAgain),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The answer box for a written question.
+///
+/// The student types, the button sends what was typed, and the round shows
+/// whatever the server decided. Nothing is compared on the phone.
+class _WrittenAnswerField extends StatefulWidget {
+  const _WrittenAnswerField({
+    super.key,
+    required this.enabled,
+    required this.onSubmit,
+  });
+
+  final bool enabled;
+  final void Function(String text) onSubmit;
+
+  @override
+  State<_WrittenAnswerField> createState() => _WrittenAnswerFieldState();
+}
+
+class _WrittenAnswerFieldState extends State<_WrittenAnswerField> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _send() {
+    final text = _controller.text.trim();
+    if (text.isEmpty) return;
+    widget.onSubmit(text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _controller,
+          enabled: widget.enabled,
+          textDirection: TextDirection.rtl,
+          textInputAction: TextInputAction.done,
+          onSubmitted: (_) {
+            if (widget.enabled) _send();
+          },
+          decoration: const InputDecoration(
+            labelText: Strings.playWriteAnswer,
+            border: OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 8),
+        FilledButton(
+          onPressed: widget.enabled ? _send : null,
+          child: const Text(Strings.playCheck),
+        ),
+      ],
+    );
+  }
+}

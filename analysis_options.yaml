@@ -1,0 +1,18 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Flutter 3.50 started pointing at a future `material_ui` package and
+    # renamed `anonKey` to `publishableKey`. Both still work; following them
+    # now would break the build on any older Flutter, so they stay as they are
+    # until the app is ready to move its minimum version.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - android/**
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    always_declare_return_types: true

@@ -1,0 +1,97 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../features/auth/data/auth_local_store.dart';
+import '../../features/auth/data/auth_remote_data_source.dart';
+import '../../features/auth/data/auth_repository_impl.dart';
+import '../../features/auth/domain/auth_repository.dart';
+import '../../features/balance/data/balance_local_store.dart';
+import '../../features/balance/data/balance_remote_data_source.dart';
+import '../../features/balance/data/balance_repository_impl.dart';
+import '../../features/balance/domain/balance_repository.dart';
+import '../../features/characters/data/character_repository_impl.dart';
+import '../../features/characters/domain/character_repository.dart';
+import '../../features/content/data/content_pack_local_store.dart';
+import '../../features/content/data/content_pack_remote_data_source.dart';
+import '../../features/content/data/content_pack_repository_impl.dart';
+import '../../features/content/domain/content_pack_repository.dart';
+import '../../features/dashboard/data/teacher_remote_data_source.dart';
+import '../../features/dashboard/data/teacher_repository_impl.dart';
+import '../../features/dashboard/domain/teacher_repository.dart';
+import '../../features/leaderboard/data/leaderboard_remote_data_source.dart';
+import '../../features/leaderboard/data/leaderboard_repository_impl.dart';
+import '../../features/leaderboard/domain/leaderboard_repository.dart';
+import '../../features/play/data/attempt_remote_data_source.dart';
+import '../../features/play/domain/attempt_outcome.dart';
+import '../../features/presence/data/presence_service.dart';
+import '../../features/presence/domain/presence_repository.dart';
+import '../storage/file_store.dart';
+import '../storage/key_value_store.dart';
+import '../sync/sync_queue.dart';
+import '../supabase/supabase_providers.dart';
+
+/// One place that wires data sources to repositories.
+///
+/// Screens and controllers depend on the abstract repositories below, so a
+/// fake can replace any of them in a test by overriding a single provider.
+
+/// Overridden in main() with the instance opened before the app starts.
+final keyValueStoreProvider = Provider<KeyValueStore>((ref) {
+  throw UnimplementedError('keyValueStoreProvider must be overridden in main()');
+});
+
+final fileStoreProvider = Provider<FileStore>((ref) => FileStore());
+
+final syncQueueProvider = Provider<SyncQueue>((ref) {
+  return SyncQueue(ref.watch(keyValueStoreProvider));
+});
+
+final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  return AuthRepositoryImpl(
+    local: AuthLocalStore(ref.watch(keyValueStoreProvider)),
+    remote: AuthRemoteDataSource(ref.watch(typedRpcProvider)),
+  );
+});
+
+/// Where a round sends its answers. One provider, so a test can stand in for
+/// the network without a server.
+final attemptSubmitterProvider = Provider<AttemptSubmitter>((ref) {
+  return AttemptRemoteDataSource(ref.watch(typedRpcProvider));
+});
+
+final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
+  return ContentPackRepositoryImpl(
+    bundled: ContentPackAssetDataSource(),
+    local: ContentPackLocalStore(ref.watch(fileStoreProvider)),
+    remote: ContentPackRemoteDataSource(rpc: ref.watch(typedRpcProvider)),
+  );
+});
+
+final characterRepositoryProvider = Provider<CharacterRepository>((ref) {
+  return CharacterRepositoryImpl(ref.watch(contentPackRepositoryProvider));
+});
+
+final balanceRepositoryProvider = Provider<BalanceRepository>((ref) {
+  return BalanceRepositoryImpl(
+    local: BalanceLocalStore(ref.watch(keyValueStoreProvider)),
+    remote: BalanceRemoteDataSource(ref.watch(typedRpcProvider)),
+    queue: ref.watch(syncQueueProvider),
+  );
+});
+
+final leaderboardRepositoryProvider = Provider<LeaderboardRepository>((ref) {
+  return LeaderboardRepositoryImpl(
+    LeaderboardRemoteDataSource(ref.watch(typedRpcProvider)),
+  );
+});
+
+final teacherRepositoryProvider = Provider<TeacherRepository>((ref) {
+  return TeacherRepositoryImpl(
+    TeacherRemoteDataSource(ref.watch(typedRpcProvider)),
+  );
+});
+
+final presenceRepositoryProvider = Provider<PresenceRepository>((ref) {
+  final service = PresenceService(rpc: ref.watch(typedRpcProvider));
+  ref.onDispose(service.dispose);
+  return service;
+});

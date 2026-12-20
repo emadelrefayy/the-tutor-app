@@ -1,0 +1,249 @@
+import '../../characters/domain/character.dart';
+import 'written_safety.dart';
+
+/// The first grade that may be asked to type an answer.
+///
+/// Emad's rule: grade one is multiple choice only, and from grade two upward a
+/// written question is allowed where the bank marks it written, because the
+/// game should stay close to how the book asks. This constant is the whole
+/// rule: change it and nothing else.
+const int firstGradeWithWrittenQuestions = 2;
+
+/// How a question is answered.
+///
+/// `choice` shows its options and the student picks one. `written` shows a box
+/// and the student types the answer; the server compares it with the accepted
+/// answers that came with the question.
+enum QuestionKind {
+  choice('choice'),
+  written('written');
+
+  const QuestionKind(this.key);
+
+  /// The word the pack and the database use.
+  final String key;
+
+  static QuestionKind fromKey(String? key) =>
+      key == written.key ? written : choice;
+}
+
+/// One question. Kept generic on purpose: the fields a question needs are the
+/// ones a quiz engine reads, and adding a subject or a unit is data, not code.
+class Question {
+  const Question({
+    required this.id,
+    required this.subjectId,
+    required this.grade,
+    required this.unit,
+    required this.lesson,
+    this.term = 2,
+    required this.difficulty,
+    required this.prompt,
+    required this.options,
+    required this.correctIndex,
+    this.kind = QuestionKind.choice,
+    this.acceptedAnswers = const [],
+    this.explanation = '',
+    this.imagePath,
+  });
+
+  final String id;
+  final String subjectId;
+  final int grade;
+  final String unit;
+  final String lesson;
+
+  /// Which school term the question belongs to. The bank is written per term,
+  /// so a question from term one and a question from term two can both be in
+  /// the pack without a second table.
+  final int term;
+
+  /// 1 easy, 2 medium, 3 hard. The game decides what a round draws.
+  final int difficulty;
+  final String prompt;
+  final List<String> options;
+  final int correctIndex;
+
+  /// Choice or written. A written question has no options to show.
+  final QuestionKind kind;
+
+  /// The answers a written question accepts, the plain one first. Only the
+  /// server decides whether what a child typed matches one of them.
+  final List<String> acceptedAnswers;
+  final String explanation;
+
+  /// Optional image, as an asset path or a URL.
+  final String? imagePath;
+
+  factory Question.fromJson(Map<String, dynamic> json) {
+    final options = (json['options'] as List?)?.cast<Object?>() ?? const [];
+    return Question(
+      id: json['id'].toString(),
+      subjectId: json['subject_id'] as String? ?? 'general',
+      grade: (json['grade'] as num?)?.toInt() ?? 1,
+      unit: json['unit'] as String? ?? '',
+      lesson: json['lesson'] as String? ?? '',
+      term: (json['term'] as num?)?.toInt() ?? 2,
+      difficulty: (json['difficulty'] as num?)?.toInt() ?? 1,
+      prompt: json['prompt'] as String? ?? '',
+      options: options.map((option) => option?.toString() ?? '').toList(),
+      correctIndex: (json['correct_index'] as num?)?.toInt() ?? 0,
+      kind: QuestionKind.fromKey(json['kind'] as String?),
+      acceptedAnswers: ((json['accepted_answers'] as List?)
+                  ?.cast<Object?>() ??
+              const [])
+          .map((answer) => answer?.toString() ?? '')
+          .toList(),
+      explanation: json['explanation'] as String? ?? '',
+      imagePath: json['image_path'] as String?,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'subject_id': subjectId,
+        'grade': grade,
+        'unit': unit,
+        'lesson': lesson,
+        'term': term,
+        'difficulty': difficulty,
+        'prompt': prompt,
+        'options': options,
+        'correct_index': correctIndex,
+        'kind': kind.key,
+        'accepted_answers': acceptedAnswers,
+        'explanation': explanation,
+        'image_path': imagePath,
+      };
+}
+
+class Subject {
+  const Subject({
+    required this.id,
+    required this.name,
+    required this.characterId,
+  });
+
+  final String id;
+  final String name;
+  final String characterId;
+
+  factory Subject.fromJson(Map<String, dynamic> json) => Subject(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        characterId: json['character_id'] as String? ?? '',
+      );
+}
+
+/// Everything the game needs that is not code: questions, subjects and
+/// characters. Downloaded once, stored on the device, and used offline.
+class ContentPack {
+  const ContentPack({
+    required this.version,
+    required this.label,
+    required this.schemaVersion,
+    required this.publishedAt,
+    required this.subjects,
+    required this.questions,
+    required this.characters,
+  });
+
+  final int version;
+  final String label;
+
+  /// Format version. A pack whose schema version this build does not know is
+  /// ignored and the cached pack stays in use.
+  final int schemaVersion;
+  final DateTime publishedAt;
+  final List<Subject> subjects;
+  final List<Question> questions;
+  final List<Character> characters;
+
+  factory ContentPack.fromJson(Map<String, dynamic> json) {
+    List<T> listOf<T>(String key, T Function(Map<String, dynamic>) parse) {
+      final raw = json[key];
+      if (raw is! List) return const [];
+      return raw
+          .whereType<Map>()
+          .map((item) => parse(item.cast<String, dynamic>()))
+          .toList();
+    }
+
+    return ContentPack(
+      version: (json['version'] as num?)?.toInt() ?? 0,
+      label: json['label'] as String? ?? '',
+      schemaVersion: (json['schema_version'] as num?)?.toInt() ?? 0,
+      publishedAt:
+          DateTime.tryParse(json['published_at'] as String? ?? '') ??
+              DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+      subjects: listOf('subjects', Subject.fromJson),
+      questions: listOf('questions', Question.fromJson),
+      characters: listOf('characters', Character.fromJson),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'version': version,
+        'label': label,
+        'schema_version': schemaVersion,
+        'published_at': publishedAt.toIso8601String(),
+        'subjects': subjects
+            .map((subject) => {
+                  'id': subject.id,
+                  'name': subject.name,
+                  'character_id': subject.characterId,
+                })
+            .toList(),
+        'questions': questions.map((question) => question.toJson()).toList(),
+        'characters': characters.map((character) => character.toJson()).toList(),
+      };
+
+  /// The terms this pack actually holds questions for, in order.
+  ///
+  /// A term with nothing in it is not a choice a student should be offered:
+  /// opening it would show an empty round.
+  List<int> termsFor(int grade) {
+    final terms = questions
+        .where((question) => question.grade == grade)
+        .map((question) => question.term)
+        .toSet()
+        .toList()
+      ..sort();
+    return terms;
+  }
+
+  /// The term a round opens on.
+  ///
+  /// The rule Emad asked for: open on the term that has content for this
+  /// grade, so nobody lands on an empty round. When both terms have content the
+  /// earliest one wins, because the school year starts there. One line to
+  /// change if the open term should follow the calendar instead.
+  int? defaultTermFor(int grade) {
+    final terms = termsFor(grade);
+    return terms.isEmpty ? null : terms.first;
+  }
+
+  /// The questions a round may draw: one grade, one term, no written question
+  /// below [firstGradeWithWrittenQuestions], and no written question whose
+  /// answer could be marked wrong while being right (see written_safety.dart).
+  List<Question> playableFor({required int grade, required int term}) {
+    return questionsFor(grade: grade, term: term).where((question) {
+      if (question.kind == QuestionKind.choice) return true;
+      if (grade < firstGradeWithWrittenQuestions) return false;
+      return writtenAnswerIsSafe(question.acceptedAnswers);
+    }).toList();
+  }
+
+  /// The questions of a grade, a subject or a term, or any mix of the three.
+  ///
+  /// Term is here because one pack now carries both terms: the game switches
+  /// between them, so it asks for the term it is about to play.
+  List<Question> questionsFor({int? grade, String? subjectId, int? term}) {
+    return questions
+        .where((question) =>
+            (grade == null || question.grade == grade) &&
+            (term == null || question.term == term) &&
+            (subjectId == null || question.subjectId == subjectId))
+        .toList();
+  }
+}

@@ -1,0 +1,153 @@
+/// Every word the app says, in one file.
+///
+/// Arabic is the language the students read. Keeping the strings together means
+/// changing a phrase, or adding a second language later, never means hunting
+/// through screens.
+class Strings {
+  const Strings._();
+
+  static const String appName = 'لعبة ليلة الامتحان';
+
+  // Login
+  static const String loginTitle = 'ادخل على لعبتك';
+  static const String loginName = 'اسمك في اللعبة';
+  static const String loginNumber = 'رقمك';
+  static const String loginPin = 'الرقم السري';
+  static const String loginButton = 'دخول';
+  static const String loginHint =
+      'الاسم والرقم من المدرّس، والرقم السري بتاعك انت. متقولش حد عليهم.';
+  static const String loginFirstTime =
+      'أول مرة تدخل: اكتب الرقم السري اللي انت عايزه، وهو ده اللي هتستخدمه بعد كده.';
+
+  // Errors
+  static const String errorInvalidCredentials =
+      'الاسم أو الرقم أو الرقم السري مش مظبوطين.';
+  static const String errorLocked =
+      'حاولت كتير. استنى ربع ساعة وجرب تاني، أو كلّم المدرّس.';
+  static const String errorAmbiguous =
+      'في أكتر من طالب بنفس الاسم والرقم. كلّم المدرّس.';
+  static const String errorNetwork =
+      'مفيش نت دلوقتي. اللي عملته محفوظ على الموبايل وهيروح لوحده لما النت يرجع.';
+  static const String errorServer = 'حصلت مشكلة. جرب تاني بعد شوية.';
+  static const String errorWrongKey = 'المفتاح مش مظبوط.';
+  static const String errorNotConfigured =
+      'التطبيق لسه مش متوصل بالسيرفر. افتح ملف الإعدادات وحط الرابط والمفتاح.';
+
+  // Home
+  static const String tabPlay = 'العب';
+  static const String tabBoard = 'الترتيب';
+  static const String tabCharacters = 'الشخصيات';
+  static const String tabMe = 'أنا';
+  static const String greeting = 'أهلاً';
+
+  // Balance
+  static const String balanceLabel = 'حصالتك';
+  static const String balanceSynced = 'متزامن';
+  static const String balancePending = 'مستني النت';
+
+  // Practice round
+  static const String playQuestionOf = 'سؤال';
+  static const String playOf = 'من';
+  static const String playCorrect = 'صح!';
+  static const String playWrong = 'مش صح';
+  static const String playNext = 'السؤال اللي بعده';
+  static const String playFinish = 'خلصت الجولة';
+  static const String playScore = 'جبت';
+  static const String playAgain = 'من الأول';
+  static const String playEmpty = 'مفيش محتوى على الموبايل لسه.';
+  static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
+  static const String playNoContentForGradeNote =
+      'بنك أسئلة صفك بيتضاف أول ما يجهز. لحد ساعتها تقدر تشوف الترتيب والشخصيات، والجولة بتفتح لما الأسئلة توصل.';
+  static const String playLocalNote =
+      'النقاط بتيجي من السيرفر بعد كل إجابة، مش من الموبايل. لو النت قطع، الإجابة بتتسجل على الشاشة من غير نقاط.';
+  static const String playHint = 'مساعدة';
+  static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من نقاط السؤال.';
+  static const String playSaving = 'بيتبعت للسيرفر...';
+  static const String playServerPoints = 'نقاط الجولة من السيرفر';
+  static const String playWriteAnswer = 'اكتب الإجابة';
+  static const String playTermOne = 'الترم الأول';
+  static const String playTermTwo = 'الترم الثاني';
+  static const String playCheck = 'تحقّق';
+
+  // Subjects the grade studies, and what is still on its way
+  static const String offeringsTitle = 'مواد';
+  static const String offeringsHint =
+      'كل مادة في صفك، واللي بنك أسئلتها لسه ما نزلش مكتوب عليه "قريبًا".';
+  static const String comingSoon = 'قريبًا';
+  static const String downloading = 'بيتنزّل';
+  static const String notOnDevice = 'مش على الموبايل';
+  static const String offeringsChecking =
+      'بنتأكد من السيرفر فيه إيه جديد… الأرقام اللي تحت هي اللي على الموبايل دلوقتي.';
+  static const String offeringsOffline =
+      'مش قادرين نسأل السيرفر دلوقتي، فالأرقام دي اللي على الموبايل بس — ممكن يكون فيه أكتر.';
+  static const String termOne = 'الترم الأول';
+  static const String termTwo = 'الترم الثاني';
+
+  // Board
+  static const String boardTitle = 'الترتيب';
+  static const String boardOverall = 'كل الصفوف';
+  static const String boardOverallNote =
+      'لوحة كل الصفوف: فيها أولاد من كل سنة مع بعض، فهي مش مقارنة عادلة.';
+  static const String boardGrade = 'الصف';
+  static const String boardEmpty = 'مفيش نتايج لسه.';
+  static const String boardRefresh = 'تحديث';
+  static const String boardWeekNote =
+      'الترتيب بنقاط الأسبوع اللي السيرفر حسبها من الإجابات. الرصيد اللي على الموبايل مش داخل فيه.';
+
+  // Characters
+  static const String charactersTitle = 'الشخصيات';
+  static const String charactersSubtitle = 'كل شخصية ليها مادة وحكاية.';
+
+  // Dashboard
+  static const String dashboardTitle = 'لوحة المدرّس';
+  static const String dashboardKeyLabel = 'مفتاح المدرّس';
+  static const String dashboardOpen = 'افتح اللوحة';
+  static const String dashboardNumber = 'الرقم';
+  static const String dashboardBalance = 'الرصيد';
+  static const String dashboardPin = 'الرقم السري';
+  static const String dashboardPinSet = 'متعمل';
+  static const String dashboardPinMissing = 'لسه ما اختارش';
+  static const String dashboardOnline = 'متصلين دلوقتي';
+  static const String dashboardAddStudent = 'إضافة طالب';
+  static const String dashboardResetPin = 'تصفير الرقم السري';
+  static const String dashboardNoDelete =
+      'مفيش حذف هنا بالقصد: الطالب بيتوقف مش بيتمسح.';
+
+  // Dashboard tabs
+  static const String dashboardTabStudents = 'الطلبة';
+  static const String dashboardTabWeek = 'نقاط الأسبوع';
+  static const String dashboardTabHonour = 'لوحة الشرف';
+
+  // Week board
+  static const String dashboardWeekEmpty = 'مفيش نقاط لسه في الأسبوع ده.';
+  static const String dashboardWeekPoints = 'نقطة';
+  static const String dashboardDays = 'أيام';
+  static const String dashboardCorrect = 'صح';
+  static const String dashboardWeekNote =
+      'النقاط دي هي نفس نقاط لوحة الطالب، محسوبة على السيرفر من الإجابات.';
+
+  // Honour board
+  static const String dashboardHonourPending = 'صور مستنية موافقتك';
+  static const String dashboardHonourNothingPending =
+      'مفيش صورة مستنية موافقتك دلوقتي.';
+  static const String dashboardHonourAll = 'كل المداخل';
+  static const String dashboardHonourEmpty = 'مفيش مداخل شرف لسه.';
+  static const String dashboardApprove = 'موافقة';
+  static const String dashboardReject = 'رفض';
+  static const String dashboardConsent = 'تسجيل إذن ولي الأمر';
+  static const String dashboardConsentHint = 'مرجع الإذن (ورقة أو تاريخ)';
+  static const String dashboardNoConsent = 'مفيش إذن مسجل لولي الأمر';
+  static const String dashboardOf = 'من';
+  static const String dashboardGrant = 'منح تكريم';
+  static const String dashboardGrantHint = 'الطالب عمل إيه؟';
+  static const String dashboardGrantPick = 'اختار طالب';
+  static const String dashboardRejectReason = 'سبب الرفض (اختياري)';
+  static const String dashboardPhotoPending = 'مستنية موافقة';
+  static const String dashboardPhotoApproved = 'مقبولة';
+  static const String dashboardPhotoRejected = 'مرفوضة';
+  static const String dashboardPhotoNone = 'بلا صورة';
+  static const String dashboardPhotoWithdrawn = 'مسحوبة';
+  static const String dashboardCancel = 'إلغاء';
+  static const String dashboardConfirm = 'تمام';
+  static const String dashboardSaved = 'اتحفظ';
+}

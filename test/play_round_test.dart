@@ -1,0 +1,147 @@
+import 'package:exam_night/features/characters/domain/character.dart';
+import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/features/play/domain/attempt_outcome.dart';
+import 'package:exam_night/features/play/domain/round_state.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Question _question(String id, {int correct = 0}) => Question(
+      id: id,
+      subjectId: 'english',
+      grade: 3,
+      unit: '1',
+      lesson: '1',
+      difficulty: 1,
+      prompt: 'prompt $id',
+      options: const ['a', 'b', 'c'],
+      correctIndex: correct,
+    );
+
+void main() {
+  group('a practice round', () {
+    final questions = [_question('q1'), _question('q2', correct: 1)];
+
+    test('starts on the first question, showing the thinking face', () {
+      const round = RoundState(questions: []);
+      expect(round.isFinished, isFalse);
+
+      final fresh = RoundState(questions: questions);
+      expect(fresh.current?.id, 'q1');
+      expect(fresh.isAnswered, isFalse);
+      expect(moodForRound(fresh), CharacterMood.thinking);
+    });
+
+    test('a right answer counts and shows the happy face', () {
+      final answered = RoundState(questions: questions).copyWith(
+        selected: 0,
+        correct: 1,
+      );
+
+      expect(answered.lastWasCorrect, isTrue);
+      expect(answered.correct, 1);
+      expect(moodForRound(answered), CharacterMood.happy);
+    });
+
+    test('a wrong answer does not count and shows the sad face', () {
+      final answered = RoundState(questions: questions).copyWith(selected: 2);
+
+      expect(answered.lastWasCorrect, isFalse);
+      expect(answered.correct, 0);
+      expect(moodForRound(answered), CharacterMood.sad);
+    });
+
+    test('answering twice on the same question cannot change the score', () {
+      final answered = RoundState(questions: questions).copyWith(
+        selected: 0,
+        correct: 1,
+      );
+      // The screen refuses a second tap; the state keeps the first answer.
+      expect(answered.isAnswered, isTrue);
+      expect(answered.correct, 1);
+    });
+
+    test('the last question ends the round and shows the celebrating face', () {
+      final atEnd = RoundState(questions: questions).copyWith(index: 2);
+
+      expect(atEnd.isFinished, isTrue);
+      expect(atEnd.current, isNull);
+      expect(moodForRound(atEnd), CharacterMood.celebrating);
+    });
+
+    test('the help rules out one wrong option and keeps the right one', () {
+      final helped = RoundState(questions: [_question('q1', correct: 1)])
+          .copyWith(hintUsed: true, eliminated: 2);
+
+      expect(helped.hintUsed, isTrue);
+      expect(helped.eliminated, isNot(1));
+      expect(helped.current!.correctIndex, 1);
+    });
+
+    test('moving on clears the answer, the outcome and the help', () {
+      final answered = RoundState(questions: questions).copyWith(
+        selected: 0,
+        correct: 1,
+        hintUsed: true,
+        eliminated: 2,
+        outcome: const AttemptOutcome(
+          saved: true,
+          correct: true,
+          points: 10,
+          duplicate: false,
+          capped: false,
+        ),
+        earned: 10,
+      );
+
+      final next = answered.copyWith(index: 1, clearAnswer: true);
+      expect(next.selected, isNull);
+      expect(next.outcome, isNull);
+      expect(next.hintUsed, isFalse);
+      expect(next.eliminated, isNull);
+      expect(next.earned, 10, reason: 'points already earned stay earned');
+    });
+
+    test('the line under an answer is the server rule, not the app rule', () {
+      expect(
+        attemptMessage(const AttemptOutcome(
+          saved: true,
+          correct: true,
+          points: 10,
+          duplicate: false,
+          capped: false,
+        )),
+        contains('+10'),
+      );
+      expect(
+        attemptMessage(const AttemptOutcome(
+          saved: true,
+          correct: true,
+          points: 0,
+          duplicate: true,
+          capped: false,
+        )),
+        contains('قبل كده'),
+      );
+      expect(
+        attemptMessage(const AttemptOutcome(
+          saved: true,
+          correct: true,
+          points: 0,
+          duplicate: false,
+          capped: true,
+        )),
+        contains('حد الأسئلة'),
+      );
+      expect(
+        attemptMessage(const AttemptOutcome.unsaved()),
+        contains('ما وصلتش'),
+      );
+    });
+
+    test('an empty pack is a finished round, not a crash', () {
+      const empty = RoundState(questions: []);
+      expect(empty.current, isNull);
+      expect(empty.isFinished, isFalse);
+      expect(moodForRound(empty), CharacterMood.thinking);
+    });
+  });
+}

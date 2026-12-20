@@ -1,0 +1,127 @@
+import '../../characters/domain/character.dart';
+import '../../content/domain/content_pack.dart';
+import 'attempt_outcome.dart';
+
+/// One practice round: the questions, where the student is, and how they did.
+class RoundState {
+  const RoundState({
+    required this.questions,
+    this.term = 1,
+    this.index = 0,
+    this.selected,
+    this.writtenAnswer,
+    this.correct = 0,
+    this.earned = 0,
+    this.outcome,
+    this.submitting = false,
+    this.hintUsed = false,
+    this.eliminated,
+  });
+
+  final List<Question> questions;
+
+  /// The term this round draws from. One pack holds both terms, so a round
+  /// says which one it is playing rather than mixing them.
+  final int term;
+  final int index;
+
+  /// The option the student tapped for the current question, or null while the
+  /// question is still open.
+  final int? selected;
+
+  /// What the student typed for a written question, or null. The server decides
+  /// whether it counts as right; the app only remembers what was typed.
+  final String? writtenAnswer;
+  final int correct;
+
+  /// Points the server has granted in this round so far.
+  final int earned;
+
+  /// What the server said about the answer on screen, or null while it is still
+  /// deciding.
+  final AttemptOutcome? outcome;
+
+  /// An answer is on its way to the server.
+  final bool submitting;
+
+  /// The help was used on this question, so the server will take its cost.
+  final bool hintUsed;
+
+  /// An option the help ruled out, or null.
+  final int? eliminated;
+
+  bool get isAnswered => selected != null || writtenAnswer != null;
+
+  bool get isFinished => questions.isNotEmpty && index >= questions.length;
+
+  Question? get current => index < questions.length ? questions[index] : null;
+
+  bool get lastWasCorrect {
+    final question = current;
+    if (question == null || !isAnswered) return false;
+    // A written answer has no option to compare, so only the server can say.
+    if (question.kind == QuestionKind.written) return outcome?.correct ?? false;
+    return selected == question.correctIndex;
+  }
+
+  RoundState copyWith({
+    int? term,
+    int? index,
+    int? selected,
+    String? writtenAnswer,
+    int? correct,
+    int? earned,
+    AttemptOutcome? outcome,
+    bool? submitting,
+    bool? hintUsed,
+    int? eliminated,
+    bool clearAnswer = false,
+  }) =>
+      RoundState(
+        questions: questions,
+        term: term ?? this.term,
+        index: index ?? this.index,
+        selected: clearAnswer ? null : (selected ?? this.selected),
+        writtenAnswer:
+            clearAnswer ? null : (writtenAnswer ?? this.writtenAnswer),
+        correct: correct ?? this.correct,
+        earned: earned ?? this.earned,
+        outcome: clearAnswer ? null : (outcome ?? this.outcome),
+        submitting: submitting ?? this.submitting,
+        hintUsed: clearAnswer ? false : (hintUsed ?? this.hintUsed),
+        eliminated: clearAnswer ? null : (eliminated ?? this.eliminated),
+      );
+}
+
+/// Which face the character shows for the moment the student is in.
+///
+/// Answering, right, wrong, and the end of the round: the four moments Emad
+/// asked for, mapped onto the five states every character already has.
+CharacterMood moodForRound(RoundState round) {
+  if (round.isFinished) return CharacterMood.celebrating;
+  if (!round.isAnswered) return CharacterMood.thinking;
+  return round.lastWasCorrect ? CharacterMood.happy : CharacterMood.sad;
+}
+
+/// The one line the round shows under an answer, in the student's words.
+///
+/// It reads only what the server sent back, so a duplicate, a capped answer and
+/// a help cost are all explained by the same rule the server applied.
+String attemptMessage(AttemptOutcome outcome) {
+  if (!outcome.saved) {
+    return 'الإجابة ما وصلتش للسيرفر، فمافيش نقاط محسوبة. جرّب تاني لما النت يرجع.';
+  }
+  if (outcome.duplicate) {
+    return 'السؤال ده اتجاوب النهاردة قبل كده، فالنتيجة الأولى هي اللي محسوبة.';
+  }
+  if (outcome.capped) {
+    return 'وصلت لحد الأسئلة المحسوبة النهاردة، فالإجابة اتسجلت من غير نقاط.';
+  }
+  if (outcome.points > 0) {
+    return 'السيرفر حسبلك +${outcome.points} نقطة.';
+  }
+  if (outcome.correct) {
+    return 'إجابة صح، بس مافيش نقاط (المساعدة بتخصم من نقاط السؤال).';
+  }
+  return 'إجابة غلط، مافيش نقاط.';
+}
