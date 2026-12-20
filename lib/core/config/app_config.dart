@@ -23,16 +23,22 @@ class AppConfig {
   // =======================================================================
 
   /// Supabase project URL, e.g. https://abcdefghijkl.supabase.co
-  static const String supabaseUrl = String.fromEnvironment(
-    'SUPABASE_URL',
-    defaultValue: 'https://igsypezujfzumipfncmy.supabase.co',
-  );
+  ///
+  /// What the build passed in, if anything. An empty value means "not passed":
+  /// a workflow that runs `--dart-define=SUPABASE_URL=""` still defines the
+  /// name, and `String.fromEnvironment` then returns an empty string instead of
+  /// the default, which would leave a release APK with no backend at all.
+  static const String _urlFromBuild = String.fromEnvironment('SUPABASE_URL');
+  static const String _keyFromBuild = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  static const String supabaseUrl = _urlFromBuild != ''
+      ? _urlFromBuild
+      : 'https://igsypezujfzumipfncmy.supabase.co';
 
   /// Supabase anon (publishable) key.
-  static const String supabaseAnonKey = String.fromEnvironment(
-    'SUPABASE_ANON_KEY',
-    defaultValue: 'sb_publishable_OTYkL8ZByokGwjzF1XUS7g_QTtWEEcv',
-  );
+  static const String supabaseAnonKey = _keyFromBuild != ''
+      ? _keyFromBuild
+      : 'sb_publishable_OTYkL8ZByokGwjzF1XUS7g_QTtWEEcv';
 
   /// The database schema this version of the game lives in.
   ///
