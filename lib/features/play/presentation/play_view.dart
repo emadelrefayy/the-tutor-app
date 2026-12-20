@@ -16,7 +16,7 @@ class PlayView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pack = ref.watch(contentPackProvider);
+    final pack = ref.watch(schoolPackProvider);
     final round = ref.watch(playControllerProvider);
 
     // A cold open: the pack arrives after the controller was created.

@@ -1,4 +1,5 @@
 import '../../characters/domain/character.dart';
+import '../../school/domain/school_type.dart';
 import 'written_safety.dart';
 
 /// The first grade that may be asked to type an answer.
@@ -45,6 +46,7 @@ class Question {
     this.acceptedAnswers = const [],
     this.explanation = '',
     this.imagePath,
+    this.lang = 'ar',
   });
 
   final String id;
@@ -75,6 +77,13 @@ class Question {
   /// Optional image, as an asset path or a URL.
   final String? imagePath;
 
+  /// The language the question itself is written in: 'ar' or 'en'.
+  ///
+  /// It comes from the id on the server (the file the question was written
+  /// from), never from guessing at the text. A language school studies maths
+  /// and science in English; a government school in Arabic.
+  final String lang;
+
   factory Question.fromJson(Map<String, dynamic> json) {
     final options = (json['options'] as List?)?.cast<Object?>() ?? const [];
     return Question(
@@ -96,6 +105,7 @@ class Question {
           .toList(),
       explanation: json['explanation'] as String? ?? '',
       imagePath: json['image_path'] as String?,
+      lang: (json['lang'] as String?) == 'en' ? 'en' : 'ar',
     );
   }
 
@@ -114,6 +124,7 @@ class Question {
         'accepted_answers': acceptedAnswers,
         'explanation': explanation,
         'image_path': imagePath,
+        'lang': lang,
       };
 }
 
@@ -146,6 +157,8 @@ class ContentPack {
     required this.subjects,
     required this.questions,
     required this.characters,
+    this.grade,
+    this.downloaded = false,
   });
 
   final int version;
@@ -158,6 +171,63 @@ class ContentPack {
   final List<Subject> subjects;
   final List<Question> questions;
   final List<Character> characters;
+
+  /// The grade this pack holds questions for. Null for the starter pack, which
+  /// carries a little of every grade so a first run has something to play.
+  final int? grade;
+
+  /// True when this pack came down from the server, false when it is the copy
+  /// shipped inside the app. The difference is shown to the student: the
+  /// starter is a taste, not the bank.
+  final bool downloaded;
+
+  /// The subjects a language school studies in English. Every other subject is
+  /// in Arabic in both school types, so it is not filtered.
+  static const List<String> languageSubjects = ['math', 'science'];
+
+  /// The same pack, seen by one school type.
+  ///
+  /// Government: maths and science in Arabic only. Language: maths and science
+  /// in English where the bank has an English version of that subject for that
+  /// grade, and the Arabic one where it does not — a child should not lose a
+  /// subject because its translation is missing. Every other subject is the
+  /// same for both and passes through untouched.
+  ContentPack forSchool(SchoolType type) {
+    final englishReady = <String>{
+      for (final question in questions)
+        if (question.lang == 'en') '${question.subjectId}:${question.grade}',
+    };
+    bool keep(Question question) {
+      if (!languageSubjects.contains(question.subjectId)) return true;
+      if (type == SchoolType.government) return question.lang == 'ar';
+      if (question.lang == 'en') return true;
+      // No English bank for this subject and grade: the Arabic one stands in.
+      return !englishReady.contains('${question.subjectId}:${question.grade}');
+    }
+
+    return ContentPack(
+      version: version,
+      label: label,
+      schemaVersion: schemaVersion,
+      publishedAt: publishedAt,
+      subjects: subjects,
+      questions: questions.where(keep).toList(),
+      characters: characters,
+      grade: grade,
+      downloaded: downloaded,
+    );
+  }
+
+  /// True when this subject is shown in Arabic to a language school because the
+  /// English bank for that grade has not arrived. The screen says so in one
+  /// line instead of pretending.
+  bool isArabicStandIn(String subjectId, int grade) {
+    if (!languageSubjects.contains(subjectId)) return false;
+    return !questions.any((question) =>
+        question.subjectId == subjectId &&
+        question.grade == grade &&
+        question.lang == 'en');
+  }
 
   factory ContentPack.fromJson(Map<String, dynamic> json) {
     List<T> listOf<T>(String key, T Function(Map<String, dynamic>) parse) {
@@ -179,6 +249,7 @@ class ContentPack {
       subjects: listOf('subjects', Subject.fromJson),
       questions: listOf('questions', Question.fromJson),
       characters: listOf('characters', Character.fromJson),
+      grade: (json['grade'] as num?)?.toInt(),
     );
   }
 
@@ -196,6 +267,7 @@ class ContentPack {
             .toList(),
         'questions': questions.map((question) => question.toJson()).toList(),
         'characters': characters.map((character) => character.toJson()).toList(),
+        'grade': grade,
       };
 
   /// The terms this pack actually holds questions for, in order.

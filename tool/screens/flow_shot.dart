@@ -302,6 +302,37 @@ void main() {
     expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(minutes: 5)));
 
+  testWidgets('a language school on the starter pack: both notices', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final kv = await KeyValueStore.open();
+    await SchoolTypeStore(kv).write(SchoolType.language);
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(kv),
+        fileStoreProvider.overrideWithValue(FileStore(directory: Directory.systemTemp.createTempSync('lang'))),
+        authRepositoryProvider.overrideWithValue(_FakeAuth()),
+        contentPackProvider.overrideWith((ref) async => pack),
+        charactersProvider.overrideWith((ref) async => pack.characters),
+        balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
+        presenceRepositoryProvider.overrideWithValue(_FakePresence()),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
+        leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
+        teacherRepositoryProvider.overrideWithValue(_FakeTeacher()),
+        teacherKeyProvider.overrideWith((ref) => 'key'),
+      ],
+      child: const RepaintBoundary(child: ExamNightApp()),
+    ));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_12_language_starter.png');
+    await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_13_language_subjects.png');
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
   testWidgets('the door: the login screen, and what a wrong PIN says',
       (tester) async {
     SharedPreferences.setMockInitialValues({});

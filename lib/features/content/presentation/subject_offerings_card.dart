@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../school/domain/school_type.dart';
+import '../../school/presentation/school_type_controller.dart';
 import '../domain/content_pack.dart';
 import '../domain/curriculum.dart';
 import 'content_pack_controller.dart';
@@ -31,7 +33,7 @@ class SubjectOfferingsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(currentSessionProvider);
-    final pack = ref.watch(contentPackProvider);
+    final pack = ref.watch(schoolPackProvider);
     // Whether the device holds everything the server has. Until that check
     // comes back, a subject with no questions here may simply not be
     // downloaded yet, and saying "قريبًا" then would be a lie about the bank.
@@ -39,6 +41,7 @@ class SubjectOfferingsCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final grade = session?.grade;
     if (grade == null) return const SizedBox.shrink();
+    final languageSchool = ref.watch(schoolTypeProvider) == SchoolType.language;
 
     return Card(
       child: Padding(
@@ -50,6 +53,7 @@ class SubjectOfferingsCard extends ConsumerWidget {
             pack: data,
             grade: grade,
             theme: theme,
+            languageSchool: languageSchool,
             sync: refresh.isLoading
                 ? OfferingSync.checking
                 : refresh.hasError
@@ -68,12 +72,17 @@ class _Body extends StatelessWidget {
     required this.grade,
     required this.theme,
     required this.sync,
+    required this.languageSchool,
   });
 
   final ContentPack pack;
   final int grade;
   final ThemeData theme;
   final OfferingSync sync;
+
+  /// True for a language school: maths and science are meant to be in English,
+  /// and the card says so where the English bank has not arrived yet.
+  final bool languageSchool;
 
   @override
   Widget build(BuildContext context) {
@@ -110,6 +119,14 @@ class _Body extends StatelessWidget {
               children: [
                 Text(entry.value.first.subjectName,
                     style: theme.textTheme.bodyLarge),
+                if (languageSchool &&
+                    pack.isArabicStandIn(entry.key, grade))
+                  Text(
+                    'النسخة الإنجليزية لسه مش متوفرة — دي العربي',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 const SizedBox(height: 4),
                 // Two pills side by side, and they wrap on a narrow phone
                 // instead of pushing the name off the card.

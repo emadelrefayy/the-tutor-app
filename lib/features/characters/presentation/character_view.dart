@@ -56,8 +56,9 @@ class CharacterView extends StatelessWidget {
     return FutureBuilder<bool>(
       future: _has(path),
       builder: (context, snapshot) {
-        // Nothing at all until the bundle answers, so no box flashes in.
-        if (!snapshot.hasData) return SizedBox(width: size, height: size);
+        // Nothing at all until the bundle answers: reserving the space would
+        // leave a hole above the question for every character with no art.
+        if (!snapshot.hasData) return const SizedBox.shrink();
         if (snapshot.data == false) {
           return showPlaceholder
               ? SizedBox(
