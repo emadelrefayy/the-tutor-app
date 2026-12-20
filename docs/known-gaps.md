@@ -49,3 +49,15 @@
    رصيد على السيرفر، فهيبدأ من صفر في النسخة الجديدة.
 3. **الملفات في `public`**: مفيش أي كتابة من التطبيق الجديد على `public`.
    لو ظهرت حاجة هناك، فهي من اللعبة القديمة.
+
+## ملاحظات على بناء الـAPK (GitHub Actions)
+- الـworkflow `.github/workflows/build-apk.yml` بيبني الـAPK على كل push للـ`main`
+  وعلى كل pull request، والـartifact اسمه `the-tutor-apk`.
+- آخر بناء (٢٠ ديسمبر ٢٠٢٦): **success** — `flutter analyze` من غير أي مشكلة،
+  **٤٢ اختبار عدّوا**، والـAPK الناتج ٦٢.٣ ميجا (والـartifact المضغوط ٢٩.٦ ميجا).
+- فيه تحذيرين من جيت هاب عن **إصدارات الـactions** نفسها، مش عن كود التطبيق:
+  `setup-java@v4` بقى deprecated، وNode 20 بيتشال لصالح Node 24.
+  **قرار مقصود: مش بنرقّي دلوقتي** — التحذير مش بيأثر على البناء ولا على الـAPK،
+  وتعديل ملفات الـworkflow محتاج صلاحية `workflow` على التوكن. لما نرقّي، الترقية
+  تبقى لـ`actions/checkout@v5` و`actions/setup-java@v5` و`actions/upload-artifact@v5`
+  (أقل نسخة بتشتغل على Node 24، وبنفس الـinputs المستخدمة).
