@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app reads its questions and writes its attempts over HTTPS, so the
+         release build needs this. Flutter only puts it in the debug and profile
+         manifests, which is why a release APK without this line has no network. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="exam_night"
         android:name="${applicationName}"

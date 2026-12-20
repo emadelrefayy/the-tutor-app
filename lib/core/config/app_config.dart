@@ -10,29 +10,48 @@
 class AppConfig {
   const AppConfig._();
 
-  // ======================= PASTE HERE, NOTHING ELSE =======================
+  // ===================== THE ONLY TWO VALUES =============================
   // Two values, and they are the only thing this app needs from a backend:
   //
   //   SUPABASE_URL       https://<project-ref>.supabase.co
   //   SUPABASE_ANON_KEY  the anon (publishable) key from the same project
   //
-  // Paste them into the two defaultValue strings below, or pass them with
-  // --dart-define (the GitHub Action passes them from repository secrets).
-  // While both are empty the app opens a "not configured" screen and touches
-  // no network at all.
+  // They ship with the app (the defaults below). A build can override them
+  // with --dart-define, but a define that arrives empty is treated as "not
+  // passed" and the default wins, so a CI build that passes empty values
+  // still produces a working APK.
   // =======================================================================
 
   /// Supabase project URL, e.g. https://abcdefghijkl.supabase.co
-  static const String supabaseUrl = String.fromEnvironment(
-    'SUPABASE_URL',
-    defaultValue: 'https://igsypezujfzumipfncmy.supabase.co',
-  );
+  ///
+  /// The two values the code ships with. They are used whenever the build
+  /// passes nothing usable, so an APK can never end up with no backend.
+  static const String defaultUrl = 'https://igsypezujfzumipfncmy.supabase.co';
+  static const String defaultAnonKey =
+      'sb_publishable_OTYkL8ZByokGwjzF1XUS7g_QTtWEEcv';
 
-  /// Supabase anon (publishable) key.
-  static const String supabaseAnonKey = String.fromEnvironment(
-    'SUPABASE_ANON_KEY',
-    defaultValue: 'sb_publishable_OTYkL8ZByokGwjzF1XUS7g_QTtWEEcv',
-  );
+  /// What the build passed in, if anything.
+  ///
+  /// A build that runs `--dart-define=SUPABASE_URL=""` still defines the name,
+  /// and `String.fromEnvironment` then returns an empty string instead of the
+  /// default. That is how a release APK ends up with no backend at all, which
+  /// is why the values below go through [buildValueOr].
+  static const String _urlFromBuild = String.fromEnvironment('SUPABASE_URL');
+  static const String _keyFromBuild = String.fromEnvironment('SUPABASE_ANON_KEY');
+
+  /// A value that is present but empty (or only spaces) means "not passed", so
+  /// the fallback wins. Kept public and pure so it can be tested directly.
+  static String buildValueOr(String fromBuild, String fallback) {
+    final value = fromBuild.trim();
+    return value.isEmpty ? fallback : value;
+  }
+
+  /// Supabase project URL actually used by the app.
+  static final String supabaseUrl = buildValueOr(_urlFromBuild, defaultUrl);
+
+  /// Supabase anon (publishable) key actually used by the app.
+  static final String supabaseAnonKey =
+      buildValueOr(_keyFromBuild, defaultAnonKey);
 
   /// The database schema this version of the game lives in.
   ///
