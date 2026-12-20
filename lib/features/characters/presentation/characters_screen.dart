@@ -78,6 +78,7 @@ class CharactersScreen extends ConsumerWidget {
                         children: [
                           Expanded(
                             child: CharacterView(
+                              showPlaceholder: true,
                               character: character,
                               mood: mood,
                               size: 96,

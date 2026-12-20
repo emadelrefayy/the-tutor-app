@@ -29,7 +29,13 @@ class BalanceCard extends ConsumerWidget {
                 color: AppTheme.gold.withValues(alpha: 0.22),
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Text('🪙', style: TextStyle(fontSize: 26)),
+              // An icon, not the 🪙 emoji: the app's font has no emoji, so the
+              // emoji shows as an empty box on a phone with no emoji font.
+              child: Icon(
+                Icons.savings_rounded,
+                size: 28,
+                color: AppTheme.gold,
+              ),
             ),
             const SizedBox(width: 16),
             Expanded(

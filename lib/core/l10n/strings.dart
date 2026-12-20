@@ -64,6 +64,8 @@ class Strings {
   static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من نقاط السؤال.';
   static const String playSaving = 'بيتبعت للسيرفر...';
   static const String playServerPoints = 'نقاط الجولة من السيرفر';
+  static const String playScoreNote =
+      'النقاط دي اللي السيرفر حسبها من إجاباتك، وكل سؤال له نقاطه — فمش لازم تساوي عدد الصح.';
   static const String playWriteAnswer = 'اكتب الإجابة';
   static const String playTermOne = 'الترم الأول';
   static const String playTermTwo = 'الترم الثاني';

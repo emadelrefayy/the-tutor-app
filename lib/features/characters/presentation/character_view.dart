@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lottie/lottie.dart';
 
 import '../domain/character.dart';
@@ -15,28 +16,71 @@ class CharacterView extends StatelessWidget {
     required this.character,
     this.mood = CharacterMood.idle,
     this.size = 120,
+    this.showPlaceholder = false,
   });
 
   final Character character;
   final CharacterMood mood;
   final double size;
 
+  /// Whether a missing art file draws a placeholder box.
+  ///
+  /// Off in the round: a grey box above every question is noise, and a student
+  /// reads it as "the app is broken". On in the characters screen, where the
+  /// slot itself is the thing being looked at.
+  final bool showPlaceholder;
+
+  /// Whether the art file for this mood is really in the bundle.
+  ///
+  /// Checked once per path: the answer cannot change while the app runs, and
+  /// loading a missing asset on every rebuild would flash the placeholder in
+  /// and out.
+  static final Map<String, Future<bool>> _exists = {};
+  static Future<bool> _has(String path) {
+    return _exists.putIfAbsent(path, () async {
+      try {
+        await rootBundle.load(path);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final animation = character.animationFor(mood);
     final art = character.artFor(mood);
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: animation != null
-          ? Lottie.asset(
-              animation,
-              fit: BoxFit.contain,
-              repeat: true,
-              errorBuilder: (context, error, stack) => _Still(art: art, size: size),
-            )
-          : _Still(art: art, size: size),
+    final path = animation ?? art;
+    return FutureBuilder<bool>(
+      future: _has(path),
+      builder: (context, snapshot) {
+        // Nothing at all until the bundle answers, so no box flashes in.
+        if (!snapshot.hasData) return SizedBox(width: size, height: size);
+        if (snapshot.data == false) {
+          return showPlaceholder
+              ? SizedBox(
+                  width: size,
+                  height: size,
+                  child: _MissingArt(size: size, name: character.name),
+                )
+              : const SizedBox.shrink();
+        }
+        return SizedBox(
+          width: size,
+          height: size,
+          child: animation != null
+              ? Lottie.asset(
+                  animation,
+                  fit: BoxFit.contain,
+                  repeat: true,
+                  errorBuilder: (context, error, stack) =>
+                      _Still(art: art, size: size),
+                )
+              : _Still(art: art, size: size),
+        );
+      },
     );
   }
 }
@@ -58,28 +102,39 @@ class _Still extends StatelessWidget {
       child: Image.asset(
         art,
         fit: BoxFit.contain,
-        errorBuilder: (context, error, stack) => _MissingArt(size: size),
+        errorBuilder: (context, error, stack) =>
+            _MissingArt(size: size, name: ''),
       ),
     );
   }
 }
 
 class _MissingArt extends StatelessWidget {
-  const _MissingArt({required this.size});
+  const _MissingArt({required this.size, required this.name});
 
   final double size;
+  final String name;
 
   @override
   Widget build(BuildContext context) {
     // A named slot with no file is a data problem, not a crash: the app keeps
     // running and the placeholder says what is missing.
+    // A soft circle with the character's initial: it reads as "this one is
+    // coming", not as a broken picture.
+    final theme = Theme.of(context);
     return Container(
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(size / 6),
+        color: theme.colorScheme.surfaceContainerHighest,
+        shape: BoxShape.circle,
       ),
-      child: Icon(Icons.image_outlined, size: size / 3),
+      child: Text(
+        name.isEmpty ? '؟' : name.characters.first,
+        style: theme.textTheme.headlineSmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
     );
   }
 }
