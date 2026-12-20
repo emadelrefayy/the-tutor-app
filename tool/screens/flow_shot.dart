@@ -128,7 +128,7 @@ class _FakeLeaderboard implements LeaderboardRepository {
   @override
   Future<Leaderboard> fetch(String token) async => Leaderboard.fromRows(const [
         {'scope': 'grade', 'grade': 4, 'rank': 1, 'student_id': 's1', 'display_name': 'ياسين هاني', 'points': 480},
-        {'scope': 'grade', 'grade': 4, 'rank': 2, 'student_id': 's2', 'display_name': 'طالب تجربة', 'points': 320},
+        {'scope': 'grade', 'grade': 4, 'rank': 2, 'student_id': 's2', 'display_name': 'سلمى محمود', 'points': 320},
         {'scope': 'grade', 'grade': 4, 'rank': 3, 'student_id': 's3', 'display_name': 'مالك إبراهيم', 'points': 150},
         {'scope': 'grade', 'grade': 4, 'rank': 4, 'student_id': 's4', 'display_name': 'سلمى', 'points': 90},
         {'scope': 'overall', 'grade': 4, 'rank': 1, 'student_id': 's1', 'display_name': 'ياسين هاني', 'points': 480},
@@ -141,7 +141,7 @@ class _FakeTeacher implements TeacherRepository {
         onlineCount: 2,
         students: const [
           RosterStudent(studentId: 's1', displayName: 'ياسين هاني', grade: 4, studentNumber: 1, balance: 13335, pinSet: true),
-          RosterStudent(studentId: 's2', displayName: 'طالب تجربة', grade: 4, studentNumber: 2, balance: 500, pinSet: true),
+          RosterStudent(studentId: 's2', displayName: 'سلمى محمود', grade: 4, studentNumber: 2, balance: 500, pinSet: true),
           RosterStudent(studentId: 's3', displayName: 'مالك إبراهيم', grade: 4, studentNumber: 3, balance: 540, pinSet: false),
         ],
       );
@@ -153,7 +153,7 @@ class _FakeTeacher implements TeacherRepository {
   @override
   Future<List<WeekBoardRow>> weekBoard(String teacherKey) async => const [
         WeekBoardRow(place: 1, studentId: 's1', displayName: 'ياسين هاني', grade: 4, weekPoints: 480, daysPlayed: 4, correct: 41, answered: 48),
-        WeekBoardRow(place: 2, studentId: 's2', displayName: 'طالب تجربة', grade: 4, weekPoints: 320, daysPlayed: 3, correct: 30, answered: 40),
+        WeekBoardRow(place: 2, studentId: 's2', displayName: 'سلمى محمود', grade: 4, weekPoints: 320, daysPlayed: 3, correct: 30, answered: 40),
       ];
   @override
   Future<List<HonourEntryRow>> honourEntries(String teacherKey) async => const [
