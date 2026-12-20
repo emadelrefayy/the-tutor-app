@@ -11,7 +11,7 @@ class ContentStatusCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pack = ref.watch(contentPackProvider);
+    final pack = ref.watch(schoolPackProvider);
     final theme = Theme.of(context);
 
     return Card(
@@ -65,6 +65,34 @@ class _Body extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
+        // The starter pack is a taste, not the bank. Saying so out loud is the
+        // difference between "the game is small" and "the game is broken".
+        if (!pack.downloaded) ...[
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.errorContainer,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.cloud_off_rounded,
+                    size: 18, color: theme.colorScheme.onErrorContainer),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'دي نسخة محدودة جوه التطبيق. باقي الأسئلة محتاجة نت عشان تنزل.',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onErrorContainer,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }

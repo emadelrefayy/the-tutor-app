@@ -23,13 +23,19 @@ class ContentPackRemoteDataSource {
     return version is num ? version.toInt() : 0;
   }
 
-  /// The whole active pack as one JSON document, ready to cache.
-  Future<ContentPack?> fetch(String token) async {
+  /// One grade's questions, plus the subjects and characters, as one document.
+  ///
+  /// One grade, not the whole bank: all 30,002 questions in a single call runs
+  /// past the API's statement timeout, which is how every phone ended up stuck
+  /// on the starter pack. A grade is about 600 KB and answers in under two
+  /// seconds.
+  Future<ContentPack?> fetch(String token, int grade) async {
     final data = await guardServerCall(() => _rpc.call<Object?>(
           'content_pack',
           params: {
             'p_token': token,
             'p_schema_version': AppConfig.contentSchemaVersion,
+            'p_grade': grade,
           },
           parse: (data) => data,
         ));

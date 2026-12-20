@@ -6,6 +6,9 @@ import 'package:exam_night/core/theme/app_theme.dart';
 import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/auth/presentation/auth_controller.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
+import 'package:exam_night/core/storage/key_value_store.dart';
+import 'package:exam_night/features/school/data/school_type_store.dart';
+import 'package:exam_night/features/school/domain/school_type.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/domain/written_safety.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
@@ -16,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Stands in for the network. The server is the only thing that scores, so a
 /// test says what it would have said.
@@ -44,8 +48,12 @@ class _FakeSubmitter implements AttemptSubmitter {
 
 void main() {
   late ContentPack pack;
+  late KeyValueStore store;
 
   setUpAll(() async {
+    SharedPreferences.setMockInitialValues({});
+    store = await KeyValueStore.open();
+    await SchoolTypeStore(store).write(SchoolType.government);
     pack = ContentPack.fromJson(
       jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
           as Map<String, dynamic>,
@@ -60,6 +68,9 @@ void main() {
   }) {
     return ProviderScope(
       overrides: [
+        // The round reads the pack through the school type now, so the store it
+        // lives in has to exist even in a test that never shows that screen.
+        keyValueStoreProvider.overrideWithValue(store),
         currentSessionProvider.overrideWithValue(
           StudentSession(
             token: 't',
