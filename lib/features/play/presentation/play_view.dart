@@ -75,12 +75,12 @@ class PlayView extends ConsumerWidget {
       return _FinishedCard(round: round);
     }
 
-    return _QuestionCard(round: round);
+    return _QuestionCard(key: ValueKey(round.current!.id), round: round);
   }
 }
 
 class _QuestionCard extends ConsumerWidget {
-  const _QuestionCard({required this.round});
+  const _QuestionCard({super.key, required this.round});
 
   final RoundState round;
 
@@ -340,6 +340,19 @@ class _FinishedCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final character = ref.watch(roundCharacterProvider).valueOrNull;
 
+    // The card is the last thing on a long page: a student who just answered
+    // the final question would otherwise land in the middle of it.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final box = context.findRenderObject();
+      if (box != null) {
+        Scrollable.ensureVisible(
+          context,
+          alignment: 0.05,
+          duration: const Duration(milliseconds: 350),
+        );
+      }
+    });
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -357,16 +370,26 @@ class _FinishedCard extends ConsumerWidget {
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 12),
             Text(
               '${Strings.playScore} ${round.correct} ${Strings.playOf} ${round.questions.length}',
-              style: theme.textTheme.titleMedium,
+              style: theme.textTheme.titleMedium
+                  ?.copyWith(fontWeight: FontWeight.w700),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 8),
             Text(
               '${Strings.playServerPoints}: ${round.earned}',
-              style: theme.textTheme.titleMedium
+              style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
+            ),
+            const SizedBox(height: 6),
+            // Two numbers on one card need one line saying why they differ,
+            // otherwise "0 من 5" next to "20" reads as a contradiction.
+            Text(
+              Strings.playScoreNote,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 16),
             FilledButton(

@@ -99,7 +99,7 @@ class _BoardPicker extends StatelessWidget {
     Widget chip(String label, int? value, {IconData? icon}) {
       final isSelected = selected == value;
       return Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
+        padding: EdgeInsets.zero,
         child: ChoiceChip(
           selected: isSelected,
           onSelected: (_) => onSelected(value),
@@ -112,11 +112,13 @@ class _BoardPicker extends StatelessWidget {
       );
     }
 
-    return SizedBox(
-      height: 56,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+    // Wrapped, not a horizontal list: seven chips are wider than a phone, and a
+    // list cut the first one in half, which reads as a broken row.
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
         children: [
           for (final grade in Leaderboard.allGrades)
             chip('${Strings.boardGrade} $grade', grade),
@@ -136,10 +138,12 @@ class _BoardRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final medal = switch (entry.rank) {
-      1 => '🥇',
-      2 => '🥈',
-      3 => '🥉',
+    // A medal is a Material icon, not 🥇: the app's font carries no emoji, so
+    // the emoji paints as an empty box on any phone without an emoji font.
+    final medalColor = switch (entry.rank) {
+      1 => const Color(0xFFD4A017),
+      2 => const Color(0xFF9AA3A8),
+      3 => const Color(0xFFB4703A),
       _ => null,
     };
     return Container(
@@ -155,11 +159,13 @@ class _BoardRow extends StatelessWidget {
         children: [
           SizedBox(
             width: 34,
-            child: Text(
-              medal ?? '${entry.rank}',
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
-            ),
+            child: medalColor == null
+                ? Text(
+                    '${entry.rank}',
+                    style: theme.textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700),
+                  )
+                : Icon(Icons.emoji_events_rounded, color: medalColor, size: 26),
           ),
           Expanded(
             child: Text(
