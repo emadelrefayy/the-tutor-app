@@ -57,3 +57,7 @@ key.properties
 # Python tooling
 tool/__pycache__/
 __pycache__/
+
+# Live integration scripts: they write to the real database and are run locally
+# by hand, never from the repo or CI.
+test_live/
