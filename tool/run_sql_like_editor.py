@@ -15,8 +15,14 @@ import sys
 
 
 def split_statements(text):
+    """يقسّم الملف لجمل بنفس طريقة الـeditor.
+
+    الجسم بين علامتين من نوع $$ أو $tag$ فيه فواصل منقوطة كتير، والـeditor
+    مبيقسّمش عليها: لازم نتتبّع العلامة المفتوحة ونقفل عند نفس العلامة.
+    """
     statements, current = [], []
     in_block = False
+    open_tag = None
     for line in text.splitlines():
         stripped = line.strip()
         if in_block:
@@ -29,7 +35,25 @@ def split_statements(text):
             if '*/' not in stripped:
                 in_block = True
             continue
+
         current.append(line)
+
+        # A dollar-quoted body: copy the line as-is and wait for the closing tag.
+        if open_tag is not None:
+            if open_tag in line:
+                open_tag = None
+                if re.sub(r'--.*$', '', line).rstrip().endswith(';'):
+                    chunk = '\n'.join(current).strip()
+                    if chunk:
+                        statements.append(chunk)
+                    current = []
+            continue
+
+        tags = re.findall(r'(\$[A-Za-z_]*\$)', line)
+        if len(tags) % 2 == 1:
+            open_tag = tags[-1]
+            continue
+
         if re.sub(r'--.*$', '', line).rstrip().endswith(';'):
             chunk = '\n'.join(current).strip()
             if chunk:
