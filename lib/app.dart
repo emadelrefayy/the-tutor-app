@@ -7,6 +7,8 @@ import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/home/presentation/home_screen.dart';
+import 'features/school/presentation/school_type_controller.dart';
+import 'features/school/presentation/school_type_screen.dart';
 
 class ExamNightApp extends StatelessWidget {
   const ExamNightApp({super.key});
@@ -44,13 +46,24 @@ class _AuthGate extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
+    final school = ref.watch(schoolTypeControllerProvider);
     return auth.when(
       loading: () => const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       ),
       error: (error, _) => const LoginScreen(),
-      data: (session) =>
-          session == null ? const LoginScreen() : const HomeScreen(),
+      data: (session) {
+        if (session == null) return const LoginScreen();
+        // The school type changes what a subject is, so the app asks before it
+        // shows any maths: a guess here would hand a child the wrong book.
+        if (school.isLoading) {
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
+        }
+        if (school.valueOrNull == null) return const SchoolTypeScreen();
+        return const HomeScreen();
+      },
     );
   }
 }

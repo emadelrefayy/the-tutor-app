@@ -6,6 +6,8 @@ import '../../characters/presentation/characters_screen.dart';
 import '../../content/presentation/content_status_card.dart';
 import '../../content/presentation/subject_offerings_card.dart';
 import '../../play/presentation/play_view.dart';
+import '../../school/presentation/school_type_controller.dart';
+import '../../school/presentation/school_type_screen.dart';
 import '../../dashboard/presentation/dashboard_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
 import '../../presence/presentation/online_badge.dart';
@@ -118,6 +120,7 @@ class _MeTab extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(currentSessionProvider);
+    final school = ref.watch(schoolTypeProvider);
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -134,6 +137,25 @@ class _MeTab extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           ListTile(
+            leading: const Icon(Icons.translate_rounded),
+            title: const Text('نوع المدرسة'),
+            subtitle: Text(school?.detail ?? 'لسه ما اخترتش'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(school?.shortLabel ?? '',
+                    style: theme.textTheme.labelLarge),
+                const Icon(Icons.chevron_left),
+              ],
+            ),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const SchoolTypeScreen(canGoBack: true),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          ListTile(
             leading: const Icon(Icons.school_outlined),
             title: const Text(Strings.dashboardTitle),
             trailing: const Icon(Icons.chevron_left),
@@ -145,8 +167,12 @@ class _MeTab extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           OutlinedButton(
-            onPressed: () =>
-                ref.read(authControllerProvider.notifier).signOut(),
+            onPressed: () async {
+              // A classroom phone is shared: the next child answers for
+              // themselves rather than inheriting this one's school type.
+              await ref.read(schoolTypeControllerProvider.notifier).forget();
+              await ref.read(authControllerProvider.notifier).signOut();
+            },
             child: Text(
               'خروج',
               style: TextStyle(color: theme.colorScheme.error),
