@@ -15,11 +15,16 @@ def count(path=PATH):
     for line in open(path, encoding='utf-8'):
         if not re.match(r'^\| \d+[^|]* \|', line):
             continue
-        cell = line.rsplit('|', 2)[1].strip()
-        for mark in MARKS:
-            if cell.startswith(mark):
-                counts[mark] += 1
-                break
+        # الحالة ممكن تكون في أي عمود، فبندور على الخانة اللي فيها علامة.
+        cells = [c.strip() for c in line.strip().strip('|').split('|')]
+        for cell in cells:
+            for mark in MARKS:
+                if cell.startswith(mark):
+                    counts[mark] += 1
+                    break
+            else:
+                continue
+            break
     return counts
 
 

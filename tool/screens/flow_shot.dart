@@ -662,6 +662,13 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
     }
     await _shoot(tester, '/downloads/flow_01d_presence.png');
 
+    // وتحت: «إحصائياتك» (عدد الجولات والأسئلة والدقة).
+    if (find.byType(ListView).evaluate().isNotEmpty) {
+      await tester.drag(find.byType(ListView).first, const Offset(0, -560));
+      await tester.pumpAndSettle();
+    }
+    await _shoot(tester, '/downloads/flow_01c_home_stats.png');
+
     // الإعدادات من هيدر الرئيسية.
     if (find.byType(ListView).evaluate().isNotEmpty) {
       await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
