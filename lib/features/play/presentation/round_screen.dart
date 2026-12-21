@@ -18,9 +18,16 @@ class RoundScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(subjectName)),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-          child: const PlayView(),
+        // الكارت بياخد طول الشاشة على الأقل: سؤال صح/خطأ عنده بديلين بس،
+        // فمن غير كده الكارت بيخلص ويسيب نص الشاشة فاضي.
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight - 36),
+              child: const PlayView(),
+            ),
+          ),
         ),
       ),
     );

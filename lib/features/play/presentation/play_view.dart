@@ -118,7 +118,10 @@ class _QuestionCard extends ConsumerWidget {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
+        // لما السؤال قصير (صح/خطأ أو اختيار ببديلين) الكارت بيطول مع الشاشة،
+        // فالمحتوى بيتوزّع على طولها بدل ما يتكدس فوق ويسيب فراغ تحت.
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (terms.length > 1)
@@ -325,9 +328,10 @@ class _QuestionCard extends ConsumerWidget {
                   for (var option = 0;
                       option < question.options.length;
                       option++) ...[
-                    if (option > 0) const SizedBox(width: 8),
+                    if (option > 0) const SizedBox(width: 12),
                     Expanded(
                       child: _OptionButton(
+                        minHeight: 84,
                         label: question.options[option],
                         state: _optionState(
                             question.correctIndex, option, round),
@@ -344,8 +348,9 @@ class _QuestionCard extends ConsumerWidget {
             else ...[
               for (var option = 0; option < question.options.length; option++)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.only(bottom: 10),
                   child: _OptionButton(
+                    minHeight: 60,
                     label: question.options[option],
                     state: _optionState(question.correctIndex, option, round),
                     onTap:
@@ -536,7 +541,12 @@ class _OptionButton extends StatelessWidget {
     required this.label,
     required this.state,
     required this.onTap,
+    this.minHeight = 0,
   });
+
+  /// الارتفاع الأدنى للبديل. سؤال صح/خطأ عنده بديلين بس، فبيكبروا عشان
+  /// الكارت ما يخلصش ويسيب نص الشاشة فاضي.
+  final double minHeight;
 
   final String label;
   final _OptionState state;
@@ -567,6 +577,8 @@ class _OptionButton extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: Container(
         width: double.infinity,
+        constraints: BoxConstraints(minHeight: minHeight),
+        alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: background,

@@ -97,6 +97,7 @@ class _FakeSubmitter implements AttemptSubmitter {
 
 void main() {
   late ContentPack pack;
+  late ContentPack choicePack;
 
   setUpAll(() async {
     final bundled = ContentPack.fromJson(
@@ -128,6 +129,32 @@ void main() {
         ),
       ],
     );
+    // سؤال اختيار بثلاث بدائل — أقصر حالة في الاختيار، عشان نطمن إن الفراغ
+    // الميت مش بيرجع لما البدائل قليلة.
+    choicePack = ContentPack(
+      version: bundled.version,
+      label: bundled.label,
+      schemaVersion: bundled.schemaVersion,
+      publishedAt: bundled.publishedAt,
+      subjects: bundled.subjects,
+      characters: bundled.characters,
+      questions: [
+        const Question(
+          id: 'G4T1-SS-CH-900',
+          subjectId: 'social_studies',
+          grade: 4,
+          term: 1,
+          unit: 'الوحدة الأولى',
+          lesson: 'المدن والريف',
+          difficulty: 1,
+          prompt: 'أي مما يلي يعد من أمثلة المدن الساحلية في مصر؟',
+          options: ['الإسكندرية', 'أسيوط', 'المنيا'],
+          correctIndex: 0,
+          explanation: 'الإسكندرية مدينة على ساحل البحر المتوسط.',
+        ),
+      ],
+    );
+
     const families = {
       'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
       'Roboto': 'assets/fonts/Tajawal-Regular.ttf',
@@ -211,5 +238,67 @@ void main() {
     await tester.tap(find.text('صح').last);
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/tf_02_answered.png');
+  });
+
+
+  testWidgets('choice: a short question fills the screen too', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final kv = await KeyValueStore.open();
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(kv),
+        fileStoreProvider.overrideWithValue(
+            FileStore(directory: Directory.systemTemp.createTempSync('ch'))),
+        authRepositoryProvider.overrideWithValue(_FakeAuth()),
+        balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
+        contentPackProvider.overrideWith((ref) async => choicePack),
+        charactersProvider.overrideWith((ref) async => choicePack.characters),
+      ],
+      child: RepaintBoundary(
+        key: const ValueKey('shot-root'),
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          locale: const Locale('ar'),
+          builder: (context, child) => Directionality(
+            textDirection: TextDirection.rtl,
+            child: child ?? const SizedBox.shrink(),
+          ),
+          home: const RoundScreen(subjectName: 'دراسات'),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    final container =
+        ProviderScope.containerOf(tester.element(find.byType(RoundScreen)));
+    container.read(playControllerProvider.notifier).start(
+          const PlayRequest(grade: 4, subjectId: 'social_studies', term: 1),
+        );
+    await tester.pumpAndSettle();
+
+    final intro = find.text('يلا نبدأ');
+    if (intro.evaluate().isNotEmpty) {
+      await tester.tap(intro.first);
+      await tester.pumpAndSettle();
+    }
+    await tester.runAsync(() async {
+      for (final c in choicePack.characters) {
+        for (final mood in ['idle', 'happy', 'sad', 'thinking', 'celebrating']) {
+          await precacheImage(
+            AssetImage('assets/characters/${c.id}/$mood.png'),
+            tester.element(find.byType(RoundScreen)),
+          );
+        }
+      }
+    });
+    await tester.pumpAndSettle();
+
+    expect(find.text('الإسكندرية'), findsOneWidget);
+    await _shoot(tester, '/downloads/choice_01_question.png');
   });
 }
