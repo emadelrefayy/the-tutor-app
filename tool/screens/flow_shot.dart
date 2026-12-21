@@ -333,6 +333,43 @@ void main() {
     }
   });
 
+/// نفس التطبيق الحقيقي بنفس الـoverrides، عشان أي اختبار يبدأ من الرئيسية.
+Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
+  return ProviderScope(
+    overrides: [
+      keyValueStoreProvider.overrideWithValue(kv),
+      fileStoreProvider.overrideWithValue(
+          FileStore(directory: Directory.systemTemp.createTempSync('flow'))),
+      authRepositoryProvider.overrideWithValue(_FakeAuth()),
+      contentPackProvider.overrideWith((ref) async => pack),
+      charactersProvider.overrideWith((ref) async => pack.characters),
+      balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
+      presenceRepositoryProvider.overrideWithValue(_FakePresence()),
+      attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
+      studentReportProvider.overrideWith((ref) async => _fakeReport()),
+      announcementProvider.overrideWith((ref) async => const Announcement(
+            title: 'امتحان الترم قرب',
+            body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
+          )),
+      leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
+      contentRefreshProvider.overrideWith((ref) async => false),
+      ladderRemoteProvider.overrideWithValue(_FakeLadder()),
+      dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
+            day: null,
+            points: 30,
+            answered: 4,
+            correct: 3,
+            goal: 45,
+            done: false,
+          )),
+    ],
+    child: const RepaintBoundary(
+      key: ValueKey('shot-root'),
+      child: ExamNightApp(),
+    ),
+  );
+}
+
   testWidgets('every screen, in the order a student meets it', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final kv = await KeyValueStore.open();
@@ -341,41 +378,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        keyValueStoreProvider.overrideWithValue(kv),
-        fileStoreProvider.overrideWithValue(FileStore(directory: Directory.systemTemp.createTempSync('flow'))),
-        authRepositoryProvider.overrideWithValue(_FakeAuth()),
-        contentPackProvider.overrideWith((ref) async => pack),
-        charactersProvider.overrideWith((ref) async => pack.characters),
-        balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
-        presenceRepositoryProvider.overrideWithValue(_FakePresence()),
-        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
-        // تقرير الأداء بييجي من السيرفر؛ الصورة بتاخد نفس الشكل اللي بيرجعه.
-        studentReportProvider.overrideWith((ref) async => _fakeReport()),
-        announcementProvider.overrideWith((ref) async => const Announcement(
-              title: 'امتحان الترم قرب',
-              body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
-            )),
-        leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
-        contentRefreshProvider.overrideWith((ref) async => false),
-        // Today's points come from the server in the real app; the harness says
-        // what the server would have said.
-        ladderRemoteProvider.overrideWithValue(_FakeLadder()),
-        dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
-              day: null,
-              points: 30,
-              answered: 4,
-              correct: 3,
-              goal: 45,
-              done: false,
-            )),
-      ],
-      child: const RepaintBoundary(
-        key: ValueKey('shot-root'),
-        child: ExamNightApp(),
-      ),
-    ));
+    await tester.pumpWidget(_shotApp(kv: kv, pack: pack));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_01_home.png');
     // أوضاع اللعب تحت: جولة سريعة، السلم، تحدي اليوم.
@@ -588,70 +591,62 @@ void main() {
       await _shoot(tester, '/downloads/flow_08b_confetti.png');
     }
 
-    // نرجع للرئيسية الأول لو لسه في شاشة الجولة، عشان باقي الشاشات تفتح.
-    if (find.byType(PlayView).evaluate().isNotEmpty) {
-      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-      await tester.pumpAndSettle();
-    }
+    // هنا الشهادة اتقفلت: باقي التبويبات في اختبار تاني بيبدأ من الرئيسية،
+    // عشان الجولة بتتفتح مرة من الكنترولر ومرة من الكارت والرجوع بالسكوب مش
+    // مضمون.
+    // No dashboard in the student app: this is the end of the student's walk.
 
-    // Back to the subjects, then the school-year screen from the grade chip.
-    final another = find.text('مادة تانية');
-    await _tap(tester, another);
-    // Back on the page, scroll up to the school-year pill and open it.
-    if (find.byType(ListView).evaluate().isNotEmpty) {
-      await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
-      await tester.pumpAndSettle();
-    }
-    await _tap(tester, find.text('السنة الدراسية: الصف الرابع'));
-    await _shoot(tester, '/downloads/flow_15_grade.png');
-    // The grade screen pops itself: pageBack looks for a widget type this
-    // Material back button is not. وبنقفل بس لو الشاشة مفتوحة فعلًا، عشان
-    // ما نقفلش الرئيسية بالغلط لو الدوسة ما وصلتش.
-    if (find.byType(GradeScreen).evaluate().isNotEmpty) {
-      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-      await tester.pumpAndSettle();
-    }
+    expect(tester.takeException(), isNull);
+  }, timeout: const Timeout(Duration(minutes: 5)));
 
-    await _tapIf(tester, find.byIcon(Icons.leaderboard_outlined));
+  testWidgets('the tabs, the report and the settings', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final kv = await KeyValueStore.open();
+    await SchoolTypeStore(kv).write(SchoolType.government);
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(_shotApp(kv: kv, pack: pack));
+    await tester.pumpAndSettle();
+
+    // تبويب الصدارة.
+    await _tap(tester, find.byIcon(Icons.leaderboard_outlined));
     await _shoot(tester, '/downloads/flow_09_leaderboard.png');
 
-    await _tapIf(tester, find.byIcon(Icons.emoji_people_outlined));
+    // تبويب الشخصيات (نفس معرض الشخصيات في التطبيق).
+    await _tap(tester, find.byIcon(Icons.emoji_people_outlined));
+    await tester.runAsync(() async {
+      for (final id in const ['roma', 'mouka', 'salim', 'yahya']) {
+        for (final mood in const [
+          'idle',
+          'happy',
+          'wave',
+          'sad',
+          'thinking',
+          'celebrating',
+          'avatar',
+        ]) {
+          await precacheImage(
+            AssetImage('assets/characters/$id/$mood.png'),
+            tester.element(find.byType(NavigationBar)),
+          );
+        }
+      }
+    });
+    await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_10_characters.png');
 
-    await _tapIf(tester, find.byIcon(Icons.person_outline));
+    // تبويب «أنا»: صورة الشخصية اللي اختارها واسمه.
+    await _tap(tester, find.byIcon(Icons.person_outline));
+    await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_11_me.png');
 
-    // بعد ما اتعملت جولات: الرئيسية فيها «إحصائياتك».
-    await _tapIf(tester, find.byIcon(Icons.play_circle_outline));
-    await _shoot(tester, '/downloads/flow_01c_home_stats.png');
-
-    // الإعدادات من هيدر الرئيسية (وعليها شارة الأخطاء).
-    final settings = find.byIcon(Icons.settings_outlined);
-    if (settings.evaluate().isNotEmpty) {
-      await tester.tap(settings.first);
-      await tester.pumpAndSettle();
-      await _shoot(tester, '/downloads/flow_16_settings.png');
-      // النسخة الاحتياطية من الإعدادات.
-      final backup = find.text('النسخة الاحتياطية');
-      if (backup.evaluate().isNotEmpty) {
-        await _tap(tester, backup);
-        await _shoot(tester, '/downloads/flow_17_backup.png');
-        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-        await tester.pumpAndSettle();
-      }
-      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-      await tester.pumpAndSettle();
-    }
-
-    await _tapIf(tester, find.byIcon(Icons.person_outline));
-
-    // تقرير الأداء من تبويب «أنا».
+    // تقرير الأداء من نفس التبويب.
     final report = find.text('تقرير الأداء');
     if (report.evaluate().isNotEmpty) {
-      await tester.tap(report.first);
-      await tester.pumpAndSettle();
+      await _tap(tester, report);
       await _shoot(tester, '/downloads/flow_12_report.png');
-      // تحت: «امسح الأخطاء» و«شارك مع ولي الأمر».
       await tester.drag(find.byType(ListView).first, const Offset(0, -700));
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/flow_12b_report_bottom.png');
@@ -659,35 +654,34 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    // الرئيسية: كارت «مين معاك دلوقتي» وزر «يلا نلعب»، ومعرض الشخصيات.
-    final homeTab = find.text('العب');
-    if (homeTab.evaluate().isNotEmpty) {
-      await tester.tap(homeTab.first);
-      await tester.pumpAndSettle();
-    }
+    // الرئيسية: «مين معاك دلوقتي» وزر «يلا نلعب» ومعرض الشخصيات.
+    await _tap(tester, find.byIcon(Icons.play_circle_outline));
     if (find.byType(ListView).evaluate().isNotEmpty) {
       await tester.drag(find.byType(ListView).first, const Offset(0, -640));
       await tester.pumpAndSettle();
     }
     await _shoot(tester, '/downloads/flow_01d_presence.png');
-    final strip = find.text('الشخصيات');
-    if (strip.evaluate().isNotEmpty) {
-      await _tap(tester, strip);
-      await _shoot(tester, '/downloads/flow_01e_characters.png');
-      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+
+    // الإعدادات من هيدر الرئيسية.
+    if (find.byType(ListView).evaluate().isNotEmpty) {
+      await tester.drag(find.byType(ListView).first, const Offset(0, 1200));
       await tester.pumpAndSettle();
     }
-
-    // تقرير الأداء من تبويب «أنا»: لازم يبان فيه اسم الطالب وصورته.
-    await _tapIf(tester, find.text('أنا'));
-    await _tap(tester, find.text('تقرير الأداء'));
-    await tester.pump(const Duration(milliseconds: 500));
-    await _shoot(tester, '/downloads/flow_12_report.png');
-
-    // No dashboard in the student app: this is the end of the student's walk.
+    final settings = find.byIcon(Icons.settings_outlined);
+    if (settings.evaluate().isNotEmpty) {
+      await _tap(tester, settings);
+      await _shoot(tester, '/downloads/flow_16_settings.png');
+      final backup = find.text('النسخة الاحتياطية');
+      if (backup.evaluate().isNotEmpty) {
+        await _tap(tester, backup);
+        await _shoot(tester, '/downloads/flow_17_backup.png');
+        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+        await tester.pumpAndSettle();
+      }
+    }
 
     expect(tester.takeException(), isNull);
-  }, timeout: const Timeout(Duration(minutes: 5)));
+  }, timeout: const Timeout(Duration(minutes: 3)));
 
   testWidgets('a language school on the starter pack: both notices', (tester) async {
     SharedPreferences.setMockInitialValues({});
