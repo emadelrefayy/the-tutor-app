@@ -173,6 +173,10 @@ void main() {
 
     // Tap the last option: on the starter question that is a wrong answer.
     final options = find.byType(InkWell);
+    // البدائل بقت أطول، فآخر بديل ممكن يبقى تحت حدود الشاشة في الاختبار:
+    // بننزّل عليه الأول زي ما الطالب بيعمل.
+    await tester.ensureVisible(options.last);
+    await tester.pumpAndSettle();
     await tester.tap(options.last);
     await tester.pumpAndSettle();
 
