@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../characters/presentation/student_avatar.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../play/presentation/play_controller.dart';
 import '../../stats/presentation/stats_controller.dart';
@@ -76,6 +77,14 @@ class _ReportBody extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        // اسم الطالب وصورته فوق التقرير، زي القديمة.
+        const Padding(
+          padding: EdgeInsets.only(bottom: 8),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: StudentAvatar(size: 52, onLight: true),
+          ),
+        ),
         // ------------------------------------------------ الإجمالي
         Card(
           child: Padding(

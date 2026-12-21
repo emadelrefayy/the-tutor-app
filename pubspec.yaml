@@ -45,6 +45,7 @@ flutter:
 
   assets:
     - assets/content/
+    - assets/questions/
     - assets/characters/
     - assets/characters/mouka/
     - assets/characters/roma/

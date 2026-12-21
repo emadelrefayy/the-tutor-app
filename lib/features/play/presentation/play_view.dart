@@ -8,6 +8,7 @@ import '../../balance/presentation/balance_controller.dart';
 import '../../characters/domain/character.dart';
 import '../../characters/presentation/character_intro.dart';
 import '../../characters/presentation/character_view.dart';
+import '../../characters/presentation/student_avatar.dart';
 import '../../content/domain/content_pack.dart';
 import '../../../core/di/providers.dart';
 import '../../content/presentation/content_pack_controller.dart';
@@ -203,14 +204,8 @@ class _QuestionCard extends ConsumerWidget {
                   : CharacterView(character: character, mood: mood, size: 120),
             ),
             const SizedBox(height: 8),
-            if (character != null && character.personality.isNotEmpty)
-              Text(
-                character.personality,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
+            // وصف الشخصية الطويل مكانه معرض الشخصيات، مش فوق كل سؤال:
+            // طوله بيزق الاختيارات لتحت على شاشة الموبايل.
             const SizedBox(height: 16),
             // الرسم فوق نص السؤال، زي القديمة: سؤال فيه صورة بيتعرض بصورة.
             if ((question.imagePath ?? '').isNotEmpty)
@@ -612,6 +607,11 @@ class _FinishedCard extends ConsumerWidget {
             padding: const EdgeInsets.all(24),
             child: Column(
               children: [
+                // اسم الطالب وصورته في النتيجة، زي القديمة.
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 8),
+                  child: StudentAvatar(size: 44, onLight: true),
+                ),
                 if (character != null) ...[
                   CharacterView(
                     character: character,

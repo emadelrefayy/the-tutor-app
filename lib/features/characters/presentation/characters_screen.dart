@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/strings.dart';
 import '../domain/character.dart';
 import 'character_view.dart';
+import 'avatar_controller.dart';
 import 'characters_controller.dart';
 
 /// Shows every character in every mood, so a missing art file is visible here
@@ -60,48 +61,91 @@ class CharactersScreen extends ConsumerWidget {
               ),
             ),
             Expanded(
-              child: GridView.builder(
+              child: ListView.separated(
                 padding: const EdgeInsets.all(16),
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 190,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                  childAspectRatio: 0.78,
-                ),
                 itemCount: list.length,
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final character = list[index];
+                  final chosen = ref.watch(avatarProvider) == character.id;
                   return Card(
-                    child: Padding(
+                    shape: chosen
+                        ? RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            side: BorderSide(
+                              color: theme.colorScheme.primary,
+                              width: 2,
+                            ),
+                          )
+                        : null,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => ref
+                          .read(avatarProvider.notifier)
+                          .choose(character.id),
+                      child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Column(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          CharacterView(
+                            showPlaceholder: true,
+                            character: character,
+                            mood: mood,
+                            size: 88,
+                          ),
+                          const SizedBox(width: 12),
                           Expanded(
-                            child: CharacterView(
-                              showPlaceholder: true,
-                              character: character,
-                              mood: mood,
-                              size: 96,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        character.name,
+                                        style: theme.textTheme.titleSmall
+                                            ?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ),
+                                    if (chosen)
+                                      Padding(
+                                        padding:
+                                            const EdgeInsetsDirectional.only(
+                                          start: 6,
+                                        ),
+                                        child: Text(
+                                          'صورتك',
+                                          style: theme.textTheme.labelSmall
+                                              ?.copyWith(
+                                            color: theme.colorScheme.primary,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ),
+                                    if (character.subject.isNotEmpty)
+                                      _SubjectChip(
+                                        label: _subjectLabel(
+                                          character.subject,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  character.personality,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                    height: 1.6,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            character.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.w700),
-                          ),
-                          Text(
-                            character.personality,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   );
@@ -127,5 +171,54 @@ class CharactersScreen extends ConsumerWidget {
       case CharacterMood.celebrating:
         return 'بيحتفل';
     }
+  }
+}
+
+/// اسم المادة بالعربي جوه معرض الشخصيات.
+String _subjectLabel(String key) {
+  switch (key) {
+    case 'arabic':
+      return 'عربي';
+    case 'islamic_religion':
+      return 'تربية دينية';
+    case 'math':
+      return 'رياضيات';
+    case 'english':
+      return 'إنجليزي';
+    case 'science':
+      return 'علوم';
+    case 'social_studies':
+      return 'دراسات';
+    case 'ict':
+      return 'تكنولوجيا المعلومات';
+    case 'art':
+      return 'رسم';
+    default:
+      return '';
+  }
+}
+
+/// شيب صغير باسم مادة الشخصية.
+class _SubjectChip extends StatelessWidget {
+  const _SubjectChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelSmall?.copyWith(
+          color: theme.colorScheme.onSecondaryContainer,
+        ),
+      ),
+    );
   }
 }

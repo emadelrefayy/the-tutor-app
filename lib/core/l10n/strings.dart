@@ -199,6 +199,10 @@ class Strings {
   static const String playCheck = 'تحقّق';
   static const String playPickSubject = 'اختار مادة من تحت وابدأ جولة.';
   static const String playQuickRound = 'جولة سريعة';
+
+  /// زر الرئيسية اللي بيفتح شاشة المواد، زي القديمة.
+  static const String playNow = 'يلا نلعب';
+  static const String subjectsTitle = 'المواد';
   static const String playQuickRoundNote = '١٠ أسئلة من مادة عشوائية';
   static const String playQuickRoundNone = 'مفيش مادة فيها أسئلة على الموبايل لسه.';
   static const String playOtherSubject = 'مادة تانية';

@@ -8,6 +8,7 @@ import '../../content/presentation/content_status_card.dart';
 import '../../goal/presentation/daily_goal_card.dart';
 import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
+import '../../content/presentation/play_now_button.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/image_demo_button.dart';
 import '../../play/presentation/quick_round_button.dart';
@@ -22,6 +23,7 @@ import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
 import '../../presence/presentation/online_badge.dart';
+import '../../presence/presentation/presence_card.dart';
 import '../../presence/presentation/presence_controller.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../../core/l10n/strings.dart';
@@ -122,8 +124,10 @@ class _PlayTab extends ConsumerWidget {
           const DailyChallengeCard(),
           const SizedBox(height: 12),
           const CharactersStripCard(),
+          const PresenceCard(),
           const ImageDemoButton(),
           const SizedBox(height: 16),
+          const PlayNowButton(),
           const SubjectPickerCard(),
           const SizedBox(height: 12),
           const InviteCard(downloadUrl: Strings.downloadUrl),

@@ -445,9 +445,13 @@ void main() {
     }
     // Read the round from the controller: the term switch is also an ink-well,
     // so tapping "the first one" would switch terms instead of answering.
-    RoundState? round() => ProviderScope.containerOf(
-          tester.element(find.byType(PlayView)),
-        ).read(playControllerProvider);
+    RoundState? round() {
+      // بعد آخر سؤال الشاشة بتتبدل بالشهادة، فمفيش PlayView نقرا منه.
+      final view = find.byType(PlayView);
+      if (view.evaluate().isEmpty) return null;
+      return ProviderScope.containerOf(tester.element(view))
+          .read(playControllerProvider);
+    }
 
     Future<void> answerOne() async {
       final state = round();
@@ -595,6 +599,23 @@ void main() {
       await tester.drag(find.byType(ListView).first, const Offset(0, -700));
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/flow_12b_report_bottom.png');
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
+
+    // الرئيسية: كارت «مين معاك دلوقتي» وزر «يلا نلعب»، ومعرض الشخصيات.
+    final homeTab = find.text('العب');
+    if (homeTab.evaluate().isNotEmpty) {
+      await tester.tap(homeTab.first);
+      await tester.pumpAndSettle();
+    }
+    await tester.drag(find.byType(ListView).first, const Offset(0, -640));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_01d_presence.png');
+    final strip = find.text('الشخصيات');
+    if (strip.evaluate().isNotEmpty) {
+      await _tap(tester, strip);
+      await _shoot(tester, '/downloads/flow_01e_characters.png');
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pumpAndSettle();
     }
