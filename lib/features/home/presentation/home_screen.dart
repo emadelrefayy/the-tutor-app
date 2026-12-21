@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/di/providers.dart';
 import '../../balance/presentation/balance_card.dart';
 import '../../characters/presentation/characters_screen.dart';
+import '../../characters/presentation/student_avatar.dart';
 import '../../content/presentation/content_status_card.dart';
 import '../../goal/presentation/daily_goal_card.dart';
 import '../../ladder/presentation/ladder_screen.dart';
@@ -282,7 +283,8 @@ class _MeTab extends ConsumerWidget {
         children: [
           Card(
             child: ListTile(
-              leading: const CircleAvatar(child: Icon(Icons.person)),
+              // وش الشخصية اللي الطالب اختارها، مش أيقونة ثابتة.
+              leading: const StudentAvatar(size: 44, showName: false),
               title: Text(session?.displayName ?? ''),
               subtitle: Text(Strings.gradeName(session?.grade ?? 1)),
               trailing: const Icon(Icons.chevron_right),

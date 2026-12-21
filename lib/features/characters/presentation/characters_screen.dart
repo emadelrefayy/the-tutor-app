@@ -101,6 +101,18 @@ class CharactersScreen extends ConsumerWidget {
                               children: [
                                 Row(
                                   children: [
+                                    // وش الشخصية (أيقونتها) جنب اسمها.
+                                    ClipOval(
+                                      child: Image.asset(
+                                        character.avatarPath,
+                                        height: 26,
+                                        width: 26,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) =>
+                                            const SizedBox.shrink(),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
                                     Expanded(
                                       child: Text(
                                         character.name,

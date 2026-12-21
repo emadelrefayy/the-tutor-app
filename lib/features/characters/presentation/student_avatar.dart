@@ -4,19 +4,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../domain/character.dart';
 import 'avatar_controller.dart';
-import 'character_view.dart';
 import 'characters_controller.dart';
 
-/// اسم الطالب وصورته (الشخصية اللي اختارها) جنب بعض.
+/// اسم الطالب وصورته: وش الشخصية اللي اختارها، مش رسم ثابت.
 ///
-/// بتظهر في شاشة النتيجة وفي تقرير الأداء، زي اللعبة القديمة.
+/// بتظهر في شاشة النتيجة وفي تقرير الأداء وبروفايل «أنا»، زي اللعبة القديمة.
 class StudentAvatar extends ConsumerWidget {
-  const StudentAvatar({super.key, this.size = 56, this.onLight = false});
+  const StudentAvatar({
+    super.key,
+    this.size = 56,
+    this.onLight = false,
+    this.showName = true,
+  });
 
   final double size;
 
   /// على خلفية فاتحة (كارت) بنكتب بلون النص العادي.
   final bool onLight;
+
+  final bool showName;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -36,23 +42,37 @@ class StudentAvatar extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox(
-          height: size,
-          width: size,
-          child: CharacterView(character: picked, size: size),
-        ),
-        const SizedBox(width: 10),
-        Flexible(
-          child: Text(
-            session.displayName,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: onLight ? null : theme.colorScheme.onSurface,
+        ClipOval(
+          child: Image.asset(
+            picked.avatarPath,
+            height: size,
+            width: size,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stack) => SizedBox(
+              height: size,
+              width: size,
+              child: Icon(
+                Icons.person,
+                size: size * 0.7,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),
+        if (showName) ...[
+          const SizedBox(width: 10),
+          Flexible(
+            child: Text(
+              session.displayName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: onLight ? null : theme.colorScheme.onSurface,
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

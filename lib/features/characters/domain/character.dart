@@ -40,6 +40,12 @@ class Character {
 
   String artFor(CharacterMood mood) => art[mood] ?? art[CharacterMood.idle]!;
 
+  /// وش الشخصية (أيقونة البروفايل) — ملف اسمه `avatar` في فولدرها.
+  ///
+  /// مش من الداتا عن قصد: الوش لازم يكون موجود لكل شخصية، ولو الداتا نسيته
+  /// بنرجع للمسار المعروف بدل ما الأيقونة تختفي.
+  String get avatarPath => 'assets/characters/$id/avatar.png';
+
   String? animationFor(CharacterMood mood) => animations[mood];
 
   /// مكان الرسم: فولدر اسمه هو id الشخصية، وجواه ملف لكل حالة.

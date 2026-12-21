@@ -3497,11 +3497,12 @@
       "subject": "english",
       "personality": "مدرّسة الإنجليزي، بتشجّعك تفهم الجملة مش تحفظها. «اقرا الجملة بالراحة، وشوف الكلمة اللي مش مفهومة.» وردها لما تجيب صح: Perfect.",
       "art": {
-        "idle": "assets/characters/roma/idle.webp",
-        "happy": "assets/characters/roma/happy.webp",
-        "sad": "assets/characters/roma/sad.webp",
-        "thinking": "assets/characters/roma/thinking.webp",
-        "celebrating": "assets/characters/roma/celebrating.webp"
+        "idle": "assets/characters/roma/idle.png",
+        "happy": "assets/characters/roma/happy.png",
+        "sad": "assets/characters/roma/sad.png",
+        "thinking": "assets/characters/roma/thinking.png",
+        "celebrating": "assets/characters/roma/celebrating.png",
+        "avatar": "assets/characters/roma/avatar.png"
       },
       "animations": {}
     },
@@ -3511,11 +3512,12 @@
       "subject": "math",
       "personality": "مدرّسة الرياضيات والعلوم، خطوة خطوة. «افصل المعطيات الأول، وبعدها اختار العملية.» بتفرح لما الحساب يطلع صح، ولو غلطت بتقولك راجع الخطوة اللي قبل الأخيرة.",
       "art": {
-        "idle": "assets/characters/mouka/idle.webp",
-        "happy": "assets/characters/mouka/happy.webp",
-        "sad": "assets/characters/mouka/sad.webp",
-        "thinking": "assets/characters/mouka/thinking.webp",
-        "celebrating": "assets/characters/mouka/celebrating.webp"
+        "idle": "assets/characters/mouka/idle.png",
+        "happy": "assets/characters/mouka/happy.png",
+        "sad": "assets/characters/mouka/sad.png",
+        "thinking": "assets/characters/mouka/thinking.png",
+        "celebrating": "assets/characters/mouka/celebrating.png",
+        "avatar": "assets/characters/mouka/avatar.png"
       },
       "animations": {}
     },
@@ -3525,11 +3527,12 @@
       "subject": "arabic",
       "personality": "مدرّس العربي، هادي ومطمّن. «اقرا السؤال مرة بالراحة، وبعدها شوف الاختيارات.» لو إجابتك صح بيقولك كمّل بنفس الهدوء، ولو غلطت بيطلب منك تقرا السؤال تاني وتشوف الفرق في الشرح.",
       "art": {
-        "idle": "assets/characters/salim/idle.webp",
-        "happy": "assets/characters/salim/happy.webp",
-        "sad": "assets/characters/salim/sad.webp",
-        "thinking": "assets/characters/salim/thinking.webp",
-        "celebrating": "assets/characters/salim/celebrating.webp"
+        "idle": "assets/characters/salim/idle.png",
+        "happy": "assets/characters/salim/happy.png",
+        "sad": "assets/characters/salim/sad.png",
+        "thinking": "assets/characters/salim/thinking.png",
+        "celebrating": "assets/characters/salim/celebrating.png",
+        "avatar": "assets/characters/salim/avatar.png"
       },
       "animations": {}
     },
@@ -3539,11 +3542,12 @@
       "subject": "social_studies",
       "personality": "مدرّس الدراسات والكمبيوتر، بيحب الصور والخرايط. «بص على الصورة الكبيرة الأول، وبعدها اختار.» ولو غلطت بيقولك راجع الرسمة، الإجابة جواها.",
       "art": {
-        "idle": "assets/characters/yahya/idle.webp",
-        "happy": "assets/characters/yahya/happy.webp",
-        "sad": "assets/characters/yahya/sad.webp",
-        "thinking": "assets/characters/yahya/thinking.webp",
-        "celebrating": "assets/characters/yahya/celebrating.webp"
+        "idle": "assets/characters/yahya/idle.png",
+        "happy": "assets/characters/yahya/happy.png",
+        "sad": "assets/characters/yahya/sad.png",
+        "thinking": "assets/characters/yahya/thinking.png",
+        "celebrating": "assets/characters/yahya/celebrating.png",
+        "avatar": "assets/characters/yahya/avatar.png"
       },
       "animations": {}
     }

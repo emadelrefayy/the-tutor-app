@@ -545,9 +545,10 @@ void main() {
           'sad',
           'thinking',
           'celebrating',
+          'avatar',
         ]) {
           await precacheImage(
-            AssetImage('assets/characters/$id/$mood.webp'),
+            AssetImage('assets/characters/$id/$mood.png'),
             tester.element(find.byType(PlayView)),
           );
         }
