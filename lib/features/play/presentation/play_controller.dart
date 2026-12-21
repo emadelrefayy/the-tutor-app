@@ -442,5 +442,13 @@ final playControllerProvider =
 final roundCharacterProvider = FutureProvider.autoDispose((ref) async {
   final characters = await ref.watch(charactersProvider.future);
   if (characters.isEmpty) return null;
+  // شخصية المادة اللي بتتلعب: سليم لعربي، روما لإنجليزي، موكا لرياضيات،
+  // يحيى لدراسات. الأول في القايمة مش شخصية أي مادة.
+  final subjectId = ref.read(playControllerProvider.notifier).request?.subjectId;
+  if (subjectId != null) {
+    for (final character in characters) {
+      if (character.subject == subjectId) return character;
+    }
+  }
   return characters.first;
 });

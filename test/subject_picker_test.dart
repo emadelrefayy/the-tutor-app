@@ -137,7 +137,8 @@ void main() {
     // A round opened on its own screen, titled with the subject.
     expect(find.byType(AppBar), findsOneWidget);
     expect(find.text('عربي'), findsOneWidget);
-    expect(find.textContaining(Strings.playQuestionOf), findsOneWidget);
+    // عدّاد السؤال نفسه، مش أي نص فيه كلمة «سؤال» (كلام الشخصية فيه «السؤال»).
+    expect(find.textContaining('${Strings.playQuestionOf} 1'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
