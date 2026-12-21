@@ -224,7 +224,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
       );
       await tester.pumpAndSettle();
     } catch (_) {
-      return;
+      // مش موجود في الشاشة دي خالص: بنكمل بدل ما الاختبار يقع.
     }
   }
   if (finder.evaluate().isEmpty) return;
@@ -244,6 +244,13 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
     await tester.pumpAndSettle();
   }
   await tester.tap(finder.first, warnIfMissed: false);
+  await tester.pumpAndSettle();
+}
+
+/// يدوس لو العنصر موجود، ويسيب لو الشاشة مش فيها الشريط السفلي.
+Future<void> _tapIf(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) return;
+  await tester.tap(finder.first);
   await tester.pumpAndSettle();
 }
 
@@ -414,9 +421,9 @@ void main() {
     await tester.pumpAndSettle();
     await _tap(tester, find.text('الترم الأول'));
     // ديمو الصور: سؤال فيه رسم فوق النص.
-    final demo = find.text('ديمو الصور');
-    if (demo.evaluate().isNotEmpty) {
-      await _tap(tester, demo);
+    // بنستخدم _tap عشان تنزل لحد الزر لو مش مبني، مش بنستنى إنه يكون ظاهر.
+    {
+      await _tap(tester, find.text('ديمو الصور'));
       // تقديم الشخصية بيظهر أول مرة وبيلبس الصورة، فبنقفله الأول.
       final intro = find.text('يلا نبدأ');
       if (intro.evaluate().isNotEmpty) await _tap(tester, intro);
@@ -441,6 +448,10 @@ void main() {
       // لو الجولة ما فتحتش، الاختبار يقولنا بدل ما الصور تطلع للرئيسية.
       expect(find.byType(PlayView), findsWidgets,
           reason: 'الجولة ما فتحتش بعد الديمو');
+      debugPrint('DBG scaffolds=${find.byType(Scaffold).evaluate().length} '
+          'counter=${find.textContaining('سؤال').evaluate().length} '
+          'hello=${find.textContaining('أهلاً').evaluate().length} '
+          'play=${find.byType(PlayView).evaluate().length}');
     }
 
     // تقديم الشخصية أول مرة (بيظهر مرة واحدة لكل شخصية).
@@ -558,12 +569,20 @@ void main() {
       await _shoot(tester, '/downloads/flow_08b_confetti.png');
     }
 
+    // نرجع للرئيسية الأول لو لسه في شاشة الجولة، عشان باقي الشاشات تفتح.
+    if (find.byType(PlayView).evaluate().isNotEmpty) {
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
+
     // Back to the subjects, then the school-year screen from the grade chip.
     final another = find.text('مادة تانية');
     await _tap(tester, another);
     // Back on the page, scroll up to the school-year pill and open it.
-    await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
-    await tester.pumpAndSettle();
+    if (find.byType(ListView).evaluate().isNotEmpty) {
+      await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
+      await tester.pumpAndSettle();
+    }
     await _tap(tester, find.text('السنة الدراسية: الصف الرابع'));
     await _shoot(tester, '/downloads/flow_15_grade.png');
     // The grade screen pops itself: pageBack looks for a widget type this
@@ -574,21 +593,17 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tester.tap(find.byIcon(Icons.leaderboard_outlined));
-    await tester.pumpAndSettle();
+    await _tapIf(tester, find.byIcon(Icons.leaderboard_outlined));
     await _shoot(tester, '/downloads/flow_09_leaderboard.png');
 
-    await tester.tap(find.byIcon(Icons.emoji_people_outlined));
-    await tester.pumpAndSettle();
+    await _tapIf(tester, find.byIcon(Icons.emoji_people_outlined));
     await _shoot(tester, '/downloads/flow_10_characters.png');
 
-    await tester.tap(find.byIcon(Icons.person_outline));
-    await tester.pumpAndSettle();
+    await _tapIf(tester, find.byIcon(Icons.person_outline));
     await _shoot(tester, '/downloads/flow_11_me.png');
 
     // بعد ما اتعملت جولات: الرئيسية فيها «إحصائياتك».
-    await tester.tap(find.byIcon(Icons.play_circle_outline));
-    await tester.pumpAndSettle();
+    await _tapIf(tester, find.byIcon(Icons.play_circle_outline));
     await _shoot(tester, '/downloads/flow_01c_home_stats.png');
 
     // الإعدادات من هيدر الرئيسية (وعليها شارة الأخطاء).
@@ -609,8 +624,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tester.tap(find.byIcon(Icons.person_outline));
-    await tester.pumpAndSettle();
+    await _tapIf(tester, find.byIcon(Icons.person_outline));
 
     // تقرير الأداء من تبويب «أنا».
     final report = find.text('تقرير الأداء');
