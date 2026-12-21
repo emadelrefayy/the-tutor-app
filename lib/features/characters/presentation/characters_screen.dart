@@ -40,22 +40,21 @@ class CharactersScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            SizedBox(
-              height: 48,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+            // Wrap مش ListView أفقي: خمس تشيبات مش بيدخلوا في سطر واحد،
+            // فالأفقي كان بيقص «بيحتفل» من أول ما الشاشة تفتح.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
                 children: [
                   for (final option in CharacterMood.values)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: ChoiceChip(
-                        selected: mood == option,
-                        label: Text(_moodLabel(option)),
-                        onSelected: (_) => ref
-                            .read(characterMoodProvider.notifier)
-                            .state = option,
-                      ),
+                    ChoiceChip(
+                      selected: mood == option,
+                      label: Text(_moodLabel(option)),
+                      onSelected: (_) =>
+                          ref.read(characterMoodProvider.notifier).state =
+                              option,
                     ),
                 ],
               ),

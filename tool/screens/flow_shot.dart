@@ -634,6 +634,10 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
         }
       }
     });
+    // صور الشخصيات بتحتاج وقت حقيقي عشان تتحمّل من الـbundle (الـfake clock
+    // مابيحرّكش الـI/O)، فبنفتح نافذة real-time وبعدها بنبني تاني.
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 600)));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_10_characters.png');
 

@@ -96,5 +96,24 @@ void main() {
     });
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/art_01_characters.png');
+
+    // ومزاج تاني: كل مزاج لازم يعرض وضعه هو (مش نفس الصورة).
+    final sad = find.text('زعلان');
+    expect(sad, findsWidgets, reason: 'مُبدّل المزاج مش موجود');
+    await tester.tap(sad.first);
+    await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/art_02_characters_sad.png');
+
+    // وتالت: «بيحتفل».
+    final party = find.text('بيحتفل');
+    if (party.evaluate().isNotEmpty) {
+      await tester.tap(party.first);
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/art_03_characters_party.png');
+    }
   });
 }
