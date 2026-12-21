@@ -839,6 +839,10 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData
           () => Future<void>.delayed(const Duration(milliseconds: 600)));
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/${mode}_03_characters.png');
+      // باقي الشخصيات تحت: بننزل لقائمة الكروت ونصوّرها برضه.
+      await tester.drag(find.byType(ListView).last, const Offset(0, -430));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/${mode}_03b_characters_more.png');
 
       await _tap(tester, find.byIcon(Icons.person_outline));
       await tester.pumpAndSettle();
@@ -872,6 +876,46 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData
         await _tap(tester, settings);
         await _shoot(tester, '/downloads/${mode}_05_settings.png');
       }
+      expect(tester.takeException(), isNull);
+    }, timeout: const Timeout(Duration(minutes: 5)));
+
+  // كروت الشخصيات كلها في صورة واحدة: شاشة أطول عشان الأربعة يبانوا مع بعض،
+  // ونقدر نحكم على القص من غير سكرول.
+  for (final mode in const ['light', 'dark'])
+    testWidgets('all four character cards in the $mode', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final kv = await KeyValueStore.open();
+      await SchoolTypeStore(kv).write(SchoolType.government);
+      await SettingsStore(kv).setThemeMode(mode);
+      tester.view.physicalSize = const Size(1170, 3900);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_shotApp(kv: kv, pack: pack));
+      await tester.pumpAndSettle();
+      await _precacheSafe(tester);
+      await _tap(tester, find.byIcon(Icons.emoji_people_outlined));
+      await tester.runAsync(() async {
+        for (final id in const ['roma', 'mouka', 'salim', 'yahya']) {
+          for (final mood in const [
+            'idle',
+            'happy',
+            'sad',
+            'thinking',
+            'celebrating',
+            'avatar',
+          ]) {
+            await precacheImage(
+              AssetImage('assets/characters/$id/$mood.png'),
+              tester.element(find.byType(NavigationBar)),
+            );
+          }
+        }
+      });
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 600)));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/cards_$mode.png');
       expect(tester.takeException(), isNull);
     }, timeout: const Timeout(Duration(minutes: 5)));
 }

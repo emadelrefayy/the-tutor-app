@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
 import '../domain/character.dart';
-import 'character_view.dart';
+import 'character_portrait.dart';
 import 'avatar_controller.dart';
 import 'characters_controller.dart';
 
@@ -68,9 +68,10 @@ class CharactersScreen extends ConsumerWidget {
                   final character = list[index];
                   final chosen = ref.watch(avatarProvider) == character.id;
                   return Card(
+                    clipBehavior: Clip.antiAlias,
                     shape: chosen
                         ? RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(22),
                             side: BorderSide(
                               color: theme.colorScheme.primary,
                               width: 2,
@@ -78,84 +79,95 @@ class CharactersScreen extends ConsumerWidget {
                           )
                         : null,
                     child: InkWell(
-                      borderRadius: BorderRadius.circular(12),
                       onTap: () => ref
                           .read(avatarProvider.notifier)
                           .choose(character.id),
-                      child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CharacterView(
-                            showPlaceholder: true,
-                            character: character,
-                            mood: mood,
-                            size: 88,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                      // الستاك مش الصف: الصورة بتاخد طول الكارت كله من فوق
+                      // لتحت، والطول بييجي من النص، والستاك هو اللي بيوصّل
+                      // الطول ده للصورة.
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 176),
+                        child: LayoutBuilder(
+                          builder: (context, box) {
+                            final portraitWidth = box.maxWidth *
+                                CharacterPortrait.widthFraction;
+                            return Stack(
                               children: [
-                                Row(
-                                  children: [
-                                    // وش الشخصية (أيقونتها) جنب اسمها.
-                                    ClipOval(
-                                      child: Image.asset(
-                                        character.avatarPath,
-                                        height: 26,
-                                        width: 26,
-                                        fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) =>
-                                            const SizedBox.shrink(),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Expanded(
-                                      child: Text(
-                                        character.name,
-                                        style: theme.textTheme.titleSmall
-                                            ?.copyWith(
-                                          fontWeight: FontWeight.w700,
+                                Padding(
+                                  // الصورة واخدة اليمين، والنص على الشمال،
+                                  // فبنحجز مساحة الصورة من ناحية البداية
+                                  // (start = اليمين في العربي).
+                                  padding: EdgeInsetsDirectional.only(
+                                    start: portraitWidth,
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                        14, 14, 12, 14),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                character.name,
+                                                style: theme
+                                                    .textTheme.titleSmall
+                                                    ?.copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ),
+                                            if (chosen)
+                                              Text(
+                                                'صورتك',
+                                                style: theme
+                                                    .textTheme.labelSmall
+                                                    ?.copyWith(
+                                                  color: theme
+                                                      .colorScheme.primary,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                          ],
                                         ),
-                                      ),
-                                    ),
-                                    if (chosen)
-                                      Padding(
-                                        padding:
-                                            const EdgeInsetsDirectional.only(
-                                          start: 6,
-                                        ),
-                                        child: Text(
-                                          'صورتك',
-                                          style: theme.textTheme.labelSmall
+                                        if (character.subject.isNotEmpty) ...[
+                                          const SizedBox(height: 6),
+                                          _SubjectChip(
+                                            label: _subjectLabel(
+                                              character.subject,
+                                            ),
+                                          ),
+                                        ],
+                                        const SizedBox(height: 8),
+                                        Text(
+                                          character.personality,
+                                          style: theme.textTheme.bodySmall
                                               ?.copyWith(
-                                            color: theme.colorScheme.primary,
-                                            fontWeight: FontWeight.w700,
+                                            color: theme
+                                                .colorScheme.onSurfaceVariant,
+                                            height: 1.6,
                                           ),
                                         ),
-                                      ),
-                                    if (character.subject.isNotEmpty)
-                                      _SubjectChip(
-                                        label: _subjectLabel(
-                                          character.subject,
-                                        ),
-                                      ),
-                                  ],
+                                      ],
+                                    ),
+                                  ),
                                 ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  character.personality,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                    height: 1.6,
+                                PositionedDirectional(
+                                  top: 0,
+                                  bottom: 0,
+                                  start: 0,
+                                  width: portraitWidth,
+                                  child: CharacterPortrait(
+                                    character: character,
+                                    mood: mood,
+                                    width: portraitWidth,
                                   ),
                                 ),
                               ],
-                            ),
-                          ),
-                          ],
+                            );
+                          },
                         ),
                       ),
                     ),
