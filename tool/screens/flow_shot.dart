@@ -254,6 +254,18 @@ Future<void> _tapIf(WidgetTester tester, Finder finder) async {
   await tester.pumpAndSettle();
 }
 
+/// أيقونة الخزنة صورة، مش أيقونة من التطبيق: الاختبار مش بيحمّل الأصول لوحده،
+/// فبنحمّلها قبل أي شهادة، وإلا الكارت بيطلع مربع فاضي.
+Future<void> _precacheSafe(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    await precacheImage(
+      const AssetImage('assets/icon/safe.png'),
+      tester.element(find.byType(Scaffold).first),
+    );
+  });
+  await tester.pumpAndSettle();
+}
+
 Future<void> _shoot(WidgetTester tester, String path) async {
   // الجذر بالظبط: `find.byType(RepaintBoundary).first` ممكن يقع على حدود
   // جوه قايمة أو كارت، فالصورة تطلع للرئيسية وإحنا فاكرينها شاشة تانية.
@@ -380,6 +392,7 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
 
     await tester.pumpWidget(_shotApp(kv: kv, pack: pack));
     await tester.pumpAndSettle();
+    await _precacheSafe(tester);
     await _shoot(tester, '/downloads/flow_01_home.png');
     // أوضاع اللعب تحت: جولة سريعة، السلم، تحدي اليوم.
     await tester.drag(find.byType(ListView).first, const Offset(0, -520));
@@ -464,6 +477,11 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
       await _tap(tester, intro);
     }
     await _shoot(tester, '/downloads/flow_03_round_choice.png');
+    // أعلى الجولة: اسم الوضع والحصالة (أيقونة الخزنة) في شريط واحد.
+    final roundList = find.byType(Scrollable).last;
+    await tester.drag(roundList, const Offset(0, 400));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_03e_round_header.png');
     // وسايل المساعدة التلاتة على السؤال نفسه: شيل اتنين، تلميح، تخطي.
     final fifty = find.text('شيل اتنين');
     if (fifty.evaluate().isNotEmpty) {
@@ -610,6 +628,7 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
     await tester.pumpWidget(_shotApp(kv: kv, pack: pack));
     await tester.pumpAndSettle();
 
+    await _precacheSafe(tester);
     // تبويب الصدارة.
     await _tap(tester, find.byIcon(Icons.leaderboard_outlined));
     await _shoot(tester, '/downloads/flow_09_leaderboard.png');

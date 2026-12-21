@@ -44,6 +44,7 @@ flutter:
           weight: 700
 
   assets:
+    - assets/icon/
     - assets/content/
     - assets/questions/
     - assets/characters/

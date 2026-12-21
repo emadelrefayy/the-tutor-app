@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../balance/presentation/balance_controller.dart';
+import '../../balance/presentation/purse_icon.dart';
 import '../../characters/domain/character.dart';
 import '../../characters/presentation/character_intro.dart';
 import '../../characters/presentation/character_view.dart';
@@ -152,7 +153,7 @@ class _QuestionCard extends ConsumerWidget {
                 const Spacer(),
                 if (purse != null)
                   _Chip(
-                    icon: Icons.savings_rounded,
+                    leading: const PurseIcon(size: 15),
                     label: '$purse',
                     color: AppTheme.gold,
                   ),
@@ -173,7 +174,11 @@ class _QuestionCard extends ConsumerWidget {
                 const Spacer(),
                 if (round.streak > 1)
                   _Chip(
-                    icon: Icons.local_fire_department_rounded,
+                    leading: Icon(
+                      Icons.local_fire_department_rounded,
+                      size: 15,
+                      color: AppTheme.seed,
+                    ),
                     label: '${Strings.playStreak} ${round.streak}',
                     color: AppTheme.seed,
                   ),
@@ -464,9 +469,10 @@ String _difficultyLabel(int difficulty) {
 
 /// A small rounded label: the purse, the difficulty, the streak.
 class _Chip extends StatelessWidget {
-  const _Chip({this.icon, required this.label, required this.color});
+  const _Chip({this.leading, required this.label, required this.color});
 
-  final IconData? icon;
+  /// The little mark before the number: the safe, or the streak flame.
+  final Widget? leading;
   final String label;
   final Color color;
 
@@ -481,8 +487,8 @@ class _Chip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[
-            Icon(icon, size: 15, color: color),
+          if (leading != null) ...[
+            leading!,
             const SizedBox(width: 4),
           ],
           Text(

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
 import 'balance_controller.dart';
+import 'purse_icon.dart';
 
 /// The student's own balance, with the sync state next to it.
 class BalanceCard extends ConsumerWidget {
@@ -29,13 +30,9 @@ class BalanceCard extends ConsumerWidget {
                 color: AppTheme.gold.withValues(alpha: 0.22),
                 borderRadius: BorderRadius.circular(16),
               ),
-              // An icon, not the 🪙 emoji: the app's font has no emoji, so the
-              // emoji shows as an empty box on a phone with no emoji font.
-              child: Icon(
-                Icons.savings_rounded,
-                size: 28,
-                color: AppTheme.gold,
-              ),
+              // خزنة، مش حصالة خنزير: الصورة نفسها في كارت البيت وفي شريط
+              // الجولة، فالطالب بيشوف نفس العلامة في المكانين.
+              child: const PurseIcon(size: 28),
             ),
             const SizedBox(width: 16),
             Expanded(
