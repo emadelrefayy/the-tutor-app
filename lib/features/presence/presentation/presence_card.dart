@@ -32,7 +32,7 @@ class PresenceCard extends ConsumerWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+        padding: const EdgeInsets.fromLTRB(16, 12, 12, 6),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -61,7 +61,7 @@ class PresenceCard extends ConsumerWidget {
                   ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             if (offline)
               Text(
                 'مش قادرين نشوف مين معاك دلوقتي. اللعب شغال عادي.',
@@ -78,19 +78,30 @@ class PresenceCard extends ConsumerWidget {
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall,
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: 2),
               Row(
                 children: [
                   if (myIndex >= 0)
-                    Text(
-                      'انت رقم ${myIndex + 1} من $count',
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Text(
+                        'انت رقم ${myIndex + 1} من $count',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                  const Spacer(),
+                    )
+                  else
+                    const Spacer(),
+                  // زر مضغوط زي كارت السلم: من غير المساحة الزايدة بتاعة
+                  // الـTextButton الافتراضي.
                   TextButton(
                     onPressed: () => _showAll(context, sameGrade),
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      minimumSize: const Size(0, 32),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      visualDensity: VisualDensity.compact,
+                    ),
                     child: const Text('شوف الكل'),
                   ),
                 ],

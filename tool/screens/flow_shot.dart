@@ -33,7 +33,10 @@ import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.da
 import 'package:exam_night/features/play/domain/attempt_outcome.dart';
 import 'package:exam_night/features/ladder/domain/ladder_state.dart';
 import 'package:exam_night/features/play/domain/round_state.dart';
+import 'package:exam_night/features/play/domain/play_request.dart';
 import 'package:exam_night/features/play/presentation/play_controller.dart';
+import 'package:exam_night/features/play/presentation/play_view.dart';
+import 'package:exam_night/features/play/presentation/round_screen.dart';
 import 'package:exam_night/features/play/presentation/play_view.dart';
 import 'package:exam_night/features/report/domain/student_report.dart';
 import 'package:exam_night/features/announcement/domain/announcement.dart';
@@ -245,8 +248,10 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 }
 
 Future<void> _shoot(WidgetTester tester, String path) async {
+  // الجذر بالظبط: `find.byType(RepaintBoundary).first` ممكن يقع على حدود
+  // جوه قايمة أو كارت، فالصورة تطلع للرئيسية وإحنا فاكرينها شاشة تانية.
   final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
-    find.byType(RepaintBoundary).first,
+    find.byKey(const ValueKey('shot-root')),
   );
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 2);
@@ -359,7 +364,10 @@ void main() {
               done: false,
             )),
       ],
-      child: const RepaintBoundary(child: ExamNightApp()),
+      child: const RepaintBoundary(
+        key: ValueKey('shot-root'),
+        child: ExamNightApp(),
+      ),
     ));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_01_home.png');
@@ -416,8 +424,23 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pumpAndSettle();
       // نرجع للبيت ونفتح جولة عادية من الأول: الديمو بيغيّر أسئلة الكنترولر.
-      await _tap(tester, find.text('جولة سريعة'));
+      // بنفتحها من الكنترولر نفسه بدل ما ندوس على كارت، عشان الدوسة على
+      // النص بتعتمد على مكان الكارت في السكرول.
+      final appContainer = ProviderScope.containerOf(
+        tester.element(find.byType(ExamNightApp)),
+      );
+      appContainer.read(playControllerProvider.notifier).start(
+            const PlayRequest(grade: 4, subjectId: 'arabic', term: 1),
+          );
+      tester.state<NavigatorState>(find.byType(Navigator).first).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const RoundScreen(subjectName: 'عربي'),
+            ),
+          );
       await tester.pumpAndSettle();
+      // لو الجولة ما فتحتش، الاختبار يقولنا بدل ما الصور تطلع للرئيسية.
+      expect(find.byType(PlayView), findsWidgets,
+          reason: 'الجولة ما فتحتش بعد الديمو');
     }
 
     // تقديم الشخصية أول مرة (بيظهر مرة واحدة لكل شخصية).
@@ -663,7 +686,10 @@ void main() {
               done: false,
             )),
       ],
-      child: const RepaintBoundary(child: ExamNightApp()),
+      child: const RepaintBoundary(
+        key: ValueKey('shot-root'),
+        child: ExamNightApp(),
+      ),
     ));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_13_language_starter.png');
@@ -685,7 +711,10 @@ void main() {
         keyValueStoreProvider.overrideWithValue(kv),
         authRepositoryProvider.overrideWithValue(_RejectingAuth()),
       ],
-      child: const RepaintBoundary(child: ExamNightApp()),
+      child: const RepaintBoundary(
+        key: ValueKey('shot-root'),
+        child: ExamNightApp(),
+      ),
     ));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_00_login.png');
