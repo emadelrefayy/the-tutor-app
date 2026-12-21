@@ -40,23 +40,33 @@ class CharactersScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            // Wrap مش ListView أفقي: خمس تشيبات مش بيدخلوا في سطر واحد،
-            // فالأفقي كان بيقص «بيحتفل» من أول ما الشاشة تفتح.
+            // صف واحد بيتزحلق أفقيًا: الخمس تشيبات أوسع من الشاشة، والسطر
+            // التاني كان بيطلع فيه شيب واحد لوحده وده شكل مكسور.
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final option in CharacterMood.values)
-                    ChoiceChip(
-                      selected: mood == option,
-                      label: Text(_moodLabel(option)),
-                      onSelected: (_) =>
-                          ref.read(characterMoodProvider.notifier).state =
-                              option,
-                    ),
-                ],
+              padding: const EdgeInsets.only(bottom: 8),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Row(
+                  children: [
+                    for (final option in CharacterMood.values)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: 8),
+                        child: ChoiceChip(
+                          selected: mood == option,
+                          label: Text(_moodLabel(option)),
+                          visualDensity: VisualDensity.compact,
+                          // مسافات أضيق: الخمس تشيبات كانوا بيزيدوا عن عرض
+                          // الشاشة بـ٤٠ بكسل، فبقوا يدخلوا في صف واحد.
+                          labelPadding:
+                              const EdgeInsets.symmetric(horizontal: 2),
+                          onSelected: (_) => ref
+                              .read(characterMoodProvider.notifier)
+                              .state = option,
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
             Expanded(
@@ -86,11 +96,11 @@ class CharactersScreen extends ConsumerWidget {
                       // لتحت، والطول بييجي من النص، والستاك هو اللي بيوصّل
                       // الطول ده للصورة.
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 176),
+                        constraints: const BoxConstraints(minHeight: 156),
                         child: LayoutBuilder(
                           builder: (context, box) {
-                            final portraitWidth = box.maxWidth *
-                                CharacterPortrait.widthFraction;
+                            final portraitWidth =
+                                box.maxWidth * CharacterPortrait.widthFraction;
                             return Stack(
                               children: [
                                 Padding(
@@ -125,8 +135,8 @@ class CharactersScreen extends ConsumerWidget {
                                                 style: theme
                                                     .textTheme.labelSmall
                                                     ?.copyWith(
-                                                  color: theme
-                                                      .colorScheme.primary,
+                                                  color:
+                                                      theme.colorScheme.primary,
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                               ),

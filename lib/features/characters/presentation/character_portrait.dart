@@ -6,11 +6,12 @@ import '../domain/character.dart';
 ///
 /// ليه مش `BoxFit.cover`؟ لأن صور الشخصيات صور كاملة (من الراس للجزمة)،
 /// و`cover` في عمود ضيق بيعرض الجسم كله صغير. عشان نوصل لنصف الجسم بنكبّر
-/// الصورة ونقصّها من تحت (OverflowBox + ClipRect).
+/// الصورة ونقصّها من تحت.
 ///
-/// كل شخصية ليها نقطة قص خاصة بيها: الصور مرسومة بأطوال ومسافات مختلفة فوق
-/// الراس، فلو الكل واخد نفس النقطة راس حد تتقطع وحد تطلع في النص. الأرقام
-/// تحت اتظبطت بالنظر على سكرين شوت لكل شخصية في الوضعين.
+/// كل شخصية ليها إعدادين خاصين بيها: التكبير والمسافة اللي فوق الصورة. الصور
+/// مرسومة بأطوال ومسافات مختلفة فوق الراس، فلو الكل واخد نفس الرقم راس حد
+/// تتقطع وحد تطلع في النص. الأرقام اتظبطت من قياس أعلى نقطة في الشعر ونص
+/// الوش في كل صورة، وبعدين اتشافوا بعين على سكرين شوت في الوضعين.
 class CharacterPortrait extends StatelessWidget {
   const CharacterPortrait({
     super.key,
@@ -33,9 +34,9 @@ class CharacterPortrait extends StatelessWidget {
 
   /// قص كل شخصية على حدة.
   ///
-  /// الأرقام مش من الاختيار: قِسنا في كل صورة أعلى نقطة في الشعر ونص الوش،
-  /// وحسبنا التكبير اللي بيعرض أول ٤٠٪ من طول الصورة (راس وكتفين)، والمسافة
-  /// فوق اللي بتنزّل الراس لنسبة ١١٪ من الكارت عشان ما تبقاش لازقة في الحرف.
+  /// قِسنا في كل صورة أعلى نقطة في الشعر ونص الوش، وحسبنا التكبير اللي بيعرض
+  /// أول ٤٠٪ من طول الصورة (راس وكتفين)، والمسافة فوق اللي بتنزّل الراس لنسبة
+  /// ١١٪ من الكارت عشان ما تبقاش لازقة في الحرف.
   static const Map<String, _Crop> _crops = {
     'roma': _Crop(zoom: 2.5, topGap: 10),
     'mouka': _Crop(zoom: 3.2, topGap: 6),
@@ -43,27 +44,30 @@ class CharacterPortrait extends StatelessWidget {
     'yahya': _Crop(zoom: 3.0, topGap: 10),
   };
 
+  /// حرف پانل الصورة من الناحية اللي جوه الكارت.
+  static const BorderRadiusDirectional _innerCorners =
+      BorderRadiusDirectional.horizontal(end: Radius.circular(20));
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final crop = _crops[character.id] ?? _default;
     final path = character.artFor(mood);
 
-    return ClipRect(
-      // الشفافية في آخر الصورة عشان الجسم ما يتقطعش بخط حاد.
-      child: ShaderMask(
-        // أي لون مصمت بيشتغل هنا، هو قناع مش لون ظاهر.
-        shaderCallback: (rect) => LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            theme.colorScheme.onSurface,
-            theme.colorScheme.onSurface,
-            theme.colorScheme.onSurface.withValues(alpha: 0),
-          ],
-          stops: const [0, 0.92, 1],
-        ).createShader(rect),
-        blendMode: BlendMode.dstIn,
+    // پانل بلون من الثيم ورا الصورة: حواف الرسومات ناعمة (نص شفافة ونص
+    // فاتحة)، فمن غير پانل الحافة كانت بتتقري كخلفية باهتة على الكارت في
+    // الدارك. بالپانل بقت خط مقصود وواضح.
+    final panel = theme.brightness == Brightness.dark
+        ? theme.colorScheme.surfaceContainerHigh
+        : theme.colorScheme.primaryContainer;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(color: panel, borderRadius: _innerCorners),
+      child: ClipRRect(
+        borderRadius: _innerCorners,
+        // مفيش تلاشي (fade) تحت: جرّبناه وكان بيعمل شريط فاتح عريض آخر
+        // الپانل، لأن القميص لما بيبقى نص شفاف فوق پانل فاتح بيدّي رمادي مش
+        // لون الپانل. القص الحاد عند حرف الپانل نفسه بيبان زي قص صورة.
         child: OverflowBox(
           // الصورة فوق: بنشوف أول جزء منها بس، والباقي بيتقص من تحت.
           alignment: Alignment.topCenter,
