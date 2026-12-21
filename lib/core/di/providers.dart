@@ -12,6 +12,8 @@ import '../../features/balance/domain/balance_repository.dart';
 import '../../features/characters/data/character_repository_impl.dart';
 import '../../features/characters/domain/character_repository.dart';
 import '../../features/content/data/content_pack_local_store.dart';
+import '../../features/daily/data/daily_store.dart';
+import '../../features/stats/data/stats_store.dart';
 import '../../features/content/data/content_pack_remote_data_source.dart';
 import '../../features/content/data/content_pack_repository_impl.dart';
 import '../../features/content/domain/content_pack_repository.dart';
@@ -63,6 +65,16 @@ final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
     local: ContentPackLocalStore(ref.watch(fileStoreProvider)),
     remote: ContentPackRemoteDataSource(rpc: ref.watch(typedRpcProvider)),
   );
+});
+
+/// Round totals kept on this phone (last purse, best purse, rounds).
+final statsStoreProvider = Provider<StatsStore>((ref) {
+  return StatsStore(ref.watch(keyValueStoreProvider));
+});
+
+/// Today's challenge record, kept on this phone.
+final dailyStoreProvider = Provider<DailyStore>((ref) {
+  return DailyStore(ref.watch(keyValueStoreProvider));
 });
 
 /// The highest purse this phone has seen, for "أفضل حصالة".

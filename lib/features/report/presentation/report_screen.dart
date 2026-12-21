@@ -62,6 +62,8 @@ class _ReportBody extends ConsumerWidget {
     final theme = Theme.of(context);
     final pack = ref.watch(schoolPackProvider).valueOrNull;
     final mistakes = ref.watch(mistakeStoreProvider).read();
+    // آخر حصالة وأفضل حصالة: من أرقام الجهاز، زي القديمة بالظبط.
+    final stats = ref.watch(statsStoreProvider).read();
 
     String subjectName(String id) {
       for (final subject in pack?.subjects ?? const []) {
@@ -100,6 +102,17 @@ class _ReportBody extends ConsumerWidget {
                         value: '${report.accuracy}%'),
                     _Stat(
                         label: Strings.reportPoints, value: '${report.points}'),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _Stat(
+                        label: Strings.reportLastRound, value: '${stats.last}'),
+                    _Stat(label: Strings.playBestPurse, value: '${stats.best}'),
+                    _Stat(
+                        label: Strings.reportRounds, value: '${stats.rounds}'),
                   ],
                 ),
                 const SizedBox(height: 10),
@@ -233,7 +246,9 @@ class _ReportBody extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  '${Strings.playMissedTitle} ${mistakes.length}',
+                  // الرقم ده بتاع الموبايل، مش إجمالي الغلط اللي فوق — فالعنوان
+                  // بيقول كده صريح عشان الرقمين ما يتقارنوش غلط.
+                  '${Strings.reportSavedMistakes}: ${mistakes.length}',
                   style: theme.textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.w800),
                 ),

@@ -9,6 +9,7 @@ import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/quick_round_button.dart';
+import '../../daily/presentation/daily_challenge_card.dart';
 import '../../report/presentation/report_screen.dart';
 import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
@@ -105,6 +106,8 @@ class _PlayTab extends ConsumerWidget {
           const QuickRoundButton(),
           const SizedBox(height: 12),
           const _LadderButton(),
+          const SizedBox(height: 12),
+          const DailyChallengeCard(),
           const SizedBox(height: 16),
           const SubjectPickerCard(),
           const SizedBox(height: 12),

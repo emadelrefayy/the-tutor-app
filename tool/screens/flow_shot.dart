@@ -300,6 +300,12 @@ void main() {
     ));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_01_home.png');
+    // أوضاع اللعب تحت: جولة سريعة، السلم، تحدي اليوم.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -520));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_01b_home_modes.png');
+    await tester.drag(find.byType(ListView).first, const Offset(0, 520));
+    await tester.pumpAndSettle();
 
     // The subjects card sits under the balance and content cards: scroll to it.
     await tester.drag(find.byType(ListView).first, const Offset(0, -420));

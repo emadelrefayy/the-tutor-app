@@ -9,6 +9,7 @@ import '../../characters/presentation/characters_controller.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../goal/presentation/daily_goal_controller.dart';
+import '../../daily/data/daily_store.dart';
 import '../../mistakes/domain/mistake.dart';
 import '../domain/attempt_outcome.dart';
 import '../domain/play_request.dart';
@@ -304,13 +305,57 @@ class PlayController extends StateNotifier<RoundState?> {
     final current = state;
     if (current == null) return;
     state = current.copyWith(index: current.index + 1, clearAnswer: true);
-    // آخر سؤال: الحصالة اللي وصلها الطالب بتتسجل كأفضل حصالة على الجهاز.
+    // آخر سؤال: تحدي اليوم بيتسجل (أفضل نتيجة وعدد اللعب)، والحصالة اللي
+    // وصلها الطالب بتتسجل كأفضل حصالة على الجهاز.
+    if (state!.isFinished && state!.mode == RoundMode.daily) {
+      unawaited(_ref
+          .read(dailyStoreProvider)
+          .played(dayKeyFor(DateTime.now()), state!.earned));
+    }
     if (state!.isFinished) {
+      final finished = state!;
       final purse = _ref.read(balanceControllerProvider)?.balance;
       if (purse != null) {
         unawaited(_ref.read(purseHistoryProvider).note(purse));
+        // نفس أرقام اللعبة القديمة: عدد الجولات، اللي اتجاوب، الصح، وآخر حصالة.
+        unawaited(_ref.read(statsStoreProvider).afterRound(
+              answered: finished.answered,
+              correct: finished.correct,
+              purse: purse,
+            ));
       }
     }
+  }
+
+  /// Starts today's challenge: one question from every subject the grade
+  /// studies, which is what the old game's «تحدي اليوم» asked.
+  ///
+  /// The questions come from the pack on the device, so the challenge opens
+  /// offline; the scoring is still the server's, one answer at a time.
+  bool startDaily() {
+    final pack = _pack;
+    final session = _ref.read(currentSessionProvider);
+    if (pack == null || session == null) return false;
+
+    final questions = <Question>[];
+    for (final subject in pack.subjects) {
+      final forSubject = pack
+          .playableFor(
+            grade: session.grade,
+            term: pack.termsFor(session.grade, subjectId: subject.id).first,
+            subjectId: subject.id,
+          )
+          .toList();
+      if (forSubject.isNotEmpty) questions.add(forSubject.first);
+    }
+    if (questions.isEmpty) return false;
+    _request = null;
+    state = RoundState(
+      questions: questions,
+      term: questions.first.term,
+      mode: RoundMode.daily,
+    );
+    return true;
   }
 
   /// Starts a round from the wrong answers kept on this phone, up to ten of

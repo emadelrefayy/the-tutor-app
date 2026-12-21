@@ -41,7 +41,17 @@ class Strings {
   static const String cancel = 'إلغاء';
 
   // تقرير الأداء
+  // تحدي اليوم
+  static const String dailyTitle = 'تحدي اليوم';
+  static const String dailyNote = 'سؤال من كل مادة';
+  static const String dailyBest = 'أفضل نتيجة';
+  static const String dailyPlays = 'مرات اللعب';
+  static const String dailyPlay = 'العب';
+
   static const String reportTitle = 'تقرير الأداء';
+  static const String reportLastRound = 'آخر جولة';
+  static const String reportRounds = 'عدد الجولات';
+  static const String reportSavedMistakes = 'أخطاء محفوظة على الموبايل';
   static const String reportOverall = 'الإجمالي';
   static const String reportAnswered = 'اتجاوب';
   static const String reportPoints = 'النقاط';
