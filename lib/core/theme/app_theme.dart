@@ -162,12 +162,15 @@ class AppTheme {
       ),
       cardTheme: CardThemeData(
         elevation: isDark ? 3 : 2,
-        color: scheme.surfaceContainer,
+        // الكارت = surfaceContainerLowest بالحرف من جدول العميل: أبيض في
+        // اللايت و#122234 في الدارك، والفصل عن الخلفية بيجي من البوردر
+        // (outline) مش من فرق لون بسيط.
+        color: scheme.surfaceContainerLowest,
         surfaceTintColor: Colors.transparent,
         shadowColor: scheme.shadow,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: scheme.outlineVariant),
+          side: BorderSide(color: scheme.outline),
         ),
         margin: EdgeInsets.zero,
       ),
@@ -223,7 +226,7 @@ class AppTheme {
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: scheme.surfaceContainer,
+        backgroundColor: scheme.surfaceContainerLowest,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),

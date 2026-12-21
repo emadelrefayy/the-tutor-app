@@ -77,7 +77,8 @@ class LeaderboardScreen extends ConsumerWidget {
                               const SizedBox(height: 8),
                           itemBuilder: (context, index) => _BoardRow(
                             entry: entries[index],
-                            isMe: entries[index].studentId == session?.studentId,
+                            isMe:
+                                entries[index].studentId == session?.studentId,
                           ),
                         ),
                 ),
@@ -152,7 +153,9 @@ class _BoardRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: isMe ? theme.colorScheme.primaryContainer : theme.colorScheme.surfaceContainer,
+        color: isMe
+            ? theme.colorScheme.primaryContainer
+            : theme.colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(16),
         border: isMe
             ? Border.all(color: theme.colorScheme.primary, width: 1.5)
