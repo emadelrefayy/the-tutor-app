@@ -25,6 +25,7 @@ dependencies:
 
   # Character animations (each state has an optional .json file)
   lottie: ^3.1.2
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

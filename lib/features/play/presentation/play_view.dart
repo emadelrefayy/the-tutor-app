@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
@@ -372,6 +372,29 @@ String _modeLabel(RoundMode mode) {
   }
 }
 
+/// Opens WhatsApp with the result already written, the way the old game's share
+/// button did. WhatsApp is the app the students actually use here, and it takes
+/// the words straight in the link, so there is no copy-and-paste step.
+Future<void> _shareResult(
+  BuildContext context, {
+  required RoundState round,
+  required RoundVerdict verdict,
+}) async {
+  final text = shareTextFor(round: round, verdict: verdict);
+  final uri = Uri.parse('https://wa.me/?text=${Uri.encodeComponent(text)}');
+  var opened = false;
+  try {
+    opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (_) {
+    opened = false;
+  }
+  if (!context.mounted || opened) return;
+  // مفيش واتساب على الجهاز: بنقول للطالب بدل ما الزرار يبان كأنه مابيعملش حاجة.
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text(Strings.playShareFailed)),
+  );
+}
+
 /// The words the student sends to a friend, in the old game's own shape:
 /// the points, how many were right, the accuracy, and the challenge.
 String shareTextFor(
@@ -514,6 +537,9 @@ class _FinishedCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final character = ref.watch(roundCharacterProvider).valueOrNull;
     final hasMistakes = ref.watch(mistakeStoreProvider).read().isNotEmpty;
+    // الحصالة وأفضل حصالة، زي كارت النتيجة القديم.
+    final purse = ref.watch(balanceControllerProvider)?.balance;
+    final bestPurse = ref.watch(purseHistoryProvider).best();
     final verdict = verdictFor(
       correct: round.correct,
       answered: round.answered,
@@ -585,6 +611,17 @@ class _FinishedCard extends ConsumerWidget {
                   style: theme.textTheme.titleMedium
                       ?.copyWith(fontWeight: FontWeight.w700),
                 ),
+                if (purse != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      '${Strings.balanceLabel}: $purse · '
+                      '${Strings.playBestPurse}: ${bestPurse > purse ? bestPurse : purse}',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
                 const SizedBox(height: 4),
                 // عدد الصح والغلط والدقة، كل واحد لوحده.
                 Text(
@@ -675,15 +712,8 @@ class _FinishedCard extends ConsumerWidget {
                 const SizedBox(height: 12),
                 // نفس نص اللعبة القديمة: النقاط، الدقة، و«تقدر تغلبني؟».
                 OutlinedButton.icon(
-                  onPressed: () async {
-                    await Clipboard.setData(ClipboardData(
-                      text: shareTextFor(round: round, verdict: verdict),
-                    ));
-                    if (!context.mounted) return;
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text(Strings.playShareCopied)),
-                    );
-                  },
+                  onPressed: () =>
+                      _shareResult(context, round: round, verdict: verdict),
                   icon: const Icon(Icons.share_rounded, size: 18),
                   label: const Text(Strings.playShare),
                 ),

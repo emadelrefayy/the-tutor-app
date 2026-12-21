@@ -5,6 +5,7 @@ import '../../features/auth/data/auth_remote_data_source.dart';
 import '../../features/auth/data/auth_repository_impl.dart';
 import '../../features/auth/domain/auth_repository.dart';
 import '../../features/balance/data/balance_local_store.dart';
+import '../../features/balance/data/purse_history.dart';
 import '../../features/balance/data/balance_remote_data_source.dart';
 import '../../features/balance/data/balance_repository_impl.dart';
 import '../../features/balance/domain/balance_repository.dart';
@@ -62,6 +63,11 @@ final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
     local: ContentPackLocalStore(ref.watch(fileStoreProvider)),
     remote: ContentPackRemoteDataSource(rpc: ref.watch(typedRpcProvider)),
   );
+});
+
+/// The highest purse this phone has seen, for "أفضل حصالة".
+final purseHistoryProvider = Provider<PurseHistory>((ref) {
+  return PurseHistory(ref.watch(keyValueStoreProvider));
 });
 
 /// Wrong answers kept on this phone, for "راجع أخطائي".

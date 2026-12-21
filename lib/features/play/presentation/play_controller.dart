@@ -124,7 +124,10 @@ class PlayController extends StateNotifier<RoundState?> {
     }
 
     state = current.copyWith(
-      hints: [...current.hints, paid ? _paidHint(question) : _freeHint(question)],
+      hints: [
+        ...current.hints,
+        paid ? _paidHint(question) : _freeHint(question)
+      ],
       hintsPaid: current.hintsPaid + (paid ? 1 : 0),
     );
   }
@@ -268,9 +271,8 @@ class PlayController extends StateNotifier<RoundState?> {
     // The streak counts only answers the server actually took: a duplicate is
     // not a fresh right answer, and an unsaved one is not known at all.
     final counted = outcome.saved && !outcome.duplicate;
-    final streak = !counted
-        ? now.streak
-        : (outcome.correct ? now.streak + 1 : 0);
+    final streak =
+        !counted ? now.streak : (outcome.correct ? now.streak + 1 : 0);
     // إجابة غلط بتتخزن على الموبايل لـ«راجع أخطائي». دي مساعدة مذاكرة،
     // مش نقاط: مابتلمسش أي حساب على السيرفر.
     if (outcome.saved && !outcome.correct) {
@@ -302,6 +304,13 @@ class PlayController extends StateNotifier<RoundState?> {
     final current = state;
     if (current == null) return;
     state = current.copyWith(index: current.index + 1, clearAnswer: true);
+    // آخر سؤال: الحصالة اللي وصلها الطالب بتتسجل كأفضل حصالة على الجهاز.
+    if (state!.isFinished) {
+      final purse = _ref.read(balanceControllerProvider)?.balance;
+      if (purse != null) {
+        unawaited(_ref.read(purseHistoryProvider).note(purse));
+      }
+    }
   }
 
   /// Starts a round from the wrong answers kept on this phone, up to ten of
