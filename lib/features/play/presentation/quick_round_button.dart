@@ -12,6 +12,7 @@ import '../../content/presentation/content_pack_controller.dart';
 import '../domain/play_request.dart';
 import 'play_controller.dart';
 import 'round_screen.dart';
+import '../../../core/theme/app_theme.dart';
 
 /// «جولة سريعة»: ten questions from one subject picked for the student.
 ///
@@ -68,7 +69,9 @@ class QuickRoundButton extends ConsumerWidget {
               Strings.playQuickRound,
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: theme.colorScheme.onPrimary,
+                // نص الزر الممتلئ بلونه الخاص: في الدارك الزر أغمق من
+                // primary، فنص onPrimary (غامق) كان هيبقى غير مقروء.
+                color: EdgeColors.of(context).onFilledButton,
               ),
             ),
             Text(
@@ -76,7 +79,9 @@ class QuickRoundButton extends ConsumerWidget {
                   ? Strings.playQuickRoundNone
                   : Strings.playQuickRoundNote,
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onPrimary.withValues(alpha: 0.85),
+                color: EdgeColors.of(context)
+                    .onFilledButton
+                    .withValues(alpha: 0.85),
               ),
             ),
           ],

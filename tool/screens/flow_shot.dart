@@ -66,7 +66,11 @@ class _FakeAuth implements AuthRepository {
   @override
   Future<StudentSession?> restoreSession() async => _session;
   @override
-  Future<StudentSession> login({required String name, required String number, required String pin}) async => _session;
+  Future<StudentSession> login(
+          {required String name,
+          required String number,
+          required String pin}) async =>
+      _session;
   @override
   Future<void> signOut() async {}
 }
@@ -80,6 +84,7 @@ class _FakeBalance implements BalanceRepository {
     value += delta;
     return _row();
   }
+
   @override
   Future<StudentBalance?> refresh(int grade, String token) async => _row();
   @override
@@ -158,11 +163,46 @@ class _FakeSubmitter implements AttemptSubmitter {
 class _FakeLeaderboard implements LeaderboardRepository {
   @override
   Future<Leaderboard> fetch(String token) async => Leaderboard.fromRows(const [
-        {'scope': 'grade', 'grade': 4, 'rank': 1, 'student_id': 's1', 'display_name': 'ياسين هاني', 'points': 480},
-        {'scope': 'grade', 'grade': 4, 'rank': 2, 'student_id': 's2', 'display_name': 'سلمى محمود', 'points': 320},
-        {'scope': 'grade', 'grade': 4, 'rank': 3, 'student_id': 's3', 'display_name': 'مالك إبراهيم', 'points': 150},
-        {'scope': 'grade', 'grade': 4, 'rank': 4, 'student_id': 's4', 'display_name': 'سلمى', 'points': 90},
-        {'scope': 'overall', 'grade': 4, 'rank': 1, 'student_id': 's1', 'display_name': 'ياسين هاني', 'points': 480},
+        {
+          'scope': 'grade',
+          'grade': 4,
+          'rank': 1,
+          'student_id': 's1',
+          'display_name': 'ياسين هاني',
+          'points': 480
+        },
+        {
+          'scope': 'grade',
+          'grade': 4,
+          'rank': 2,
+          'student_id': 's2',
+          'display_name': 'سلمى محمود',
+          'points': 320
+        },
+        {
+          'scope': 'grade',
+          'grade': 4,
+          'rank': 3,
+          'student_id': 's3',
+          'display_name': 'مالك إبراهيم',
+          'points': 150
+        },
+        {
+          'scope': 'grade',
+          'grade': 4,
+          'rank': 4,
+          'student_id': 's4',
+          'display_name': 'سلمى',
+          'points': 90
+        },
+        {
+          'scope': 'overall',
+          'grade': 4,
+          'rank': 1,
+          'student_id': 's1',
+          'display_name': 'ياسين هاني',
+          'points': 480
+        },
       ]);
 }
 
@@ -204,10 +244,14 @@ StudentReport _fakeReport() => StudentReport.fromJson(const {
       ],
       'lessons': [
         {'subject_id': 'math', 'unit': '1', 'lesson': 'الكسور', 'wrong': 3},
-        {'subject_id': 'arabic', 'unit': '1', 'lesson': 'الدرس الأول (الاستماع): كلّ منا له حلم', 'wrong': 2},
+        {
+          'subject_id': 'arabic',
+          'unit': '1',
+          'lesson': 'الدرس الأول (الاستماع): كلّ منا له حلم',
+          'wrong': 2
+        },
       ],
     });
-
 
 /// يدوس على حاجة، ولو كانت برّه الشاشة ينزّل الصفحة لحد ما تبان.
 ///
@@ -348,42 +392,45 @@ void main() {
     }
   });
 
-/// نفس التطبيق الحقيقي بنفس الـoverrides، عشان أي اختبار يبدأ من الرئيسية.
-Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData? theme}) {
-  return ProviderScope(
-    overrides: [
-      keyValueStoreProvider.overrideWithValue(kv),
-      fileStoreProvider.overrideWithValue(
-          FileStore(directory: Directory.systemTemp.createTempSync('flow'))),
-      authRepositoryProvider.overrideWithValue(_FakeAuth()),
-      contentPackProvider.overrideWith((ref) async => pack),
-      charactersProvider.overrideWith((ref) async => pack.characters),
-      balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
-      presenceRepositoryProvider.overrideWithValue(_FakePresence()),
-      attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
-      studentReportProvider.overrideWith((ref) async => _fakeReport()),
-      announcementProvider.overrideWith((ref) async => const Announcement(
-            title: 'امتحان الترم قرب',
-            body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
-          )),
-      leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
-      contentRefreshProvider.overrideWith((ref) async => false),
-      ladderRemoteProvider.overrideWithValue(_FakeLadder()),
-      dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
-            day: null,
-            points: 30,
-            answered: 4,
-            correct: 3,
-            goal: 45,
-            done: false,
-          )),
-    ],
-    child: const RepaintBoundary(
-      key: ValueKey('shot-root'),
-      child: ExamNightApp(),
-    ),
-  );
-}
+  /// نفس التطبيق الحقيقي بنفس الـoverrides، عشان أي اختبار يبدأ من الرئيسية.
+  Widget _shotApp(
+      {required KeyValueStore kv,
+      required ContentPack pack,
+      ThemeData? theme}) {
+    return ProviderScope(
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(kv),
+        fileStoreProvider.overrideWithValue(
+            FileStore(directory: Directory.systemTemp.createTempSync('flow'))),
+        authRepositoryProvider.overrideWithValue(_FakeAuth()),
+        contentPackProvider.overrideWith((ref) async => pack),
+        charactersProvider.overrideWith((ref) async => pack.characters),
+        balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
+        presenceRepositoryProvider.overrideWithValue(_FakePresence()),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
+        studentReportProvider.overrideWith((ref) async => _fakeReport()),
+        announcementProvider.overrideWith((ref) async => const Announcement(
+              title: 'امتحان الترم قرب',
+              body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
+            )),
+        leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
+        contentRefreshProvider.overrideWith((ref) async => false),
+        ladderRemoteProvider.overrideWithValue(_FakeLadder()),
+        dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
+              day: null,
+              points: 30,
+              answered: 4,
+              correct: 3,
+              goal: 45,
+              done: false,
+            )),
+      ],
+      child: const RepaintBoundary(
+        key: ValueKey('shot-root'),
+        child: ExamNightApp(),
+      ),
+    );
+  }
 
   testWidgets('every screen, in the order a student meets it', (tester) async {
     SharedPreferences.setMockInitialValues({});
@@ -716,7 +763,8 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData
     expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  testWidgets('a language school on the starter pack: both notices', (tester) async {
+  testWidgets('a language school on the starter pack: both notices',
+      (tester) async {
     SharedPreferences.setMockInitialValues({});
     final kv = await KeyValueStore.open();
     await SchoolTypeStore(kv).write(SchoolType.language);
@@ -727,7 +775,8 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData
     await tester.pumpWidget(ProviderScope(
       overrides: [
         keyValueStoreProvider.overrideWithValue(kv),
-        fileStoreProvider.overrideWithValue(FileStore(directory: Directory.systemTemp.createTempSync('lang'))),
+        fileStoreProvider.overrideWithValue(
+            FileStore(directory: Directory.systemTemp.createTempSync('lang'))),
         authRepositoryProvider.overrideWithValue(_FakeAuth()),
         contentPackProvider.overrideWith((ref) async => pack),
         charactersProvider.overrideWith((ref) async => pack.characters),
@@ -794,6 +843,28 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData
     await tester.tap(find.text('دخول'));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_00b_login_error.png');
+  }, timeout: const Timeout(Duration(minutes: 2)));
+
+  testWidgets('the door in the dark', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final kv = await KeyValueStore.open();
+    await SettingsStore(kv).setThemeMode('dark');
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(kv),
+        authRepositoryProvider.overrideWithValue(_RejectingAuth()),
+      ],
+      child: const RepaintBoundary(
+        key: ValueKey('shot-root'),
+        child: ExamNightApp(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/dark_00_login.png');
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   // نفس الرحلة على الوضعين (لايت ودارك): أي شاشة رئيسية لازم تتصوّر في
@@ -875,6 +946,34 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData
       if (settings.evaluate().isNotEmpty) {
         await _tap(tester, settings);
         await _shoot(tester, '/downloads/${mode}_05_settings.png');
+        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+        await tester.pumpAndSettle();
+      }
+
+      // تقرير الأداء: نفس الشاشة في الوضعين، عشان مفيش شاشة تتشاف في وضع
+      // واحد بس.
+      await _tap(tester, find.byIcon(Icons.person_outline));
+      await tester.pumpAndSettle();
+      final reportRow = find.text('تقرير الأداء');
+      if (reportRow.evaluate().isNotEmpty) {
+        await _tap(tester, reportRow);
+        await _shoot(tester, '/downloads/${mode}_07_report.png');
+        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+        await tester.pumpAndSettle();
+      }
+
+      // السلم: المقدمة، وبعدها مستوى فيه أسئلة وإجابات ملوّنة.
+      await _tap(tester, find.byIcon(Icons.play_circle_outline));
+      await tester.pumpAndSettle();
+      final ladderEntry = find.text('السلم');
+      if (ladderEntry.evaluate().isNotEmpty) {
+        await _tap(tester, ladderEntry);
+        await _shoot(tester, '/downloads/${mode}_08_ladder.png');
+        final ladderStart = find.text('ابدأ السلم');
+        if (ladderStart.evaluate().isNotEmpty) {
+          await _tap(tester, ladderStart);
+          await _shoot(tester, '/downloads/${mode}_08b_ladder_level.png');
+        }
       }
       expect(tester.takeException(), isNull);
     }, timeout: const Timeout(Duration(minutes: 5)));
@@ -934,5 +1033,4 @@ class _RejectingAuth implements AuthRepository {
       throw const AppFailure(FailureCode.invalidCredentials);
   @override
   Future<void> signOut() async {}
-
 }

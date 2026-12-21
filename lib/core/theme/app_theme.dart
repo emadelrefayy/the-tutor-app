@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 /// كل لون في التطبيق لازم ييجي من هنا (أو من `Theme.of(context)`)، مفيش لون
 /// مكتوب صريح جوه أي ويدجت. من غير القاعدة دي الدارك بيطلع ببقع بيضا.
 ///
-/// البالِت اللي المستخدم وافق عليه، والخطوط: Cairo للعناوين و Readex Pro
+/// البالِت: «إيدج» (لایت + دارك) اللي العميل اعتمده، وكل هيكس هنا منقول
+/// حرفيًا من جدول Material 3 بتاعه. الخطوط: Cairo للعناوين و Readex Pro
 /// للنصوص.
 class AppTheme {
   const AppTheme._();
@@ -37,66 +38,85 @@ class AppTheme {
   // الألوان
   // ---------------------------------------------------------------------
 
+  /// لايت «إيدج». الهيكسات منقولة حرفيًا من جدول العميل.
   static const ColorScheme lightScheme = ColorScheme(
     brightness: Brightness.light,
-    primary: Color(0xFF17305C),
+    // أزرق أساسي: للنصوص والأيقونات والعناوين.
+    primary: Color(0xFF0C59A4),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFE3EEFF),
-    onPrimaryContainer: Color(0xFF0D2A5C),
-    secondary: Color(0xFF1B62D6),
-    onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFDCEAFF),
-    onSecondaryContainer: Color(0xFF123F8C),
-    tertiary: Color(0xFFE2708A),
+    primaryContainer: Color(0xFFE1F1FC),
+    onPrimaryContainer: Color(0xFF0B4C8A),
+    // سماوي: التفاصيل والتقدّم والرسوم.
+    secondary: Color(0xFF1B9DE2),
+    onSecondary: Color(0xFF04283C),
+    secondaryContainer: Color(0xFFDDF2FB),
+    onSecondaryContainer: Color(0xFF0B5A85),
+    // أخضر: المكافآت والنقاط.
+    tertiary: Color(0xFF2E9E43),
     onTertiary: Color(0xFFFFFFFF),
-    tertiaryContainer: Color(0xFFFFE8EE),
-    onTertiaryContainer: Color(0xFFA62E4C),
+    tertiaryContainer: Color(0xFFE6F7E6),
+    onTertiaryContainer: Color(0xFF22713A),
+    // خلفية الشاشة.
+    surface: Color(0xFFF3F8FE),
+    onSurface: Color(0xFF0B2A4A),
+    // الكروت البيضاء وشريحة/مستوى.
+    surfaceContainerLowest: Color(0xFFFFFFFF),
+    surfaceContainer: Color(0xFFE8F4FC),
+    // النص الثانوي.
+    onSurfaceVariant: Color(0xFF3F5878),
+    outline: Color(0xFFC9E1F2),
+    outlineVariant: Color(0xFFD8EAF7),
     error: Color(0xFFB3314E),
     onError: Color(0xFFFFFFFF),
-    surface: Color(0xFFF2F7FE),
-    onSurface: Color(0xFF0F2140),
-    onSurfaceVariant: Color(0xFF5A6B85),
-    outline: Color(0xFFCBDCF4),
-    outlineVariant: Color(0xFFE4EBF6),
-    surfaceContainerHighest: Color(0xFFE4EBF6),
-    surfaceContainerHigh: Color(0xFFE9F1FC),
-    surfaceContainer: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFF7FAFF),
-    surfaceContainerLowest: Color(0xFFFFFFFF),
-    inverseSurface: Color(0xFF0F2140),
-    onInverseSurface: Color(0xFFF2F7FE),
-    shadow: Color(0x1A10285A),
+    // ---- أدوار الجدول ما سمّاهاش، وخدناها من ألوانه هو نفسه ----
+    // حاوية أفتح من الكارت شوية: نفس «حاوية فاتحة» اللي في البالِت.
+    surfaceContainerLow: Color(0xFFF3F8FE),
+    surfaceContainerHigh: Color(0xFFE1F1FC),
+    surfaceContainerHighest: Color(0xFFD8EAF7),
+    // حاوية الخطأ: وردي فاتح مبني على لون الخطأ.
+    errorContainer: Color(0xFFFBE4E8),
+    onErrorContainer: Color(0xFFB3314E),
+    inverseSurface: Color(0xFF0B2A4A),
+    onInverseSurface: Color(0xFFF3F8FE),
+    shadow: Color(0x1A0B2A4A),
     scrim: Color(0x66000000),
   );
 
+  /// دارك «إيدج». الهيكسات منقولة حرفيًا من جدول العميل.
+  ///
+  /// قاعدة الجدول: `primary` الفاتح (#7CC4F2) للنصوص والأيقونات بس، ممنوع
+  /// يبقى خلفية لنص أبيض. الزر الممتلئ ليه لونه الخاص في [EdgeColors].
   static const ColorScheme darkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: Color(0xFFA9C4F0),
-    onPrimary: Color(0xFF0B1526),
-    primaryContainer: Color(0xFF24406E),
-    onPrimaryContainer: Color(0xFFDCE8FB),
-    secondary: Color(0xFF6E9BE0),
-    onSecondary: Color(0xFF0B1526),
-    secondaryContainer: Color(0xFF1B2C46),
-    onSecondaryContainer: Color(0xFFBFD5F5),
-    tertiary: Color(0xFFF0A8B8),
-    onTertiary: Color(0xFF3A1220),
-    tertiaryContainer: Color(0xFF3A2029),
-    onTertiaryContainer: Color(0xFFFFD3DC),
+    primary: Color(0xFF7CC4F2),
+    onPrimary: Color(0xFF08243C),
+    primaryContainer: Color(0xFF16304A),
+    onPrimaryContainer: Color(0xFFBFE0F7),
+    secondary: Color(0xFF4FA3D8),
+    onSecondary: Color(0xFF06202F),
+    secondaryContainer: Color(0xFF142A42),
+    onSecondaryContainer: Color(0xFF8FD3F5),
+    tertiary: Color(0xFF9BE3A8),
+    onTertiary: Color(0xFF0B2A16),
+    tertiaryContainer: Color(0xFF16351F),
+    onTertiaryContainer: Color(0xFF9BE3A8),
+    surface: Color(0xFF08131F),
+    onSurface: Color(0xFFE9F3FC),
+    surfaceContainerLowest: Color(0xFF122234),
+    surfaceContainer: Color(0xFF182C42),
+    onSurfaceVariant: Color(0xFFAEC5DB),
+    outline: Color(0xFF263D56),
+    outlineVariant: Color(0xFF1B3450),
     error: Color(0xFFFFB3BE),
-    onError: Color(0xFF4A1020),
-    surface: Color(0xFF0E1729),
-    onSurface: Color(0xFFEAF0FA),
-    onSurfaceVariant: Color(0xFFB3C2D8),
-    outline: Color(0xFF2C3D5C),
-    outlineVariant: Color(0xFF22314C),
-    surfaceContainerHighest: Color(0xFF22314C),
-    surfaceContainerHigh: Color(0xFF223252),
-    surfaceContainer: Color(0xFF1A2946),
-    surfaceContainerLow: Color(0xFF16233C),
-    surfaceContainerLowest: Color(0xFF0E1729),
-    inverseSurface: Color(0xFFEAF0FA),
-    onInverseSurface: Color(0xFF0E1729),
+    onError: Color(0xFF3A0A14),
+    // ---- أدوار الجدول ما سمّاهاش، وخدناها من ألوانه هو نفسه ----
+    surfaceContainerLow: Color(0xFF122234),
+    surfaceContainerHigh: Color(0xFF1B3450),
+    surfaceContainerHighest: Color(0xFF263D56),
+    errorContainer: Color(0xFF4A1220),
+    onErrorContainer: Color(0xFFFFB3BE),
+    inverseSurface: Color(0xFFE9F3FC),
+    onInverseSurface: Color(0xFF08131F),
     shadow: Color(0x61000000),
     scrim: Color(0x99000000),
   );
@@ -109,18 +129,21 @@ class AppTheme {
 
   static ThemeData _build(ColorScheme scheme, Brightness brightness) {
     final isDark = brightness == Brightness.dark;
+    final edge = isDark ? EdgeColors.dark : EdgeColors.light;
     final base = ThemeData(
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
       fontFamily: fontFamily,
       fontFamilyFallback: _fallback,
+      extensions: [edge],
     );
 
     // العناوين بخط Cairo، والنصوص بخط Readex Pro. الحجم والوزن زي ما كانوا:
     // الخطوة دي ألوان وخطوط بس، مفيش تغيير في المقاسات.
     final text = base.textTheme;
-    TextStyle? heading(TextStyle? style, {FontWeight? weight}) => style?.copyWith(
+    TextStyle? heading(TextStyle? style, {FontWeight? weight}) =>
+        style?.copyWith(
           fontFamily: headingFontFamily,
           fontFamilyFallback: _fallback,
           fontWeight: weight,
@@ -151,10 +174,12 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
-          backgroundColor: scheme.primary,
-          foregroundColor: scheme.onPrimary,
+          // في الدارك الزر الممتلئ ليه لون أغمق من primary، عشان primary
+          // الفاتح ممنوع يبقى خلفية لنص فاتح.
+          backgroundColor: edge.filledButton,
+          foregroundColor: edge.onFilledButton,
           elevation: 3,
-          shadowColor: isDark ? const Color(0xFF0A1220) : const Color(0xFF0D1F3E),
+          shadowColor: scheme.shadow,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
@@ -214,16 +239,88 @@ class AppTheme {
       ),
       chipTheme: ChipThemeData(
         backgroundColor: scheme.surfaceContainerHigh,
-        selectedColor: scheme.secondaryContainer,
+        // الشيب المفعّل لونه صريح من البالِت، مش لون ثانوي باهت.
+        selectedColor: edge.chipActive,
         // من غير اسم الخط هنا، الشيب بياخد خط النظام مش خط التطبيق.
         labelStyle: TextStyle(
           fontFamily: fontFamily,
           fontFamilyFallback: _fallback,
           color: scheme.onSurface,
         ),
+        secondaryLabelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontFamilyFallback: _fallback,
+          color: edge.onChipActive,
+          fontWeight: FontWeight.w600,
+        ),
+        checkmarkColor: edge.onChipActive,
         side: BorderSide(color: scheme.outlineVariant),
       ),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant),
+    );
+  }
+}
+
+/// الأدوار اللي البالِت سمّاها بره ColorScheme: الزر الممتلئ والشيب المفعّل.
+///
+/// في الدارك دول مش `primary`، لأن `primary` الفاتح للنصوص والأيقونات بس.
+@immutable
+class EdgeColors extends ThemeExtension<EdgeColors> {
+  const EdgeColors({
+    required this.filledButton,
+    required this.onFilledButton,
+    required this.chipActive,
+    required this.onChipActive,
+  });
+
+  final Color filledButton;
+  final Color onFilledButton;
+  final Color chipActive;
+  final Color onChipActive;
+
+  /// لايت: الزر الممتلئ = الأزرق الأساسي، ونصه أبيض (تباين 7:1 في جدول العميل).
+  static const EdgeColors light = EdgeColors(
+    filledButton: Color(0xFF0C59A4),
+    onFilledButton: Color(0xFFFFFFFF),
+    chipActive: Color(0xFF0C59A4),
+    onChipActive: Color(0xFFFFFFFF),
+  );
+
+  /// دارك: الزر الممتلئ #1A5E9E ونصه #F4FBFF (8.8:1)، مش #7CC4F2.
+  static const EdgeColors dark = EdgeColors(
+    filledButton: Color(0xFF1A5E9E),
+    onFilledButton: Color(0xFFF4FBFF),
+    chipActive: Color(0xFF1A5E9E),
+    onChipActive: Color(0xFFF4FBFF),
+  );
+
+  /// الألوان دي للقراءة من أي ويدجت: `EdgeColors.of(context).onFilledButton`.
+  static EdgeColors of(BuildContext context) =>
+      Theme.of(context).extension<EdgeColors>() ?? light;
+
+  @override
+  EdgeColors copyWith({
+    Color? filledButton,
+    Color? onFilledButton,
+    Color? chipActive,
+    Color? onChipActive,
+  }) {
+    return EdgeColors(
+      filledButton: filledButton ?? this.filledButton,
+      onFilledButton: onFilledButton ?? this.onFilledButton,
+      chipActive: chipActive ?? this.chipActive,
+      onChipActive: onChipActive ?? this.onChipActive,
+    );
+  }
+
+  @override
+  EdgeColors lerp(EdgeColors? other, double t) {
+    if (other == null) return this;
+    return EdgeColors(
+      filledButton: Color.lerp(filledButton, other.filledButton, t)!,
+      onFilledButton: Color.lerp(onFilledButton, other.onFilledButton, t)!,
+      chipActive: Color.lerp(chipActive, other.chipActive, t)!,
+      onChipActive: Color.lerp(onChipActive, other.onChipActive, t)!,
     );
   }
 }

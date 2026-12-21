@@ -53,7 +53,6 @@ class CharacterPortrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final crop = _crops[character.id] ?? _default;
     final path = character.artFor(mood);
 
@@ -64,9 +63,9 @@ class CharacterPortrait extends StatelessWidget {
     // بقايا هالة فاتحة حوالين الجسم، ولو الپانل غامق الهالة بتبان كأنها عيب
     // في الكارت. على أبيض الرسم بيركب طبيعي.
     // ده اللون الوحيد في التطبيق اللي مش جاي من الثيم، وده عن قصد.
-    final panel = theme.brightness == Brightness.dark
-        ? _artBackdrop
-        : theme.colorScheme.primaryContainer;
+    // أبيض في الوضعين، بالطلب: الرسومات نفسها فيها بقايا هالة فاتحة، وعلى
+    // خلفية غامقة كانت بتبان كعيب في الكارت. على أبيض الرسم بيركب طبيعي.
+    const panel = _artBackdrop;
 
     return DecoratedBox(
       decoration: BoxDecoration(color: panel, borderRadius: _innerCorners),
