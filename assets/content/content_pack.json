@@ -3497,11 +3497,11 @@
    "subject": "general",
    "personality": "",
    "art": {
-    "idle": "assets/characters/roma/idle.png",
-    "happy": "assets/characters/roma/happy.png",
-    "sad": "assets/characters/roma/sad.png",
-    "thinking": "assets/characters/roma/thinking.png",
-    "celebrating": "assets/characters/roma/celebrating.png"
+    "idle": "assets/characters/roma/idle.webp",
+    "happy": "assets/characters/roma/happy.webp",
+    "sad": "assets/characters/roma/sad.webp",
+    "thinking": "assets/characters/roma/thinking.webp",
+    "celebrating": "assets/characters/roma/celebrating.webp"
    },
    "animations": {}
   },
@@ -3511,11 +3511,11 @@
    "subject": "general",
    "personality": "",
    "art": {
-    "idle": "assets/characters/mouka/idle.jpg",
-    "happy": "assets/characters/mouka/happy.jpg",
-    "sad": "assets/characters/mouka/sad.jpg",
-    "thinking": "assets/characters/mouka/thinking.jpg",
-    "celebrating": "assets/characters/mouka/celebrating.jpg"
+    "idle": "assets/characters/mouka/idle.webp",
+    "happy": "assets/characters/mouka/happy.webp",
+    "sad": "assets/characters/mouka/sad.webp",
+    "thinking": "assets/characters/mouka/thinking.webp",
+    "celebrating": "assets/characters/mouka/celebrating.webp"
    },
    "animations": {}
   },
@@ -3525,11 +3525,11 @@
    "subject": "general",
    "personality": "",
    "art": {
-    "idle": "assets/characters/salim/idle.png",
-    "happy": "assets/characters/salim/happy.png",
-    "sad": "assets/characters/salim/sad.png",
-    "thinking": "assets/characters/salim/thinking.png",
-    "celebrating": "assets/characters/salim/celebrating.png"
+    "idle": "assets/characters/salim/idle.webp",
+    "happy": "assets/characters/salim/happy.webp",
+    "sad": "assets/characters/salim/sad.webp",
+    "thinking": "assets/characters/salim/thinking.webp",
+    "celebrating": "assets/characters/salim/celebrating.webp"
    },
    "animations": {}
   },
@@ -3539,11 +3539,11 @@
    "subject": "general",
    "personality": "",
    "art": {
-    "idle": "assets/characters/yahya/idle.png",
-    "happy": "assets/characters/yahya/happy.png",
-    "sad": "assets/characters/yahya/sad.png",
-    "thinking": "assets/characters/yahya/thinking.png",
-    "celebrating": "assets/characters/yahya/celebrating.png"
+    "idle": "assets/characters/yahya/idle.webp",
+    "happy": "assets/characters/yahya/happy.webp",
+    "sad": "assets/characters/yahya/sad.webp",
+    "thinking": "assets/characters/yahya/thinking.webp",
+    "celebrating": "assets/characters/yahya/celebrating.webp"
    },
    "animations": {}
   }

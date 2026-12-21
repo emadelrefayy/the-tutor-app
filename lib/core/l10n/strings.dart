@@ -70,7 +70,7 @@ class Strings {
   static const String settingsGrade = 'السنة الدراسية';
   static const String settingsGradeNote = 'صفك بيجي من المدرّس، مش من الموبايل.';
   static const String settingsReset = 'إعادة الضبط';
-  static const String settingsResetNote = 'تمسح الأخطاء وأرقام الموبايل';
+  static const String settingsResetNote = 'تمسح الأخطاء وأرقام الموبايل من الجهاز';
   static const String settingsResetAsk =
       'هتمسح الأخطاء المحفوظة، وأرقام الجولات، وتحدي اليوم، وأفضل حصالة من الموبايل. النقاط والسجل على السيرفر مش هيتأثروا.';
   static const String settingsResetDone = 'اللي على الموبايل اتمسح.';

@@ -331,13 +331,17 @@ class _QuestionCard extends ConsumerWidget {
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               const SizedBox(height: 12),
-              FilledButton(
-                onPressed: () =>
-                    ref.read(playControllerProvider.notifier).next(),
-                child: Text(
-                  round.index + 1 >= round.questions.length
-                      ? Strings.playFinish
-                      : Strings.playNext,
+              // الزرار بينزل في الشاشة لوحده أول ما يظهر: الطالب مايدورش عليه
+              // تحت السؤال والتلميحات.
+              _Reveal(
+                child: FilledButton(
+                  onPressed: () =>
+                      ref.read(playControllerProvider.notifier).next(),
+                  child: Text(
+                    round.index + 1 >= round.questions.length
+                        ? Strings.playFinish
+                        : Strings.playNext,
+                  ),
                 ),
               ),
             ],
@@ -737,6 +741,38 @@ class _FinishedCard extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// ينزّل الشاشة على حاجة أول ما تظهر.
+///
+/// The next button appears only after an answer, and by then the question, the
+/// options and the hint boxes can push it below the fold. This scrolls it into
+/// view once, when it is first built.
+class _Reveal extends StatefulWidget {
+  const _Reveal({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_Reveal> createState() => _RevealState();
+}
+
+class _RevealState extends State<_Reveal> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.85,
+        duration: const Duration(milliseconds: 250),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// The answer box for a written question.

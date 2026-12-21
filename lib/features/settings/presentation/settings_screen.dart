@@ -62,7 +62,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           ListTile(
             leading: const Icon(Icons.delete_outline),
             title: const Text(Strings.settingsReset),
-            subtitle: Text('${Strings.settingsResetNote} ($mistakes)'),
+            subtitle: Text(
+              mistakes == 0
+                  ? Strings.settingsResetNote
+                  : '${Strings.settingsResetNote} · ${Strings.reportSavedMistakes}: $mistakes',
+            ),
             onTap: () => _reset(context),
           ),
           const Divider(),
