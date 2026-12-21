@@ -141,6 +141,75 @@ class RoundState {
       );
 }
 
+/// How a finished round reads on the certificate.
+///
+/// The tiers are the old game's own: a clean round, then 70%, then 40%, and the
+/// stars at 85/60/30. Accuracy counts answered questions only, so a skipped
+/// question is neither right nor wrong.
+class RoundVerdict {
+  const RoundVerdict({
+    required this.accuracy,
+    required this.correct,
+    required this.wrong,
+    required this.title,
+    required this.sub,
+    required this.stars,
+  });
+
+  final int accuracy;
+  final int correct;
+  final int wrong;
+  final String title;
+  final String sub;
+
+  /// 0 to 3.
+  final int stars;
+}
+
+RoundVerdict verdictFor({
+  required int correct,
+  required int skipped,
+  required int total,
+}) {
+  final answered = (total - skipped).clamp(0, total);
+  final wrong = (answered - correct).clamp(0, answered);
+  final accuracy = answered == 0 ? 0 : (correct / answered * 100).round();
+  final perfect = answered > 0 && wrong == 0 && skipped == 0;
+
+  final String title;
+  final String sub;
+  if (perfect) {
+    title = 'ممتاز! جولة كاملة بدون خطأ';
+    sub = 'جولة نضيفة، كل سؤال صح بنقاطه الكاملة';
+  } else if (accuracy >= 70) {
+    title = 'أحسنت!';
+    sub = 'نتيجة حلوة، كمّل كده';
+  } else if (accuracy >= 40) {
+    title = 'عمل جيد';
+    sub = 'راجع الأخطاء وهتتحسن بسرعة';
+  } else {
+    title = 'لا بأس، حاول تاني';
+    sub = 'كل محاولة بتعلمك حاجة جديدة';
+  }
+
+  final stars = accuracy >= 85
+      ? 3
+      : accuracy >= 60
+          ? 2
+          : accuracy >= 30
+              ? 1
+              : 0;
+
+  return RoundVerdict(
+    accuracy: accuracy,
+    correct: correct,
+    wrong: wrong,
+    title: title,
+    sub: sub,
+    stars: stars,
+  );
+}
+
 /// Which face the character shows for the moment the student is in.
 ///
 /// Answering, right, wrong, and the end of the round: the four moments Emad

@@ -490,6 +490,11 @@ class _FinishedCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final character = ref.watch(roundCharacterProvider).valueOrNull;
+    final verdict = verdictFor(
+      correct: round.correct,
+      skipped: round.skipped,
+      total: round.questions.length,
+    );
 
     // The card is the last thing on a long page: a student who just answered
     // the final question would otherwise land in the middle of it.
@@ -516,10 +521,33 @@ class _FinishedCard extends ConsumerWidget {
                 size: 140,
               ),
             const SizedBox(height: 12),
+            // الشهادة: عبارة على حسب المستوى ونجوم، زي اللعبة القديمة.
             Text(
-              Strings.playFinish,
+              verdict.title,
+              textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              verdict.sub,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  Icon(
+                    i < verdict.stars
+                        ? Icons.star_rounded
+                        : Icons.star_outline_rounded,
+                    size: 26,
+                    color: AppTheme.gold,
+                  ),
+              ],
             ),
             const SizedBox(height: 12),
             Text(
@@ -527,20 +555,30 @@ class _FinishedCard extends ConsumerWidget {
               style: theme.textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
+            const SizedBox(height: 4),
+            // عدد الصح والغلط والدقة، كل واحد لوحده.
+            Text(
+              '${Strings.playCorrectCount}: ${verdict.correct} · '
+              '${Strings.playWrongCount}: ${verdict.wrong} · '
+              '${Strings.playAccuracy}: ${verdict.accuracy}%',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium,
+            ),
             const SizedBox(height: 8),
             Text(
               '${Strings.playServerPoints}: ${round.earned}',
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
             ),
-            if (round.skipped > 0 || round.bestStreak > 0)
+            // متتالية واحد مش إنجاز يستاهل سطر، وبتلخبط لو الصح صفر.
+            if (round.skipped > 0 || round.bestStreak > 1)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
                   [
                     if (round.skipped > 0)
                       '${Strings.playSkipped}: ${round.skipped}',
-                    if (round.bestStreak > 0)
+                    if (round.bestStreak > 1)
                       '${Strings.playBestStreak}: ${round.bestStreak}',
                   ].join(' · '),
                   textAlign: TextAlign.center,

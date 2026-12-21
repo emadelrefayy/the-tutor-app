@@ -70,6 +70,9 @@ class Strings {
   static const String playNext = 'السؤال اللي بعده';
   static const String playFinish = 'خلصت الجولة';
   static const String playScore = 'جبت';
+  static const String playCorrectCount = 'صح';
+  static const String playWrongCount = 'غلط';
+  static const String playAccuracy = 'الدقة';
   static const String playAgain = 'من الأول';
   static const String playEmpty = 'مفيش محتوى على الموبايل لسه.';
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
