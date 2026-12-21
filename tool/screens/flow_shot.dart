@@ -23,6 +23,8 @@ import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
+import 'package:exam_night/features/goal/domain/daily_goal.dart';
+import 'package:exam_night/features/goal/presentation/daily_goal_controller.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.dart';
 import 'package:exam_night/features/play/domain/attempt_outcome.dart';
@@ -184,6 +186,16 @@ void main() {
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
+        // Today's points come from the server in the real app; the harness says
+        // what the server would have said.
+        dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
+              day: null,
+              points: 30,
+              answered: 4,
+              correct: 3,
+              goal: 45,
+              done: false,
+            )),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),
     ));
@@ -306,6 +318,16 @@ void main() {
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
+        // Today's points come from the server in the real app; the harness says
+        // what the server would have said.
+        dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
+              day: null,
+              points: 30,
+              answered: 4,
+              correct: 3,
+              goal: 45,
+              done: false,
+            )),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),
     ));

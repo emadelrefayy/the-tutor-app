@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../balance/presentation/balance_card.dart';
 import '../../characters/presentation/characters_screen.dart';
 import '../../content/presentation/content_status_card.dart';
+import '../../goal/presentation/daily_goal_card.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/quick_round_button.dart';
@@ -92,6 +93,8 @@ class _PlayTab extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
           const _GradePill(),
+          const SizedBox(height: 12),
+          const DailyGoalCard(),
           const SizedBox(height: 12),
           const BalanceCard(),
           const SizedBox(height: 16),

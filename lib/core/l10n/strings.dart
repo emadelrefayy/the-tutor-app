@@ -121,6 +121,13 @@ class Strings {
   static const String offeringsLanguageStandIn =
       'النسخة الإنجليزية لسه مش متوفرة — دي العربي';
 
+  // هدف النهاردة
+  static const String goalTitle = 'هدف النهاردة';
+  static const String goalOf = 'من';
+  static const String goalUnit = 'جنيه';
+  static const String goalDone = 'خلصت هدف النهاردة';
+  static const String goalRemaining = 'فاضل';
+
   // Board
   static const String boardTitle = 'الترتيب';
   static const String boardOverall = 'كل الصفوف';

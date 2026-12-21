@@ -5,6 +5,7 @@ import '../../auth/presentation/auth_controller.dart';
 import '../../characters/presentation/characters_controller.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/presentation/content_pack_controller.dart';
+import '../../goal/presentation/daily_goal_controller.dart';
 import '../domain/attempt_outcome.dart';
 import '../domain/play_request.dart';
 import '../domain/round_state.dart';
@@ -158,6 +159,9 @@ class PlayController extends StateNotifier<RoundState?> {
     }
 
     if (!mounted) return;
+    // The answer was scored, so today's points changed: ask the server for the
+    // new figure instead of adding it up on the phone.
+    _ref.invalidate(dailyGoalProvider);
     final now = state;
     // The student may have moved on while the answer was in flight. Then the
     // outcome belongs to a question that is no longer on screen, and the total
