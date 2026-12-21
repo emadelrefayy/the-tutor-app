@@ -11,6 +11,7 @@ import '../../content/presentation/content_pack_controller.dart';
 import '../../goal/presentation/daily_goal_controller.dart';
 import '../../daily/data/daily_store.dart';
 import '../../mistakes/domain/mistake.dart';
+import '../../settings/presentation/sound.dart';
 import '../../stats/presentation/stats_controller.dart';
 import '../domain/attempt_outcome.dart';
 import '../domain/play_request.dart';
@@ -255,6 +256,11 @@ class PlayController extends StateNotifier<RoundState?> {
     }
 
     if (!mounted) return;
+    // نغمة على الإجابة، زي القديمة، وبتتحكم من الإعدادات.
+    playAnswerTone(
+      soundOn: _ref.read(settingsStoreProvider).soundOn,
+      correct: outcome.correct,
+    );
     // The answer was scored, so today's points changed: ask the server for the
     // new figure instead of adding it up on the phone.
     _ref.invalidate(dailyGoalProvider);

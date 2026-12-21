@@ -13,6 +13,7 @@ import '../../features/characters/data/character_repository_impl.dart';
 import '../../features/characters/domain/character_repository.dart';
 import '../../features/content/data/content_pack_local_store.dart';
 import '../../features/daily/data/daily_store.dart';
+import '../../features/settings/data/settings_store.dart';
 import '../../features/stats/data/stats_store.dart';
 import '../../features/content/data/content_pack_remote_data_source.dart';
 import '../../features/content/data/content_pack_repository_impl.dart';
@@ -65,6 +66,11 @@ final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
     local: ContentPackLocalStore(ref.watch(fileStoreProvider)),
     remote: ContentPackRemoteDataSource(rpc: ref.watch(typedRpcProvider)),
   );
+});
+
+/// Settings kept on this phone (sound on or off).
+final settingsStoreProvider = Provider<SettingsStore>((ref) {
+  return SettingsStore(ref.watch(keyValueStoreProvider));
 });
 
 /// Round totals kept on this phone (last purse, best purse, rounds).

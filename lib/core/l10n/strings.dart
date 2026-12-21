@@ -64,6 +64,23 @@ class Strings {
   static const String dailyPlays = 'مرات اللعب';
   static const String dailyPlay = 'العب';
 
+  static const String settingsTitle = 'الإعدادات';
+  static const String settingsSound = 'الصوت';
+  static const String settingsSoundNote = 'نغمة قصيرة على الصح، وتنبيه على الغلط.';
+  static const String settingsGrade = 'السنة الدراسية';
+  static const String settingsGradeNote = 'صفك بيجي من المدرّس، مش من الموبايل.';
+  static const String settingsReset = 'إعادة الضبط';
+  static const String settingsResetNote = 'تمسح الأخطاء وأرقام الموبايل';
+  static const String settingsResetAsk =
+      'هتمسح الأخطاء المحفوظة، وأرقام الجولات، وتحدي اليوم، وأفضل حصالة من الموبايل. النقاط والسجل على السيرفر مش هيتأثروا.';
+  static const String settingsResetDone = 'اللي على الموبايل اتمسح.';
+  static const String settingsAbout = 'عن اللعبة';
+  static const String settingsAboutNote = 'اللعبة دي للمراجعة قبل الامتحان.';
+  static const String settingsAboutBody =
+      'بتلعب أسئلة من منهجك، وكل إجابة صح بتاخد نقاط. النقاط والترتيب بيتحسبوا على السيرفر، '
+      'فالتقدم بتاعك محفوظ ومش بيضيع لو غيّرت الموبايل.';
+  static const String settingsContent = 'أسئلة على الموبايل';
+  static const String settingsVersion = 'الإصدار';
   static const String contentTitle = 'المحتوى';
   static const String contentNeedsNet =
       'محتواك الكامل هينزل أول ما النت يشتغل.';

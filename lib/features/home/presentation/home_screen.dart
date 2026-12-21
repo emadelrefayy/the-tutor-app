@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/di/providers.dart';
 import '../../balance/presentation/balance_card.dart';
 import '../../characters/presentation/characters_screen.dart';
 import '../../content/presentation/content_status_card.dart';
@@ -9,7 +10,9 @@ import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/quick_round_button.dart';
+import '../../characters/presentation/characters_strip_card.dart';
 import '../../daily/presentation/daily_challenge_card.dart';
+import '../../settings/presentation/settings_screen.dart';
 import '../../stats/presentation/home_stats_card.dart';
 import '../../report/presentation/report_screen.dart';
 import '../../school/presentation/school_type_controller.dart';
@@ -86,11 +89,13 @@ class _PlayTab extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('${Strings.greeting} ${session?.displayName ?? ''}'),
-        actions: const [
-          Padding(
+        actions: [
+          const Padding(
             padding: EdgeInsetsDirectional.only(end: 12),
             child: Center(child: OnlineBadge()),
           ),
+          // زرار الإعدادات، وعليه شارة عدد الأخطاء المحفوظة (زي القديمة).
+          _SettingsButton(),
         ],
       ),
       body: ListView(
@@ -111,6 +116,8 @@ class _PlayTab extends ConsumerWidget {
           const _LadderButton(),
           const SizedBox(height: 12),
           const DailyChallengeCard(),
+          const SizedBox(height: 12),
+          const CharactersStripCard(),
           const SizedBox(height: 16),
           const SubjectPickerCard(),
           const SizedBox(height: 12),
@@ -133,6 +140,25 @@ class _PlayTab extends ConsumerWidget {
 ///
 /// It sits beside the quick round because it is the other way to play: the
 /// quick round is "ten questions", the ladder is "climb until you slip".
+/// زرار الإعدادات في هيدر الرئيسية، وعليه شارة عدد الأخطاء المحفوظة.
+class _SettingsButton extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mistakes = ref.watch(mistakeStoreProvider).read().length;
+    return IconButton(
+      tooltip: Strings.settingsTitle,
+      icon: Badge(
+        isLabelVisible: mistakes > 0,
+        label: Text('$mistakes'),
+        child: const Icon(Icons.settings_outlined),
+      ),
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+      ),
+    );
+  }
+}
+
 class _LadderButton extends StatelessWidget {
   const _LadderButton();
 

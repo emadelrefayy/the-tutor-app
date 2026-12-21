@@ -493,6 +493,17 @@ void main() {
     await tester.tap(find.byIcon(Icons.play_circle_outline));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_01c_home_stats.png');
+
+    // الإعدادات من هيدر الرئيسية (وعليها شارة الأخطاء).
+    final settings = find.byIcon(Icons.settings_outlined);
+    if (settings.evaluate().isNotEmpty) {
+      await tester.tap(settings.first);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/flow_16_settings.png');
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
+
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
 
