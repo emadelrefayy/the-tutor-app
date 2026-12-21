@@ -266,6 +266,9 @@ class Strings {
 
   // Characters
   static const String charactersTitle = 'الشخصيات';
+  static const String characterIntroTitle = 'أهلاً، أنا';
+  static const String characterIntroBody = 'هكون معاك في الجولات، وهشجعك على كل إجابة.';
+  static const String characterIntroOk = 'يلا نبدأ';
   static const String charactersSubtitle = 'كل شخصية ليها مادة وحكاية.';
 
   // Dashboard

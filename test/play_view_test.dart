@@ -80,6 +80,11 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     store = await KeyValueStore.open();
     await SchoolTypeStore(store).write(SchoolType.government);
+    // الشخصيات اتقدمت خلاص: التقديم بيظهر مرة واحدة للطالب، ومش هو اللي
+    // بيتختبر هنا.
+    await store.writeMap('character_intro_v1', {
+      'seen': ['roma', 'mouka', 'salim', 'yahya'],
+    });
     pack = ContentPack.fromJson(
       jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
           as Map<String, dynamic>,

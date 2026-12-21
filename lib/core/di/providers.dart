@@ -10,6 +10,7 @@ import '../../features/balance/data/balance_remote_data_source.dart';
 import '../../features/balance/data/balance_repository_impl.dart';
 import '../../features/balance/domain/balance_repository.dart';
 import '../../features/characters/data/character_repository_impl.dart';
+import '../../features/characters/presentation/character_intro.dart';
 import '../../features/characters/domain/character_repository.dart';
 import '../../features/content/data/content_pack_local_store.dart';
 import '../../features/daily/data/daily_store.dart';
@@ -66,6 +67,11 @@ final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
     local: ContentPackLocalStore(ref.watch(fileStoreProvider)),
     remote: ContentPackRemoteDataSource(rpc: ref.watch(typedRpcProvider)),
   );
+});
+
+/// Which characters were introduced to this student already.
+final characterIntroProvider = Provider<CharacterIntro>((ref) {
+  return CharacterIntro(ref.watch(keyValueStoreProvider));
 });
 
 /// Settings kept on this phone (sound on or off).

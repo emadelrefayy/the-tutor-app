@@ -6,6 +6,7 @@ import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../balance/presentation/balance_controller.dart';
 import '../../characters/domain/character.dart';
+import '../../characters/presentation/character_intro.dart';
 import '../../characters/presentation/character_view.dart';
 import '../../content/domain/content_pack.dart';
 import '../../../core/di/providers.dart';
@@ -101,6 +102,12 @@ class _QuestionCard extends ConsumerWidget {
     final terms = ref.read(playControllerProvider.notifier).termsForRequest();
     // الحصالة من السيرفر، مش مجموع على الموبايل.
     final purse = ref.watch(balanceControllerProvider)?.balance;
+    // أول مرة الشخصية تظهر للطالب، بتقدم نفسها مرة واحدة.
+    if (character != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        maybeIntroduceCharacter(context, ref, character);
+      });
+    }
     // التلميح التاني بيتقفل لو الحصالة أقل من تمنه، زي اللعبة القديمة.
     final hintBlocked = round.hints.length == 1 &&
         purse != null &&
@@ -543,6 +550,12 @@ class _FinishedCard extends ConsumerWidget {
     final hasMistakes = ref.watch(mistakeStoreProvider).read().isNotEmpty;
     // الحصالة وأفضل حصالة، زي كارت النتيجة القديم.
     final purse = ref.watch(balanceControllerProvider)?.balance;
+    // أول مرة الشخصية تظهر للطالب، بتقدم نفسها مرة واحدة.
+    if (character != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        maybeIntroduceCharacter(context, ref, character);
+      });
+    }
     final bestPurse = ref.watch(purseHistoryProvider).best();
     final verdict = verdictFor(
       correct: round.correct,

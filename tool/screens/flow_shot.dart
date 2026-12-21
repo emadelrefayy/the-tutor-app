@@ -369,6 +369,12 @@ void main() {
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pumpAndSettle();
     await _tap(tester, find.text('الترم الأول'));
+    // تقديم الشخصية أول مرة (بيظهر مرة واحدة لكل شخصية).
+    final intro = find.text('يلا نبدأ');
+    if (intro.evaluate().isNotEmpty) {
+      await _shoot(tester, '/downloads/flow_03a_character_intro.png');
+      await _tap(tester, intro);
+    }
     await _shoot(tester, '/downloads/flow_03_round_choice.png');
     // وسايل المساعدة التلاتة على السؤال نفسه: شيل اتنين، تلميح، تخطي.
     final fifty = find.text('شيل اتنين');
