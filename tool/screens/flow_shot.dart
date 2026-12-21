@@ -102,8 +102,15 @@ class _FakePresence implements PresenceRepository {
   Future<void> stop() async {}
 }
 
+/// Answers the way the server would: it looks the question up, decides right
+/// or wrong itself, and gives the points the difficulty earns. A screenshot
+/// that shows points next to a wrong answer would be a lie about the app.
 class _FakeSubmitter implements AttemptSubmitter {
+  _FakeSubmitter(this.pack);
+
+  final ContentPack pack;
   int calls = 0;
+
   @override
   Future<AttemptOutcome> submit({
     required String token,
@@ -113,11 +120,26 @@ class _FakeSubmitter implements AttemptSubmitter {
     String? writtenAnswer,
   }) async {
     calls++;
-    final right = calls.isEven;
+    Question? question;
+    for (final row in pack.questions) {
+      if (row.id == questionId) question = row;
+    }
+    var right = false;
+    if (question != null) {
+      right = writtenAnswer != null
+          ? question.acceptedAnswers.contains(writtenAnswer.trim())
+          : chosenIndex == question.correctIndex;
+    }
+    final base = switch (question?.difficulty ?? 1) {
+      1 => 10,
+      2 => 15,
+      _ => 20,
+    };
+    final points = right ? (base - (hintsUsed >= 2 ? 5 : 0)).clamp(0, base) : 0;
     return AttemptOutcome(
       saved: true,
       correct: right,
-      points: right ? 10 : 0,
+      points: points,
       duplicate: false,
       capped: false,
     );
@@ -233,7 +255,7 @@ void main() {
         charactersProvider.overrideWith((ref) async => pack.characters),
         balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
-        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says
@@ -457,7 +479,7 @@ void main() {
         charactersProvider.overrideWith((ref) async => pack.characters),
         balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
-        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says

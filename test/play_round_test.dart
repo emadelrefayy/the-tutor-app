@@ -107,18 +107,18 @@ void main() {
     });
 
     test('the certificate counts only answered questions, and tiers like the old game', () {
-      final perfect = verdictFor(correct: 5, skipped: 0, total: 5);
+      final perfect = verdictFor(correct: 5, answered: 5, total: 5);
       expect(perfect.accuracy, 100);
       expect(perfect.wrong, 0);
       expect(perfect.stars, 3);
 
       // سؤال اتخطي: مش صح ومش غلط، وبيدخل في الدقة كأنه مش موجود.
-      final skippedOne = verdictFor(correct: 3, skipped: 1, total: 5);
+      final skippedOne = verdictFor(correct: 3, answered: 4, total: 5);
       expect(skippedOne.accuracy, 75);
       expect(skippedOne.wrong, 1);
       expect(skippedOne.stars, 2);
 
-      final low = verdictFor(correct: 1, skipped: 0, total: 5);
+      final low = verdictFor(correct: 1, answered: 5, total: 5);
       expect(low.accuracy, 20);
       expect(low.wrong, 4);
       expect(low.stars, 0);

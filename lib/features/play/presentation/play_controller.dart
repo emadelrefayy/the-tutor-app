@@ -203,6 +203,7 @@ class PlayController extends StateNotifier<RoundState?> {
     state = current.copyWith(
       selected: option,
       correct: wasRight ? current.correct + 1 : current.correct,
+      answered: current.answered + 1,
       submitting: true,
     );
     _submit(question, option, current.hints.length);
@@ -219,7 +220,11 @@ class PlayController extends StateNotifier<RoundState?> {
     final typed = text.trim();
     if (typed.isEmpty) return;
 
-    state = current.copyWith(writtenAnswer: typed, submitting: true);
+    state = current.copyWith(
+      writtenAnswer: typed,
+      answered: current.answered + 1,
+      submitting: true,
+    );
     _submit(question, null, current.hints.length, writtenAnswer: typed);
   }
 

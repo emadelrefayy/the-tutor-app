@@ -27,6 +27,7 @@ class RoundState {
     this.streak = 0,
     this.bestStreak = 0,
     this.missed = const [],
+    this.answered = 0,
   });
 
   final List<Question> questions;
@@ -87,6 +88,10 @@ class RoundState {
   final int streak;
   final int bestStreak;
 
+  /// How many questions were actually answered. A question the student walked
+  /// past is neither right nor wrong, so accuracy counts this, not the total.
+  final int answered;
+
   /// The questions the server marked wrong in this round, in order. The end
   /// card lists them and the phone keeps them for "راجع أخطائي".
   final List<String> missed;
@@ -123,6 +128,7 @@ class RoundState {
     int? streak,
     int? bestStreak,
     List<String>? missed,
+    int? answered,
     bool clearAnswer = false,
   }) =>
       RoundState(
@@ -145,6 +151,7 @@ class RoundState {
         streak: streak ?? this.streak,
         bestStreak: bestStreak ?? this.bestStreak,
         missed: missed ?? this.missed,
+        answered: answered ?? this.answered,
       );
 }
 
@@ -175,13 +182,13 @@ class RoundVerdict {
 
 RoundVerdict verdictFor({
   required int correct,
-  required int skipped,
+  required int answered,
   required int total,
 }) {
-  final answered = (total - skipped).clamp(0, total);
-  final wrong = (answered - correct).clamp(0, answered);
-  final accuracy = answered == 0 ? 0 : (correct / answered * 100).round();
-  final perfect = answered > 0 && wrong == 0 && skipped == 0;
+  final counted = answered.clamp(0, total);
+  final wrong = (counted - correct).clamp(0, counted);
+  final accuracy = counted == 0 ? 0 : (correct / counted * 100).round();
+  final perfect = counted == total && total > 0 && wrong == 0;
 
   final String title;
   final String sub;

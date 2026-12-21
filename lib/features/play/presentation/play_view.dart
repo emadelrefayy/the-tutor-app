@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
@@ -371,6 +372,17 @@ String _modeLabel(RoundMode mode) {
   }
 }
 
+/// The words the student sends to a friend, in the old game's own shape:
+/// the points, how many were right, the accuracy, and the challenge.
+String shareTextFor(
+    {required RoundState round, required RoundVerdict verdict}) {
+  final grade = round.questions.isEmpty ? '' : round.questions.first.grade;
+  final gradeName = grade == '' ? '' : ' · ${Strings.gradeName(grade as int)}';
+  return 'جبت ${round.earned} نقطة في ${Strings.appName}$gradeName!\n'
+      '${verdict.correct} صح من ${round.questions.length}، ودقة ${verdict.accuracy}%.\n'
+      'تقدر تغلبني؟';
+}
+
 /// The question the student got wrong, from the round that is still on screen.
 String? _promptOf(RoundState round, String id) {
   for (final question in round.questions) {
@@ -504,7 +516,7 @@ class _FinishedCard extends ConsumerWidget {
     final hasMistakes = ref.watch(mistakeStoreProvider).read().isNotEmpty;
     final verdict = verdictFor(
       correct: round.correct,
-      skipped: round.skipped,
+      answered: round.answered,
       total: round.questions.length,
     );
 
@@ -660,6 +672,21 @@ class _FinishedCard extends ConsumerWidget {
                       label: const Text(Strings.playReviewMistakes),
                     ),
                 ],
+                const SizedBox(height: 12),
+                // نفس نص اللعبة القديمة: النقاط، الدقة، و«تقدر تغلبني؟».
+                OutlinedButton.icon(
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(
+                      text: shareTextFor(round: round, verdict: verdict),
+                    ));
+                    if (!context.mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text(Strings.playShareCopied)),
+                    );
+                  },
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: const Text(Strings.playShare),
+                ),
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: () =>

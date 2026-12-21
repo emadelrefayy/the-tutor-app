@@ -75,6 +75,9 @@ class Strings {
   static const String playAccuracy = 'الدقة';
   static const String playMissedTitle = 'أسئلة أخطأت فيها:';
   static const String playReviewMistakes = 'راجع أخطائي';
+  static const String playShare = 'شارك النتيجة';
+  static const String playShareCopied =
+      'النتيجة اتنسخت. الصقها في واتساب وابعت التحدي لأصحابك.';
   static const String playAgain = 'من الأول';
   static const String playEmpty = 'مفيش محتوى على الموبايل لسه.';
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
