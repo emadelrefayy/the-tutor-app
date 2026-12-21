@@ -88,6 +88,13 @@ class Strings {
   static const String backupBadFile = 'النص ده مش نسخة احتياطية صحيحة.';
   static const String settingsBackup = 'النسخة الاحتياطية';
   static const String settingsTitle = 'الإعدادات';
+  static const String settingsTheme = 'ألوان الشاشة';
+  static const String settingsThemeNote =
+      'دارك للعين في النور الخافت، ولايت في النور العادي، وتلقائي بيتبع إعداد الموبايل.';
+  static const String settingsThemeLight = 'لايت';
+  static const String settingsThemeDark = 'دارك';
+  static const String settingsThemeAuto = 'تلقائي';
+
   static const String settingsSound = 'الصوت';
   static const String settingsSoundNote = 'نغمة قصيرة على الصح، وتنبيه على الغلط.';
   static const String settingsSubjects = 'المواد في الجولات';

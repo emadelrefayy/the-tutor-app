@@ -53,6 +53,60 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             subtitle: const Text(Strings.settingsSoundNote),
           ),
           const Divider(),
+          // ألوان الشاشة: لايت / دارك / تلقائي. بيتحفظ مع إعدادات الطالب.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+            child: Row(
+              children: [
+                Icon(theme.brightness == Brightness.dark
+                    ? Icons.dark_mode_rounded
+                    : Icons.light_mode_rounded),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        Strings.settingsTheme,
+                        style: theme.textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        Strings.settingsThemeNote,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<ThemeMode>(
+              segments: const [
+                ButtonSegment<ThemeMode>(
+                  value: ThemeMode.light,
+                  label: Text(Strings.settingsThemeLight),
+                ),
+                ButtonSegment<ThemeMode>(
+                  value: ThemeMode.dark,
+                  label: Text(Strings.settingsThemeDark),
+                ),
+                ButtonSegment<ThemeMode>(
+                  value: ThemeMode.system,
+                  label: Text(Strings.settingsThemeAuto),
+                ),
+              ],
+              selected: {ref.watch(themeModeProvider)},
+              showSelectedIcon: false,
+              onSelectionChanged: (selection) =>
+                  ref.read(themeModeProvider.notifier).set(selection.first),
+            ),
+          ),
+          const Divider(),
           // المواد في الجولات: المادة المقفولة مابتدخلش في الجولات ولا السلم.
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),

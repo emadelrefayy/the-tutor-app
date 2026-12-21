@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/di/providers.dart';
 import 'core/l10n/strings.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/auth_controller.dart';
@@ -10,15 +11,18 @@ import 'features/home/presentation/home_screen.dart';
 import 'features/school/presentation/school_type_controller.dart';
 import 'features/school/presentation/school_type_screen.dart';
 
-class ExamNightApp extends StatelessWidget {
+class ExamNightApp extends ConsumerWidget {
   const ExamNightApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
       title: Strings.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      // «تلقائي» بيتبع إعداد الموبايل، والطالب يقدر يثبّت لايت أو دارك.
+      themeMode: ref.watch(themeModeProvider),
       locale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],
       localizationsDelegates: const [

@@ -49,7 +49,10 @@ class LeaderboardScreen extends ConsumerWidget {
                   margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.gold.withValues(alpha: 0.18),
+                    color: Theme.of(context)
+                        .colorScheme
+                        .tertiary
+                        .withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -141,15 +144,15 @@ class _BoardRow extends StatelessWidget {
     // A medal is a Material icon, not 🥇: the app's font carries no emoji, so
     // the emoji paints as an empty box on any phone without an emoji font.
     final medalColor = switch (entry.rank) {
-      1 => const Color(0xFFD4A017),
-      2 => const Color(0xFF9AA3A8),
-      3 => const Color(0xFFB4703A),
+      1 => AppTheme.medalGold,
+      2 => AppTheme.medalSilver,
+      3 => AppTheme.medalBronze,
       _ => null,
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: isMe ? theme.colorScheme.primaryContainer : Colors.white,
+        color: isMe ? theme.colorScheme.primaryContainer : theme.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(16),
         border: isMe
             ? Border.all(color: theme.colorScheme.primary, width: 1.5)

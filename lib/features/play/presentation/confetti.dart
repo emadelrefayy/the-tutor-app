@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_theme.dart';
 
 /// A short burst of confetti over the end-of-round card.
 ///
@@ -25,7 +24,14 @@ class _ConfettiBurstState extends State<ConfettiBurst>
     duration: const Duration(milliseconds: 1800),
   )..forward();
 
-  late final List<_Piece> _pieces = _makePieces(widget.pieces);
+  late List<_Piece> _pieces;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // الألوان من الثيم، فمحتاجين context: بنجهّز القطع هنا مرة واحدة.
+    _pieces = _makePieces(widget.pieces, Theme.of(context).colorScheme);
+  }
 
   @override
   void dispose() {
@@ -48,13 +54,14 @@ class _ConfettiBurstState extends State<ConfettiBurst>
 
   /// The pieces are decided once, so every frame draws the same confetti
   /// falling rather than a new random set each time.
-  List<_Piece> _makePieces(int count) {
+  List<_Piece> _makePieces(int count, ColorScheme scheme) {
     final random = Random(7);
-    const palette = [
-      AppTheme.seed,
-      AppTheme.gold,
-      Color(0xFFE4572E),
-      Color(0xFF3D7EA6),
+    // ألوان الكونفيتي من الثيم، عشان تبان على اللايت والدارك.
+    final palette = [
+      scheme.primary,
+      scheme.tertiary,
+      scheme.secondary,
+      scheme.error,
     ];
     return [
       for (var i = 0; i < count; i++)

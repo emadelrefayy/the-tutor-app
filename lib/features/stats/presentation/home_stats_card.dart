@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import 'stats_controller.dart';
 
 /// إحصائياتك: عدد الجولات، عدد الأسئلة، والدقة.
@@ -61,7 +60,7 @@ class _Stat extends StatelessWidget {
         Text(
           value,
           style: theme.textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
+              ?.copyWith(fontWeight: FontWeight.w800, color: theme.colorScheme.primary),
         ),
         Text(
           label,

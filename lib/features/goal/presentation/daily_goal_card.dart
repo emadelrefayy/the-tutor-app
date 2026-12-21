@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import '../domain/daily_goal.dart';
 import 'daily_goal_controller.dart';
 
@@ -56,7 +55,7 @@ class _Body extends StatelessWidget {
                 Icon(
                   done ? Icons.emoji_events_rounded : Icons.flag_rounded,
                   size: 22,
-                  color: done ? AppTheme.gold : theme.colorScheme.primary,
+                  color: done ? theme.colorScheme.tertiary : theme.colorScheme.primary,
                 ),
                 const SizedBox(width: 8),
                 Text(
@@ -80,7 +79,7 @@ class _Body extends StatelessWidget {
                 minHeight: 12,
                 backgroundColor: theme.colorScheme.surfaceContainerHighest,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  done ? AppTheme.gold : theme.colorScheme.primary,
+                  done ? theme.colorScheme.tertiary : theme.colorScheme.primary,
                 ),
               ),
             ),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../content/domain/content_pack.dart';
 import '../domain/ladder_state.dart';
 import 'ladder_controller.dart';
@@ -82,7 +81,7 @@ class _Intro extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.stairs_rounded, size: 26, color: AppTheme.gold),
+                Icon(Icons.stairs_rounded, size: 26, color: theme.colorScheme.tertiary),
                 const SizedBox(width: 8),
                 Text(
                   Strings.ladderTitle,
@@ -216,7 +215,7 @@ class _Run extends ConsumerWidget {
                 Strings.playCorrect,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
-                  color: AppTheme.seed,
+                  color: theme.colorScheme.primary,
                 ),
               ),
               const SizedBox(height: 8),
@@ -262,8 +261,8 @@ class _Option extends StatelessWidget {
     final Color border;
     switch (state) {
       case _OptionState.right:
-        background = AppTheme.seed.withValues(alpha: 0.14);
-        border = AppTheme.seed;
+        background = theme.colorScheme.primary.withValues(alpha: 0.14);
+        border = theme.colorScheme.primary;
       case _OptionState.wrong:
         background = theme.colorScheme.errorContainer;
         border = theme.colorScheme.error;
@@ -320,7 +319,7 @@ class _Dots extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: level < run.level
-                  ? AppTheme.gold
+                  ? theme.colorScheme.tertiary
                   : level == run.level
                       ? theme.colorScheme.primary
                       : theme.colorScheme.surfaceContainerHighest,
@@ -350,7 +349,7 @@ class _End extends ConsumerWidget {
             Icon(
               good ? Icons.emoji_events_rounded : Icons.flag_circle_rounded,
               size: 56,
-              color: good ? AppTheme.gold : theme.colorScheme.error,
+              color: good ? theme.colorScheme.tertiary : theme.colorScheme.error,
             ),
             const SizedBox(height: 12),
             Text(

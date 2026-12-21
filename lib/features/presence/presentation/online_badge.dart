@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
+import '../../../core/theme/app_theme.dart';
 import '../domain/presence_snapshot.dart';
 import 'presence_controller.dart';
 
@@ -24,7 +25,7 @@ class OnlineBadge extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: theme.colorScheme.surfaceContainer,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -35,7 +36,7 @@ class OnlineBadge extends ConsumerWidget {
             width: 9,
             decoration: BoxDecoration(
               color: count > 0
-                  ? const Color(0xFF2EB872)
+                  ? AppTheme.onlineGreen
                   : theme.colorScheme.outlineVariant,
               shape: BoxShape.circle,
             ),

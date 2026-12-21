@@ -4,7 +4,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/di/providers.dart';
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../characters/presentation/student_avatar.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../play/presentation/play_controller.dart';
@@ -168,7 +167,7 @@ class _ReportBody extends ConsumerWidget {
                               '${subject.accuracy}%',
                               style: theme.textTheme.bodyLarge?.copyWith(
                                 fontWeight: FontWeight.w800,
-                                color: AppTheme.seed,
+                                color: theme.colorScheme.primary,
                               ),
                             ),
                           ],
@@ -220,8 +219,8 @@ class _ReportBody extends ConsumerWidget {
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Row(
                         children: [
-                          const Icon(Icons.menu_book_rounded,
-                              size: 16, color: AppTheme.gold),
+                          Icon(Icons.menu_book_rounded,
+                              size: 16, color: theme.colorScheme.tertiary),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
@@ -394,7 +393,7 @@ class _Stat extends StatelessWidget {
         Text(
           value,
           style: theme.textTheme.titleLarge
-              ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
+              ?.copyWith(fontWeight: FontWeight.w800, color: theme.colorScheme.primary),
         ),
         Text(
           label,

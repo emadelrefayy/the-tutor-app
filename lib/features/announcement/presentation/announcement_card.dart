@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import 'announcement_controller.dart';
 
 /// إعلان المدرّس في الرئيسية. بيختفي لو مفيش إعلان.
@@ -18,7 +17,7 @@ class AnnouncementCard extends ConsumerWidget {
     final link = announcement.safeLink;
 
     return Card(
-      color: AppTheme.gold.withValues(alpha: 0.12),
+      color: theme.colorScheme.tertiary.withValues(alpha: 0.12),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -26,8 +25,8 @@ class AnnouncementCard extends ConsumerWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.campaign_rounded,
-                    size: 20, color: AppTheme.gold),
+                Icon(Icons.campaign_rounded,
+                    size: 20, color: theme.colorScheme.tertiary),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

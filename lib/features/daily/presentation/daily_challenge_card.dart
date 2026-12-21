@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../play/presentation/play_controller.dart';
 import '../../play/presentation/play_view.dart';
 import '../data/daily_store.dart';
@@ -35,10 +34,10 @@ class DailyChallengeCard extends ConsumerWidget {
                   width: 52,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: AppTheme.gold.withValues(alpha: 0.2),
+                    color: theme.colorScheme.tertiary.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: const Icon(Icons.today_rounded, color: AppTheme.gold),
+                  child: Icon(Icons.today_rounded, color: theme.colorScheme.tertiary),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

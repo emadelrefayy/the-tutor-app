@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_theme.dart';
 import '../domain/school_type.dart';
 import 'school_type_controller.dart';
 
@@ -34,12 +33,12 @@ class SchoolTypeScreen extends ConsumerWidget {
                     height: 84,
                     width: 84,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: AppTheme.gold,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.tertiary,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.school_rounded,
-                        size: 44, color: Colors.white),
+                    child: Icon(Icons.school_rounded,
+                        size: 44, color: theme.colorScheme.surfaceContainer),
                   ),
                 ),
                 const SizedBox(height: 20),

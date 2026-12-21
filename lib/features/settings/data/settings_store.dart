@@ -13,6 +13,16 @@ class SettingsStore {
 
   bool get soundOn => _store.readMap(key)?['sound'] as bool? ?? true;
 
+  /// وضع الألوان: لايت / دارك / تلقائي (يتبع إعداد الموبايل).
+  ///
+  /// الافتراضي «تلقائي»: الطالب اللي موبايله على الدارك مش محتاج يظبط حاجة.
+  String get themeMode => _store.readMap(key)?['theme_mode'] as String? ?? 'auto';
+
+  Future<void> setThemeMode(String mode) async {
+    final current = _store.readMap(key) ?? const <String, dynamic>{};
+    await _store.writeMap(key, {...current, 'theme_mode': mode});
+  }
+
   /// المواد اللي الطالب قفلها من الإعدادات: مابتدخلش في السلم ولا تحدي اليوم
   /// ولا الجولة السريعة، زي «المواد في الجولات» في اللعبة القديمة.
   Set<String> get lockedSubjects {

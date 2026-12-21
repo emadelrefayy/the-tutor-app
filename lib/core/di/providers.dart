@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/announcement/data/announcement_store.dart';
@@ -81,6 +82,33 @@ final characterIntroProvider = Provider<CharacterIntro>((ref) {
 });
 
 /// Settings kept on this phone (sound on or off).
+/// وضع الألوان اللي الطالب اختاره. بيتقري من الإعدادات المحفوظة، وكل ما
+/// يتغير بيتحفظ ويرسم التطبيق من جديد.
+final themeModeProvider = StateNotifierProvider<ThemeModeController, ThemeMode>(
+  (ref) => ThemeModeController(ref.watch(settingsStoreProvider)),
+);
+
+class ThemeModeController extends StateNotifier<ThemeMode> {
+  ThemeModeController(this._store) : super(_read(_store));
+
+  final SettingsStore _store;
+
+  static ThemeMode _read(SettingsStore store) => switch (store.themeMode) {
+        'light' => ThemeMode.light,
+        'dark' => ThemeMode.dark,
+        _ => ThemeMode.system,
+      };
+
+  Future<void> set(ThemeMode mode) async {
+    state = mode;
+    await _store.setThemeMode(switch (mode) {
+      ThemeMode.light => 'light',
+      ThemeMode.dark => 'dark',
+      ThemeMode.system => 'auto',
+    });
+  }
+}
+
 final settingsStoreProvider = Provider<SettingsStore>((ref) {
   return SettingsStore(ref.watch(keyValueStoreProvider));
 });

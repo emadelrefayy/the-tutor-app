@@ -45,6 +45,7 @@ import 'package:exam_night/features/report/presentation/report_controller.dart';
 import 'package:exam_night/features/presence/domain/presence_repository.dart';
 import 'package:exam_night/features/presence/domain/presence_snapshot.dart';
 import 'package:exam_night/features/school/data/school_type_store.dart';
+import 'package:exam_night/features/settings/data/settings_store.dart';
 import 'package:exam_night/features/school/domain/school_type.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -331,8 +332,10 @@ void main() {
       characters: bundled.characters,
     );
     const families = {
+      'ReadexPro': 'assets/fonts/ReadexPro-Regular.ttf',
+      'Cairo': 'assets/fonts/Cairo-Regular.ttf',
       'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
-      'Roboto': 'assets/fonts/Tajawal-Regular.ttf',
+      'Roboto': 'assets/fonts/ReadexPro-Regular.ttf',
       'MaterialIcons':
           '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     };
@@ -346,7 +349,7 @@ void main() {
   });
 
 /// نفس التطبيق الحقيقي بنفس الـoverrides، عشان أي اختبار يبدأ من الرئيسية.
-Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
+Widget _shotApp({required KeyValueStore kv, required ContentPack pack, ThemeData? theme}) {
   return ProviderScope(
     overrides: [
       keyValueStoreProvider.overrideWithValue(kv),
@@ -792,6 +795,85 @@ Widget _shotApp({required KeyValueStore kv, required ContentPack pack}) {
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_00b_login_error.png');
   }, timeout: const Timeout(Duration(minutes: 2)));
+
+  // نفس الرحلة على الوضعين (لايت ودارك): أي شاشة رئيسية لازم تتصوّر في
+  // الاتنين، عشان ما يبقاش في بند اتشاف في وضع واحد بس.
+  for (final mode in const ['light', 'dark'])
+    testWidgets('the main screens in the $mode', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final kv = await KeyValueStore.open();
+      await SchoolTypeStore(kv).write(SchoolType.government);
+      // الوضع بيتحفظ مع إعدادات الطالب، فبنكتبه قبل ما التطبيق يقوم.
+      await SettingsStore(kv).setThemeMode(mode);
+      tester.view.physicalSize = const Size(1170, 2400);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_shotApp(kv: kv, pack: pack));
+      await tester.pumpAndSettle();
+      await _precacheSafe(tester);
+      await _shoot(tester, '/downloads/${mode}_01_home.png');
+
+      await _tap(tester, find.byIcon(Icons.leaderboard_outlined));
+      await _shoot(tester, '/downloads/${mode}_02_leaderboard.png');
+
+      await _tap(tester, find.byIcon(Icons.emoji_people_outlined));
+      await tester.runAsync(() async {
+        for (final id in const ['roma', 'mouka', 'salim', 'yahya']) {
+          for (final mood in const [
+            'idle',
+            'happy',
+            'sad',
+            'thinking',
+            'celebrating',
+            'avatar',
+          ]) {
+            await precacheImage(
+              AssetImage('assets/characters/$id/$mood.png'),
+              tester.element(find.byType(NavigationBar)),
+            );
+          }
+        }
+      });
+      await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 600)));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/${mode}_03_characters.png');
+
+      await _tap(tester, find.byIcon(Icons.person_outline));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/${mode}_04_me.png');
+
+      await _tap(tester, find.byIcon(Icons.play_circle_outline));
+      // شاشة الجولة: بنفتحها من الكنترولر بدل ما ندوس على كارت، عشان الدوسة
+      // بتعتمد على مكان الكارت في السكرول.
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(ExamNightApp)),
+      );
+      container.read(playControllerProvider.notifier).start(
+            const PlayRequest(grade: 4, subjectId: 'arabic', term: 1),
+          );
+      tester.state<NavigatorState>(find.byType(Navigator).first).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const RoundScreen(subjectName: 'عربي'),
+            ),
+          );
+      await tester.pumpAndSettle();
+      final intro = find.text('يلا نبدأ');
+      if (intro.evaluate().isNotEmpty) {
+        await _tap(tester, intro);
+      }
+      await _shoot(tester, '/downloads/${mode}_06_round.png');
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+
+      final settings = find.byIcon(Icons.settings_outlined);
+      if (settings.evaluate().isNotEmpty) {
+        await _tap(tester, settings);
+        await _shoot(tester, '/downloads/${mode}_05_settings.png');
+      }
+      expect(tester.takeException(), isNull);
+    }, timeout: const Timeout(Duration(minutes: 5)));
 }
 
 /// Refuses the login the way the server does, so the screen can be seen saying
@@ -808,4 +890,5 @@ class _RejectingAuth implements AuthRepository {
       throw const AppFailure(FailureCode.invalidCredentials);
   @override
   Future<void> signOut() async {}
+
 }

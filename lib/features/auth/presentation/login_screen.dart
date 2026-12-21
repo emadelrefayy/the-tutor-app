@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/failure_text.dart';
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import 'auth_controller.dart';
 
 /// The only way in: name, short number, PIN. One server call.
@@ -71,17 +70,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         height: 84,
                         width: 84,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
-                          color: AppTheme.gold,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.tertiary,
                           shape: BoxShape.circle,
                         ),
                         // أيقونة من التطبيق نفسه، مش حرف ★: الحرف ده مش في
                         // خط التطبيق، وبيطلع مربع فاضي على أي جهاز مالوش خط
                         // رموز. الأيقونة مضمونة على كل موبايل.
-                        child: const Icon(
+                        child: Icon(
                           Icons.star_rounded,
                           size: 46,
-                          color: Colors.white,
+                          color: theme.colorScheme.surfaceContainer,
                         ),
                       ),
                     ),

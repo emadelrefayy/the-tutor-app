@@ -3,7 +3,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../balance/presentation/balance_controller.dart';
 import '../../balance/presentation/purse_icon.dart';
 import '../../characters/domain/character.dart';
@@ -150,7 +149,7 @@ class _QuestionCard extends ConsumerWidget {
                   _modeLabel(round.mode),
                   style: theme.textTheme.labelLarge?.copyWith(
                     fontWeight: FontWeight.w800,
-                    color: AppTheme.seed,
+                    color: theme.colorScheme.primary,
                   ),
                 ),
                 const Spacer(),
@@ -158,7 +157,7 @@ class _QuestionCard extends ConsumerWidget {
                   _Chip(
                     leading: const PurseIcon(size: 22),
                     label: '$purse',
-                    color: AppTheme.gold,
+                    color: theme.colorScheme.tertiary,
                   ),
               ],
             ),
@@ -180,10 +179,10 @@ class _QuestionCard extends ConsumerWidget {
                     leading: Icon(
                       Icons.local_fire_department_rounded,
                       size: 15,
-                      color: AppTheme.seed,
+                      color: theme.colorScheme.primary,
                     ),
                     label: '${Strings.playStreak} ${round.streak}',
-                    color: AppTheme.seed,
+                    color: theme.colorScheme.primary,
                   ),
                 // العلامة أيقونة مش حرف: خط التطبيق مش فيه ✓، والحرف الغريب
                 // بيطلع مربع فاضي على أجهزة كتير.
@@ -293,14 +292,14 @@ class _QuestionCard extends ConsumerWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: AppTheme.gold.withValues(alpha: 0.12),
+                    color: theme.colorScheme.tertiary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(Icons.lightbulb_rounded,
-                          size: 18, color: AppTheme.gold),
+                      Icon(Icons.lightbulb_rounded,
+                          size: 18, color: theme.colorScheme.tertiary),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -369,7 +368,7 @@ class _QuestionCard extends ConsumerWidget {
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w800,
                   color: round.lastWasCorrect
-                      ? AppTheme.seed
+                      ? theme.colorScheme.primary
                       : theme.colorScheme.error,
                 ),
               ),
@@ -559,8 +558,8 @@ class _OptionButton extends StatelessWidget {
     final Color border;
     switch (state) {
       case _OptionState.correct:
-        background = AppTheme.seed.withValues(alpha: 0.14);
-        border = AppTheme.seed;
+        background = theme.colorScheme.primary.withValues(alpha: 0.14);
+        border = theme.colorScheme.primary;
       case _OptionState.wrong:
         background = theme.colorScheme.errorContainer;
         border = theme.colorScheme.error;
@@ -729,7 +728,7 @@ class _FinishedCard extends ConsumerWidget {
                             ? Icons.star_rounded
                             : Icons.star_outline_rounded,
                         size: 26,
-                        color: AppTheme.gold,
+                        color: theme.colorScheme.tertiary,
                       ),
                   ],
                 ),
@@ -763,7 +762,7 @@ class _FinishedCard extends ConsumerWidget {
                 Text(
                   '${Strings.playServerPoints}: ${round.earned}',
                   style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800, color: AppTheme.seed),
+                      fontWeight: FontWeight.w800, color: theme.colorScheme.primary),
                 ),
                 // متتالية واحد مش إنجاز يستاهل سطر، وبتلخبط لو الصح صفر.
                 if (round.skipped > 0 || round.bestStreak > 1)
@@ -807,8 +806,10 @@ class _FinishedCard extends ConsumerWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(Icons.close_rounded,
-                                size: 16, color: Color(0xFFE4572E)),
+                            // علامة «غلط» بتاخد لون الخطأ من الثيم، مش لون
+                            // ثابت، عشان تبان في اللايت والدارك.
+                            Icon(Icons.close_rounded,
+                                size: 16, color: theme.colorScheme.error),
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(

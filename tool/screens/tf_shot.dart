@@ -156,8 +156,10 @@ void main() {
     );
 
     const families = {
+      'ReadexPro': 'assets/fonts/ReadexPro-Regular.ttf',
+      'Cairo': 'assets/fonts/Cairo-Regular.ttf',
       'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
-      'Roboto': 'assets/fonts/Tajawal-Regular.ttf',
+      'Roboto': 'assets/fonts/ReadexPro-Regular.ttf',
       'MaterialIcons':
           '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     };
