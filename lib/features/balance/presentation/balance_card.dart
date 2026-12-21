@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
-import '../../../core/theme/app_theme.dart';
 import 'balance_controller.dart';
 import 'purse_icon.dart';
 
@@ -22,18 +21,8 @@ class BalanceCard extends ConsumerWidget {
         padding: const EdgeInsets.all(20),
         child: Row(
           children: [
-            Container(
-              height: 56,
-              width: 56,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: AppTheme.gold.withValues(alpha: 0.22),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              // خزنة، مش حصالة خنزير: الصورة نفسها في كارت البيت وفي شريط
-              // الجولة، فالطالب بيشوف نفس العلامة في المكانين.
-              child: const PurseIcon(size: 28),
-            ),
+            // الأيقونة على الكارت مباشرة، من غير مربع ملوّن وراها.
+            const PurseIcon(size: 64),
             const SizedBox(width: 16),
             Expanded(
               child: Column(

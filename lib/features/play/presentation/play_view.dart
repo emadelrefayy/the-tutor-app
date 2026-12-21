@@ -153,7 +153,7 @@ class _QuestionCard extends ConsumerWidget {
                 const Spacer(),
                 if (purse != null)
                   _Chip(
-                    leading: const PurseIcon(size: 15),
+                    leading: const PurseIcon(size: 22),
                     label: '$purse',
                     color: AppTheme.gold,
                   ),
