@@ -371,6 +371,41 @@ void main() {
     }
     await _shoot(tester, '/downloads/flow_08_round_end.png');
 
+    // جولة تانية كلها صح: الشهادة بعبارة أعلى والكونفيتي (الدقة ٦٠٪ أو أكتر).
+    final restart = find.text('من الأول');
+    if (restart.evaluate().isNotEmpty) {
+      await tester.tap(restart.first);
+      await tester.pumpAndSettle();
+      for (int i = 0; i < 14; i++) {
+        if (round()?.isFinished ?? true) break;
+        final question = round()?.current;
+        if (question != null && question.kind == QuestionKind.written) {
+          // سؤال مكتوب: بنكتب إجابة، والسيرفر هو اللي بيقول صح ولا غلط.
+          await answerOne();
+        } else if (question != null) {
+          final right = question.options[question.correctIndex];
+          final target = find.text(right);
+          if (target.evaluate().isNotEmpty) {
+            await tester.tap(target.first);
+            await tester.pumpAndSettle();
+          }
+        }
+        final ahead = find.text('السؤال اللي بعده');
+        if (ahead.evaluate().isNotEmpty) {
+          await tester.tap(ahead.first);
+          await tester.pumpAndSettle();
+        }
+      }
+      final done = find.text('خلصت الجولة');
+      if (done.evaluate().isNotEmpty) {
+        await tester.tap(done.first);
+        await tester.pump();
+      }
+      // نص ثانية وسط النزول، عشان الكونفيتي يبان في الصورة.
+      await tester.pump(const Duration(milliseconds: 600));
+      await _shoot(tester, '/downloads/flow_08b_confetti.png');
+    }
+
     // Back to the subjects, then the school-year screen from the grade chip.
     final another = find.text('مادة تانية');
     if (another.evaluate().isNotEmpty) {

@@ -9,6 +9,7 @@ import '../../characters/presentation/character_view.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../domain/round_state.dart';
+import 'confetti.dart';
 import 'play_controller.dart';
 
 /// One practice round with the character reacting to each answer.
@@ -231,8 +232,9 @@ class _QuestionCard extends ConsumerWidget {
                     OutlinedButton.icon(
                       onPressed: round.hintsExhausted || hintBlocked
                           ? null
-                          : () =>
-                              ref.read(playControllerProvider.notifier).useHint(),
+                          : () => ref
+                              .read(playControllerProvider.notifier)
+                              .useHint(),
                       icon: const Icon(Icons.lightbulb_outline, size: 18),
                       label: Text(_hintLabel(round, hintBlocked)),
                     ),
@@ -289,12 +291,12 @@ class _QuestionCard extends ConsumerWidget {
                   child: _OptionButton(
                     label: question.options[option],
                     state: _optionState(question.correctIndex, option, round),
-                    onTap: round.isAnswered ||
-                            round.fiftyHidden.contains(option)
-                        ? null
-                        : () => ref
-                            .read(playControllerProvider.notifier)
-                            .answer(option),
+                    onTap:
+                        round.isAnswered || round.fiftyHidden.contains(option)
+                            ? null
+                            : () => ref
+                                .read(playControllerProvider.notifier)
+                                .answer(option),
                   ),
                 ),
             ],
@@ -509,107 +511,114 @@ class _FinishedCard extends ConsumerWidget {
       }
     });
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            if (character != null)
-              CharacterView(
-                character: character,
-                mood: CharacterMood.celebrating,
-                size: 140,
-              ),
-            const SizedBox(height: 12),
-            // الشهادة: عبارة على حسب المستوى ونجوم، زي اللعبة القديمة.
-            Text(
-              verdict.title,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              verdict.sub,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+    return Stack(
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
               children: [
-                for (var i = 0; i < 3; i++)
-                  Icon(
-                    i < verdict.stars
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
-                    size: 26,
-                    color: AppTheme.gold,
+                if (character != null)
+                  CharacterView(
+                    character: character,
+                    mood: CharacterMood.celebrating,
+                    size: 140,
                   ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '${Strings.playScore} ${round.correct} ${Strings.playOf} ${round.questions.length}',
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 4),
-            // عدد الصح والغلط والدقة، كل واحد لوحده.
-            Text(
-              '${Strings.playCorrectCount}: ${verdict.correct} · '
-              '${Strings.playWrongCount}: ${verdict.wrong} · '
-              '${Strings.playAccuracy}: ${verdict.accuracy}%',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '${Strings.playServerPoints}: ${round.earned}',
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
-            ),
-            // متتالية واحد مش إنجاز يستاهل سطر، وبتلخبط لو الصح صفر.
-            if (round.skipped > 0 || round.bestStreak > 1)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  [
-                    if (round.skipped > 0)
-                      '${Strings.playSkipped}: ${round.skipped}',
-                    if (round.bestStreak > 1)
-                      '${Strings.playBestStreak}: ${round.bestStreak}',
-                  ].join(' · '),
+                const SizedBox(height: 12),
+                // الشهادة: عبارة على حسب المستوى ونجوم، زي اللعبة القديمة.
+                Text(
+                  verdict.title,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  verdict.sub,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      Icon(
+                        i < verdict.stars
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded,
+                        size: 26,
+                        color: AppTheme.gold,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '${Strings.playScore} ${round.correct} ${Strings.playOf} ${round.questions.length}',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 4),
+                // عدد الصح والغلط والدقة، كل واحد لوحده.
+                Text(
+                  '${Strings.playCorrectCount}: ${verdict.correct} · '
+                  '${Strings.playWrongCount}: ${verdict.wrong} · '
+                  '${Strings.playAccuracy}: ${verdict.accuracy}%',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium,
                 ),
-              ),
-            const SizedBox(height: 6),
-            // Two numbers on one card need one line saying why they differ,
-            // otherwise "0 من 5" next to "20" reads as a contradiction.
-            Text(
-              Strings.playScoreNote,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                const SizedBox(height: 8),
+                Text(
+                  '${Strings.playServerPoints}: ${round.earned}',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800, color: AppTheme.seed),
+                ),
+                // متتالية واحد مش إنجاز يستاهل سطر، وبتلخبط لو الصح صفر.
+                if (round.skipped > 0 || round.bestStreak > 1)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      [
+                        if (round.skipped > 0)
+                          '${Strings.playSkipped}: ${round.skipped}',
+                        if (round.bestStreak > 1)
+                          '${Strings.playBestStreak}: ${round.bestStreak}',
+                      ].join(' · '),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                const SizedBox(height: 6),
+                // Two numbers on one card need one line saying why they differ,
+                // otherwise "0 من 5" next to "20" reads as a contradiction.
+                Text(
+                  Strings.playScoreNote,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () =>
+                      ref.read(playControllerProvider.notifier).restart(),
+                  child: const Text(Strings.playAgain),
+                ),
+                const SizedBox(height: 4),
+                // Back to the subjects: a student who finishes one subject often
+                // wants another, not the same five questions again.
+                TextButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  child: const Text(Strings.playOtherSubject),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () =>
-                  ref.read(playControllerProvider.notifier).restart(),
-              child: const Text(Strings.playAgain),
-            ),
-            const SizedBox(height: 4),
-            // Back to the subjects: a student who finishes one subject often
-            // wants another, not the same five questions again.
-            TextButton(
-              onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text(Strings.playOtherSubject),
-            ),
-          ],
+          ),
         ),
-      ),
+        // كونفيتي لو الدقة ٦٠٪ أو أكتر، زي القديمة. مرة واحدة وبيقف.
+        if (verdict.accuracy >= 60)
+          const Positioned.fill(child: ConfettiBurst()),
+      ],
     );
   }
 }
