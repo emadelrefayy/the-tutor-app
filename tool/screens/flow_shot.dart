@@ -108,7 +108,7 @@ class _FakeSubmitter implements AttemptSubmitter {
   Future<AttemptOutcome> submit({
     required String token,
     required String questionId,
-    required bool hintUsed,
+    required int hintsUsed,
     int? chosenIndex,
     String? writtenAnswer,
   }) async {
@@ -298,6 +298,18 @@ void main() {
       await tester.tap(fifty.first);
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/flow_03b_fifty.png');
+    }
+    // التلميح الأول مجاني والتاني بـ٥، والاتنين بيظهروا فوق الاختيارات.
+    final freeHint = find.text('تلميح مجاني');
+    if (freeHint.evaluate().isNotEmpty) {
+      await tester.tap(freeHint.first);
+      await tester.pumpAndSettle();
+      final paidHint = find.text('تلميح −٥');
+      if (paidHint.evaluate().isNotEmpty) {
+        await tester.tap(paidHint.first);
+        await tester.pumpAndSettle();
+      }
+      await _shoot(tester, '/downloads/flow_03c_hints.png');
     }
     // Read the round from the controller: the term switch is also an ink-well,
     // so tapping "the first one" would switch terms instead of answering.

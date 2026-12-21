@@ -98,16 +98,58 @@ class PlayController extends StateNotifier<RoundState?> {
     _build(pack, _request!);
   }
 
-  /// The help rules out one wrong option. What it costs is the server's
-  /// decision, applied when the answer is scored.
+  /// What the second hint costs, in points. The same number the server reads
+  /// from its settings.
+  static const int hintCost = 5;
+
+  /// Opens the next hint on the question.
+  ///
+  /// Two per question, exactly like the old game: the first is free and points
+  /// at the lesson, the second costs [hintCost] and gives the explanation. The
+  /// app does not take the points itself; it sends the count and the server
+  /// applies the price. The second hint is not offered when the purse has less
+  /// than it costs, which is also the old rule.
   void useHint() {
     final current = state;
     if (current == null || current.isAnswered || current.isFinished) return;
-    if (current.hintUsed) return;
+    if (current.hintsExhausted) return;
     final question = current.current;
-    if (question == null || question.options.length < 2) return;
-    final wrong = (question.correctIndex + 1) % question.options.length;
-    state = current.copyWith(hintUsed: true, eliminated: wrong);
+    if (question == null) return;
+
+    final paid = current.hints.length == 1;
+    if (paid) {
+      final balance = _ref.read(balanceControllerProvider)?.balance;
+      if (balance != null && balance < hintCost) return;
+    }
+
+    state = current.copyWith(
+      hints: [...current.hints, paid ? _paidHint(question) : _freeHint(question)],
+      hintsPaid: current.hintsPaid + (paid ? 1 : 0),
+    );
+  }
+
+  /// The free hint: the lesson the question came from, which is what the old
+  /// game showed for its first hint. It never spells out the answer.
+  String _freeHint(Question question) {
+    final lesson = question.lesson.trim();
+    if (lesson.isNotEmpty) {
+      // اسم الدرس بييجي جاهز بحكايته في البنك، فمابنحطش «الدرس:» مرتين.
+      return lesson.startsWith('الدرس') ? lesson : 'الدرس: $lesson';
+    }
+    if (question.kind == QuestionKind.written) {
+      return 'الإجابة كلمة واحدة موجودة في الدرس.';
+    }
+    return 'استبعد الاختيارات اللي مش منطقية، وواحد هيفضل.';
+  }
+
+  /// The paid hint: the explanation that came with the question.
+  String _paidHint(Question question) {
+    if (question.explanation.isNotEmpty) return question.explanation;
+    final lesson = question.lesson.trim();
+    if (lesson.isNotEmpty) {
+      return lesson.startsWith('الدرس') ? lesson : 'الدرس: $lesson';
+    }
+    return 'مفيش تلميح زيادة للسؤال ده.';
   }
 
   /// The student passes on a question.
@@ -154,7 +196,7 @@ class PlayController extends StateNotifier<RoundState?> {
     final current = state;
     if (current == null || current.isAnswered || current.isFinished) return;
     final question = current.current;
-    if (question == null || option == current.eliminated) return;
+    if (question == null || current.fiftyHidden.contains(option)) return;
 
     final wasRight = option == question.correctIndex;
     state = current.copyWith(
@@ -162,7 +204,7 @@ class PlayController extends StateNotifier<RoundState?> {
       correct: wasRight ? current.correct + 1 : current.correct,
       submitting: true,
     );
-    _submit(question, option, current.hintUsed);
+    _submit(question, option, current.hints.length);
   }
 
   /// A written question: the student types the answer and the server judges it.
@@ -177,10 +219,10 @@ class PlayController extends StateNotifier<RoundState?> {
     if (typed.isEmpty) return;
 
     state = current.copyWith(writtenAnswer: typed, submitting: true);
-    _submit(question, null, current.hintUsed, writtenAnswer: typed);
+    _submit(question, null, current.hints.length, writtenAnswer: typed);
   }
 
-  Future<void> _submit(Question question, int? option, bool hintUsed,
+  Future<void> _submit(Question question, int? option, int hintsUsed,
       {String? writtenAnswer}) async {
     final session = _ref.read(currentSessionProvider);
     if (session == null) {
@@ -195,7 +237,7 @@ class PlayController extends StateNotifier<RoundState?> {
             questionId: question.id,
             chosenIndex: option,
             writtenAnswer: writtenAnswer,
-            hintUsed: hintUsed,
+            hintsUsed: hintsUsed,
           );
     } catch (_) {
       outcome = const AttemptOutcome.unsaved();

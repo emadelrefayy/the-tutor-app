@@ -6,6 +6,7 @@ import 'package:exam_night/core/storage/key_value_store.dart';
 import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/auth/presentation/auth_controller.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/features/balance/presentation/balance_controller.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
 import 'package:exam_night/features/play/domain/attempt_outcome.dart';
 import 'package:exam_night/features/play/domain/play_request.dart';
@@ -25,16 +26,18 @@ class _ScriptedSubmitter implements AttemptSubmitter {
 
   final bool correct;
   int calls = 0;
+  int? lastHintsUsed;
 
   @override
   Future<AttemptOutcome> submit({
     required String token,
     required String questionId,
-    required bool hintUsed,
+    required int hintsUsed,
     int? chosenIndex,
     String? writtenAnswer,
   }) async {
     calls++;
+    lastHintsUsed = hintsUsed;
     return AttemptOutcome(
       saved: true,
       correct: correct,
@@ -216,6 +219,67 @@ void main() {
     final round = c.read(playControllerProvider)!;
     expect(round.fiftyUsed, isFalse);
     expect(round.fiftyHidden, isEmpty);
+  });
+
+  test('the first hint is free and the second is the one that costs', () async {
+    final submitter = _ScriptedSubmitter(true);
+    final c = await started(submitter);
+    final notifier = c.read(playControllerProvider.notifier);
+
+    notifier.useHint();
+    var round = c.read(playControllerProvider)!;
+    expect(round.hints.length, 1);
+    expect(round.hintsPaid, 0);
+
+    notifier.useHint();
+    round = c.read(playControllerProvider)!;
+    expect(round.hints.length, 2);
+    expect(round.hintsPaid, 1);
+
+    // A third hint is not offered at all.
+    notifier.useHint();
+    expect(c.read(playControllerProvider)!.hints.length, 2);
+
+    // The count is what goes to the server, and the points come back from it.
+    notifier.answer(0);
+    await Future<void>.delayed(Duration.zero);
+    expect(submitter.calls, 1);
+    expect(submitter.lastHintsUsed, 2);
+  });
+
+  test('the second hint is not offered when the purse cannot pay for it',
+      () async {
+    final subject = pack.subjects.first;
+    final c = ProviderContainer(overrides: [
+      keyValueStoreProvider.overrideWithValue(store),
+      currentSessionProvider.overrideWithValue(
+        StudentSession(
+          token: 't',
+          studentId: 's',
+          displayName: 'روما',
+          grade: 4,
+          signedInAt: DateTime.utc(2026, 12, 21),
+        ),
+      ),
+      contentPackProvider.overrideWith((ref) async => fiveQuestions()),
+      attemptSubmitterProvider.overrideWithValue(_ScriptedSubmitter(true)),
+      // حصالة فيها ٣ بس: أقل من ٥، فالتلميح التاني مش متاح.
+      balanceRepositoryProvider.overrideWithValue(FakeBalance(value: 3)),
+    ]);
+    addTearDown(c.dispose);
+    await c.read(contentPackProvider.future);
+    c.read(playControllerProvider.notifier).start(
+          PlayRequest(grade: 4, subjectId: subject.id, term: 1),
+        );
+    // الحصالة بتتحمّل من المخزن بشكل غير متزامن، فبنفتح الكونترولر ونستنى.
+    c.read(balanceControllerProvider);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    c.read(playControllerProvider.notifier).useHint();
+    c.read(playControllerProvider.notifier).useHint();
+
+    final round = c.read(playControllerProvider)!;
+    expect(round.hints.length, 1, reason: 'the paid hint needs 5 in the purse');
   });
 
   test('a round says it is a quick round until it is told otherwise', () async {

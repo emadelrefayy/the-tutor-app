@@ -54,6 +54,10 @@ class Strings {
   static const String difficultyMedium = 'متوسط';
   static const String difficultyHard = 'صعب';
   static const String playFifty = 'شيل اتنين';
+  static const String playHintFree = 'تلميح مجاني';
+  static const String playHintPaid = 'تلميح −٥';
+  static const String playHintNeedsFive = 'محتاج ٥ جنيه';
+  static const String playHintNone = 'مفيش تاني';
   static const String playSkip = 'تخطي';
   static const String playSkipped = 'تخطيت';
   static const String playStreak = 'متتالية';

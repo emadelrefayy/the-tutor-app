@@ -18,8 +18,8 @@ class RoundState {
     this.earned = 0,
     this.outcome,
     this.submitting = false,
-    this.hintUsed = false,
-    this.eliminated,
+    this.hints = const [],
+    this.hintsPaid = 0,
     this.fiftyUsed = false,
     this.fiftyHidden = const [],
     this.mode = RoundMode.quick,
@@ -54,11 +54,19 @@ class RoundState {
   /// An answer is on its way to the server.
   final bool submitting;
 
-  /// The help was used on this question, so the server will take its cost.
-  final bool hintUsed;
+  /// The hints opened on this question, in order: at most two, the first free
+  /// and the second paid, the way the old game had them.
+  final List<String> hints;
 
-  /// An option the help ruled out, or null.
-  final int? eliminated;
+  /// How many of [hints] were paid. The server applies the cost from the count
+  /// it is sent, so this is only what the screen shows.
+  final int hintsPaid;
+
+  /// A hint is open on this question.
+  bool get hintUsed => hints.isNotEmpty;
+
+  /// No more hints left on this question.
+  bool get hintsExhausted => hints.length >= 2;
 
   /// "شيل اتنين" was used on this question. Once per question, free, and only
   /// on a choice question, exactly as the old game had it.
@@ -101,8 +109,8 @@ class RoundState {
     int? earned,
     AttemptOutcome? outcome,
     bool? submitting,
-    bool? hintUsed,
-    int? eliminated,
+    List<String>? hints,
+    int? hintsPaid,
     bool? fiftyUsed,
     List<int>? fiftyHidden,
     RoundMode? mode,
@@ -122,8 +130,8 @@ class RoundState {
         earned: earned ?? this.earned,
         outcome: clearAnswer ? null : (outcome ?? this.outcome),
         submitting: submitting ?? this.submitting,
-        hintUsed: clearAnswer ? false : (hintUsed ?? this.hintUsed),
-        eliminated: clearAnswer ? null : (eliminated ?? this.eliminated),
+        hints: clearAnswer ? const [] : (hints ?? this.hints),
+        hintsPaid: clearAnswer ? 0 : (hintsPaid ?? this.hintsPaid),
         fiftyUsed: clearAnswer ? false : (fiftyUsed ?? this.fiftyUsed),
         fiftyHidden: clearAnswer ? const [] : (fiftyHidden ?? this.fiftyHidden),
         mode: mode ?? this.mode,

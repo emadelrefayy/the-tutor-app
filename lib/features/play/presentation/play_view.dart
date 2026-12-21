@@ -98,6 +98,10 @@ class _QuestionCard extends ConsumerWidget {
     final terms = ref.read(playControllerProvider.notifier).termsForRequest();
     // الحصالة من السيرفر، مش مجموع على الموبايل.
     final purse = ref.watch(balanceControllerProvider)?.balance;
+    // التلميح التاني بيتقفل لو الحصالة أقل من تمنه، زي اللعبة القديمة.
+    final hintBlocked = round.hints.length == 1 &&
+        purse != null &&
+        purse < PlayController.hintCost;
 
     return Card(
       child: Padding(
@@ -224,13 +228,14 @@ class _QuestionCard extends ConsumerWidget {
                         icon: const Icon(Icons.remove_circle_outline, size: 18),
                         label: const Text(Strings.playFifty),
                       ),
-                    if (question.kind == QuestionKind.choice && !round.hintUsed)
-                      OutlinedButton.icon(
-                        onPressed: () =>
-                            ref.read(playControllerProvider.notifier).useHint(),
-                        icon: const Icon(Icons.lightbulb_outline, size: 18),
-                        label: const Text(Strings.playHint),
-                      ),
+                    OutlinedButton.icon(
+                      onPressed: round.hintsExhausted || hintBlocked
+                          ? null
+                          : () =>
+                              ref.read(playControllerProvider.notifier).useHint(),
+                      icon: const Icon(Icons.lightbulb_outline, size: 18),
+                      label: Text(_hintLabel(round, hintBlocked)),
+                    ),
                     // التخطي بيعدي السؤال من غير ما يتبعت حاجة، فمفيش نقاط.
                     TextButton.icon(
                       onPressed: () =>
@@ -241,13 +246,31 @@ class _QuestionCard extends ConsumerWidget {
                   ],
                 ),
               ),
-            if (round.hintUsed && !round.isAnswered)
+            // التلميحات اللي اتفتحت، الأول مجاني والتاني بـ٥، زي القديمة.
+            for (var i = 0; i < round.hints.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  Strings.playHintNote,
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppTheme.gold.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.lightbulb_rounded,
+                          size: 18, color: AppTheme.gold),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          round.hints[i],
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             if (question.kind == QuestionKind.written)
@@ -267,7 +290,6 @@ class _QuestionCard extends ConsumerWidget {
                     label: question.options[option],
                     state: _optionState(question.correctIndex, option, round),
                     onTap: round.isAnswered ||
-                            option == round.eliminated ||
                             round.fiftyHidden.contains(option)
                         ? null
                         : () => ref
@@ -322,8 +344,7 @@ class _QuestionCard extends ConsumerWidget {
   }
 
   _OptionState _optionState(int correctIndex, int option, RoundState round) {
-    if (!round.isAnswered &&
-        (option == round.eliminated || round.fiftyHidden.contains(option))) {
+    if (!round.isAnswered && round.fiftyHidden.contains(option)) {
       return _OptionState.eliminated;
     }
     if (!round.isAnswered) return _OptionState.idle;
@@ -345,6 +366,16 @@ String _modeLabel(RoundMode mode) {
     case RoundMode.mistakes:
       return Strings.modeMistakes;
   }
+}
+
+/// What the hint button says right now: free, then its price, then "nothing
+/// left", and "needs 5" when the purse cannot cover the second one.
+String _hintLabel(RoundState round, bool blocked) {
+  if (round.hintsExhausted) return Strings.playHintNone;
+  if (round.hints.length == 1) {
+    return blocked ? Strings.playHintNeedsFive : Strings.playHintPaid;
+  }
+  return Strings.playHintFree;
 }
 
 /// 1 easy, 2 medium, 3 hard, in the student's words.

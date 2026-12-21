@@ -67,21 +67,27 @@ void main() {
       expect(moodForRound(atEnd), CharacterMood.celebrating);
     });
 
-    test('the help rules out one wrong option and keeps the right one', () {
+    test('a hint is open, and two of them are the most a question takes', () {
       final helped = RoundState(questions: [_question('q1', correct: 1)])
-          .copyWith(hintUsed: true, eliminated: 2);
+          .copyWith(hints: const ['الدرس: آداب الفصل'], hintsPaid: 0);
 
       expect(helped.hintUsed, isTrue);
-      expect(helped.eliminated, isNot(1));
-      expect(helped.current!.correctIndex, 1);
+      expect(helped.hintsExhausted, isFalse);
+      expect(helped.current!.correctIndex, 1, reason: 'a hint never moves the answer');
+
+      final both = helped.copyWith(
+        hints: const ['الدرس: آداب الفصل', 'أرفع يدي.'],
+        hintsPaid: 1,
+      );
+      expect(both.hintsExhausted, isTrue);
     });
 
     test('moving on clears the answer, the outcome and the help', () {
       final answered = RoundState(questions: questions).copyWith(
         selected: 0,
         correct: 1,
-        hintUsed: true,
-        eliminated: 2,
+        hints: const ['الدرس: آداب الفصل'],
+        hintsPaid: 0,
         outcome: const AttemptOutcome(
           saved: true,
           correct: true,
@@ -96,7 +102,7 @@ void main() {
       expect(next.selected, isNull);
       expect(next.outcome, isNull);
       expect(next.hintUsed, isFalse);
-      expect(next.eliminated, isNull);
+      expect(next.hints, isEmpty);
       expect(next.earned, 10, reason: 'points already earned stay earned');
     });
 
