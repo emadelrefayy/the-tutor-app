@@ -4,7 +4,7 @@
          manifests, which is why a release APK without this line has no network. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="exam_night"
+        android:label="لعبة ليلة الامتحان"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

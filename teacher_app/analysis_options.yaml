@@ -1,0 +1,19 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # Same reason as the game: Flutter 3.50 points at a future `material_ui`
+    # package and renamed `anonKey`. Both still work; following them now would
+    # break the build on any older Flutter.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    # Screenshot harnesses run under `flutter test` and drive the app the way a
+    # phone would, so they are allowed the test-only helpers.
+    - tool/screens/**
+    - android/**
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    always_declare_return_types: true
