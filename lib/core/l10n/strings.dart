@@ -71,6 +71,9 @@ class Strings {
   static const String playTermTwo = 'الترم الثاني';
   static const String playCheck = 'تحقّق';
   static const String playPickSubject = 'اختار مادة من تحت وابدأ جولة.';
+  static const String playQuickRound = 'جولة سريعة';
+  static const String playQuickRoundNote = '١٠ أسئلة من مادة عشوائية';
+  static const String playQuickRoundNone = 'مفيش مادة فيها أسئلة على الموبايل لسه.';
   static const String playOtherSubject = 'مادة تانية';
 
   // The school year screen

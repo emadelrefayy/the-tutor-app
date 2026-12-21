@@ -15,6 +15,7 @@ import 'package:exam_night/features/content/presentation/grade_screen.dart';
 import 'package:exam_night/features/content/presentation/subject_picker_card.dart';
 import 'package:exam_night/features/play/domain/play_request.dart';
 import 'package:exam_night/features/play/presentation/play_controller.dart';
+import 'package:exam_night/features/play/presentation/quick_round_button.dart';
 import 'package:exam_night/features/school/data/school_type_store.dart';
 import 'package:exam_night/features/school/domain/school_type.dart';
 import 'package:flutter/material.dart';
@@ -109,6 +110,7 @@ void main() {
       reason: 'one subject per round, never a mix',
     );
     expect(round.questions.length, lessThanOrEqualTo(PlayController.roundSize));
+    expect(PlayController.roundSize, 10, reason: 'ten, like the old game');
   });
 
   testWidgets('the picker starts a round in the subject that was tapped',
@@ -225,6 +227,27 @@ void main() {
 
     expect(find.text(Strings.packDownloadFailed), findsOneWidget);
     expect(find.text(Strings.packRetry), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the quick round button opens a round without choosing a subject',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(wrap(const QuickRoundButton(), grade: 1));
+    await tester.pumpAndSettle();
+
+    expect(find.text(Strings.playQuickRound), findsOneWidget);
+    expect(find.text(Strings.playQuickRoundNote), findsOneWidget);
+
+    await tester.tap(find.text(Strings.playQuickRound));
+    await tester.pumpAndSettle();
+
+    // A round opened on its own screen, with questions in it.
+    expect(find.byType(AppBar), findsOneWidget);
+    expect(find.textContaining(Strings.playQuestionOf), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

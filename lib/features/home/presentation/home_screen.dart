@@ -6,6 +6,7 @@ import '../../characters/presentation/characters_screen.dart';
 import '../../content/presentation/content_status_card.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
+import '../../play/presentation/quick_round_button.dart';
 import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
@@ -95,6 +96,8 @@ class _PlayTab extends ConsumerWidget {
           const BalanceCard(),
           const SizedBox(height: 16),
           const ContentStatusCard(),
+          const SizedBox(height: 16),
+          const QuickRoundButton(),
           const SizedBox(height: 16),
           const SubjectPickerCard(),
           const SizedBox(height: 12),

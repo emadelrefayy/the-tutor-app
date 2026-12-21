@@ -181,8 +181,24 @@ class _Body extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(entry.value.first.subjectName,
-                    style: theme.textTheme.bodyLarge),
+                Row(
+                  children: [
+                    Icon(
+                      subjectIcon(entry.key),
+                      size: 20,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 8),
+                    // A long name ("تكنولوجيا المعلومات") wraps instead of
+                    // pushing the row past the card on a narrow phone.
+                    Flexible(
+                      child: Text(
+                        entry.value.first.subjectName,
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                    ),
+                  ],
+                ),
                 if (languageSchool && pack.isArabicStandIn(entry.key, grade))
                   Text(
                     Strings.offeringsLanguageStandIn,
@@ -214,6 +230,22 @@ class _Body extends ConsumerWidget {
     );
   }
 }
+
+/// The picture each subject wears, the way the old game's grid did.
+///
+/// Icons, never emoji or letters: the app's font has no emoji, so a character
+/// that is missing from it paints as an empty box on a phone.
+IconData subjectIcon(String subjectId) => switch (subjectId) {
+      'arabic' => Icons.menu_book_rounded,
+      'islamic_religion' => Icons.auto_stories_rounded,
+      'math' => Icons.calculate_rounded,
+      'english' => Icons.translate_rounded,
+      'science' => Icons.science_rounded,
+      'social_studies' => Icons.public_rounded,
+      'ict' => Icons.computer_rounded,
+      'art' => Icons.palette_rounded,
+      _ => Icons.book_rounded,
+    };
 
 /// One term of one subject: a button that starts the round, or a quiet label
 /// saying why it cannot start yet.

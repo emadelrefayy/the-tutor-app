@@ -27,7 +27,11 @@ class PlayController extends StateNotifier<RoundState?> {
   final Ref _ref;
 
   /// How many questions a practice round asks.
-  static const int roundSize = 5;
+  ///
+  /// Ten, the number the old game used: a round that ends after five answers
+  /// never reaches the hard questions of a subject, so it feels like a sample
+  /// rather than a round.
+  static const int roundSize = 10;
 
   PlayRequest? _request;
 
