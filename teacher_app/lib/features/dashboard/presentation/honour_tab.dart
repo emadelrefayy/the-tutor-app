@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/di/providers.dart';
-import '../../../core/l10n/failure_text.dart';
-import '../../../core/l10n/strings.dart';
+import 'package:teacher_app/teacher_providers.dart';
+import 'package:exam_night/core/l10n/failure_text.dart';
+import 'package:exam_night/core/l10n/strings.dart';
 import '../domain/honour_entry_row.dart';
 import 'dashboard_controller.dart';
 

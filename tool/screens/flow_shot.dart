@@ -23,11 +23,6 @@ import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
-import 'package:exam_night/features/dashboard/domain/honour_entry_row.dart';
-import 'package:exam_night/features/dashboard/domain/roster_student.dart';
-import 'package:exam_night/features/dashboard/domain/teacher_repository.dart';
-import 'package:exam_night/features/dashboard/domain/week_board_row.dart';
-import 'package:exam_night/features/dashboard/presentation/dashboard_controller.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.dart';
 import 'package:exam_night/features/play/domain/attempt_outcome.dart';
@@ -135,38 +130,6 @@ class _FakeLeaderboard implements LeaderboardRepository {
       ]);
 }
 
-class _FakeTeacher implements TeacherRepository {
-  @override
-  Future<TeacherRoster> roster(String teacherKey) async => TeacherRoster(
-        onlineCount: 2,
-        students: const [
-          RosterStudent(studentId: 's1', displayName: 'ياسين هاني', grade: 4, studentNumber: 1, balance: 13335, pinSet: true),
-          RosterStudent(studentId: 's2', displayName: 'سلمى محمود', grade: 4, studentNumber: 2, balance: 500, pinSet: true),
-          RosterStudent(studentId: 's3', displayName: 'مالك إبراهيم', grade: 4, studentNumber: 3, balance: 540, pinSet: false),
-        ],
-      );
-  @override
-  Future<RosterStudent> addStudent({required String teacherKey, required String name, required int grade}) async =>
-      throw UnimplementedError();
-  @override
-  Future<void> resetPin({required String teacherKey, required String studentId}) async {}
-  @override
-  Future<List<WeekBoardRow>> weekBoard(String teacherKey) async => const [
-        WeekBoardRow(place: 1, studentId: 's1', displayName: 'ياسين هاني', grade: 4, weekPoints: 480, daysPlayed: 4, correct: 41, answered: 48),
-        WeekBoardRow(place: 2, studentId: 's2', displayName: 'سلمى محمود', grade: 4, weekPoints: 320, daysPlayed: 3, correct: 30, answered: 40),
-      ];
-  @override
-  Future<List<HonourEntryRow>> honourEntries(String teacherKey) async => const [
-        HonourEntryRow(entryId: 'e1', studentId: 's1', displayName: 'ياسين هاني', grade: 4, achievement: 'أتقن الكسور في تحدي الأسبوع', photoStatus: 'approved', hasConsent: true),
-      ];
-  @override
-  Future<void> recordConsent({required String teacherKey, required String entryId, required String reference}) async {}
-  @override
-  Future<void> reviewHonourPhoto({required String teacherKey, required String entryId, required bool approve, String? reason}) async {}
-  @override
-  Future<void> grantHonour({required String teacherKey, required String studentId, required String achievement}) async {}
-}
-
 Future<void> _shoot(WidgetTester tester, String path) async {
   final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
     find.byType(RepaintBoundary).first,
@@ -220,8 +183,6 @@ void main() {
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
-        teacherRepositoryProvider.overrideWithValue(_FakeTeacher()),
-        teacherKeyProvider.overrideWith((ref) => 'key'),
         contentRefreshProvider.overrideWith((ref) async => false),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),
@@ -320,12 +281,7 @@ void main() {
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_11_me.png');
 
-    await tester.tap(find.text('لوحة المدرّس'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'key');
-    await tester.tap(find.text('افتح اللوحة'));
-    await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_12_dashboard_students.png');
+    // No dashboard in the student app: this is the end of the student's walk.
 
     expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(minutes: 5)));
@@ -349,8 +305,6 @@ void main() {
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
-        teacherRepositoryProvider.overrideWithValue(_FakeTeacher()),
-        teacherKeyProvider.overrideWith((ref) => 'key'),
         contentRefreshProvider.overrideWith((ref) async => false),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),

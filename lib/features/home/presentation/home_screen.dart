@@ -8,7 +8,6 @@ import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
-import '../../dashboard/presentation/dashboard_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
 import '../../presence/presentation/online_badge.dart';
 import '../../presence/presentation/presence_controller.dart';
@@ -206,17 +205,6 @@ class _MeTab extends ConsumerWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const SchoolTypeScreen(canGoBack: true),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          ListTile(
-            leading: const Icon(Icons.school_outlined),
-            title: const Text(Strings.dashboardTitle),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const DashboardScreen(),
               ),
             ),
           ),

@@ -1,19 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/di/providers.dart';
+import 'package:teacher_app/teacher_providers.dart';
 import '../domain/honour_entry_row.dart';
 import '../domain/roster_student.dart';
 import '../domain/week_board_row.dart';
 
-/// The key the dashboard is open with, so the other tabs can read the lists
-/// that need it. Null until a key works: a wrong key must not put three error
-/// cards on screen, it must keep the dashboard on its key field.
-final teacherKeyProvider = StateProvider<String?>((ref) => null);
-
 /// The teacher key is kept on his device only, never in the app bundle.
 class DashboardController extends StateNotifier<AsyncValue<TeacherRoster?>> {
   DashboardController(this._ref) : super(const AsyncValue.data(null)) {
-    final saved = _ref.read(keyValueStoreProvider).readString(_keyStorage);
+    final saved = _ref.read(teacherStoreProvider).readString(_keyStorage);
     key = saved;
     if (saved != null && saved.isNotEmpty) {
       _ref.read(teacherKeyProvider.notifier).state = saved;
@@ -30,7 +25,7 @@ class DashboardController extends StateNotifier<AsyncValue<TeacherRoster?>> {
     state = const AsyncValue.loading();
     try {
       final roster = await _ref.read(teacherRepositoryProvider).roster(key!);
-      await _ref.read(keyValueStoreProvider).writeString(_keyStorage, key!);
+      await _ref.read(teacherStoreProvider).writeString(_keyStorage, key!);
       _ref.read(teacherKeyProvider.notifier).state = key;
       state = AsyncValue.data(roster);
     } catch (error, stack) {

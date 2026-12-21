@@ -9,6 +9,9 @@ analyzer:
     deprecated_member_use: ignore
   exclude:
     - build/**
+    # The teacher dashboard is its own Flutter app with its own pubspec; it is
+    # analyzed and tested from its own folder, not as part of the game.
+    - teacher_app/**
     # Screenshot harnesses: they run under `flutter test` and drive the app the
     # way a phone would, so they are allowed the test-only helpers.
     - tool/screens/**

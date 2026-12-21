@@ -1,5 +1,5 @@
-import '../../../core/supabase/supabase_providers.dart';
-import '../../../core/supabase/typed_client.dart';
+import 'package:exam_night/core/supabase/supabase_providers.dart';
+import 'package:exam_night/core/supabase/typed_client.dart';
 import '../domain/honour_entry_row.dart';
 import '../domain/roster_student.dart';
 import '../domain/week_board_row.dart';

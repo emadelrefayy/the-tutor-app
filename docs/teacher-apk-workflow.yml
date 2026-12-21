@@ -1,0 +1,65 @@
+> انسخ الملف ده زي ما هو إلى `.github/workflows/teacher-apk.yml` في الريبو،
+> وبعدها كل push على `main` هيبني تطبيق المدرّس لوحده، جنب تطبيق الطالب.
+
+name: Build teacher APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'teacher_app/**'
+      - 'lib/core/**'
+      - '.github/workflows/teacher-apk.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'teacher_app/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Analyze, test, build the teacher app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        working-directory: teacher_app
+        run: flutter pub get
+
+      - name: Check the code
+        working-directory: teacher_app
+        run: flutter analyze
+
+      - name: Run the tests
+        working-directory: teacher_app
+        run: flutter test
+
+      - name: Build the release APK
+        working-directory: teacher_app
+        run: |
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
+            --dart-define=SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}"
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-tutor-teacher-apk
+          path: teacher_app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

@@ -14,9 +14,6 @@ import '../../features/content/data/content_pack_local_store.dart';
 import '../../features/content/data/content_pack_remote_data_source.dart';
 import '../../features/content/data/content_pack_repository_impl.dart';
 import '../../features/content/domain/content_pack_repository.dart';
-import '../../features/dashboard/data/teacher_remote_data_source.dart';
-import '../../features/dashboard/data/teacher_repository_impl.dart';
-import '../../features/dashboard/domain/teacher_repository.dart';
 import '../../features/leaderboard/data/leaderboard_remote_data_source.dart';
 import '../../features/leaderboard/data/leaderboard_repository_impl.dart';
 import '../../features/leaderboard/domain/leaderboard_repository.dart';
@@ -84,11 +81,6 @@ final leaderboardRepositoryProvider = Provider<LeaderboardRepository>((ref) {
   );
 });
 
-final teacherRepositoryProvider = Provider<TeacherRepository>((ref) {
-  return TeacherRepositoryImpl(
-    TeacherRemoteDataSource(ref.watch(typedRpcProvider)),
-  );
-});
 
 final presenceRepositoryProvider = Provider<PresenceRepository>((ref) {
   final service = PresenceService(rpc: ref.watch(typedRpcProvider));
