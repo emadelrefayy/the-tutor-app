@@ -511,8 +511,12 @@ class _FinishedCard extends ConsumerWidget {
       }
     });
 
+    // الكونفيتي بيقع في الحواف حوالين الكارت، مش فوق الكلام: الكارت بيتحط
+    // فوقه فيغطي النص كله، فالكونفيتي يبان بس في المسافات حواليه.
     return Stack(
       children: [
+        if (verdict.accuracy >= 60)
+          const Positioned.fill(child: ConfettiBurst(pieces: 56)),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(24),
@@ -615,9 +619,6 @@ class _FinishedCard extends ConsumerWidget {
             ),
           ),
         ),
-        // كونفيتي لو الدقة ٦٠٪ أو أكتر، زي القديمة. مرة واحدة وبيقف.
-        if (verdict.accuracy >= 60)
-          const Positioned.fill(child: ConfettiBurst()),
       ],
     );
   }
