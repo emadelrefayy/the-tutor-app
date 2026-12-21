@@ -34,6 +34,8 @@ import 'package:exam_night/features/ladder/domain/ladder_state.dart';
 import 'package:exam_night/features/play/domain/round_state.dart';
 import 'package:exam_night/features/play/presentation/play_controller.dart';
 import 'package:exam_night/features/play/presentation/play_view.dart';
+import 'package:exam_night/features/report/domain/student_report.dart';
+import 'package:exam_night/features/report/presentation/report_controller.dart';
 import 'package:exam_night/features/presence/domain/presence_repository.dart';
 import 'package:exam_night/features/presence/domain/presence_snapshot.dart';
 import 'package:exam_night/features/school/data/school_type_store.dart';
@@ -177,6 +179,28 @@ class _FakeLadder implements LadderRemoteDataSource {
       const LadderResult(topped: true, points: 165, bonus: 500, total: 665);
 }
 
+/// نفس شكل رد `student_report`.
+StudentReport _fakeReport() => StudentReport.fromJson(const {
+      'overall': {
+        'answered': 40,
+        'correct': 30,
+        'accuracy': 75,
+        'points': 380,
+        'days': 6,
+        'hints_free': 4,
+        'hints_paid': 2,
+      },
+      'subjects': [
+        {'subject_id': 'arabic', 'answered': 25, 'correct': 20, 'accuracy': 80},
+        {'subject_id': 'english', 'answered': 9, 'correct': 7, 'accuracy': 78},
+        {'subject_id': 'math', 'answered': 6, 'correct': 3, 'accuracy': 50},
+      ],
+      'lessons': [
+        {'subject_id': 'math', 'unit': '1', 'lesson': 'الكسور', 'wrong': 3},
+        {'subject_id': 'arabic', 'unit': '1', 'lesson': 'الدرس الأول (الاستماع): كلّ منا له حلم', 'wrong': 2},
+      ],
+    });
+
 Future<void> _shoot(WidgetTester tester, String path) async {
   final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
     find.byType(RepaintBoundary).first,
@@ -256,6 +280,8 @@ void main() {
         balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
+        // تقرير الأداء بييجي من السيرفر؛ الصورة بتاخد نفس الشكل اللي بيرجعه.
+        studentReportProvider.overrideWith((ref) async => _fakeReport()),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says
@@ -457,6 +483,20 @@ void main() {
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_11_me.png');
 
+    // تقرير الأداء من تبويب «أنا».
+    final report = find.text('تقرير الأداء');
+    if (report.evaluate().isNotEmpty) {
+      await tester.tap(report.first);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/flow_12_report.png');
+      // تحت: «امسح الأخطاء» و«شارك مع ولي الأمر».
+      await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/flow_12b_report_bottom.png');
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
+
     // No dashboard in the student app: this is the end of the student's walk.
 
     expect(tester.takeException(), isNull);
@@ -480,6 +520,8 @@ void main() {
         balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
+        // تقرير الأداء بييجي من السيرفر؛ الصورة بتاخد نفس الشكل اللي بيرجعه.
+        studentReportProvider.overrideWith((ref) async => _fakeReport()),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says

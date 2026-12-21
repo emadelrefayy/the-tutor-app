@@ -9,6 +9,7 @@ import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/quick_round_button.dart';
+import '../../report/presentation/report_screen.dart';
 import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
@@ -245,6 +246,17 @@ class _MeTab extends ConsumerWidget {
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(builder: (_) => const GradeScreen()),
               ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          // تقرير الأداء: مكانه الطبيعي في «أنا»، زي ما كان في القديمة من الإعدادات.
+          ListTile(
+            leading: const Icon(Icons.insights_rounded),
+            title: const Text(Strings.reportTitle),
+            subtitle: const Text(Strings.reportSubjects),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ReportScreen()),
             ),
           ),
           const SizedBox(height: 12),

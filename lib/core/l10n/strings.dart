@@ -38,6 +38,28 @@ class Strings {
   static const String tabBoard = 'الترتيب';
   static const String tabCharacters = 'الشخصيات';
   static const String tabMe = 'أنا';
+  static const String cancel = 'إلغاء';
+
+  // تقرير الأداء
+  static const String reportTitle = 'تقرير الأداء';
+  static const String reportOverall = 'الإجمالي';
+  static const String reportAnswered = 'اتجاوب';
+  static const String reportPoints = 'النقاط';
+  static const String reportDays = 'أيام';
+  static const String reportHintsFree = 'تلميحات مجانية';
+  static const String reportHintsPaid = 'تلميحات مدفوعة';
+  static const String reportSubjects = 'كل مادة لوحدها';
+  static const String reportLessons = 'دروس محتاجة مراجعة';
+  static const String reportMistakesNote =
+      'الأخطاء المحفوظة على الموبايل، بتتسجل لما السيرفر يقول إن الإجابة غلط.';
+  static const String reportTestYourself = 'اختبر نفسك';
+  static const String reportClearMistakes = 'امسح الأخطاء';
+  static const String reportClearMistakesAsk =
+      'هتمسح كل الأخطاء المحفوظة على الموبايل. النقاط والسجل على السيرفر مش هيتأثروا.';
+  static const String reportMistakesCleared = 'الأخطاء اتمسحت.';
+  static const String reportShareParent = 'شارك مع ولي الأمر';
+  static const String reportEmpty = 'لسه مفيش إجابات متسجلة. العب جولة وبعدها التقرير هيبان.';
+  static const String reportUnavailable = 'مش قادر أجيب التقرير دلوقتي. جرّب تاني لما النت يرجع.';
   static const String greeting = 'أهلاً';
 
   // Balance
