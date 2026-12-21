@@ -24,10 +24,13 @@ import 'package:exam_night/features/characters/presentation/characters_controlle
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
 import 'package:exam_night/features/goal/domain/daily_goal.dart';
+import 'package:exam_night/features/ladder/data/ladder_remote_data_source.dart';
+import 'package:exam_night/features/ladder/presentation/ladder_controller.dart';
 import 'package:exam_night/features/goal/presentation/daily_goal_controller.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.dart';
 import 'package:exam_night/features/play/domain/attempt_outcome.dart';
+import 'package:exam_night/features/ladder/domain/ladder_state.dart';
 import 'package:exam_night/features/play/domain/round_state.dart';
 import 'package:exam_night/features/play/presentation/play_controller.dart';
 import 'package:exam_night/features/play/presentation/play_view.dart';
@@ -132,6 +135,26 @@ class _FakeLeaderboard implements LeaderboardRepository {
       ]);
 }
 
+/// The ladder's two server calls, answered the way the server would.
+class _FakeLadder implements LadderRemoteDataSource {
+  @override
+  Future<LadderRules?> start(String token) async => const LadderRules(
+        runId: 'shot-run',
+        levelCount: 11,
+        total: 500,
+        hints: 2,
+        difficulties: [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3],
+      );
+
+  @override
+  Future<LadderResult?> top({
+    required String token,
+    required String runId,
+    required List<Map<String, dynamic>> answers,
+  }) async =>
+      const LadderResult(topped: true, points: 165, bonus: 500, total: 665);
+}
+
 Future<void> _shoot(WidgetTester tester, String path) async {
   final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
     find.byType(RepaintBoundary).first,
@@ -147,9 +170,36 @@ void main() {
   late ContentPack pack;
 
   setUpAll(() async {
-    pack = ContentPack.fromJson(
+    final bundled = ContentPack.fromJson(
       jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
           as Map<String, dynamic>,
+    );
+    // Eleven extra choice questions at the ladder's three difficulties, under a
+    // subject grade four does not study — so the subject grid, the rounds and
+    // the counts on the other screens stay exactly as they are.
+    final ladderQuestions = <Question>[];
+    final plan = [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3];
+    for (var i = 0; i < plan.length; i++) {
+      ladderQuestions.add(Question(
+        id: 'ladder-shot-$i',
+        subjectId: 'art',
+        grade: 4,
+        unit: '1',
+        lesson: '1',
+        difficulty: plan[i],
+        prompt: 'سؤال السلم رقم ${i + 1}',
+        options: const ['اختيار أ', 'اختيار ب', 'اختيار ج'],
+        correctIndex: 0,
+      ));
+    }
+    pack = ContentPack(
+      version: bundled.version,
+      label: bundled.label,
+      schemaVersion: bundled.schemaVersion,
+      publishedAt: bundled.publishedAt,
+      subjects: bundled.subjects,
+      questions: [...bundled.questions, ...ladderQuestions],
+      characters: bundled.characters,
     );
     const families = {
       'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
@@ -188,6 +238,7 @@ void main() {
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says
         // what the server would have said.
+        ladderRemoteProvider.overrideWithValue(_FakeLadder()),
         dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
               day: null,
               points: 30,
@@ -208,6 +259,36 @@ void main() {
     await _shoot(tester, '/downloads/flow_02_subjects.png');
 
     // The student picks a subject and a term; that opens the round.
+    // The ladder: what it is, then a level, then the top.
+    await tester.tap(find.text('السلم').first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/ladder_01_intro.png');
+    await tester.tap(find.text('ابدأ السلم'));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/ladder_02_level.png');
+
+    final ladderContainer = ProviderScope.containerOf(
+      tester.element(find.text('السلم').first),
+    );
+    final ladder = ladderContainer.read(ladderControllerProvider.notifier);
+    for (var level = 0; level < 11; level++) {
+      final run = ladderContainer.read(ladderControllerProvider);
+      final question = run?.current;
+      if (question == null) break;
+      await ladder.answer(question.correctIndex);
+      await tester.pumpAndSettle();
+      if (ladderContainer.read(ladderControllerProvider)?.status ==
+          LadderStatus.running) {
+        ladder.next();
+        await tester.pumpAndSettle();
+      }
+    }
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/ladder_03_top.png');
+
+    // Back out to the subjects, then a normal round.
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('الترم الأول').first);
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_03_round_choice.png');
@@ -320,6 +401,7 @@ void main() {
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says
         // what the server would have said.
+        ladderRemoteProvider.overrideWithValue(_FakeLadder()),
         dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
               day: null,
               points: 30,

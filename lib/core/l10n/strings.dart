@@ -121,6 +121,28 @@ class Strings {
   static const String offeringsLanguageStandIn =
       'النسخة الإنجليزية لسه مش متوفرة — دي العربي';
 
+  // السلم
+  static const String ladderTitle = 'السلم';
+  static const String ladderButtonNote = '١١ مستوى · ٥٠٠ جنيه لو وصلت للقمة';
+  static const String ladderRules =
+      '١١ مستوى بيصعبوا بالتدريج. غلطة واحدة بتوقف الجولة كلها، واللي بيوقف ما بيكسبش حاجة. توصل للقمة تاخد ٥٠٠ جنيه. معاك تلميحين في الجولة كلها.';
+  static const String ladderStart = 'ابدأ السلم';
+  static const String ladderLevel = 'المستوى';
+  static const String ladderHints = 'تلميحات:';
+  static const String ladderSkip = 'تخطي';
+  static const String ladderTop = 'القمة';
+  static const String ladderTopped = 'وصلت للقمة!';
+  static const String ladderPoints = 'نقاطك';
+  static const String ladderBonus = 'مكافأة السلم';
+  static const String ladderFailed = 'الجولة وقفت';
+  static const String ladderFailedNote =
+      'غلطة واحدة بتوقف السلم، والجولة اللي بتقف ما بتاخدش أي نقاط.';
+  static const String ladderAgain = 'سلم جديد';
+  static const String ladderUnavailable =
+      'مش قادرين نبدأ السلم دلوقتي. جرّب تاني بعد شوية.';
+  static const String ladderNeedsBank =
+      'السلم محتاج بنك أسئلة صفك ينزل على الموبايل الأول. نزّله من شاشة المواد وجرّب تاني.';
+
   // هدف النهاردة
   static const String goalTitle = 'هدف النهاردة';
   static const String goalOf = 'من';

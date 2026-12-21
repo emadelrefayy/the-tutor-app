@@ -5,6 +5,7 @@ import '../../balance/presentation/balance_card.dart';
 import '../../characters/presentation/characters_screen.dart';
 import '../../content/presentation/content_status_card.dart';
 import '../../goal/presentation/daily_goal_card.dart';
+import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/quick_round_button.dart';
@@ -101,6 +102,8 @@ class _PlayTab extends ConsumerWidget {
           const ContentStatusCard(),
           const SizedBox(height: 16),
           const QuickRoundButton(),
+          const SizedBox(height: 12),
+          const _LadderButton(),
           const SizedBox(height: 16),
           const SubjectPickerCard(),
           const SizedBox(height: 12),
@@ -114,6 +117,55 @@ class _PlayTab extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// «السلم»: the run with eleven levels and a 500 at the top.
+///
+/// It sits beside the quick round because it is the other way to play: the
+/// quick round is "ten questions", the ladder is "climb until you slip".
+class _LadderButton extends StatelessWidget {
+  const _LadderButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.secondaryContainer,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const LadderScreen()),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              const Icon(Icons.stairs_rounded, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      Strings.ladderTitle,
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      Strings.ladderButtonNote,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
+        ),
       ),
     );
   }
