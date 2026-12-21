@@ -18,6 +18,7 @@ class CharacterPortrait extends StatelessWidget {
     required this.character,
     required this.mood,
     required this.width,
+    this.corners,
   });
 
   final Character character;
@@ -25,6 +26,11 @@ class CharacterPortrait extends StatelessWidget {
 
   /// عرض العمود اللي الصورة بتاخده (الكارت هو اللي بيحسبها).
   final double width;
+
+  /// أركان الپانل. الافتراضي: الحرف الداخلي بس متقوّس، لأن الپانل ملزوق في
+  /// حرف الكارت. في كارت السؤال الپانل واقف لوحده، فبنديله أركان متقوّسة من
+  /// الناحيتين.
+  final BorderRadiusDirectional? corners;
 
   /// نسبة عرض الصورة من عرض الكارت. الباقي للنص.
   static const double widthFraction = 0.35;
@@ -54,6 +60,7 @@ class CharacterPortrait extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final crop = _crops[character.id] ?? _default;
+    final corners = this.corners ?? _innerCorners;
     final path = character.artFor(mood);
 
     // پانل بلون من الثيم ورا الصورة: حواف الرسومات ناعمة (نص شفافة ونص
@@ -68,9 +75,9 @@ class CharacterPortrait extends StatelessWidget {
     const panel = _artBackdrop;
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: panel, borderRadius: _innerCorners),
+      decoration: BoxDecoration(color: panel, borderRadius: corners),
       child: ClipRRect(
-        borderRadius: _innerCorners,
+        borderRadius: corners,
         // مفيش تلاشي (fade) تحت: جرّبناه وكان بيعمل شريط فاتح عريض آخر
         // الپانل، لأن القميص لما بيبقى نص شفاف فوق پانل فاتح بيدّي رمادي مش
         // لون الپانل. القص الحاد عند حرف الپانل نفسه بيبان زي قص صورة.

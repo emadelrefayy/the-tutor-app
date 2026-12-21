@@ -7,6 +7,7 @@ import '../../balance/presentation/balance_controller.dart';
 import '../../balance/presentation/purse_icon.dart';
 import '../../characters/domain/character.dart';
 import '../../characters/presentation/character_intro.dart';
+import '../../characters/presentation/character_portrait.dart';
 import '../../characters/presentation/character_view.dart';
 import '../../characters/presentation/student_avatar.dart';
 import '../../content/domain/content_pack.dart';
@@ -205,15 +206,43 @@ class _QuestionCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            Center(
-              child: character == null
-                  ? const SizedBox(height: 120, width: 120)
-                  : CharacterView(character: character, mood: mood, size: 120),
-            ),
+            // صورة الشخصية في كارت السؤال.
+            //
+            // قبل كده كانت `CharacterView` بمربع ١٢٠: الصورة كاملة (من الراس
+            // للجزمة) جوه المربع، فالوش بيطلع صغير (~١٥٪ من عرض الشاشة).
+            // دلوقتي بنستخدم نفس پانل كارت المعرض: قص نصف-جسم وتكبير، فالوش
+            // بيبان واضح والعرض بقى ~٤٠٪ من الشاشة. الپانل أبيض في الوضعين
+            // زي كارت المعرض، عشان بقايا الهالة الفاتحة حوالين الرسم ما تبانش
+            // على خلفية غامقة.
+            if (character != null)
+              Center(
+                child: Builder(
+                  builder: (context) {
+                    final screen = MediaQuery.sizeOf(context).width;
+                    final portraitWidth =
+                        (screen * 0.38).clamp(120.0, 165.0).toDouble();
+                    return SizedBox(
+                      width: portraitWidth,
+                      // الارتفاع مقصوص عند الكتفين: الوش كبير، والبلوك كله
+                      // تقريبًا بنفس ارتفاع المربع القديم (١٢٠) عشان الخيارات
+                      // ما تنزلش تحت الشاشة.
+                      height: portraitWidth * 1.02,
+                      child: CharacterPortrait(
+                        character: character,
+                        mood: mood,
+                        width: portraitWidth,
+                        corners: const BorderRadiusDirectional.all(
+                          Radius.circular(18),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
             const SizedBox(height: 8),
             // وصف الشخصية الطويل مكانه معرض الشخصيات، مش فوق كل سؤال:
             // طوله بيزق الاختيارات لتحت على شاشة الموبايل.
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
             // الرسم فوق نص السؤال، زي القديمة: سؤال فيه صورة بيتعرض بصورة.
             if ((question.imagePath ?? '').isNotEmpty)
               Padding(
