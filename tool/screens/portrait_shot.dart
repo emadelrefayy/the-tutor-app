@@ -10,7 +10,7 @@ import 'package:exam_night/features/auth/domain/auth_repository.dart';
 import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/balance/domain/balance_repository.dart';
 import 'package:exam_night/features/balance/domain/student_balance.dart';
-import 'package:exam_night/features/characters/presentation/character_portrait.dart';
+import 'package:exam_night/features/characters/presentation/character_view.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
@@ -100,6 +100,7 @@ class _FakeSubmitter implements AttemptSubmitter {
 void main() {
   late ContentPack tfPack;
   late ContentPack choicePack;
+  late ContentPack deenPack;
 
   setUpAll(() async {
     final bundled = ContentPack.fromJson(
@@ -160,6 +161,33 @@ void main() {
       ],
     );
 
+    // التربية الدينية: شخصية سليم بالزي الأزهري (salim_azhar)، والسؤال منقول
+    // حرفيًا من البنك الحي (G4T1-RE-001).
+    deenPack = ContentPack(
+      version: bundled.version,
+      label: bundled.label,
+      schemaVersion: bundled.schemaVersion,
+      publishedAt: bundled.publishedAt,
+      subjects: bundled.subjects,
+      characters: bundled.characters,
+      questions: [
+        const Question(
+          id: 'G4T1-RE-001',
+          subjectId: 'islamic_religion',
+          grade: 4,
+          term: 1,
+          unit: 'الدِّين والكَرَم',
+          lesson: 'الإيمان بالرُّسُل',
+          difficulty: 1,
+          prompt: 'دعا جميع الرسل لعبادة الله (تعالى) وحده.',
+          options: ['صح', 'خطأ'],
+          correctIndex: 0,
+          explanation: 'الرسل بشر اصطفاهم الله ليدعوا الناس إلى عبادته وحده.',
+          kind: QuestionKind.trueFalse,
+        ),
+      ],
+    );
+
     const families = {
       'ReadexPro': 'assets/fonts/ReadexPro-Regular.ttf',
       'Cairo': 'assets/fonts/Cairo-Regular.ttf',
@@ -178,7 +206,8 @@ void main() {
   });
 
   Future<void> pumpRound(WidgetTester tester, ContentPack pack, ThemeData theme,
-      String out) async {
+      String out,
+      {String subjectId = 'arabic', String subjectName = 'عربي'}) async {
     SharedPreferences.setMockInitialValues({});
     final kv = await KeyValueStore.open();
     tester.view.physicalSize = const Size(1170, 2400);
@@ -205,7 +234,7 @@ void main() {
             textDirection: TextDirection.rtl,
             child: child ?? const SizedBox.shrink(),
           ),
-          home: const RoundScreen(subjectName: 'عربي'),
+          home: RoundScreen(subjectName: subjectName),
         ),
       ),
     ));
@@ -214,7 +243,7 @@ void main() {
     final container =
         ProviderScope.containerOf(tester.element(find.byType(RoundScreen)));
     container.read(playControllerProvider.notifier).start(
-          const PlayRequest(grade: 4, subjectId: 'arabic', term: 1),
+          PlayRequest(grade: 4, subjectId: subjectId, term: 1),
         );
     await tester.pumpAndSettle();
 
@@ -235,7 +264,7 @@ void main() {
     });
     await tester.pumpAndSettle();
     // الشخصية لازم تكون على الشاشة قبل الصورة: الصورة هي الدليل.
-    expect(find.byType(CharacterPortrait), findsWidgets);
+    expect(find.byType(CharacterView), findsWidgets);
     await _shoot(tester, out);
   }
 
@@ -252,5 +281,15 @@ void main() {
   testWidgets('mc dark', (tester) async {
     await pumpRound(
         tester, choicePack, AppTheme.dark(), '/downloads/p_mc_dark.png');
+  });
+  testWidgets('deen light', (tester) async {
+    await pumpRound(tester, deenPack, AppTheme.light(),
+        '/downloads/p_deen_light.png',
+        subjectId: 'islamic_religion', subjectName: 'تربية دينية');
+  });
+  testWidgets('deen dark', (tester) async {
+    await pumpRound(tester, deenPack, AppTheme.dark(),
+        '/downloads/p_deen_dark.png',
+        subjectId: 'islamic_religion', subjectName: 'تربية دينية');
   });
 }

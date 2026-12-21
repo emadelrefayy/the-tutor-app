@@ -108,15 +108,17 @@ void main() {
       }
     });
 
-    test('the four approved characters are the ones in the pack', () {
+    test('the approved characters are the ones in the pack', () {
       final raw = File('assets/content/content_pack.json').readAsStringSync();
       final pack = ContentPack.fromJson(
         jsonDecode(raw) as Map<String, dynamic>,
       );
 
+      // سليم بالزي الأزهري اتضاف بقرار العميل (٢١ ديسمبر) لمادة التربية
+      // الدينية: نفس الوش والرسم، لبس الأزهر. باقي المواد زي ما هي.
       expect(
         pack.characters.map((character) => character.id).toList(),
-        ['roma', 'mouka', 'salim', 'yahya'],
+        ['roma', 'mouka', 'salim', 'yahya', 'salim_azhar'],
       );
     });
 

@@ -7,7 +7,6 @@ import '../../balance/presentation/balance_controller.dart';
 import '../../balance/presentation/purse_icon.dart';
 import '../../characters/domain/character.dart';
 import '../../characters/presentation/character_intro.dart';
-import '../../characters/presentation/character_portrait.dart';
 import '../../characters/presentation/character_view.dart';
 import '../../characters/presentation/student_avatar.dart';
 import '../../content/domain/content_pack.dart';
@@ -206,34 +205,44 @@ class _QuestionCard extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            // صورة الشخصية في كارت السؤال.
+            // صورة الشخصية في كارت السؤال: واقفة بطولها، وملّالة بلوكها.
             //
-            // قبل كده كانت `CharacterView` بمربع ١٢٠: الصورة كاملة (من الراس
-            // للجزمة) جوه المربع، فالوش بيطلع صغير (~١٥٪ من عرض الشاشة).
-            // دلوقتي بنستخدم نفس پانل كارت المعرض: قص نصف-جسم وتكبير، فالوش
-            // بيبان واضح والعرض بقى ~٤٠٪ من الشاشة. الپانل أبيض في الوضعين
-            // زي كارت المعرض، عشان بقايا الهالة الفاتحة حوالين الرسم ما تبانش
-            // على خلفية غامقة.
+            // ملفات الرسم فيها فراغ شفاف كبير على الجانبين (الجسم ~٣٣٪ من عرض
+            // الملف)، فمربع ١٢٠×١٢٠ كان بيوري الجسم صغير ويسيب فراغ حواليه.
+            // هنا البلوك واخد نسبة الجسم، والصورة `cover` بتقص الفراغ الشفاف
+            // نفسه، فالجسم بيملأ البلوك. الپانل أبيض في الوضعين زي كارت
+            // الشخصية، فبقايا الهالة الفاتحة مش بتبان على الغامق.
             if (character != null)
               Center(
                 child: Builder(
                   builder: (context) {
                     final screen = MediaQuery.sizeOf(context).width;
-                    final portraitWidth =
-                        (screen * 0.38).clamp(120.0, 165.0).toDouble();
-                    return SizedBox(
-                      width: portraitWidth,
-                      // الارتفاع مقصوص عند الكتفين: الوش كبير، والبلوك كله
-                      // تقريبًا بنفس ارتفاع المربع القديم (١٢٠) عشان الخيارات
-                      // ما تنزلش تحت الشاشة.
-                      height: portraitWidth * 1.02,
-                      child: CharacterPortrait(
+                    // الارتفاع المتاح بيتغير مع طول السؤال: صح/خطأ ببديلين
+                    // بتسيب مساحة أكبر للشخصية، والاختيار بأربع بدائل بياخد
+                    // مساحة أكبر، فالشخصية بتبقى أصغر عشان الخيارات ما تنزلش
+                    // تحت الشاشة.
+                    final share = question.options.length <= 2 ? 0.56 : 0.42;
+                    final bodyHeight =
+                        (screen * share).clamp(130.0, 215.0).toDouble();
+                    // نسبة البلوك: أوسع شوية من أضيق جسم (٠.٣٣) عشان الرسم
+                    // الأعرض (زي لبس الأزهر) ما يتقصّش من الجانبين. الفراغ
+                    // الزيادة شفاف وأبيض على الپانل، فمش بيبان.
+                    const bodyAspect = 0.40;
+                    final bodyWidth = bodyHeight * bodyAspect;
+                    return Container(
+                      width: bodyWidth + 18,
+                      height: bodyHeight + 10,
+                      alignment: Alignment.bottomCenter,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(18),
+                      ),
+                      child: CharacterView(
                         character: character,
                         mood: mood,
-                        width: portraitWidth,
-                        corners: const BorderRadiusDirectional.all(
-                          Radius.circular(18),
-                        ),
+                        size: bodyWidth,
+                        height: bodyHeight,
+                        fit: BoxFit.cover,
                       ),
                     );
                   },

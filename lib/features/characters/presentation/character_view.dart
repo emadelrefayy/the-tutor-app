@@ -16,12 +16,29 @@ class CharacterView extends StatelessWidget {
     required this.character,
     this.mood = CharacterMood.idle,
     this.size = 120,
+    this.height,
+    this.fit = BoxFit.contain,
     this.showPlaceholder = false,
   });
 
   final Character character;
   final CharacterMood mood;
   final double size;
+
+  /// إزاي الصورة تملأ البلوك.
+  ///
+  /// `contain` بيوري الصورة كلها. `cover` بيقص الجانبين: صور الشخصيات فيها
+  /// فراغ شفاف كبير على اليمين والشمال (الجسم ~٣٣٪ من عرض الملف)، فلو عايز
+  /// الجسم يملأ البلوك من غير فراغ حواليها، بنستعمل `cover` وندّي البلوك نسبة
+  /// الجسم نفسه.
+  final BoxFit fit;
+
+  /// ارتفاع البلوك لما يكون مختلف عن العرض.
+  ///
+  /// الصور الكاملة (من الراس للجزمة) أطول من عرضها، فمربع ١٢٠×١٢٠ بيسيب فراغ
+  /// على الجانبين. لما ندّي الصورة ارتفاعها الحقيقي (العرض = الارتفاع × نسبة
+  /// الصورة) الجسم بيملأ البلوك من غير فراغ حواليه.
+  final double? height;
 
   /// Whether a missing art file draws a placeholder box.
   ///
@@ -70,16 +87,16 @@ class CharacterView extends StatelessWidget {
         }
         return SizedBox(
           width: size,
-          height: size,
+          height: height ?? size,
           child: animation != null
               ? Lottie.asset(
                   animation,
-                  fit: BoxFit.contain,
+                  fit: fit,
                   repeat: true,
                   errorBuilder: (context, error, stack) =>
                       _Still(art: art, size: size),
                 )
-              : _Still(art: art, size: size),
+              : _Still(art: art, size: size, fit: fit),
         );
       },
     );
@@ -87,10 +104,11 @@ class CharacterView extends StatelessWidget {
 }
 
 class _Still extends StatelessWidget {
-  const _Still({required this.art, required this.size});
+  const _Still({required this.art, required this.size, this.fit = BoxFit.contain});
 
   final String art;
   final double size;
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +120,7 @@ class _Still extends StatelessWidget {
           Transform.scale(scale: scale, child: child),
       child: Image.asset(
         art,
-        fit: BoxFit.contain,
+        fit: fit,
         errorBuilder: (context, error, stack) =>
             _MissingArt(size: size, name: ''),
       ),
