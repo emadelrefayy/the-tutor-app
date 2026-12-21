@@ -48,6 +48,7 @@ class Strings {
   static const String dailyPlays = 'مرات اللعب';
   static const String dailyPlay = 'العب';
 
+  static const String homeStatsTitle = 'إحصائياتك';
   static const String reportTitle = 'تقرير الأداء';
   static const String reportLastRound = 'آخر جولة';
   static const String reportRounds = 'عدد الجولات';
@@ -161,7 +162,7 @@ class Strings {
   // Subjects the grade studies, and what is still on its way
   static const String offeringsTitle = 'مواد';
   static const String offeringsHint =
-      'كل مادة في صفك، واللي بنك أسئلتها لسه ما نزلش مكتوب عليه "قريبًا".';
+      'كل مواد صفك. اللي بنك أسئلته لسه ما نزلش، عليه علامة.';
   static const String comingSoon = 'قريبًا';
   static const String downloading = 'بيتنزّل';
   static const String notOnDevice = 'مش على الموبايل';
@@ -181,7 +182,9 @@ class Strings {
 
   // السلم
   static const String ladderTitle = 'السلم';
-  static const String ladderButtonNote = '١١ مستوى · ٥٠٠ جنيه لو وصلت للقمة';
+  // الرقم ٥ بالخط العربي بيتكتب دايرة، وعلى الخط الصغير بيبان زي الصفر
+  // (المدرّس قراها ٠٠٠)، فالسطر الصغير ده بأرقام عادية.
+  static const String ladderButtonNote = '11 مستوى · 500 جنيه لو وصلت للقمة';
   static const String ladderRules =
       '١١ مستوى بيصعبوا بالتدريج. غلطة واحدة بتوقف الجولة كلها، واللي بيوقف ما بيكسبش حاجة. توصل للقمة تاخد ٥٠٠ جنيه. معاك تلميحين في الجولة كلها.';
   static const String ladderStart = 'ابدأ السلم';

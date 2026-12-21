@@ -489,6 +489,13 @@ void main() {
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_11_me.png');
 
+    // بعد ما اتعملت جولات: الرئيسية فيها «إحصائياتك».
+    await tester.tap(find.byIcon(Icons.play_circle_outline));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_01c_home_stats.png');
+    await tester.tap(find.byIcon(Icons.person_outline));
+    await tester.pumpAndSettle();
+
     // تقرير الأداء من تبويب «أنا».
     final report = find.text('تقرير الأداء');
     if (report.evaluate().isNotEmpty) {

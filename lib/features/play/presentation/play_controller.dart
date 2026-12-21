@@ -11,6 +11,7 @@ import '../../content/presentation/content_pack_controller.dart';
 import '../../goal/presentation/daily_goal_controller.dart';
 import '../../daily/data/daily_store.dart';
 import '../../mistakes/domain/mistake.dart';
+import '../../stats/presentation/stats_controller.dart';
 import '../domain/attempt_outcome.dart';
 import '../domain/play_request.dart';
 import '../domain/round_state.dart';
@@ -318,7 +319,7 @@ class PlayController extends StateNotifier<RoundState?> {
       if (purse != null) {
         unawaited(_ref.read(purseHistoryProvider).note(purse));
         // نفس أرقام اللعبة القديمة: عدد الجولات، اللي اتجاوب، الصح، وآخر حصالة.
-        unawaited(_ref.read(statsStoreProvider).afterRound(
+        unawaited(_ref.read(statsControllerProvider.notifier).afterRound(
               answered: finished.answered,
               correct: finished.correct,
               purse: purse,

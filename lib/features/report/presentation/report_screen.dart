@@ -7,6 +7,7 @@ import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../play/presentation/play_controller.dart';
+import '../../stats/presentation/stats_controller.dart';
 import '../domain/student_report.dart';
 import 'report_controller.dart';
 
@@ -63,7 +64,7 @@ class _ReportBody extends ConsumerWidget {
     final pack = ref.watch(schoolPackProvider).valueOrNull;
     final mistakes = ref.watch(mistakeStoreProvider).read();
     // آخر حصالة وأفضل حصالة: من أرقام الجهاز، زي القديمة بالظبط.
-    final stats = ref.watch(statsStoreProvider).read();
+    final stats = ref.watch(statsControllerProvider);
 
     String subjectName(String id) {
       for (final subject in pack?.subjects ?? const []) {

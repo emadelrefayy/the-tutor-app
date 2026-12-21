@@ -23,7 +23,10 @@ class StudentStats {
 
   /// One finished round: it counts, and the purse it ended with is the last
   /// one and maybe the best one.
-  StudentStats afterRound({required int answeredNow, required int correctNow, required int purse}) =>
+  StudentStats afterRound(
+          {required int answeredNow,
+          required int correctNow,
+          required int purse}) =>
       StudentStats(
         rounds: rounds + 1,
         answered: answered + answeredNow,
