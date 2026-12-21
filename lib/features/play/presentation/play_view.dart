@@ -207,8 +207,23 @@ class _QuestionCard extends ConsumerWidget {
             if (!round.isAnswered)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: Row(
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
+                    // وسايل المساعدة التلاتة، زي اللعبة القديمة: شيل اتنين،
+                    // تلميح، تخطي.
+                    if (question.kind == QuestionKind.choice)
+                      OutlinedButton.icon(
+                        onPressed: round.fiftyUsed
+                            ? null
+                            : () => ref
+                                .read(playControllerProvider.notifier)
+                                .useFifty(),
+                        icon: const Icon(Icons.remove_circle_outline, size: 18),
+                        label: const Text(Strings.playFifty),
+                      ),
                     if (question.kind == QuestionKind.choice && !round.hintUsed)
                       OutlinedButton.icon(
                         onPressed: () =>
@@ -216,7 +231,6 @@ class _QuestionCard extends ConsumerWidget {
                         icon: const Icon(Icons.lightbulb_outline, size: 18),
                         label: const Text(Strings.playHint),
                       ),
-                    const Spacer(),
                     // التخطي بيعدي السؤال من غير ما يتبعت حاجة، فمفيش نقاط.
                     TextButton.icon(
                       onPressed: () =>
@@ -252,7 +266,9 @@ class _QuestionCard extends ConsumerWidget {
                   child: _OptionButton(
                     label: question.options[option],
                     state: _optionState(question.correctIndex, option, round),
-                    onTap: round.isAnswered || option == round.eliminated
+                    onTap: round.isAnswered ||
+                            option == round.eliminated ||
+                            round.fiftyHidden.contains(option)
                         ? null
                         : () => ref
                             .read(playControllerProvider.notifier)
@@ -306,7 +322,8 @@ class _QuestionCard extends ConsumerWidget {
   }
 
   _OptionState _optionState(int correctIndex, int option, RoundState round) {
-    if (!round.isAnswered && option == round.eliminated) {
+    if (!round.isAnswered &&
+        (option == round.eliminated || round.fiftyHidden.contains(option))) {
       return _OptionState.eliminated;
     }
     if (!round.isAnswered) return _OptionState.idle;

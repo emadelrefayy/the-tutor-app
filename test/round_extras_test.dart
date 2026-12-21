@@ -187,6 +187,37 @@ void main() {
     expect(round.bestStreak, 0);
   });
 
+  test('شيل اتنين takes away two wrong options, free, and sends nothing',
+      () async {
+    final submitter = _ScriptedSubmitter(true);
+    final c = await started(submitter);
+    final question = c.read(playControllerProvider)!.current!;
+
+    c.read(playControllerProvider.notifier).useFifty();
+
+    final round = c.read(playControllerProvider)!;
+    expect(round.fiftyUsed, isTrue);
+    expect(round.fiftyHidden.length, 2);
+    expect(round.fiftyHidden.contains(question.correctIndex), isFalse,
+        reason: 'the right answer is never one of the two that go');
+    expect(submitter.calls, 0, reason: 'it is free, so nothing is sent');
+    expect(round.earned, 0);
+  });
+
+  test('شيل اتنين comes back on the next question', () async {
+    final submitter = _ScriptedSubmitter(true);
+    final c = await started(submitter);
+
+    c.read(playControllerProvider.notifier).useFifty();
+    c.read(playControllerProvider.notifier).answer(0);
+    await Future<void>.delayed(Duration.zero);
+    c.read(playControllerProvider.notifier).next();
+
+    final round = c.read(playControllerProvider)!;
+    expect(round.fiftyUsed, isFalse);
+    expect(round.fiftyHidden, isEmpty);
+  });
+
   test('a round says it is a quick round until it is told otherwise', () async {
     final c = await started(_ScriptedSubmitter(true));
     expect(c.read(playControllerProvider)!.mode, RoundMode.quick);

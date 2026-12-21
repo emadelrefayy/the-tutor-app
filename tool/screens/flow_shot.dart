@@ -292,6 +292,13 @@ void main() {
     await tester.tap(find.text('الترم الأول').first);
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_03_round_choice.png');
+    // وسايل المساعدة التلاتة على السؤال نفسه: شيل اتنين، تلميح، تخطي.
+    final fifty = find.text('شيل اتنين');
+    if (fifty.evaluate().isNotEmpty) {
+      await tester.tap(fifty.first);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/flow_03b_fifty.png');
+    }
     // Read the round from the controller: the term switch is also an ink-well,
     // so tapping "the first one" would switch terms instead of answering.
     RoundState? round() => ProviderScope.containerOf(
@@ -315,7 +322,14 @@ void main() {
         await tester.pumpAndSettle();
         await _shoot(tester, '/downloads/flow_06_written_answered.png');
       } else {
-        final target = question.options.first;
+        // بعد «شيل اتنين» في اختيارين مقفولين، والضغط على واحد منهم مش
+        // هيعمل حاجة، فبندوس على أول اختيار لسه ظاهر.
+        final hidden = state.fiftyHidden;
+        final shown = [
+          for (var i = 0; i < question.options.length; i++)
+            if (!hidden.contains(i)) question.options[i],
+        ];
+        final target = shown.isEmpty ? question.options.first : shown.first;
         await tester.tap(find.text(target).first);
         await tester.pumpAndSettle();
       }

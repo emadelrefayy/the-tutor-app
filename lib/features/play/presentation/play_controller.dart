@@ -125,6 +125,31 @@ class PlayController extends StateNotifier<RoundState?> {
     );
   }
 
+  /// "شيل اتنين": takes away two wrong options on a choice question.
+  ///
+  /// Free, once per question, and only on choice questions. The old game did
+  /// exactly this: it picked two of the wrong options at random. The answer is
+  /// still the server's to judge, so this changes what is on screen, never the
+  /// score.
+  void useFifty() {
+    final current = state;
+    if (current == null || current.isAnswered || current.isFinished) return;
+    if (current.fiftyUsed) return;
+    final question = current.current;
+    if (question == null || question.kind != QuestionKind.choice) return;
+
+    final wrong = <int>[
+      for (var i = 0; i < question.options.length; i++)
+        if (i != question.correctIndex) i,
+    ];
+    if (wrong.length < 2) return;
+    wrong.shuffle();
+    state = current.copyWith(
+      fiftyUsed: true,
+      fiftyHidden: wrong.take(2).toList(),
+    );
+  }
+
   void answer(int option) {
     final current = state;
     if (current == null || current.isAnswered || current.isFinished) return;

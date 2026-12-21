@@ -20,6 +20,8 @@ class RoundState {
     this.submitting = false,
     this.hintUsed = false,
     this.eliminated,
+    this.fiftyUsed = false,
+    this.fiftyHidden = const [],
     this.mode = RoundMode.quick,
     this.skipped = 0,
     this.streak = 0,
@@ -58,6 +60,13 @@ class RoundState {
   /// An option the help ruled out, or null.
   final int? eliminated;
 
+  /// "شيل اتنين" was used on this question. Once per question, free, and only
+  /// on a choice question, exactly as the old game had it.
+  final bool fiftyUsed;
+
+  /// The options "شيل اتنين" took away.
+  final List<int> fiftyHidden;
+
   /// Which kind of round this is, so the header can name it.
   final RoundMode mode;
 
@@ -94,6 +103,8 @@ class RoundState {
     bool? submitting,
     bool? hintUsed,
     int? eliminated,
+    bool? fiftyUsed,
+    List<int>? fiftyHidden,
     RoundMode? mode,
     int? skipped,
     int? streak,
@@ -113,6 +124,8 @@ class RoundState {
         submitting: submitting ?? this.submitting,
         hintUsed: clearAnswer ? false : (hintUsed ?? this.hintUsed),
         eliminated: clearAnswer ? null : (eliminated ?? this.eliminated),
+        fiftyUsed: clearAnswer ? false : (fiftyUsed ?? this.fiftyUsed),
+        fiftyHidden: clearAnswer ? const [] : (fiftyHidden ?? this.fiftyHidden),
         mode: mode ?? this.mode,
         skipped: skipped ?? this.skipped,
         streak: streak ?? this.streak,
