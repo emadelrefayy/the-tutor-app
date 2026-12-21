@@ -22,6 +22,7 @@ import '../../features/play/domain/attempt_outcome.dart';
 import '../../features/presence/data/presence_service.dart';
 import '../../features/presence/domain/presence_repository.dart';
 import '../storage/file_store.dart';
+import '../../features/mistakes/data/mistake_store.dart';
 import '../storage/key_value_store.dart';
 import '../sync/sync_queue.dart';
 import '../supabase/supabase_providers.dart';
@@ -61,6 +62,11 @@ final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
     local: ContentPackLocalStore(ref.watch(fileStoreProvider)),
     remote: ContentPackRemoteDataSource(rpc: ref.watch(typedRpcProvider)),
   );
+});
+
+/// Wrong answers kept on this phone, for "راجع أخطائي".
+final mistakeStoreProvider = Provider<MistakeStore>((ref) {
+  return MistakeStore(ref.watch(keyValueStoreProvider));
 });
 
 final characterRepositoryProvider = Provider<CharacterRepository>((ref) {

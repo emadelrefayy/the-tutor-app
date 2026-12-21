@@ -73,6 +73,8 @@ class Strings {
   static const String playCorrectCount = 'صح';
   static const String playWrongCount = 'غلط';
   static const String playAccuracy = 'الدقة';
+  static const String playMissedTitle = 'أسئلة أخطأت فيها:';
+  static const String playReviewMistakes = 'راجع أخطائي';
   static const String playAgain = 'من الأول';
   static const String playEmpty = 'مفيش محتوى على الموبايل لسه.';
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';

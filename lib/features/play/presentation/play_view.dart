@@ -7,6 +7,7 @@ import '../../balance/presentation/balance_controller.dart';
 import '../../characters/domain/character.dart';
 import '../../characters/presentation/character_view.dart';
 import '../../content/domain/content_pack.dart';
+import '../../../core/di/providers.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../domain/round_state.dart';
 import 'confetti.dart';
@@ -370,6 +371,14 @@ String _modeLabel(RoundMode mode) {
   }
 }
 
+/// The question the student got wrong, from the round that is still on screen.
+String? _promptOf(RoundState round, String id) {
+  for (final question in round.questions) {
+    if (question.id == id) return question.prompt;
+  }
+  return null;
+}
+
 /// What the hint button says right now: free, then its price, then "nothing
 /// left", and "needs 5" when the purse cannot cover the second one.
 String _hintLabel(RoundState round, bool blocked) {
@@ -492,6 +501,7 @@ class _FinishedCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final character = ref.watch(roundCharacterProvider).valueOrNull;
+    final hasMistakes = ref.watch(mistakeStoreProvider).read().isNotEmpty;
     final verdict = verdictFor(
       correct: round.correct,
       skipped: round.skipped,
@@ -602,6 +612,54 @@ class _FinishedCard extends ConsumerWidget {
                   style: theme.textTheme.bodySmall
                       ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
+                if (round.missed.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      Strings.playMissedTitle,
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final id in round.missed.take(5))
+                    if (_promptOf(round, id) != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(Icons.close_rounded,
+                                size: 16, color: Color(0xFFE4572E)),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                _promptOf(round, id)!,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  if (round.missed.length > 5)
+                    Text(
+                      '+${round.missed.length - 5}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  // جولة من الأخطاء المحفوظة على الموبايل، زي «اختبر نفسك».
+                  if (hasMistakes)
+                    OutlinedButton.icon(
+                      onPressed: () => ref
+                          .read(playControllerProvider.notifier)
+                          .reviewMistakes(),
+                      icon: const Icon(Icons.replay_rounded, size: 18),
+                      label: const Text(Strings.playReviewMistakes),
+                    ),
+                ],
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: () =>

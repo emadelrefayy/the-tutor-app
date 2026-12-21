@@ -282,6 +282,35 @@ void main() {
     expect(round.hints.length, 1, reason: 'the paid hint needs 5 in the purse');
   });
 
+  test('a wrong answer is kept on the phone for راجع أخطائي', () async {
+    final c = await started(_ScriptedSubmitter(false));
+    await c.read(mistakeStoreProvider).clear();
+
+    c.read(playControllerProvider.notifier).answer(0);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    final round = c.read(playControllerProvider)!;
+    expect(round.missed.length, 1);
+    final kept = c.read(mistakeStoreProvider).read();
+    expect(kept.single.questionId, round.missed.single);
+  });
+
+  test('راجع أخطائي builds a round from what was kept', () async {
+    final c = await started(_ScriptedSubmitter(false));
+    await c.read(mistakeStoreProvider).clear();
+
+    c.read(playControllerProvider.notifier).answer(0);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    c.read(playControllerProvider.notifier).next();
+
+    final started2 = c.read(playControllerProvider.notifier).reviewMistakes();
+    expect(started2, isTrue);
+
+    final round = c.read(playControllerProvider)!;
+    expect(round.mode, RoundMode.mistakes);
+    expect(round.questions.length, 1);
+  });
+
   test('a round says it is a quick round until it is told otherwise', () async {
     final c = await started(_ScriptedSubmitter(true));
     expect(c.read(playControllerProvider)!.mode, RoundMode.quick);

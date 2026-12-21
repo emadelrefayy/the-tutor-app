@@ -26,6 +26,7 @@ class RoundState {
     this.skipped = 0,
     this.streak = 0,
     this.bestStreak = 0,
+    this.missed = const [],
   });
 
   final List<Question> questions;
@@ -86,6 +87,10 @@ class RoundState {
   final int streak;
   final int bestStreak;
 
+  /// The questions the server marked wrong in this round, in order. The end
+  /// card lists them and the phone keeps them for "راجع أخطائي".
+  final List<String> missed;
+
   bool get isAnswered => selected != null || writtenAnswer != null;
 
   bool get isFinished => questions.isNotEmpty && index >= questions.length;
@@ -117,6 +122,7 @@ class RoundState {
     int? skipped,
     int? streak,
     int? bestStreak,
+    List<String>? missed,
     bool clearAnswer = false,
   }) =>
       RoundState(
@@ -138,6 +144,7 @@ class RoundState {
         skipped: skipped ?? this.skipped,
         streak: streak ?? this.streak,
         bestStreak: bestStreak ?? this.bestStreak,
+        missed: missed ?? this.missed,
       );
 }
 

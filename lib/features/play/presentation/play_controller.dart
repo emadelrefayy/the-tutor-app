@@ -9,6 +9,7 @@ import '../../characters/presentation/characters_controller.dart';
 import '../../content/domain/content_pack.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../goal/presentation/daily_goal_controller.dart';
+import '../../mistakes/domain/mistake.dart';
 import '../domain/attempt_outcome.dart';
 import '../domain/play_request.dart';
 import '../domain/round_state.dart';
@@ -265,9 +266,23 @@ class PlayController extends StateNotifier<RoundState?> {
     final streak = !counted
         ? now.streak
         : (outcome.correct ? now.streak + 1 : 0);
+    // إجابة غلط بتتخزن على الموبايل لـ«راجع أخطائي». دي مساعدة مذاكرة،
+    // مش نقاط: مابتلمسش أي حساب على السيرفر.
+    if (outcome.saved && !outcome.correct) {
+      unawaited(_ref.read(mistakeStoreProvider).add(Mistake(
+            questionId: question.id,
+            subjectId: question.subjectId,
+            grade: question.grade,
+            times: 1,
+            lastWrongAt: DateTime.now(),
+          )));
+    }
     state = now.copyWith(
       submitting: false,
       outcome: outcome,
+      missed: outcome.saved && !outcome.correct
+          ? [...now.missed, question.id]
+          : now.missed,
       streak: streak,
       bestStreak: streak > now.bestStreak ? streak : now.bestStreak,
       earned: now.earned + outcome.points,
@@ -282,6 +297,28 @@ class PlayController extends StateNotifier<RoundState?> {
     final current = state;
     if (current == null) return;
     state = current.copyWith(index: current.index + 1, clearAnswer: true);
+  }
+
+  /// Starts a round from the wrong answers kept on this phone, up to ten of
+  /// them, the way the old game's "اختبر نفسك" worked. Questions the current
+  /// pack no longer has are skipped, so an old pack cannot break the round.
+  bool reviewMistakes() {
+    final pack = _pack;
+    if (pack == null) return false;
+    final ids = _ref.read(mistakeStoreProvider).read().map((m) => m.questionId);
+    final byId = {for (final q in pack.questions) q.id: q};
+    final questions = [
+      for (final id in ids)
+        if (byId[id] != null) byId[id]!,
+    ].take(roundSize).toList();
+    if (questions.isEmpty) return false;
+    _request = null;
+    state = RoundState(
+      questions: questions,
+      term: questions.first.term,
+      mode: RoundMode.mistakes,
+    );
+    return true;
   }
 
   /// Plays the same subject and term again from the first question.
