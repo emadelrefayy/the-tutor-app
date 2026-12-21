@@ -201,6 +201,33 @@ StudentReport _fakeReport() => StudentReport.fromJson(const {
       ],
     });
 
+
+/// يدوس على حاجة، ولو كانت برّه الشاشة ينزّل الصفحة لحد ما تبان.
+///
+/// The home page keeps growing (goal, balance, stats, content, the three modes,
+/// the characters), so a tap at a fixed position stops working the moment a
+/// card above it gets taller. This scrolls to the widget instead of guessing.
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) return;
+  final screen = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  final box = finder.first.evaluate().first.renderObject;
+  var visible = true;
+  if (box is RenderBox && box.hasSize) {
+    final top = box.localToGlobal(Offset.zero).dy;
+    visible = top >= 0 && top <= screen - 60;
+  }
+  if (!visible) {
+    await tester.scrollUntilVisible(
+      finder.first,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(finder.first, warnIfMissed: false);
+  await tester.pumpAndSettle();
+}
+
 Future<void> _shoot(WidgetTester tester, String path) async {
   final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
     find.byType(RepaintBoundary).first,
@@ -314,11 +341,9 @@ void main() {
 
     // The student picks a subject and a term; that opens the round.
     // The ladder: what it is, then a level, then the top.
-    await tester.tap(find.text('السلم').first);
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('السلم'));
     await _shoot(tester, '/downloads/ladder_01_intro.png');
-    await tester.tap(find.text('ابدأ السلم'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('ابدأ السلم'));
     await _shoot(tester, '/downloads/ladder_02_level.png');
 
     final ladderContainer = ProviderScope.containerOf(
@@ -343,25 +368,21 @@ void main() {
     // Back out to the subjects, then a normal round.
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('الترم الأول').first);
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('الترم الأول'));
     await _shoot(tester, '/downloads/flow_03_round_choice.png');
     // وسايل المساعدة التلاتة على السؤال نفسه: شيل اتنين، تلميح، تخطي.
     final fifty = find.text('شيل اتنين');
     if (fifty.evaluate().isNotEmpty) {
-      await tester.tap(fifty.first);
-      await tester.pumpAndSettle();
+      await _tap(tester, fifty);
       await _shoot(tester, '/downloads/flow_03b_fifty.png');
     }
     // التلميح الأول مجاني والتاني بـ٥، والاتنين بيظهروا فوق الاختيارات.
     final freeHint = find.text('تلميح مجاني');
     if (freeHint.evaluate().isNotEmpty) {
-      await tester.tap(freeHint.first);
-      await tester.pumpAndSettle();
+      await _tap(tester, freeHint);
       final paidHint = find.text('تلميح −٥');
       if (paidHint.evaluate().isNotEmpty) {
-        await tester.tap(paidHint.first);
-        await tester.pumpAndSettle();
+        await _tap(tester, paidHint);
       }
       await _shoot(tester, '/downloads/flow_03c_hints.png');
     }
@@ -384,8 +405,7 @@ void main() {
         await _shoot(tester, '/downloads/flow_05_written.png');
         await tester.enterText(find.byType(TextField).first, 'اجابة الطالب');
         await tester.pump();
-        await tester.tap(find.text('تحقّق'));
-        await tester.pumpAndSettle();
+        await _tap(tester, find.text('تحقّق'));
         await _shoot(tester, '/downloads/flow_06_written_answered.png');
       } else {
         // بعد «شيل اتنين» في اختيارين مقفولين، والضغط على واحد منهم مش
@@ -396,16 +416,14 @@ void main() {
             if (!hidden.contains(i)) question.options[i],
         ];
         final target = shown.isEmpty ? question.options.first : shown.first;
-        await tester.tap(find.text(target).first);
-        await tester.pumpAndSettle();
+        await _tap(tester, find.text(target));
       }
     }
 
     await answerOne();
     await _shoot(tester, '/downloads/flow_04_answered_wrong.png');
     final next = find.text('السؤال اللي بعده');
-    if (next.evaluate().isNotEmpty) await tester.tap(next.first);
-    await tester.pumpAndSettle();
+    await _tap(tester, next);
     await answerOne();
     await _shoot(tester, '/downloads/flow_05_answered_right.png');
 
@@ -428,8 +446,7 @@ void main() {
     // جولة تانية كلها صح: الشهادة بعبارة أعلى والكونفيتي (الدقة ٦٠٪ أو أكتر).
     final restart = find.text('من الأول');
     if (restart.evaluate().isNotEmpty) {
-      await tester.tap(restart.first);
-      await tester.pumpAndSettle();
+      await _tap(tester, restart);
       for (int i = 0; i < 14; i++) {
         if (round()?.isFinished ?? true) break;
         final question = round()?.current;
@@ -440,20 +457,17 @@ void main() {
           final right = question.options[question.correctIndex];
           final target = find.text(right);
           if (target.evaluate().isNotEmpty) {
-            await tester.tap(target.first);
-            await tester.pumpAndSettle();
+            await _tap(tester, target);
           }
         }
         final ahead = find.text('السؤال اللي بعده');
         if (ahead.evaluate().isNotEmpty) {
-          await tester.tap(ahead.first);
-          await tester.pumpAndSettle();
+          await _tap(tester, ahead);
         }
       }
       final done = find.text('خلصت الجولة');
       if (done.evaluate().isNotEmpty) {
-        await tester.tap(done.first);
-        await tester.pump();
+        await _tap(tester, done);
       }
       // نص ثانية وسط النزول، عشان الكونفيتي يبان في الصورة.
       await tester.pump(const Duration(milliseconds: 600));
@@ -462,15 +476,11 @@ void main() {
 
     // Back to the subjects, then the school-year screen from the grade chip.
     final another = find.text('مادة تانية');
-    if (another.evaluate().isNotEmpty) {
-      await tester.tap(another.first);
-      await tester.pumpAndSettle();
-    }
+    await _tap(tester, another);
     // Back on the page, scroll up to the school-year pill and open it.
     await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('السنة الدراسية: الصف الرابع'));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.text('السنة الدراسية: الصف الرابع'));
     await _shoot(tester, '/downloads/flow_15_grade.png');
     // The grade screen pops itself: pageBack looks for a widget type this
     // Material back button is not.

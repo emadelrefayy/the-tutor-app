@@ -22,12 +22,15 @@ class SettingsScreen extends ConsumerStatefulWidget {
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   late bool _sound = ref.read(settingsStoreProvider).soundOn;
+  late Set<String> _locked = ref.read(settingsStoreProvider).lockedSubjects;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final pack = ref.watch(schoolPackProvider).valueOrNull;
     final mistakes = ref.watch(mistakeStoreProvider).read().length;
+    final subjects = pack?.subjects ?? const [];
+    final locked = _locked;
 
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.settingsTitle)),
@@ -47,6 +50,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             title: const Text(Strings.settingsSound),
             subtitle: const Text(Strings.settingsSoundNote),
+          ),
+          const Divider(),
+          // المواد في الجولات: المادة المقفولة مابتدخلش في الجولات ولا السلم.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+            child: Text(
+              Strings.settingsSubjects,
+              style: theme.textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              Strings.settingsSubjectsNote,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
+          for (final subject in subjects)
+            SwitchListTile(
+              value: !locked.contains(subject.id),
+              onChanged: (on) async {
+                await ref
+                    .read(settingsStoreProvider)
+                    .setLocked(subject.id, !on);
+                setState(() =>
+                    _locked = ref.read(settingsStoreProvider).lockedSubjects);
+              },
+              title: Text(subject.name),
+            ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.cloud_done_outlined),
+            title: const Text(Strings.settingsSaveSafe),
+            subtitle: const Text(Strings.settingsSaveSafeNote),
           ),
           const Divider(),
           ListTile(

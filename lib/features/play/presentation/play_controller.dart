@@ -344,8 +344,11 @@ class PlayController extends StateNotifier<RoundState?> {
     final session = _ref.read(currentSessionProvider);
     if (pack == null || session == null) return false;
 
+    final locked = _ref.read(settingsStoreProvider).lockedSubjects;
     final questions = <Question>[];
     for (final subject in pack.subjects) {
+      // المادة المقفولة من الإعدادات مابتظهرش في تحدي اليوم.
+      if (locked.contains(subject.id)) continue;
       final forSubject = pack
           .playableFor(
             grade: session.grade,

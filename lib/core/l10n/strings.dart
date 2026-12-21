@@ -67,6 +67,12 @@ class Strings {
   static const String settingsTitle = 'الإعدادات';
   static const String settingsSound = 'الصوت';
   static const String settingsSoundNote = 'نغمة قصيرة على الصح، وتنبيه على الغلط.';
+  static const String settingsSubjects = 'المواد في الجولات';
+  static const String settingsSubjectsNote =
+      'اقفل أي مادة مش عايزها تظهر في الجولات ولا السلم ولا تحدي اليوم.';
+  static const String settingsSaveSafe = 'تقدمك محفوظ على السيرفر';
+  static const String settingsSaveSafeNote =
+      'مسح التطبيق أو تغيير الموبايل مش بيضيّع نقاطك ولا سجلك.';
   static const String settingsGrade = 'السنة الدراسية';
   static const String settingsGradeNote = 'صفك بيجي من المدرّس، مش من الموبايل.';
   static const String settingsReset = 'إعادة الضبط';

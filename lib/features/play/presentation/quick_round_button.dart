@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/di/providers.dart';
+
 import '../../../core/l10n/strings.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../content/domain/curriculum.dart';
@@ -27,10 +29,12 @@ class QuickRoundButton extends ConsumerWidget {
     if (session == null) return const SizedBox.shrink();
 
     // Every subject-term that has questions the student can actually play.
+    final locked = ref.watch(settingsStoreProvider).lockedSubjects;
     final playable = pack == null
         ? const <SubjectOffering>[]
         : offeringsFor(pack, session.grade)
             .where((offering) => !offering.isComingSoon)
+            .where((offering) => !locked.contains(offering.subjectId))
             .toList();
 
     void start() {

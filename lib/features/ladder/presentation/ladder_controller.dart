@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/di/providers.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../content/domain/content_pack.dart';
@@ -81,12 +82,15 @@ class LadderController extends StateNotifier<LadderState?> {
     final used = <String>{};
     final picked = <Question>[];
 
+    // المادة المقفولة من الإعدادات مابتظهرش في السلم كمان.
+    final locked = _ref.read(settingsStoreProvider).lockedSubjects;
     for (final difficulty in rules.difficulties) {
       final pool = pack.questions
           .where((question) =>
               question.grade == grade &&
               question.kind == QuestionKind.choice &&
               question.difficulty == difficulty &&
+              !locked.contains(question.subjectId) &&
               !used.contains(question.id))
           .toList();
       if (pool.isEmpty) continue;

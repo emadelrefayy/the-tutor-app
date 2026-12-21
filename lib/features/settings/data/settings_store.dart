@@ -13,6 +13,28 @@ class SettingsStore {
 
   bool get soundOn => _store.readMap(key)?['sound'] as bool? ?? true;
 
+  /// المواد اللي الطالب قفلها من الإعدادات: مابتدخلش في السلم ولا تحدي اليوم
+  /// ولا الجولة السريعة، زي «المواد في الجولات» في اللعبة القديمة.
+  Set<String> get lockedSubjects {
+    final raw = _store.readMap(key)?['locked_subjects'];
+    if (raw is! List) return {};
+    return {
+      for (final id in raw)
+        if (id is String) id
+    };
+  }
+
+  Future<void> setLocked(String subjectId, bool locked) async {
+    final current = _store.readMap(key) ?? const <String, dynamic>{};
+    final set = lockedSubjects;
+    if (locked) {
+      set.add(subjectId);
+    } else {
+      set.remove(subjectId);
+    }
+    await _store.writeMap(key, {...current, 'locked_subjects': set.toList()});
+  }
+
   Future<void> setSound(bool on) async {
     final current = _store.readMap(key) ?? const <String, dynamic>{};
     await _store.writeMap(key, {...current, 'sound': on});
