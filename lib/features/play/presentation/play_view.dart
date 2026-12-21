@@ -607,52 +607,62 @@ class _FinishedCard extends ConsumerWidget {
             padding: const EdgeInsets.all(24),
             child: Column(
               children: [
-                // اسم الطالب وصورته في النتيجة، زي القديمة.
-                const Padding(
-                  padding: EdgeInsets.only(bottom: 8),
-                  child: StudentAvatar(size: 44, onLight: true),
+                // فوق: اسم الطالب وصورته، وجنبه «اعرف أكتر» — سطر واحد
+                // مضغوط، وبعده الشخصية، وبعدها العنوان على طول.
+                Row(
+                  children: [
+                    const StudentAvatar(size: 40, onLight: true),
+                    const Spacer(),
+                    if (character != null)
+                      TextButton(
+                        onPressed: () => showDialog<void>(
+                          context: context,
+                          builder: (dialogContext) => AlertDialog(
+                            title: Text(character.name),
+                            content: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                CharacterView(
+                                  character: character,
+                                  mood: CharacterMood.idle,
+                                  size: 110,
+                                  showPlaceholder: true,
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  character.personality.isEmpty
+                                      ? Strings.characterIntroBody
+                                      : character.personality,
+                                  textAlign: TextAlign.center,
+                                ),
+                              ],
+                            ),
+                            actions: [
+                              FilledButton(
+                                onPressed: () =>
+                                    Navigator.of(dialogContext).pop(),
+                                child: const Text(Strings.characterIntroOk),
+                              ),
+                            ],
+                          ),
+                        ),
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          minimumSize: const Size(0, 32),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        child: const Text(Strings.characterKnowMore),
+                      ),
+                  ],
                 ),
-                if (character != null) ...[
+                if (character != null)
                   CharacterView(
                     character: character,
                     mood: CharacterMood.celebrating,
-                    size: 140,
+                    size: 120,
                   ),
-                  // «اعرف أكتر عن الشخصية» من شاشة النتيجة، زي القديمة.
-                  TextButton(
-                    onPressed: () => showDialog<void>(
-                      context: context,
-                      builder: (dialogContext) => AlertDialog(
-                        title: Text(character.name),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            CharacterView(
-                              character: character,
-                              mood: CharacterMood.idle,
-                              size: 110,
-                              showPlaceholder: true,
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              character.personality.isEmpty
-                                  ? Strings.characterIntroBody
-                                  : character.personality,
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                        actions: [
-                          FilledButton(
-                            onPressed: () => Navigator.of(dialogContext).pop(),
-                            child: const Text(Strings.characterIntroOk),
-                          ),
-                        ],
-                      ),
-                    ),
-                    child: const Text(Strings.characterKnowMore),
-                  ),
-                ],
+                const SizedBox(height: 8),
                 const SizedBox(height: 12),
                 // الشهادة: عبارة على حسب المستوى ونجوم، زي اللعبة القديمة.
                 Text(

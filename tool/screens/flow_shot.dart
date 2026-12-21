@@ -536,6 +536,24 @@ void main() {
       await tester.tap(finish.first);
       await tester.pumpAndSettle();
     }
+    // رسم الشخصيات في الاختبار مش بيتحمّل لوحده، فبنعمله precache قبل الشهادة.
+    await tester.runAsync(() async {
+      for (final id in const ['roma', 'mouka', 'salim', 'yahya']) {
+        for (final mood in const [
+          'idle',
+          'happy',
+          'sad',
+          'thinking',
+          'celebrating',
+        ]) {
+          await precacheImage(
+            AssetImage('assets/characters/$id/$mood.webp'),
+            tester.element(find.byType(PlayView)),
+          );
+        }
+      }
+    });
+    await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_08_round_end.png');
 
     // جولة تانية كلها صح: الشهادة بعبارة أعلى والكونفيتي (الدقة ٦٠٪ أو أكتر).
@@ -646,8 +664,10 @@ void main() {
       await tester.tap(homeTab.first);
       await tester.pumpAndSettle();
     }
-    await tester.drag(find.byType(ListView).first, const Offset(0, -640));
-    await tester.pumpAndSettle();
+    if (find.byType(ListView).evaluate().isNotEmpty) {
+      await tester.drag(find.byType(ListView).first, const Offset(0, -640));
+      await tester.pumpAndSettle();
+    }
     await _shoot(tester, '/downloads/flow_01d_presence.png');
     final strip = find.text('الشخصيات');
     if (strip.evaluate().isNotEmpty) {
@@ -656,6 +676,12 @@ void main() {
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pumpAndSettle();
     }
+
+    // تقرير الأداء من تبويب «أنا»: لازم يبان فيه اسم الطالب وصورته.
+    await _tapIf(tester, find.text('أنا'));
+    await _tap(tester, find.text('تقرير الأداء'));
+    await tester.pump(const Duration(milliseconds: 500));
+    await _shoot(tester, '/downloads/flow_12_report.png');
 
     // No dashboard in the student app: this is the end of the student's walk.
 
