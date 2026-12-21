@@ -318,6 +318,29 @@ class _QuestionCard extends ConsumerWidget {
                     .read(playControllerProvider.notifier)
                     .answerWritten(text),
               )
+            else if (question.kind == QuestionKind.trueFalse)
+              // صح/خطأ زي نشاط الوزارة: عبارة واحدة وزرارين جنب بعض.
+              Row(
+                children: [
+                  for (var option = 0;
+                      option < question.options.length;
+                      option++) ...[
+                    if (option > 0) const SizedBox(width: 8),
+                    Expanded(
+                      child: _OptionButton(
+                        label: question.options[option],
+                        state: _optionState(
+                            question.correctIndex, option, round),
+                        onTap: round.isAnswered
+                            ? null
+                            : () => ref
+                                .read(playControllerProvider.notifier)
+                                .answer(option),
+                      ),
+                    ),
+                  ],
+                ],
+              )
             else ...[
               for (var option = 0; option < question.options.length; option++)
                 Padding(

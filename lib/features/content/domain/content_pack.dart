@@ -14,18 +14,27 @@ const int firstGradeWithWrittenQuestions = 2;
 ///
 /// `choice` shows its options and the student picks one. `written` shows a box
 /// and the student types the answer; the server compares it with the accepted
-/// answers that came with the question.
+/// answers that came with the question. `trueFalse` is the ministry's own
+/// "صح / خطأ" activity: one statement and two buttons, graded by index like a
+/// choice question, never by text.
 enum QuestionKind {
   choice('choice'),
-  written('written');
+  written('written'),
+  trueFalse('true_false');
 
   const QuestionKind(this.key);
 
   /// The word the pack and the database use.
   final String key;
 
-  static QuestionKind fromKey(String? key) =>
-      key == written.key ? written : choice;
+  static QuestionKind fromKey(String? key) {
+    if (key == written.key) return written;
+    if (key == trueFalse.key) return trueFalse;
+    return choice;
+  }
+
+  /// هل السؤال بيتجاوب عليه بضغطة على بديل (اختيار أو صح/خطأ)؟
+  bool get isPicked => this != written;
 }
 
 /// One question. Kept generic on purpose: the fields a question needs are the
@@ -307,7 +316,9 @@ class ContentPack {
   }) {
     return questionsFor(grade: grade, term: term, subjectId: subjectId)
         .where((question) {
-      if (question.kind == QuestionKind.choice) return true;
+      // صح/خطأ زي الاختيار: بيتجاوب بضغطة، ومفيش نص بيتقارن، فمفيش خطر
+      // إن إجابة صح تتحسب غلط.
+      if (question.kind.isPicked) return true;
       if (grade < firstGradeWithWrittenQuestions) return false;
       return writtenAnswerIsSafe(question.acceptedAnswers);
     }).toList();

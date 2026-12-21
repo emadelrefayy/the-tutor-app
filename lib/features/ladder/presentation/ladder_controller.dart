@@ -88,7 +88,7 @@ class LadderController extends StateNotifier<LadderState?> {
       final pool = pack.questions
           .where((question) =>
               question.grade == grade &&
-              question.kind == QuestionKind.choice &&
+              question.kind.isPicked &&
               question.difficulty == difficulty &&
               !locked.contains(question.subjectId) &&
               !used.contains(question.id))
