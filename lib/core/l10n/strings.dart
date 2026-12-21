@@ -3,6 +3,22 @@
 /// Arabic is the language the students read. Keeping the strings together means
 /// changing a phrase, or adding a second language later, never means hunting
 /// through screens.
+/// عدّ عربي بسيط: الواحد والاتنين ليهم شكل، ومن ٣ لـ١٠ جمع، وأكتر من كده مفرد.
+///
+/// A small Arabic counter: one and two have their own words, three to ten take
+/// the plural, and eleven and up go back to the singular.
+String arabicCount(int count, {
+  required String one,
+  String? two,
+  required String few,
+  required String many,
+}) {
+  if (count == 1) return one;
+  if (count == 2) return two ?? few;
+  if (count >= 3 && count <= 10) return '$count $few';
+  return '$count $many';
+}
+
 class Strings {
   const Strings._();
 
@@ -48,6 +64,9 @@ class Strings {
   static const String dailyPlays = 'مرات اللعب';
   static const String dailyPlay = 'العب';
 
+  static const String contentTitle = 'المحتوى';
+  static const String contentNeedsNet =
+      'محتواك الكامل هينزل أول ما النت يشتغل.';
   static const String homeStatsTitle = 'إحصائياتك';
   static const String reportTitle = 'تقرير الأداء';
   static const String reportLastRound = 'آخر جولة';
