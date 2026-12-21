@@ -65,7 +65,10 @@
    ],
    "correct_index": 0,
    "explanation": "أرفع يدي عندما أريد التحدث.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-AR-002",
@@ -86,7 +89,10 @@
    ],
    "correct_index": 0,
    "explanation": "ألقي المهملات في سلة القمامة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-AR-003",
@@ -105,7 +111,10 @@
    ],
    "correct_index": 0,
    "explanation": "من آداب الفصل أن أتحرك بهدوء.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-AR-005",
@@ -124,7 +133,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "أرفع يدي عندما أريد التحدث.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-EN-002",
@@ -145,7 +157,10 @@
    ],
    "correct_index": 0,
    "explanation": "In the dialog Hana answers \"Hello!\" back to Maya.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-EN-003",
@@ -166,7 +181,10 @@
    ],
    "correct_index": 0,
    "explanation": "Maya says: \"My name is Maya.\"",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-EN-004",
@@ -187,7 +205,10 @@
    ],
    "correct_index": 0,
    "explanation": "Hana says: \"Nice to meet you, Maya!\"",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-EN-010",
@@ -206,7 +227,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "Page 9 prints: \"My name is Hana.\"",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-RE-001",
@@ -227,7 +251,10 @@
    ],
    "correct_index": 0,
    "explanation": "الله هو الخالق، خلق كل شيء في هذا الكون.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-RE-002",
@@ -246,7 +273,10 @@
    ],
    "correct_index": 0,
    "explanation": "من نص الدرس: خلق السماء والأرض، والشمس والقمر، والنباتات والأشجار.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-RE-003",
@@ -265,7 +295,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "الآية: الله خالق كل شيء وهو على كل شيء وكيل.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-MATH-001",
@@ -286,7 +319,10 @@
    ],
    "correct_index": 1,
    "explanation": "Colour one circle for each camel. 3 camels means 3 circles.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-MATH-002",
@@ -307,7 +343,10 @@
    ],
    "correct_index": 1,
    "explanation": "Colour one circle for each bee. 4 bees means 4 circles.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-MATH-003",
@@ -328,7 +367,10 @@
    ],
    "correct_index": 2,
    "explanation": "Colour one circle for each bicycle. 6 bicycles means 6 circles.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G1T1-MATH-007",
@@ -347,7 +389,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "Count in order: 1, 2, 3, 4, 5. The missing number is 4.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "g1-ar-u1-q001",
@@ -368,7 +413,10 @@
    ],
    "correct_index": 2,
    "explanation": "حرف الواو يبقى على حاله إذا جاء في أول الكلمة، ونكتبه (و).",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_Prim1_T2.pdf",
+   "source_page": 8
   },
   {
    "id": "g1-ar-u1-q002",
@@ -389,7 +437,10 @@
    ],
    "correct_index": 3,
    "explanation": "نقول (وَرْدة) بالفتحة على الواو، فالصوت الأول هو (وَ).",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_Prim1_T2.pdf",
+   "source_page": 8
   },
   {
    "id": "g1-ar-u1-q003",
@@ -410,7 +461,10 @@
    ],
    "correct_index": 2,
    "explanation": "كلمة (زرافة) تبدأ بحرف الزاي، ثم الراء، ثم الألف، ثم الفاء، ثم التاء المربوطة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_Prim1_T2.pdf",
+   "source_page": 8
   },
   {
    "id": "g1-en-u1-q001",
@@ -431,7 +485,10 @@
    ],
    "correct_index": 1,
    "explanation": "من الدرس: There are 7 days in a week، أي أن الأسبوع سبعة أيام.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim1_Tr2.pdf",
+   "source_page": 8
   },
   {
    "id": "g1-en-u1-q002",
@@ -452,7 +509,10 @@
    ],
    "correct_index": 1,
    "explanation": "ترتيب الأيام: Saturday, Sunday, Monday, Tuesday؛ فاليوم الذي يأتي بعد الاثنين هو الثلاثاء.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim1_Tr2.pdf",
+   "source_page": 8
   },
   {
    "id": "g1-en-u1-q003",
@@ -473,7 +533,10 @@
    ],
    "correct_index": 3,
    "explanation": "من الدرس: اليوم الذي يأتي قبل السبت هو الجمعة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim1_Tr2.pdf",
+   "source_page": 8
   },
   {
    "id": "g1-ir-u1-q001",
@@ -494,7 +557,10 @@
    ],
    "correct_index": 2,
    "explanation": "من الدرس: معناه أنه كثير الرحمة، يرحم جميع المخلوقات، ويعطيهم النعم الكثيرة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "term2_books/grade1/g1_islamic_religion_ar_term2.pdf",
+   "source_page": 7
   },
   {
    "id": "g1-ir-u1-q002",
@@ -515,7 +581,10 @@
    ],
    "correct_index": 2,
    "explanation": "الآية من سورة الأعراف (156) كما ورد في الدرس.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "term2_books/grade1/g1_islamic_religion_ar_term2.pdf",
+   "source_page": 7
   },
   {
    "id": "g1-ir-u1-q003",
@@ -536,7 +605,10 @@
    ],
    "correct_index": 3,
    "explanation": "من الدرس: ومن رحمة الله أنه خلقنا، وأنه يرزقنا، ويحمينا من الشرور.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "term2_books/grade1/g1_islamic_religion_ar_term2.pdf",
+   "source_page": 7
   },
   {
    "id": "g1-ma-u1-q001",
@@ -557,7 +629,10 @@
    ],
    "correct_index": 3,
    "explanation": "من الدرس: عند رسم خطوط حول الأشكال نكتشف أشكالًا جديدة، وشكل الأسطوانة يحتوي على دوائر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "term2_books/grade1/g1_math_ar_term2.pdf",
+   "source_page": 8
   },
   {
    "id": "g1-ma-u1-q002",
@@ -578,7 +653,10 @@
    ],
    "correct_index": 3,
    "explanation": "من النشاط: المربع هو الوجه الذي نراه عند رسم خط حول وجه المكعب.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "term2_books/grade1/g1_math_ar_term2.pdf",
+   "source_page": 9
   },
   {
    "id": "g1-ma-u1-q003",
@@ -599,7 +677,10 @@
    ],
    "correct_index": 3,
    "explanation": "علبة المنديل لها أوجه مستطيلة، فأقرب شكل لها هو متوازي المستطيلات.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "authored",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-AR-003",
@@ -617,7 +698,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "ورد في الفقرة: «في أثناء الحصة سقط قلم يوسف»، والإجابة مطبوعة في النص نفسه.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-AR-004",
@@ -638,7 +722,10 @@
    ],
    "correct_index": 0,
    "explanation": "المطلوب في النشاط: مرادف (خلال) من الفقرة، والفقرة تقول «في أثناء الحصة»، فمرادفها: أثناء.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-AR-005",
@@ -659,7 +746,10 @@
    ],
    "correct_index": 0,
    "explanation": "النشاط يطلب مفرد (الحصص)، والمفرد الصحيح: الحصة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-EN-001",
@@ -680,7 +770,10 @@
    ],
    "correct_index": 0,
    "explanation": "Activity 1 gives the words (student - desk - goodbye - teacher); 'teacher' is the person who teaches.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-EN-002",
@@ -698,7 +791,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "Homework Activity: 'I sit on a chair at school', using the word box (desk - teacher - chair).",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-EN-009",
@@ -719,7 +815,10 @@
    ],
    "correct_index": 0,
    "explanation": "Weekly Assessment (A) asks to unscramble 'riach', and the correct word is 'chair'.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-RE-004",
@@ -740,7 +839,10 @@
    ],
    "correct_index": 0,
    "explanation": "من آمن بأن الله (تعالى) يسمع كل شيء حرص على الكلام الطيب ولم ينطق إلا خيرا.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-RE-005",
@@ -761,7 +863,10 @@
    ],
    "correct_index": 2,
    "explanation": "الله (تعالى) يسمع كل شيء في أي وقت وفي أي مكان.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-RE-006",
@@ -782,7 +887,10 @@
    ],
    "correct_index": 2,
    "explanation": "الله (تعالى) سميع يسمع الدعاء في أي وقت وفي أي حال.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-RE-014",
@@ -800,7 +908,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "قال الله تعالى: (إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ)، أي أنزلنا القرآن الكريم في ليلة القدر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-MATH-002",
@@ -818,7 +929,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "The Car column of the graph has 8 circles, so the chart shows 8.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-MATH-188",
@@ -839,7 +953,10 @@
    ],
    "correct_index": 2,
    "explanation": "Exchanging the order of the two numbers keeps the answer the same, so 24 + 36 = 36 + 24.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G2T1-MATH-195",
@@ -860,7 +977,10 @@
    ],
    "correct_index": 1,
    "explanation": "Exchanging the order of the two numbers keeps the answer the same, so 42 + 8 = 8 + 42.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-AR-002",
@@ -879,7 +999,10 @@
    ],
    "correct_index": 1,
    "explanation": "طلبت مريم من والدها أن يشتري لها بعض البذور، لا وردا أحمر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-AR-003",
@@ -898,7 +1021,10 @@
    ],
    "correct_index": 0,
    "explanation": "بدأت مريم تبحث في الإنترنت عن كيفية الزراعة في المنزل.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-AR-004",
@@ -917,7 +1043,10 @@
    ],
    "correct_index": 1,
    "explanation": "في يوم العطلة أحضرت مريم زجاجة بلاستيكية فارغة وزرعت في المنزل، ولم تسافر إلى مزرعة جدها.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-AR-011",
@@ -936,7 +1065,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "قال الأب: أنا سعيد بك؛ لأنك حاولت مرة أخرى وكان عندك أمل حتى نجحت.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-EN-001",
@@ -957,7 +1089,10 @@
    ],
    "correct_index": 0,
    "explanation": "Activity 3 of the lesson matches 'Good morning!' with 'When you meet in the morning'.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-EN-002",
@@ -978,7 +1113,10 @@
    ],
    "correct_index": 0,
    "explanation": "Activity 3 matches 'How are you?' with 'When you check on someone'.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-EN-003",
@@ -999,7 +1137,10 @@
    ],
    "correct_index": 0,
    "explanation": "Activity 3 matches 'Nice to meet you.' with 'When you meet someone new'.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-EN-006",
@@ -1017,7 +1158,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "The lesson teaches the phrase 'My name is ...' to introduce yourself.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-RE-001",
@@ -1038,7 +1182,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "الإيمان هو أن نصدق بما جاء به النبي ﷺ من عند الله (تعالى).",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-RE-003",
@@ -1059,7 +1206,10 @@
    ],
    "correct_index": 2,
    "explanation": "أركان الإيمان ستة، بيّنها النبي ﷺ في حديث جبريل.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-RE-005",
@@ -1078,7 +1228,10 @@
    ],
    "correct_index": 0,
    "explanation": "الركن السادس هو الإيمان بالقدر خيره وشره.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-MATH-001",
@@ -1096,7 +1249,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "Adding 1 to the multiplier 7 makes the answer bigger by the multiplicand 5.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-MATH-005",
@@ -1117,7 +1273,10 @@
    ],
    "correct_index": 0,
    "explanation": "The book says the answer gets bigger by the multiplicand.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G3T1-MATH-013",
@@ -1138,7 +1297,10 @@
    ],
    "correct_index": 0,
    "explanation": "Changing the order of the numbers does not change the product.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-AR-001",
@@ -1159,7 +1321,10 @@
    ],
    "correct_index": 2,
    "explanation": "الحلم فكرة كبيرة نريد أن نحققها يوما ما.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-AR-002",
@@ -1180,7 +1345,10 @@
    ],
    "correct_index": 1,
    "explanation": "علينا أولا أن نحدد حلمنا بشكل واضح.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-AR-003",
@@ -1201,7 +1369,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "علينا أن نعمل بجد ونطلب المساعدة ولا نتوقف ولا نستسلم.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-EN-001",
@@ -1222,7 +1393,10 @@
    ],
    "correct_index": 2,
    "explanation": "We have five senses, and they help us stay safe and learn.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-EN-002",
@@ -1243,7 +1417,10 @@
    ],
    "correct_index": 2,
    "explanation": "Smoke comes from fire, so smelling smoke tells us there is a fire.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-EN-003",
@@ -1264,7 +1441,10 @@
    ],
    "correct_index": 1,
    "explanation": "We hear sounds with our ears.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-EN-006",
@@ -1283,7 +1463,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "The box has the word butterflies, and butterflies fly near flowers.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-ICT-002",
@@ -1304,7 +1487,10 @@
    ],
    "correct_index": 3,
    "explanation": "جهاز Rover C4 يستخدم في كشف الأجسام والمعادن المدفونة تحت سطح الأرض.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-ICT-003",
@@ -1325,7 +1511,10 @@
    ],
    "correct_index": 2,
    "explanation": "نظام تحديد المواقع العالمي GPS يتصل بالأقمار الصناعية لتحديد الأماكن والوصول إليها.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-ICT-004",
@@ -1346,7 +1535,10 @@
    ],
    "correct_index": 1,
    "explanation": "يستخدم نظام GPS الاتصال بالأقمار الصناعية في تحديد الأماكن التي تريد الذهاب إليها.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-RE-001",
@@ -1365,7 +1557,10 @@
    ],
    "correct_index": 0,
    "explanation": "الرسل بشر اصطفاهم الله ليدعوا الناس إلى عبادته وحده.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-RE-002",
@@ -1384,7 +1579,10 @@
    ],
    "correct_index": 1,
    "explanation": "منهم من ذكر في القرآن الكريم ومنهم من لم يذكر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-RE-003",
@@ -1403,7 +1601,10 @@
    ],
    "correct_index": 1,
    "explanation": "الرسل بشر اصطفاهم الله (تعالى).",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-RE-006",
@@ -1422,7 +1623,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "الإيمان بالرسل هو الركن الرابع من أركان الإيمان بعد الإيمان بالله وملائكته وكتبه.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-MATH-008",
@@ -1441,7 +1645,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "Each place to the left is ten times the value of the place to its right.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-MATH-118",
@@ -1462,7 +1669,10 @@
    ],
    "correct_index": 1,
    "explanation": "A student's height is about a meter and a half, so meters fit best.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-MATH-119",
@@ -1483,7 +1693,10 @@
    ],
    "correct_index": 0,
    "explanation": "The distance between home and school is usually a few kilometers.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-SC-001",
@@ -1504,7 +1717,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "The beet is a plant, and plants are living organisms: they feed, breathe and grow.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-SC-008",
@@ -1525,7 +1741,10 @@
    ],
    "correct_index": 0,
    "explanation": "Fish live in water, so seas and rivers are suitable habitats for them.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-SC-009",
@@ -1546,7 +1765,10 @@
    ],
    "correct_index": 0,
    "explanation": "The tree is the place where the bird lives and builds its nest, so it provides a suitable habitat.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-SS-001",
@@ -1567,7 +1789,10 @@
    ],
    "correct_index": 0,
    "explanation": "يتولى المهندس تصميم المنازل والإشراف على بنائها.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-SS-002",
@@ -1588,7 +1813,10 @@
    ],
    "correct_index": 0,
    "explanation": "المدرسة هي المكان الذي يتعلم فيه التلميذ.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-SS-003",
@@ -1609,7 +1837,10 @@
    ],
    "correct_index": 0,
    "explanation": "أقصر مسافة بين نقطتين هي الخط المستقيم.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G4T1-SS-008",
@@ -1628,7 +1859,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "في الرسم سهم إلى أسفل يدل على الجنوب وسهم إلى اليسار يدل على الغرب، والاتجاه بينهما هو الجنوب الغربي.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "g4-ar-u1-q001",
@@ -1647,7 +1881,10 @@
    ],
    "correct_index": 0,
    "explanation": "العبارة صحيحة؛ فالنص يقول إن يوسف أحب المدرسة لكنه غاب عدة أيام بسبب مرضه، فشعر بالحزن لأنه لم يستطع متابعة الدروس.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_prim4_TR2.pdf",
+   "source_page": 8
   },
   {
    "id": "g4-ar-u1-q002",
@@ -1666,7 +1903,10 @@
    ],
    "correct_index": 1,
    "explanation": "العبارة خاطئة؛ فالنص يذكر أن أمجد جاء يزور صديقه المريض، ويذاكر معه الدروس، ويلعب معه الشطرنج، ولم يذكر أنه أحضر له أدوية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_prim4_TR2.pdf",
+   "source_page": 8
   },
   {
    "id": "g4-ar-u1-q003",
@@ -1685,7 +1925,10 @@
    ],
    "correct_index": 1,
    "explanation": "العبارة خاطئة؛ فقد كان أمجد يزور يوسف بعد المدرسة فيراجع معه الدروس، ثم يلعبان لعبة الشطرنج، فلم يكن الوقت كله للعب.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_prim4_TR2.pdf",
+   "source_page": 8
   },
   {
    "id": "g4-en-u1-q001",
@@ -1706,7 +1949,10 @@
    ],
    "correct_index": 0,
    "explanation": "كلمة desert تعني الصحراء: مكان جاف جدًا قليل الأمطار. أما forest فالغابة، وriver النهر، وvillage القرية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim4_Tr2.pdf",
+   "source_page": 3
   },
   {
    "id": "g4-en-u1-q002",
@@ -1727,7 +1973,10 @@
    ],
    "correct_index": 0,
    "explanation": "oasis تعني الواحة: مكان في الصحراء يوجد فيه ماء وتنمو فيه الأشجار والنخيل. city المدينة، وwells الآبار، وriverbank ضفة النهر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim4_Tr2.pdf",
+   "source_page": 3
   },
   {
    "id": "g4-en-u1-q003",
@@ -1748,7 +1997,10 @@
    ],
    "correct_index": 0,
    "explanation": "fisherman هو الصياد، من يعمل في صيد الأسماك. وردت الكلمة في مفردات الوحدة الأولى مع sail وboat وriverbank.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim4_Tr2.pdf",
+   "source_page": 3
   },
   {
    "id": "g4-ict-u1-q001",
@@ -1767,7 +2019,10 @@
    ],
    "correct_index": 0,
    "explanation": "الأدوات الرقمية تساعد في حل مشكلات يومية مثل دفع الفواتير وحجز التذاكر، كما ورد في نص الدرس.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "ICT_AR_prim4_Tr2.pdf",
+   "source_page": 5
   },
   {
    "id": "g4-ict-u1-q002",
@@ -1786,7 +2041,10 @@
    ],
    "correct_index": 1,
    "explanation": "العكس هو الصحيح؛ التطبيقات الرقمية تسهّل دفع الفواتير وتتيح طلب المساعدة من المكان المختص.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "ICT_AR_prim4_Tr2.pdf",
+   "source_page": 5
   },
   {
    "id": "g4-ict-u1-q003",
@@ -1805,7 +2063,10 @@
    ],
    "correct_index": 0,
    "explanation": "ذكر الدرس أن من يواجه صعوبة في دفع فواتيره يمكنه استخدام تطبيق ليحصل على المساعدة من المكان المختص.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "ICT_AR_prim4_Tr2.pdf",
+   "source_page": 5
   },
   {
    "id": "g4-rel-u1-q001",
@@ -1826,7 +2087,10 @@
    ],
    "correct_index": 0,
    "explanation": "الدرس: «المعجزة: أمر خارق للعادة، يؤيد الله به من أرسله من رسله لدعوة الناس إلى توحيد الله وعبادته وحده لا شريك له».",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Islamic_prim4_Tr2.pdf",
+   "source_page": 7
   },
   {
    "id": "g4-rel-u1-q002",
@@ -1847,7 +2111,10 @@
    ],
    "correct_index": 0,
    "explanation": "الدرس: «وهي تتجاوز قدرات البشر، وتظهر عظمة الله (تعالى)».",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Islamic_prim4_Tr2.pdf",
+   "source_page": 7
   },
   {
    "id": "g4-rel-u1-q003",
@@ -1868,7 +2135,10 @@
    ],
    "correct_index": 0,
    "explanation": "من أمثلة المعجزات في الدرس: «انفلاق البحر لنبي الله موسى عليه السلام».",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Islamic_prim4_Tr2.pdf",
+   "source_page": 7
   },
   {
    "id": "g4-math-u1-q001",
@@ -1889,7 +2159,10 @@
    ],
    "correct_index": 0,
    "explanation": "كسر الوحدة هو كسر بسطه 1، ويمثل جزءًا واحدًا من الأجزاء المتساوية، مثل 1/2 و1/4 و1/8.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Math_Ar_prim4_TR2.pdf",
+   "source_page": 2
   },
   {
    "id": "g4-math-u1-q002",
@@ -1910,7 +2183,10 @@
    ],
    "correct_index": 0,
    "explanation": "البسط هو العدد الأعلى في الكسر (3)، ويبين عدد الأجزاء المتساوية المأخوذة أو المظللة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Math_Ar_prim4_TR2.pdf",
+   "source_page": 2
   },
   {
    "id": "g4-math-u1-q003",
@@ -1931,7 +2207,10 @@
    ],
    "correct_index": 0,
    "explanation": "المقام هو العدد الأسفل في الكسر (8)، ويبين إجمالي عدد الأجزاء المتساوية في الوحدة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Math_Ar_prim4_TR2.pdf",
+   "source_page": 2
   },
   {
    "id": "g4-sci-u1-q001",
@@ -1952,7 +2231,10 @@
    ],
    "correct_index": 0,
    "explanation": "نشاط ص5: الشمس تعطي طاقة ضوئية تتحول إلى طاقة كيميائية في النباتات، وتُختزن في الوقود الذي يولّد الكهرباء، ثم تُخزَّن في بطارية الهاتف في صورة طاقة كيميائية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Science_AR_prim4_TR2.pdf",
+   "source_page": 5
   },
   {
    "id": "g4-sci-u1-q002",
@@ -1973,7 +2255,10 @@
    ],
    "correct_index": 0,
    "explanation": "نشاط ص6: الألعاب والطائرات والمراكب التي تُتحكم عن بُعد تعمل بالبطاريات، والبطاريات هي مصدر الطاقة داخل هذه الألعاب.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Science_AR_prim4_TR2.pdf",
+   "source_page": 6
   },
   {
    "id": "g4-sci-u1-q003",
@@ -1994,7 +2279,10 @@
    ],
    "correct_index": 0,
    "explanation": "نشاط ص6: البطاريات القابلة لإعادة الشحن يمكن شحنها من الكهرباء، أما البطاريات العادية فتُستبدل ببطاريات جديدة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Science_AR_prim4_TR2.pdf",
+   "source_page": 6
   },
   {
    "id": "g4-ss-u1-q001",
@@ -2015,7 +2303,10 @@
    ],
    "correct_index": 1,
    "explanation": "ذكر الدرس أن عدد سكان مصر بلغ ١٠٨ ملايين نسمة حسب بيانات الجهاز المركزي للتعبئة العامة والإحصاء.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "DERASAT_4prim_T2.pdf",
+   "source_page": 9
   },
   {
    "id": "g4-ss-u1-q002",
@@ -2036,7 +2327,10 @@
    ],
    "correct_index": 2,
    "explanation": "القاهرة أكثر محافظات مصر سكانًا؛ لأنها العاصمة وفيها الوزارات والمصالح الحكومية وتتوافر بها فرص العمل.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "DERASAT_4prim_T2.pdf",
+   "source_page": 9
   },
   {
    "id": "g4-ss-u1-q003",
@@ -2057,7 +2351,10 @@
    ],
    "correct_index": 1,
    "explanation": "المحافظات متوسطة السكان مثل الدقهلية والبحيرة وسوهاج، أما الوادي الجديد ومطروح وجنوب سيناء فقليلة السكان.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "DERASAT_4prim_T2.pdf",
+   "source_page": 9
   },
   {
    "id": "g4-ss-u2-q262",
@@ -2084,7 +2381,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "من أشهر مناطق صناعة السجاد اليدوي في مصر قرية الحرانية بالجيزة، وقرية أبو شعرة بالمنوفية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "DERASAT_4prim_T2.pdf",
+   "source_page": 68
   },
   {
    "id": "G5T1-AR-001",
@@ -2105,7 +2405,10 @@
    ],
    "correct_index": 0,
    "explanation": "نص الاستماع يبين أن نهر النيل سر من أسرار الحياة في مصر، وأنه صار مهددا بالتلوث فوجب الحفاظ عليه.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-AR-002",
@@ -2124,7 +2427,10 @@
    ],
    "correct_index": 0,
    "explanation": "ورد في نص الاستماع أن المصريين القدماء كانوا يعدون النيل هدية لمصر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-AR-003",
@@ -2145,7 +2451,10 @@
    ],
    "correct_index": 0,
    "explanation": "ورد في النص أن النيل أصبح مهددا بالتلوث من المخلفات التي يلقيها بعض الناس، وهذا يؤثر سلبا في البيئة وحياة من يعتمد على النهر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-AR-005",
@@ -2164,7 +2473,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "ورد في أول النص: كان نهر النيل سرا من أسرار الحياة في مصر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-EN-001",
@@ -2185,7 +2497,10 @@
    ],
    "correct_index": 0,
    "explanation": "The lesson shows crocodiles, fish, birds, insects, and water weeds living in the Nile River.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-EN-003",
@@ -2205,7 +2520,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "The Nile is one of the longest rivers in the world.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-EN-008",
@@ -2226,7 +2544,10 @@
    ],
    "correct_index": 0,
    "explanation": "Ahmed says: Look at the small fish in the Nile River! They are so colorful.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-ICT-001",
@@ -2245,7 +2566,10 @@
    ],
    "correct_index": 0,
    "explanation": "الموجه (Router) يُستخدم لتوصيل عدة أجهزة بالإنترنت عبر الواي فاي أو الإيثرنت.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-ICT-002",
@@ -2264,7 +2588,10 @@
    ],
    "correct_index": 0,
    "explanation": "ذاكرة الفلاش سريعة جدا لأنها لا تحتوي على أجزاء متحركة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-ICT-004",
@@ -2285,7 +2612,10 @@
    ],
    "correct_index": 1,
    "explanation": "البايت (8 bit = byte) يمثل حرفا واحدا.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-ICT-005",
@@ -2305,7 +2635,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "البايت = 8 بت، وهو ما يمثل حرفا واحدا.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-RE-001",
@@ -2326,7 +2659,10 @@
    ],
    "correct_index": 1,
    "explanation": "الإيمان بالكتب السماوية أحد أركان الإيمان الستة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-RE-002",
@@ -2345,7 +2681,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "حديث جبريل في تعريف الإيمان، رواه مسلم.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-RE-003",
@@ -2366,7 +2705,10 @@
    ],
    "correct_index": 1,
    "explanation": "التوراة أنزلت على نبي الله موسى.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-MATH-002",
@@ -2384,7 +2726,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "In 0.65 the digit in the tenths place is 6.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-MATH-008",
@@ -2405,7 +2750,10 @@
    ],
    "correct_index": 1,
    "explanation": "In 0.875 the 7 is two places to the right of the decimal point, so it is in the hundredths place.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-MATH-013",
@@ -2426,7 +2774,10 @@
    ],
    "correct_index": 0,
    "explanation": "6.75 LE is less than 8.00 LE and 9.00 LE, so 80 Octane petrol is the least expensive.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-SC-001",
@@ -2445,7 +2796,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "When you bend your arm, your biceps gets hard and bulges.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-SC-002",
@@ -2466,7 +2820,10 @@
    ],
    "correct_index": 0,
    "explanation": "When you bend your arm, your biceps gets hard and bulges.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-SC-004",
@@ -2487,7 +2844,10 @@
    ],
    "correct_index": 0,
    "explanation": "Muscles are soft parts inside our bodies. They pull our bones to help us move.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-SS-003",
@@ -2508,7 +2868,10 @@
    ],
    "correct_index": 0,
    "explanation": "يشمل منهج الفصل الدراسي الأول ثلاث وحدات: مصر موقع متميز وطبيعة متنوعة، والحضارة المصرية القديمة، وكنوز مصر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-SS-004",
@@ -2529,7 +2892,10 @@
    ],
    "correct_index": 0,
    "explanation": "وفق المحتويات: الدرس الأول موقع مصر الفلكي ص8، والثاني مظاهر سطح مصر ص14، والثالث مناخ مصر ص22، والرابع النباتات الطبيعية والحيوانات البرية ص30.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-SS-009",
@@ -2550,7 +2916,10 @@
    ],
    "correct_index": 0,
    "explanation": "شبكة الإحداثيات يقصد بها خطوط الطول ودوائر العرض.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G5T1-SS-012",
@@ -2569,7 +2938,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "شبكة الإحداثيات هي خطوط الطول ودوائر العرض.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-AR-001",
@@ -2588,7 +2960,10 @@
    ],
    "correct_index": 0,
    "explanation": "ورد في نص الاستماع أن من أهدافها تحسين مستواها الدراسي وتعلم مهارات جديدة وممارسة الرياضة بانتظام.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-AR-002",
@@ -2607,7 +2982,10 @@
    ],
    "correct_index": 0,
    "explanation": "ورد في نهاية النص: أدركت سمر أن تطوير الذات رحلة مستمرة تتطلب الصبر والاجتهاد.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-AR-003",
@@ -2626,7 +3004,10 @@
    ],
    "correct_index": 1,
    "explanation": "النص يبيّن أن النجاح يعتمد على تحديد الأهداف والتخطيط والعمل الجاد.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-AR-020",
@@ -2644,7 +3025,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "مفرد مهامّ: مُهمّة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-EN-001",
@@ -2662,7 +3046,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "The box has the verb buy, and people buy souvenirs from the market in Khan El Khalili.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-EN-004",
@@ -2683,7 +3070,10 @@
    ],
    "correct_index": 0,
    "explanation": "The audio script says they buy souvenirs from the market: bags, lamps, and bracelets.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-EN-005",
@@ -2704,7 +3094,10 @@
    ],
    "correct_index": 0,
    "explanation": "The audio script says Maged stands near a big wooden gate and smiles for the camera.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-ICT-001",
@@ -2725,7 +3118,10 @@
    ],
    "correct_index": 0,
    "explanation": "شبكة الكمبيوتر هي مجموعة من أجهزة الكمبيوتر متصلة ببعضها لكي نتواصل ونتشارك المعلومات.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-ICT-002",
@@ -2746,7 +3142,10 @@
    ],
    "correct_index": 0,
    "explanation": "شبكات الكمبيوتر نوعان: الشبكات السلكية والشبكات اللاسلكية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-ICT-003",
@@ -2767,7 +3166,10 @@
    ],
    "correct_index": 3,
    "explanation": "المودم يحول الإشارة المستقبلة من مزود الخدمة ISP إلى إشارة رقمية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-ICT-010",
@@ -2786,7 +3188,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "شبكة الكمبيوتر هي مجموعة من أجهزة الكمبيوتر متصلة ببعضها لكي نتواصل ونتشارك المعلومات.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-RE-001",
@@ -2806,7 +3211,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "قالت الأم في الحوار: ومعنى الإيمان باليوم الآخر هو التصديق الجازم بإتيانه، وبوقوع كل ما أخبر به الله (تعالى) ورسوله ﷺ في ذلك اليوم العظيم من أحداث.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-RE-002",
@@ -2827,7 +3235,10 @@
    ],
    "correct_index": 0,
    "explanation": "قال الأب: هو يوم القيامة، وهو اليوم الذي سيحاسب الله (تعالى) فيه الناس على أعمالهم.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-RE-003",
@@ -2848,7 +3259,10 @@
    ],
    "correct_index": 0,
    "explanation": "قال الأب: سُمي باليوم الآخر لأنه لا يوم بعده.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-MATH-001",
@@ -2869,7 +3283,10 @@
    ],
    "correct_index": 0,
    "explanation": "An even number ends in 0, 2, 4, 6 or 8, so the even numbers are 102, 120 and 100.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-MATH-002",
@@ -2890,7 +3307,10 @@
    ],
    "correct_index": 0,
    "explanation": "An odd number ends in 1, 3, 5, 7 or 9, so the odd numbers are 21, 225 and 101.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-MATH-003",
@@ -2912,7 +3332,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "A number is divisible by 2 when its last digit is even, so 102, 120 and 100.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-SC-001",
@@ -2933,7 +3356,10 @@
    ],
    "correct_index": 0,
    "explanation": "When the lid stops fresh air from entering, the air inside the jar is used up, so the flame goes out.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-SC-002",
@@ -2952,7 +3378,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "The book states that for things to keep burning, fresh air must constantly flow in and out.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-SC-003",
@@ -2971,7 +3400,10 @@
    ],
    "correct_index": 0,
    "explanation": "The page states that where the air is not replaced, things cannot keep burning.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-SS-001",
@@ -2992,7 +3424,10 @@
    ],
    "correct_index": 0,
    "explanation": "يضم الوطن العربي 22 دولة تقع في قارتي إفريقيا وآسيا.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-SS-002",
@@ -3013,7 +3448,10 @@
    ],
    "correct_index": 0,
    "explanation": "دول الوطن العربي تقع في قارتي إفريقيا وآسيا.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-SS-003",
@@ -3034,7 +3472,10 @@
    ],
    "correct_index": 0,
    "explanation": "تبلغ مساحة الوطن العربي حوالي 12 مليون كيلومتر مربع.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "G6T1-SS-004",
@@ -3052,7 +3493,10 @@
    "options": [],
    "correct_index": 0,
    "explanation": "العلاقات الطيبة بين مصر والدول العربية قائمة على التعاون والاحترام المتبادل.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "legacy_unknown",
+   "source_book": null,
+   "source_page": null
   },
   {
    "id": "g6-ar-u1-q001",
@@ -3071,7 +3515,10 @@
    ],
    "correct_index": 0,
    "explanation": "نصّ الاستماع يذكر أن بيوت سيوة تُبنى من الطين والملح، وهي مواد طبيعية تلائم البيئة الصحراوية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_prim6_TR2.pdf",
+   "source_page": 8
   },
   {
    "id": "g6-ar-u1-q002",
@@ -3090,7 +3537,10 @@
    ],
    "correct_index": 0,
    "explanation": "ذكر المرشد أن من معالم الواحة عين كليوباترا.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_prim6_TR2.pdf",
+   "source_page": 8
   },
   {
    "id": "g6-ar-u1-q003",
@@ -3109,7 +3559,10 @@
    ],
    "correct_index": 0,
    "explanation": "قال المتحدث إنه صمّم مع زملائه مجسّمًا لمدرسة تعمل بالطاقة الشمسية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Arabic_prim6_TR2.pdf",
+   "source_page": 8
   },
   {
    "id": "g6-en-u1-q001",
@@ -3130,7 +3583,10 @@
    ],
    "correct_index": 2,
    "explanation": "تحفة فنية أطلقتها والدة ليلى على التمثال الملوّن الذي صنعته، فالتحفة عمل فني رائع يُصنع بمهارة عالية.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim6_Tr2.pdf",
+   "source_page": 9
   },
   {
    "id": "g6-en-u1-q002",
@@ -3151,7 +3607,10 @@
    ],
    "correct_index": 2,
    "explanation": "شعرت ليلى بالإلهام بعد زيارة المعرض، فالإلهام هو أثر الفن في النفس.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim6_Tr2.pdf",
+   "source_page": 9
   },
   {
    "id": "g6-en-u1-q003",
@@ -3172,7 +3631,10 @@
    ],
    "correct_index": 2,
    "explanation": "paintbrush هي فرشاة الرسم التي يستخدمها الفنان لوضع الألوان على اللوحة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "English_Prim6_Tr2.pdf",
+   "source_page": 9
   },
   {
    "id": "g6-ict-u3-q001",
@@ -3193,7 +3655,10 @@
    ],
    "correct_index": 1,
    "explanation": "الذكاء الاصطناعي تكنولوجيا تمكن الآلات من استخدام سمات بشرية مثل المنطق لحل المشكلات واتخاذ القرارات.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "ICT_AR_Prim6_TR2.pdf",
+   "source_page": 10
   },
   {
    "id": "g6-ict-u3-q002",
@@ -3214,7 +3679,10 @@
    ],
    "correct_index": 2,
    "explanation": "فلتر البريد الإلكتروني يمنع الرسائل الخطيرة أو غير المرغوب فيها من الوصول إلى صندوق الوارد.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "ICT_AR_Prim6_TR2.pdf",
+   "source_page": 10
   },
   {
    "id": "g6-ict-u3-q003",
@@ -3235,7 +3703,10 @@
    ],
    "correct_index": 1,
    "explanation": "الخوارزميات هي خطوات أو وصفات مفصلة تتبعها الآلة لتتعلم وتحل المشكلات.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "ICT_AR_Prim6_TR2.pdf",
+   "source_page": 10
   },
   {
    "id": "g6-rel-u1-q001",
@@ -3256,7 +3727,10 @@
    ],
    "correct_index": 0,
    "explanation": "المدّ الأصلي (الطبيعي) لا يقع بعده همز ولا سكون، ويشترط أن يناسب حرفُ المدّ حركةَ ما قبله: الألف بعد فتح، والواو بعد ضمّ، والياء بعد كسر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "islamic_prim6_tr2.pdf",
+   "source_page": 36
   },
   {
    "id": "g6-rel-u1-q002",
@@ -3277,7 +3751,10 @@
    ],
    "correct_index": 0,
    "explanation": "الوقوف بعرفة ركن من أركان الحج لا من أركان العمرة، أما الطواف والسعي والإحرام ففي العمرة أيضاً.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "islamic_prim6_tr2.pdf",
+   "source_page": 36
   },
   {
    "id": "g6-rel-u1-q003",
@@ -3298,7 +3775,10 @@
    ],
    "correct_index": 0,
    "explanation": "نزلت هذه الآية في يوم عرفة في حجّة الوداع، إشارة إلى إكمال الدين وإتمام النعمة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "islamic_prim6_tr2.pdf",
+   "source_page": 36
   },
   {
    "id": "g6-math-u10-q077",
@@ -3319,7 +3799,10 @@
    ],
    "correct_index": 0,
    "explanation": "6 × 3 = 18 كيلومتراً، فالمعدل 6 كم لكل ساعة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Math_AR_Prim6_TR2.pdf",
+   "source_page": 32
   },
   {
    "id": "g6-math-u10-q078",
@@ -3340,7 +3823,10 @@
    ],
    "correct_index": 0,
    "explanation": "سعر الكيلوجرام = 400 ÷ 2 = 200 جنيهاً، فثمن 3 كيلوجرامات = 200 × 3 = 600 جنيه.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Math_AR_Prim6_TR2.pdf",
+   "source_page": 33
   },
   {
    "id": "g6-math-u10-q079",
@@ -3361,7 +3847,10 @@
    ],
    "correct_index": 0,
    "explanation": "معدل الوحدة = 360 ÷ 12 = 30 كم لكل لتر، فـ 30 × 3 = 90 كيلومتراً.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Math_AR_Prim6_TR2.pdf",
+   "source_page": 33
   },
   {
    "id": "g6-sci-u3-q001",
@@ -3382,7 +3871,10 @@
    ],
    "correct_index": 0,
    "explanation": "حرارة الشمس تزيد طاقة الماء السائل فيتحوّل إلى بخار ماء، وهذه العملية هي التبخّر.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Science_AR_prim6_TR2.pdf",
+   "source_page": 7
   },
   {
    "id": "g6-sci-u3-q002",
@@ -3403,7 +3895,10 @@
    ],
    "correct_index": 0,
    "explanation": "الثلج والمطر أشكال من التساقط، أي عودة الماء من الغلاف الجوي إلى سطح الأرض.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Science_AR_prim6_TR2.pdf",
+   "source_page": 7
   },
   {
    "id": "g6-sci-u3-q003",
@@ -3424,7 +3919,10 @@
    ],
    "correct_index": 0,
    "explanation": "بخار الماء يفقد طاقة حرارية عند التبريد فيتحوّل إلى قطرات صغيرة معلّقة تشكّل الضباب، وهذه هي عملية التكاثف.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "Science_AR_prim6_TR2.pdf",
+   "source_page": 7
   },
   {
    "id": "g6-ss-u1-q001",
@@ -3445,7 +3943,10 @@
    ],
    "correct_index": 0,
    "explanation": "معدل المواليد هو نسبة المواليد إلى إجمالي عدد السكان في فترة معينة، وهو أحد أسباب النمو السكاني.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "DERASAT_6prim_T2.pdf",
+   "source_page": 9
   },
   {
    "id": "g6-ss-u1-q002",
@@ -3466,7 +3967,10 @@
    ],
    "correct_index": 1,
    "explanation": "الزيادة السكانية ترجع إلى ارتفاع معدل المواليد، وانخفاض الوفيات لتحسن المعيشة والخدمات الصحية، والهجرة الوافدة.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "DERASAT_6prim_T2.pdf",
+   "source_page": 9
   },
   {
    "id": "g6-ss-u1-q003",
@@ -3487,7 +3991,10 @@
    ],
    "correct_index": 0,
    "explanation": "تحسن مستوى المعيشة وجودة الخدمات الصحية أدى إلى انخفاض معدل الوفيات.",
-   "image_path": null
+   "image_path": null,
+   "source_kind": "book_exercise",
+   "source_book": "DERASAT_6prim_T2.pdf",
+   "source_page": 9
   }
  ],
  "characters": [
