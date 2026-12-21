@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/failure_text.dart';
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../dashboard/presentation/dashboard_screen.dart';
 import 'auth_controller.dart';
 
 /// The only way in: name, short number, PIN. One server call.
@@ -65,16 +64,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // الضغط المطوّل على النجمة بيفتح شاشة المدرّس. الطالب
-                    // مش هيلاقيها بالصدفة، والمدرّس مش محتاج يدخل كطالب عشان
-                    // يضيف أول طالب في الفصل — والشاشة نفسها مقفولة بالمفتاح،
-                    // فمفيش حاجة تبان لحد معاهوش.
-                    GestureDetector(
-                      onLongPress: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const DashboardScreen(),
-                        ),
-                      ),
+                    // الشعار. مفيش وراه أي باب: تطبيق الطالب مالوش أي طريق
+                    // لشاشة المدرّس — الداشبورد تطبيق تاني خالص.
+                    Center(
                       child: Container(
                         height: 84,
                         width: 84,

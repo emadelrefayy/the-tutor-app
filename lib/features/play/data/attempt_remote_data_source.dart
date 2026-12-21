@@ -16,7 +16,7 @@ class AttemptRemoteDataSource implements AttemptSubmitter {
   Future<AttemptOutcome> submit({
     required String token,
     required String questionId,
-    required bool hintUsed,
+    required int hintsUsed,
     int? chosenIndex,
     String? writtenAnswer,
   }) async {
@@ -31,13 +31,13 @@ class AttemptRemoteDataSource implements AttemptSubmitter {
                   'p_token': token,
                   'p_question_id': questionId,
                   'p_answer': writtenAnswer,
-                  'p_hint_used': hintUsed,
+                  'p_hints_used': hintsUsed,
                 }
               : {
                   'p_token': token,
                   'p_question_id': questionId,
                   'p_chosen_index': chosenIndex,
-                  'p_hint_used': hintUsed,
+                  'p_hints_used': hintsUsed,
                 },
           parse: (data) => (data as Map).cast<String, dynamic>(),
         ));

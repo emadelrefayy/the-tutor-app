@@ -23,17 +23,22 @@ import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
-import 'package:exam_night/features/dashboard/domain/honour_entry_row.dart';
-import 'package:exam_night/features/dashboard/domain/roster_student.dart';
-import 'package:exam_night/features/dashboard/domain/teacher_repository.dart';
-import 'package:exam_night/features/dashboard/domain/week_board_row.dart';
-import 'package:exam_night/features/dashboard/presentation/dashboard_controller.dart';
+import 'package:exam_night/features/content/presentation/grade_screen.dart';
+import 'package:exam_night/features/goal/domain/daily_goal.dart';
+import 'package:exam_night/features/ladder/data/ladder_remote_data_source.dart';
+import 'package:exam_night/features/ladder/presentation/ladder_controller.dart';
+import 'package:exam_night/features/goal/presentation/daily_goal_controller.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.dart';
 import 'package:exam_night/features/play/domain/attempt_outcome.dart';
+import 'package:exam_night/features/ladder/domain/ladder_state.dart';
 import 'package:exam_night/features/play/domain/round_state.dart';
 import 'package:exam_night/features/play/presentation/play_controller.dart';
 import 'package:exam_night/features/play/presentation/play_view.dart';
+import 'package:exam_night/features/report/domain/student_report.dart';
+import 'package:exam_night/features/announcement/domain/announcement.dart';
+import 'package:exam_night/features/announcement/presentation/announcement_controller.dart';
+import 'package:exam_night/features/report/presentation/report_controller.dart';
 import 'package:exam_night/features/presence/domain/presence_repository.dart';
 import 'package:exam_night/features/presence/domain/presence_snapshot.dart';
 import 'package:exam_night/features/school/data/school_type_store.dart';
@@ -102,22 +107,44 @@ class _FakePresence implements PresenceRepository {
   Future<void> stop() async {}
 }
 
+/// Answers the way the server would: it looks the question up, decides right
+/// or wrong itself, and gives the points the difficulty earns. A screenshot
+/// that shows points next to a wrong answer would be a lie about the app.
 class _FakeSubmitter implements AttemptSubmitter {
+  _FakeSubmitter(this.pack);
+
+  final ContentPack pack;
   int calls = 0;
+
   @override
   Future<AttemptOutcome> submit({
     required String token,
     required String questionId,
-    required bool hintUsed,
+    required int hintsUsed,
     int? chosenIndex,
     String? writtenAnswer,
   }) async {
     calls++;
-    final right = calls.isEven;
+    Question? question;
+    for (final row in pack.questions) {
+      if (row.id == questionId) question = row;
+    }
+    var right = false;
+    if (question != null) {
+      right = writtenAnswer != null
+          ? question.acceptedAnswers.contains(writtenAnswer.trim())
+          : chosenIndex == question.correctIndex;
+    }
+    final base = switch (question?.difficulty ?? 1) {
+      1 => 10,
+      2 => 15,
+      _ => 20,
+    };
+    final points = right ? (base - (hintsUsed >= 2 ? 5 : 0)).clamp(0, base) : 0;
     return AttemptOutcome(
       saved: true,
       correct: right,
-      points: right ? 10 : 0,
+      points: points,
       duplicate: false,
       capped: false,
     );
@@ -135,36 +162,86 @@ class _FakeLeaderboard implements LeaderboardRepository {
       ]);
 }
 
-class _FakeTeacher implements TeacherRepository {
+/// The ladder's two server calls, answered the way the server would.
+class _FakeLadder implements LadderRemoteDataSource {
   @override
-  Future<TeacherRoster> roster(String teacherKey) async => TeacherRoster(
-        onlineCount: 2,
-        students: const [
-          RosterStudent(studentId: 's1', displayName: 'ياسين هاني', grade: 4, studentNumber: 1, balance: 13335, pinSet: true),
-          RosterStudent(studentId: 's2', displayName: 'سلمى محمود', grade: 4, studentNumber: 2, balance: 500, pinSet: true),
-          RosterStudent(studentId: 's3', displayName: 'مالك إبراهيم', grade: 4, studentNumber: 3, balance: 540, pinSet: false),
-        ],
+  Future<LadderRules?> start(String token) async => const LadderRules(
+        runId: 'shot-run',
+        levelCount: 11,
+        total: 500,
+        hints: 2,
+        difficulties: [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3],
       );
+
   @override
-  Future<RosterStudent> addStudent({required String teacherKey, required String name, required int grade}) async =>
-      throw UnimplementedError();
-  @override
-  Future<void> resetPin({required String teacherKey, required String studentId}) async {}
-  @override
-  Future<List<WeekBoardRow>> weekBoard(String teacherKey) async => const [
-        WeekBoardRow(place: 1, studentId: 's1', displayName: 'ياسين هاني', grade: 4, weekPoints: 480, daysPlayed: 4, correct: 41, answered: 48),
-        WeekBoardRow(place: 2, studentId: 's2', displayName: 'سلمى محمود', grade: 4, weekPoints: 320, daysPlayed: 3, correct: 30, answered: 40),
-      ];
-  @override
-  Future<List<HonourEntryRow>> honourEntries(String teacherKey) async => const [
-        HonourEntryRow(entryId: 'e1', studentId: 's1', displayName: 'ياسين هاني', grade: 4, achievement: 'أتقن الكسور في تحدي الأسبوع', photoStatus: 'approved', hasConsent: true),
-      ];
-  @override
-  Future<void> recordConsent({required String teacherKey, required String entryId, required String reference}) async {}
-  @override
-  Future<void> reviewHonourPhoto({required String teacherKey, required String entryId, required bool approve, String? reason}) async {}
-  @override
-  Future<void> grantHonour({required String teacherKey, required String studentId, required String achievement}) async {}
+  Future<LadderResult?> top({
+    required String token,
+    required String runId,
+    required List<Map<String, dynamic>> answers,
+  }) async =>
+      const LadderResult(topped: true, points: 165, bonus: 500, total: 665);
+}
+
+/// نفس شكل رد `student_report`.
+StudentReport _fakeReport() => StudentReport.fromJson(const {
+      'overall': {
+        'answered': 40,
+        'correct': 30,
+        'accuracy': 75,
+        'points': 380,
+        'days': 6,
+        'hints_free': 4,
+        'hints_paid': 2,
+      },
+      'subjects': [
+        {'subject_id': 'arabic', 'answered': 25, 'correct': 20, 'accuracy': 80},
+        {'subject_id': 'english', 'answered': 9, 'correct': 7, 'accuracy': 78},
+        {'subject_id': 'math', 'answered': 6, 'correct': 3, 'accuracy': 50},
+      ],
+      'lessons': [
+        {'subject_id': 'math', 'unit': '1', 'lesson': 'الكسور', 'wrong': 3},
+        {'subject_id': 'arabic', 'unit': '1', 'lesson': 'الدرس الأول (الاستماع): كلّ منا له حلم', 'wrong': 2},
+      ],
+    });
+
+
+/// يدوس على حاجة، ولو كانت برّه الشاشة ينزّل الصفحة لحد ما تبان.
+///
+/// The home page keeps growing (goal, balance, stats, content, the three modes,
+/// the characters), so a tap at a fixed position stops working the moment a
+/// card above it gets taller. This scrolls to the widget instead of guessing.
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    // لسه ما اتبناش (قايمة بتتبني بالتدريج): بننزل لحد ما يظهر.
+    try {
+      await tester.scrollUntilVisible(
+        finder.first,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+    } catch (_) {
+      return;
+    }
+  }
+  if (finder.evaluate().isEmpty) return;
+  final screen = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  final box = finder.first.evaluate().first.renderObject;
+  var visible = true;
+  if (box is RenderBox && box.hasSize) {
+    final top = box.localToGlobal(Offset.zero).dy;
+    visible = top >= 0 && top <= screen - 60;
+  }
+  if (!visible) {
+    await tester.scrollUntilVisible(
+      finder.first,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(finder.first, warnIfMissed: false);
+  await tester.pumpAndSettle();
 }
 
 Future<void> _shoot(WidgetTester tester, String path) async {
@@ -182,9 +259,52 @@ void main() {
   late ContentPack pack;
 
   setUpAll(() async {
-    pack = ContentPack.fromJson(
+    final bundled = ContentPack.fromJson(
       jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
           as Map<String, dynamic>,
+    );
+    // Eleven extra choice questions at the ladder's three difficulties, under a
+    // subject grade four does not study — so the subject grid, the rounds and
+    // the counts on the other screens stay exactly as they are.
+    final ladderQuestions = <Question>[];
+    final plan = [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3];
+    for (var i = 0; i < plan.length; i++) {
+      ladderQuestions.add(Question(
+        id: 'ladder-shot-$i',
+        subjectId: 'art',
+        grade: 4,
+        unit: '1',
+        lesson: '1',
+        difficulty: plan[i],
+        prompt: 'سؤال السلم رقم ${i + 1}',
+        options: const ['اختيار أ', 'اختيار ب', 'اختيار ج'],
+        correctIndex: 0,
+      ));
+    }
+    // أربع أسئلة فيها رسم، عشان «ديمو الصور» يبان في الصور. الرسم نفسه
+    // من أصول التطبيق (رسمة الشخصية) — البنك الحالي مفيهوش أسئلة برسم لسه.
+    for (var i = 0; i < 4; i++) {
+      ladderQuestions.add(Question(
+        id: 'image-shot-$i',
+        subjectId: 'art',
+        grade: 4,
+        unit: '1',
+        lesson: '1',
+        difficulty: 1,
+        prompt: 'إيه اللي في الرسم ده؟ (${i + 1})',
+        options: const ['ولد', 'بنت', 'مدرسة'],
+        correctIndex: 0,
+        imagePath: 'assets/characters/roma/idle.webp',
+      ));
+    }
+    pack = ContentPack(
+      version: bundled.version,
+      label: bundled.label,
+      schemaVersion: bundled.schemaVersion,
+      publishedAt: bundled.publishedAt,
+      subjects: bundled.subjects,
+      questions: [...bundled.questions, ...ladderQuestions],
+      characters: bundled.characters,
     );
     const families = {
       'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
@@ -218,20 +338,111 @@ void main() {
         charactersProvider.overrideWith((ref) async => pack.characters),
         balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
-        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
+        // تقرير الأداء بييجي من السيرفر؛ الصورة بتاخد نفس الشكل اللي بيرجعه.
+        studentReportProvider.overrideWith((ref) async => _fakeReport()),
+        announcementProvider.overrideWith((ref) async => const Announcement(
+              title: 'امتحان الترم قرب',
+              body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
+            )),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
-        teacherRepositoryProvider.overrideWithValue(_FakeTeacher()),
-        teacherKeyProvider.overrideWith((ref) => 'key'),
+        contentRefreshProvider.overrideWith((ref) async => false),
+        // Today's points come from the server in the real app; the harness says
+        // what the server would have said.
+        ladderRemoteProvider.overrideWithValue(_FakeLadder()),
+        dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
+              day: null,
+              points: 30,
+              answered: 4,
+              correct: 3,
+              goal: 45,
+              done: false,
+            )),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),
     ));
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/flow_01_home.png');
+    // أوضاع اللعب تحت: جولة سريعة، السلم، تحدي اليوم.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -520));
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/flow_01b_home_modes.png');
+    await tester.drag(find.byType(ListView).first, const Offset(0, 520));
+    await tester.pumpAndSettle();
 
-    // The play card sits under the balance and content cards: scroll to it.
+    // The subjects card sits under the balance and content cards: scroll to it.
     await tester.drag(find.byType(ListView).first, const Offset(0, -420));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_02_question_choice.png');
+    await _shoot(tester, '/downloads/flow_02_subjects.png');
+
+    // The student picks a subject and a term; that opens the round.
+    // The ladder: what it is, then a level, then the top.
+    await _tap(tester, find.text('السلم'));
+    await _shoot(tester, '/downloads/ladder_01_intro.png');
+    await _tap(tester, find.text('ابدأ السلم'));
+    await _shoot(tester, '/downloads/ladder_02_level.png');
+
+    final ladderContainer = ProviderScope.containerOf(
+      tester.element(find.text('السلم').first),
+    );
+    final ladder = ladderContainer.read(ladderControllerProvider.notifier);
+    for (var level = 0; level < 11; level++) {
+      final run = ladderContainer.read(ladderControllerProvider);
+      final question = run?.current;
+      if (question == null) break;
+      await ladder.answer(question.correctIndex);
+      await tester.pumpAndSettle();
+      if (ladderContainer.read(ladderControllerProvider)?.status ==
+          LadderStatus.running) {
+        ladder.next();
+        await tester.pumpAndSettle();
+      }
+    }
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/ladder_03_top.png');
+
+    // Back out to the subjects, then a normal round.
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+    await tester.pumpAndSettle();
+    await _tap(tester, find.text('الترم الأول'));
+    // ديمو الصور: سؤال فيه رسم فوق النص.
+    final demo = find.text('ديمو الصور');
+    if (demo.evaluate().isNotEmpty) {
+      await _tap(tester, demo);
+      // تقديم الشخصية بيظهر أول مرة وبيلبس الصورة، فبنقفله الأول.
+      final intro = find.text('يلا نبدأ');
+      if (intro.evaluate().isNotEmpty) await _tap(tester, intro);
+      await _shoot(tester, '/downloads/flow_03d_image_demo.png');
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+      // نرجع للبيت ونفتح جولة عادية من الأول: الديمو بيغيّر أسئلة الكنترولر.
+      await _tap(tester, find.text('جولة سريعة'));
+      await tester.pumpAndSettle();
+    }
+
+    // تقديم الشخصية أول مرة (بيظهر مرة واحدة لكل شخصية).
+    final intro = find.text('يلا نبدأ');
+    if (intro.evaluate().isNotEmpty) {
+      await _shoot(tester, '/downloads/flow_03a_character_intro.png');
+      await _tap(tester, intro);
+    }
+    await _shoot(tester, '/downloads/flow_03_round_choice.png');
+    // وسايل المساعدة التلاتة على السؤال نفسه: شيل اتنين، تلميح، تخطي.
+    final fifty = find.text('شيل اتنين');
+    if (fifty.evaluate().isNotEmpty) {
+      await _tap(tester, fifty);
+      await _shoot(tester, '/downloads/flow_03b_fifty.png');
+    }
+    // التلميح الأول مجاني والتاني بـ٥، والاتنين بيظهروا فوق الاختيارات.
+    final freeHint = find.text('تلميح مجاني');
+    if (freeHint.evaluate().isNotEmpty) {
+      await _tap(tester, freeHint);
+      final paidHint = find.text('تلميح −٥');
+      if (paidHint.evaluate().isNotEmpty) {
+        await _tap(tester, paidHint);
+      }
+      await _shoot(tester, '/downloads/flow_03c_hints.png');
+    }
     // Read the round from the controller: the term switch is also an ink-well,
     // so tapping "the first one" would switch terms instead of answering.
     RoundState? round() => ProviderScope.containerOf(
@@ -240,29 +451,38 @@ void main() {
 
     Future<void> answerOne() async {
       final state = round();
-      if (state == null || state.current == null || state.isFinished) return;
+      if (state == null ||
+          state.current == null ||
+          state.isFinished ||
+          state.isAnswered) {
+        return;
+      }
       final question = state.current!;
       if (question.kind == QuestionKind.written) {
         await _shoot(tester, '/downloads/flow_05_written.png');
         await tester.enterText(find.byType(TextField).first, 'اجابة الطالب');
         await tester.pump();
-        await tester.tap(find.text('تحقّق'));
-        await tester.pumpAndSettle();
+        await _tap(tester, find.text('تحقّق'));
         await _shoot(tester, '/downloads/flow_06_written_answered.png');
       } else {
-        final target = question.options.first;
-        await tester.tap(find.text(target).first);
-        await tester.pumpAndSettle();
+        // بعد «شيل اتنين» في اختيارين مقفولين، والضغط على واحد منهم مش
+        // هيعمل حاجة، فبندوس على أول اختيار لسه ظاهر.
+        final hidden = state.fiftyHidden;
+        final shown = [
+          for (var i = 0; i < question.options.length; i++)
+            if (!hidden.contains(i)) question.options[i],
+        ];
+        final target = shown.isEmpty ? question.options.first : shown.first;
+        await _tap(tester, find.text(target));
       }
     }
 
     await answerOne();
-    await _shoot(tester, '/downloads/flow_03_answered_wrong.png');
+    await _shoot(tester, '/downloads/flow_04_answered_wrong.png');
     final next = find.text('السؤال اللي بعده');
-    if (next.evaluate().isNotEmpty) await tester.tap(next.first);
-    await tester.pumpAndSettle();
+    await _tap(tester, next);
     await answerOne();
-    await _shoot(tester, '/downloads/flow_04_answered_right.png');
+    await _shoot(tester, '/downloads/flow_05_answered_right.png');
 
     for (int i = 0; i < 14; i++) {
       if (round()?.isFinished ?? true) break;
@@ -278,26 +498,108 @@ void main() {
       await tester.tap(finish.first);
       await tester.pumpAndSettle();
     }
-    await _shoot(tester, '/downloads/flow_07_round_end.png');
+    await _shoot(tester, '/downloads/flow_08_round_end.png');
+
+    // جولة تانية كلها صح: الشهادة بعبارة أعلى والكونفيتي (الدقة ٦٠٪ أو أكتر).
+    final restart = find.text('من الأول');
+    if (restart.evaluate().isNotEmpty) {
+      await _tap(tester, restart);
+      for (int i = 0; i < 14; i++) {
+        if (round()?.isFinished ?? true) break;
+        final question = round()?.current;
+        if (question != null && question.kind == QuestionKind.written) {
+          // سؤال مكتوب: بنكتب إجابة، والسيرفر هو اللي بيقول صح ولا غلط.
+          await answerOne();
+        } else if (question != null) {
+          final right = question.options[question.correctIndex];
+          final target = find.text(right);
+          if (target.evaluate().isNotEmpty) {
+            await _tap(tester, target);
+          }
+        }
+        final ahead = find.text('السؤال اللي بعده');
+        if (ahead.evaluate().isNotEmpty) {
+          await _tap(tester, ahead);
+        }
+      }
+      final done = find.text('خلصت الجولة');
+      if (done.evaluate().isNotEmpty) {
+        await _tap(tester, done);
+      }
+      // نص ثانية وسط النزول، عشان الكونفيتي يبان في الصورة.
+      await tester.pump(const Duration(milliseconds: 600));
+      await _shoot(tester, '/downloads/flow_08b_confetti.png');
+    }
+
+    // Back to the subjects, then the school-year screen from the grade chip.
+    final another = find.text('مادة تانية');
+    await _tap(tester, another);
+    // Back on the page, scroll up to the school-year pill and open it.
+    await tester.drag(find.byType(ListView).first, const Offset(0, 1400));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.text('السنة الدراسية: الصف الرابع'));
+    await _shoot(tester, '/downloads/flow_15_grade.png');
+    // The grade screen pops itself: pageBack looks for a widget type this
+    // Material back button is not. وبنقفل بس لو الشاشة مفتوحة فعلًا، عشان
+    // ما نقفلش الرئيسية بالغلط لو الدوسة ما وصلتش.
+    if (find.byType(GradeScreen).evaluate().isNotEmpty) {
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
 
     await tester.tap(find.byIcon(Icons.leaderboard_outlined));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_08_leaderboard.png');
+    await _shoot(tester, '/downloads/flow_09_leaderboard.png');
 
     await tester.tap(find.byIcon(Icons.emoji_people_outlined));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_09_characters.png');
+    await _shoot(tester, '/downloads/flow_10_characters.png');
 
     await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_10_me.png');
+    await _shoot(tester, '/downloads/flow_11_me.png');
 
-    await tester.tap(find.text('لوحة المدرّس'));
+    // بعد ما اتعملت جولات: الرئيسية فيها «إحصائياتك».
+    await tester.tap(find.byIcon(Icons.play_circle_outline));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField).first, 'key');
-    await tester.tap(find.text('افتح اللوحة'));
+    await _shoot(tester, '/downloads/flow_01c_home_stats.png');
+
+    // الإعدادات من هيدر الرئيسية (وعليها شارة الأخطاء).
+    final settings = find.byIcon(Icons.settings_outlined);
+    if (settings.evaluate().isNotEmpty) {
+      await tester.tap(settings.first);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/flow_16_settings.png');
+      // النسخة الاحتياطية من الإعدادات.
+      final backup = find.text('النسخة الاحتياطية');
+      if (backup.evaluate().isNotEmpty) {
+        await _tap(tester, backup);
+        await _shoot(tester, '/downloads/flow_17_backup.png');
+        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+        await tester.pumpAndSettle();
+      }
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.byIcon(Icons.person_outline));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_11_dashboard_students.png');
+
+    // تقرير الأداء من تبويب «أنا».
+    final report = find.text('تقرير الأداء');
+    if (report.evaluate().isNotEmpty) {
+      await tester.tap(report.first);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/flow_12_report.png');
+      // تحت: «امسح الأخطاء» و«شارك مع ولي الأمر».
+      await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/flow_12b_report_bottom.png');
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
+
+    // No dashboard in the student app: this is the end of the student's walk.
 
     expect(tester.takeException(), isNull);
   }, timeout: const Timeout(Duration(minutes: 5)));
@@ -319,18 +621,34 @@ void main() {
         charactersProvider.overrideWith((ref) async => pack.characters),
         balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
         presenceRepositoryProvider.overrideWithValue(_FakePresence()),
-        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
+        // تقرير الأداء بييجي من السيرفر؛ الصورة بتاخد نفس الشكل اللي بيرجعه.
+        studentReportProvider.overrideWith((ref) async => _fakeReport()),
+        announcementProvider.overrideWith((ref) async => const Announcement(
+              title: 'امتحان الترم قرب',
+              body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
+            )),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
-        teacherRepositoryProvider.overrideWithValue(_FakeTeacher()),
-        teacherKeyProvider.overrideWith((ref) => 'key'),
+        contentRefreshProvider.overrideWith((ref) async => false),
+        // Today's points come from the server in the real app; the harness says
+        // what the server would have said.
+        ladderRemoteProvider.overrideWithValue(_FakeLadder()),
+        dailyGoalProvider.overrideWith((ref) async => const DailyGoal(
+              day: null,
+              points: 30,
+              answered: 4,
+              correct: 3,
+              goal: 45,
+              done: false,
+            )),
       ],
       child: const RepaintBoundary(child: ExamNightApp()),
     ));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_12_language_starter.png');
+    await _shoot(tester, '/downloads/flow_13_language_starter.png');
     await tester.drag(find.byType(ListView).first, const Offset(0, -900));
     await tester.pumpAndSettle();
-    await _shoot(tester, '/downloads/flow_13_language_subjects.png');
+    await _shoot(tester, '/downloads/flow_14_language_subjects.png');
   }, timeout: const Timeout(Duration(minutes: 2)));
 
   testWidgets('the door: the login screen, and what a wrong PIN says',

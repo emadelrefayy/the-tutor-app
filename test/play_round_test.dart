@@ -67,21 +67,27 @@ void main() {
       expect(moodForRound(atEnd), CharacterMood.celebrating);
     });
 
-    test('the help rules out one wrong option and keeps the right one', () {
+    test('a hint is open, and two of them are the most a question takes', () {
       final helped = RoundState(questions: [_question('q1', correct: 1)])
-          .copyWith(hintUsed: true, eliminated: 2);
+          .copyWith(hints: const ['الدرس: آداب الفصل'], hintsPaid: 0);
 
       expect(helped.hintUsed, isTrue);
-      expect(helped.eliminated, isNot(1));
-      expect(helped.current!.correctIndex, 1);
+      expect(helped.hintsExhausted, isFalse);
+      expect(helped.current!.correctIndex, 1, reason: 'a hint never moves the answer');
+
+      final both = helped.copyWith(
+        hints: const ['الدرس: آداب الفصل', 'أرفع يدي.'],
+        hintsPaid: 1,
+      );
+      expect(both.hintsExhausted, isTrue);
     });
 
     test('moving on clears the answer, the outcome and the help', () {
       final answered = RoundState(questions: questions).copyWith(
         selected: 0,
         correct: 1,
-        hintUsed: true,
-        eliminated: 2,
+        hints: const ['الدرس: آداب الفصل'],
+        hintsPaid: 0,
         outcome: const AttemptOutcome(
           saved: true,
           correct: true,
@@ -96,8 +102,27 @@ void main() {
       expect(next.selected, isNull);
       expect(next.outcome, isNull);
       expect(next.hintUsed, isFalse);
-      expect(next.eliminated, isNull);
+      expect(next.hints, isEmpty);
       expect(next.earned, 10, reason: 'points already earned stay earned');
+    });
+
+    test('the certificate counts only answered questions, and tiers like the old game', () {
+      final perfect = verdictFor(correct: 5, answered: 5, total: 5);
+      expect(perfect.accuracy, 100);
+      expect(perfect.wrong, 0);
+      expect(perfect.stars, 3);
+
+      // سؤال اتخطي: مش صح ومش غلط، وبيدخل في الدقة كأنه مش موجود.
+      final skippedOne = verdictFor(correct: 3, answered: 4, total: 5);
+      expect(skippedOne.accuracy, 75);
+      expect(skippedOne.wrong, 1);
+      expect(skippedOne.stars, 2);
+
+      final low = verdictFor(correct: 1, answered: 5, total: 5);
+      expect(low.accuracy, 20);
+      expect(low.wrong, 4);
+      expect(low.stars, 0);
+      expect(low.title, 'لا بأس، حاول تاني');
     });
 
     test('the line under an answer is the server rule, not the app rule', () {

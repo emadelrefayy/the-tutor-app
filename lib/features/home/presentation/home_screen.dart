@@ -1,14 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/di/providers.dart';
 import '../../balance/presentation/balance_card.dart';
 import '../../characters/presentation/characters_screen.dart';
 import '../../content/presentation/content_status_card.dart';
-import '../../content/presentation/subject_offerings_card.dart';
-import '../../play/presentation/play_view.dart';
+import '../../goal/presentation/daily_goal_card.dart';
+import '../../ladder/presentation/ladder_screen.dart';
+import '../../content/presentation/grade_screen.dart';
+import '../../content/presentation/subject_picker_card.dart';
+import '../../play/presentation/image_demo_button.dart';
+import '../../play/presentation/quick_round_button.dart';
+import '../../announcement/presentation/announcement_card.dart';
+import '../../characters/presentation/characters_strip_card.dart';
+import 'invite_card.dart';
+import '../../daily/presentation/daily_challenge_card.dart';
+import '../../settings/presentation/settings_screen.dart';
+import '../../stats/presentation/home_stats_card.dart';
+import '../../report/presentation/report_screen.dart';
 import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
-import '../../dashboard/presentation/dashboard_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
 import '../../presence/presentation/online_badge.dart';
 import '../../presence/presentation/presence_controller.dart';
@@ -81,23 +92,41 @@ class _PlayTab extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('${Strings.greeting} ${session?.displayName ?? ''}'),
-        actions: const [
-          Padding(
+        actions: [
+          const Padding(
             padding: EdgeInsetsDirectional.only(end: 12),
             child: Center(child: OnlineBadge()),
           ),
+          // زرار الإعدادات، وعليه شارة عدد الأخطاء المحفوظة (زي القديمة).
+          _SettingsButton(),
         ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
         children: [
+          const _GradePill(),
+          const SizedBox(height: 12),
+          const AnnouncementCard(),
+          const DailyGoalCard(),
+          const SizedBox(height: 12),
           const BalanceCard(),
+          const SizedBox(height: 12),
+          const HomeStatsCard(),
           const SizedBox(height: 16),
           const ContentStatusCard(),
           const SizedBox(height: 16),
-          const PlayView(),
+          const QuickRoundButton(),
+          const SizedBox(height: 12),
+          const _LadderButton(),
+          const SizedBox(height: 12),
+          const DailyChallengeCard(),
+          const SizedBox(height: 12),
+          const CharactersStripCard(),
+          const ImageDemoButton(),
           const SizedBox(height: 16),
-          const SubjectOfferingsCard(),
+          const SubjectPickerCard(),
+          const SizedBox(height: 12),
+          const InviteCard(downloadUrl: Strings.downloadUrl),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -109,6 +138,125 @@ class _PlayTab extends ConsumerWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// «السلم»: the run with eleven levels and a 500 at the top.
+///
+/// It sits beside the quick round because it is the other way to play: the
+/// quick round is "ten questions", the ladder is "climb until you slip".
+/// زرار الإعدادات في هيدر الرئيسية، وعليه شارة عدد الأخطاء المحفوظة.
+class _SettingsButton extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final mistakes = ref.watch(mistakeStoreProvider).read().length;
+    return IconButton(
+      tooltip: Strings.settingsTitle,
+      icon: Badge(
+        isLabelVisible: mistakes > 0,
+        label: Text('$mistakes'),
+        child: const Icon(Icons.settings_outlined),
+      ),
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+      ),
+    );
+  }
+}
+
+class _LadderButton extends StatelessWidget {
+  const _LadderButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.secondaryContainer,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const LadderScreen()),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              const Icon(Icons.stairs_rounded, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      Strings.ladderTitle,
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                    Text(
+                      Strings.ladderButtonNote,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The student's school year, at the top of the play page.
+///
+/// It sits here because the grade decides which questions are on the phone: a
+/// student who sees the wrong grade should be able to find out why in one tap.
+/// It is a row of its own rather than an app-bar action so a long name never
+/// pushes the title off the bar.
+class _GradePill extends ConsumerWidget {
+  const _GradePill();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final grade = ref.watch(currentSessionProvider)?.grade;
+    final theme = Theme.of(context);
+    if (grade == null) return const SizedBox.shrink();
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: Material(
+        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(999),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(999),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const GradeScreen()),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.menu_book_rounded,
+                    size: 18, color: theme.colorScheme.onSecondaryContainer),
+                const SizedBox(width: 8),
+                Text(
+                  '${Strings.gradeTitle}: ${Strings.gradeName(grade)}',
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: theme.colorScheme.onSecondaryContainer,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Icon(Icons.chevron_right,
+                    size: 18, color: theme.colorScheme.onSecondaryContainer),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -132,7 +280,22 @@ class _MeTab extends ConsumerWidget {
             child: ListTile(
               leading: const CircleAvatar(child: Icon(Icons.person)),
               title: Text(session?.displayName ?? ''),
-              subtitle: Text('${Strings.boardGrade} ${session?.grade ?? ''}'),
+              subtitle: Text(Strings.gradeName(session?.grade ?? 1)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const GradeScreen()),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          // تقرير الأداء: مكانه الطبيعي في «أنا»، زي ما كان في القديمة من الإعدادات.
+          ListTile(
+            leading: const Icon(Icons.insights_rounded),
+            title: const Text(Strings.reportTitle),
+            subtitle: const Text(Strings.reportSubjects),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ReportScreen()),
             ),
           ),
           const SizedBox(height: 12),
@@ -145,23 +308,12 @@ class _MeTab extends ConsumerWidget {
               children: [
                 Text(school?.shortLabel ?? '',
                     style: theme.textTheme.labelLarge),
-                const Icon(Icons.chevron_left),
+                const Icon(Icons.chevron_right),
               ],
             ),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => const SchoolTypeScreen(canGoBack: true),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          ListTile(
-            leading: const Icon(Icons.school_outlined),
-            title: const Text(Strings.dashboardTitle),
-            trailing: const Icon(Icons.chevron_left),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const DashboardScreen(),
               ),
             ),
           ),

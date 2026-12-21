@@ -50,7 +50,7 @@ abstract class AttemptSubmitter {
   Future<AttemptOutcome> submit({
     required String token,
     required String questionId,
-    required bool hintUsed,
+    required int hintsUsed,
     int? chosenIndex,
     String? writtenAnswer,
   });

@@ -1,22 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/announcement/data/announcement_store.dart';
 import '../../features/auth/data/auth_local_store.dart';
 import '../../features/auth/data/auth_remote_data_source.dart';
 import '../../features/auth/data/auth_repository_impl.dart';
 import '../../features/auth/domain/auth_repository.dart';
 import '../../features/balance/data/balance_local_store.dart';
+import '../../features/balance/data/purse_history.dart';
 import '../../features/balance/data/balance_remote_data_source.dart';
 import '../../features/balance/data/balance_repository_impl.dart';
 import '../../features/balance/domain/balance_repository.dart';
 import '../../features/characters/data/character_repository_impl.dart';
+import '../../features/characters/presentation/character_intro.dart';
 import '../../features/characters/domain/character_repository.dart';
 import '../../features/content/data/content_pack_local_store.dart';
+import '../../features/daily/data/daily_store.dart';
+import '../../features/settings/data/settings_store.dart';
+import '../../features/stats/data/stats_store.dart';
 import '../../features/content/data/content_pack_remote_data_source.dart';
 import '../../features/content/data/content_pack_repository_impl.dart';
 import '../../features/content/domain/content_pack_repository.dart';
-import '../../features/dashboard/data/teacher_remote_data_source.dart';
-import '../../features/dashboard/data/teacher_repository_impl.dart';
-import '../../features/dashboard/domain/teacher_repository.dart';
 import '../../features/leaderboard/data/leaderboard_remote_data_source.dart';
 import '../../features/leaderboard/data/leaderboard_repository_impl.dart';
 import '../../features/leaderboard/domain/leaderboard_repository.dart';
@@ -25,6 +28,7 @@ import '../../features/play/domain/attempt_outcome.dart';
 import '../../features/presence/data/presence_service.dart';
 import '../../features/presence/domain/presence_repository.dart';
 import '../storage/file_store.dart';
+import '../../features/mistakes/data/mistake_store.dart';
 import '../storage/key_value_store.dart';
 import '../sync/sync_queue.dart';
 import '../supabase/supabase_providers.dart';
@@ -66,6 +70,41 @@ final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
   );
 });
 
+/// The last announcement the phone saw, for the offline banner.
+final announcementStoreProvider = Provider<AnnouncementStore>((ref) {
+  return AnnouncementStore(ref.watch(keyValueStoreProvider));
+});
+
+/// Which characters were introduced to this student already.
+final characterIntroProvider = Provider<CharacterIntro>((ref) {
+  return CharacterIntro(ref.watch(keyValueStoreProvider));
+});
+
+/// Settings kept on this phone (sound on or off).
+final settingsStoreProvider = Provider<SettingsStore>((ref) {
+  return SettingsStore(ref.watch(keyValueStoreProvider));
+});
+
+/// Round totals kept on this phone (last purse, best purse, rounds).
+final statsStoreProvider = Provider<StatsStore>((ref) {
+  return StatsStore(ref.watch(keyValueStoreProvider));
+});
+
+/// Today's challenge record, kept on this phone.
+final dailyStoreProvider = Provider<DailyStore>((ref) {
+  return DailyStore(ref.watch(keyValueStoreProvider));
+});
+
+/// The highest purse this phone has seen, for "أفضل حصالة".
+final purseHistoryProvider = Provider<PurseHistory>((ref) {
+  return PurseHistory(ref.watch(keyValueStoreProvider));
+});
+
+/// Wrong answers kept on this phone, for "راجع أخطائي".
+final mistakeStoreProvider = Provider<MistakeStore>((ref) {
+  return MistakeStore(ref.watch(keyValueStoreProvider));
+});
+
 final characterRepositoryProvider = Provider<CharacterRepository>((ref) {
   return CharacterRepositoryImpl(ref.watch(contentPackRepositoryProvider));
 });
@@ -84,11 +123,6 @@ final leaderboardRepositoryProvider = Provider<LeaderboardRepository>((ref) {
   );
 });
 
-final teacherRepositoryProvider = Provider<TeacherRepository>((ref) {
-  return TeacherRepositoryImpl(
-    TeacherRemoteDataSource(ref.watch(typedRpcProvider)),
-  );
-});
 
 final presenceRepositoryProvider = Provider<PresenceRepository>((ref) {
   final service = PresenceService(rpc: ref.watch(typedRpcProvider));

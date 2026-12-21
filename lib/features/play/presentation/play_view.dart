@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../balance/presentation/balance_controller.dart';
 import '../../characters/domain/character.dart';
+import '../../characters/presentation/character_intro.dart';
 import '../../characters/presentation/character_view.dart';
 import '../../content/domain/content_pack.dart';
+import '../../../core/di/providers.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../domain/round_state.dart';
+import 'confetti.dart';
 import 'play_controller.dart';
 
 /// One practice round with the character reacting to each answer.
@@ -19,10 +24,12 @@ class PlayView extends ConsumerWidget {
     final pack = ref.watch(schoolPackProvider);
     final round = ref.watch(playControllerProvider);
 
-    // A cold open: the pack arrives after the controller was created.
+    // A round is built when the student picks a subject. If the pack was still
+    // loading at that moment, it is built here instead of showing an empty
+    // round that looks broken.
     pack.whenData((data) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        ref.read(playControllerProvider.notifier).startWithPack(data);
+        ref.read(playControllerProvider.notifier).ensureStarted(data);
       });
     });
 
@@ -39,7 +46,7 @@ class PlayView extends ConsumerWidget {
       return Card(
         child: Padding(
           padding: const EdgeInsets.all(20),
-          child: Text(Strings.playEmpty),
+          child: Text(Strings.playPickSubject),
         ),
       );
     }
@@ -92,7 +99,19 @@ class _QuestionCard extends ConsumerWidget {
     final mood = moodForRound(round);
     // Only the terms that hold questions for this grade are offered: a term
     // with nothing in it would open an empty round.
-    final terms = ref.read(playControllerProvider.notifier).termsForGrade();
+    final terms = ref.read(playControllerProvider.notifier).termsForRequest();
+    // الحصالة من السيرفر، مش مجموع على الموبايل.
+    final purse = ref.watch(balanceControllerProvider)?.balance;
+    // أول مرة الشخصية تظهر للطالب، بتقدم نفسها مرة واحدة.
+    if (character != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        maybeIntroduceCharacter(context, ref, character);
+      });
+    }
+    // التلميح التاني بيتقفل لو الحصالة أقل من تمنه، زي اللعبة القديمة.
+    final hintBlocked = round.hints.length == 1 &&
+        purse != null &&
+        purse < PlayController.hintCost;
 
     return Card(
       child: Padding(
@@ -118,13 +137,45 @@ class _QuestionCard extends ConsumerWidget {
                       .switchTerm(selection.first),
                 ),
               ),
+            // اسم الوضع والحصالة فوق، زي اللعبة القديمة: الطالب عارف هو في
+            // أنهي وضع، وقافل كام في حصالته وهو جوه الجولة.
+            Row(
+              children: [
+                Text(
+                  _modeLabel(round.mode),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.seed,
+                  ),
+                ),
+                const Spacer(),
+                if (purse != null)
+                  _Chip(
+                    icon: Icons.savings_rounded,
+                    label: '$purse',
+                    color: AppTheme.gold,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Text(
                   '${Strings.playQuestionOf} ${round.index + 1} ${Strings.playOf} ${round.questions.length}',
                   style: theme.textTheme.labelLarge,
                 ),
+                const SizedBox(width: 8),
+                _Chip(
+                  label: _difficultyLabel(question.difficulty),
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
                 const Spacer(),
+                if (round.streak > 1)
+                  _Chip(
+                    icon: Icons.local_fire_department_rounded,
+                    label: '${Strings.playStreak} ${round.streak}',
+                    color: AppTheme.seed,
+                  ),
                 // العلامة أيقونة مش حرف: خط التطبيق مش فيه ✓، والحرف الغريب
                 // بيطلع مربع فاضي على أجهزة كتير.
                 Row(
@@ -161,31 +212,101 @@ class _QuestionCard extends ConsumerWidget {
                 ),
               ),
             const SizedBox(height: 16),
+            // الرسم فوق نص السؤال، زي القديمة: سؤال فيه صورة بيتعرض بصورة.
+            if ((question.imagePath ?? '').isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(
+                    question.imagePath!,
+                    height: 150,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stack) => Container(
+                      height: 150,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        Strings.playImageMissing,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             Text(
               question.prompt,
               style: theme.textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 16),
-            if (question.kind == QuestionKind.choice &&
-                !round.isAnswered &&
-                !round.hintUsed)
+            if (!round.isAnswered)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: OutlinedButton.icon(
-                  onPressed: () =>
-                      ref.read(playControllerProvider.notifier).useHint(),
-                  icon: const Icon(Icons.lightbulb_outline, size: 18),
-                  label: const Text(Strings.playHint),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    // وسايل المساعدة التلاتة، زي اللعبة القديمة: شيل اتنين،
+                    // تلميح، تخطي.
+                    if (question.kind == QuestionKind.choice)
+                      OutlinedButton.icon(
+                        onPressed: round.fiftyUsed
+                            ? null
+                            : () => ref
+                                .read(playControllerProvider.notifier)
+                                .useFifty(),
+                        icon: const Icon(Icons.remove_circle_outline, size: 18),
+                        label: const Text(Strings.playFifty),
+                      ),
+                    OutlinedButton.icon(
+                      onPressed: round.hintsExhausted || hintBlocked
+                          ? null
+                          : () => ref
+                              .read(playControllerProvider.notifier)
+                              .useHint(),
+                      icon: const Icon(Icons.lightbulb_outline, size: 18),
+                      label: Text(_hintLabel(round, hintBlocked)),
+                    ),
+                    // التخطي بيعدي السؤال من غير ما يتبعت حاجة، فمفيش نقاط.
+                    TextButton.icon(
+                      onPressed: () =>
+                          ref.read(playControllerProvider.notifier).skip(),
+                      icon: const Icon(Icons.skip_next_rounded, size: 18),
+                      label: const Text(Strings.playSkip),
+                    ),
+                  ],
                 ),
               ),
-            if (round.hintUsed && !round.isAnswered)
+            // التلميحات اللي اتفتحت، الأول مجاني والتاني بـ٥، زي القديمة.
+            for (var i = 0; i < round.hints.length; i++)
               Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  Strings.playHintNote,
-                  style: theme.textTheme.bodySmall
-                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppTheme.gold.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.lightbulb_rounded,
+                          size: 18, color: AppTheme.gold),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          round.hints[i],
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             if (question.kind == QuestionKind.written)
@@ -204,11 +325,12 @@ class _QuestionCard extends ConsumerWidget {
                   child: _OptionButton(
                     label: question.options[option],
                     state: _optionState(question.correctIndex, option, round),
-                    onTap: round.isAnswered || option == round.eliminated
-                        ? null
-                        : () => ref
-                            .read(playControllerProvider.notifier)
-                            .answer(option),
+                    onTap:
+                        round.isAnswered || round.fiftyHidden.contains(option)
+                            ? null
+                            : () => ref
+                                .read(playControllerProvider.notifier)
+                                .answer(option),
                   ),
                 ),
             ],
@@ -241,13 +363,17 @@ class _QuestionCard extends ConsumerWidget {
                       ?.copyWith(fontWeight: FontWeight.w600),
                 ),
               const SizedBox(height: 12),
-              FilledButton(
-                onPressed: () =>
-                    ref.read(playControllerProvider.notifier).next(),
-                child: Text(
-                  round.index + 1 >= round.questions.length
-                      ? Strings.playFinish
-                      : Strings.playNext,
+              // الزرار بينزل في الشاشة لوحده أول ما يظهر: الطالب مايدورش عليه
+              // تحت السؤال والتلميحات.
+              _Reveal(
+                child: FilledButton(
+                  onPressed: () =>
+                      ref.read(playControllerProvider.notifier).next(),
+                  child: Text(
+                    round.index + 1 >= round.questions.length
+                        ? Strings.playFinish
+                        : Strings.playNext,
+                  ),
                 ),
               ),
             ],
@@ -258,7 +384,7 @@ class _QuestionCard extends ConsumerWidget {
   }
 
   _OptionState _optionState(int correctIndex, int option, RoundState round) {
-    if (!round.isAnswered && option == round.eliminated) {
+    if (!round.isAnswered && round.fiftyHidden.contains(option)) {
       return _OptionState.eliminated;
     }
     if (!round.isAnswered) return _OptionState.idle;
@@ -269,6 +395,113 @@ class _QuestionCard extends ConsumerWidget {
 }
 
 enum _OptionState { idle, correct, wrong, eliminated }
+
+/// The name of the round, the way the old game printed it above the question.
+String _modeLabel(RoundMode mode) {
+  switch (mode) {
+    case RoundMode.quick:
+      return Strings.modeQuick;
+    case RoundMode.daily:
+      return Strings.modeDaily;
+    case RoundMode.mistakes:
+      return Strings.modeMistakes;
+  }
+}
+
+/// Opens WhatsApp with the result already written, the way the old game's share
+/// button did. WhatsApp is the app the students actually use here, and it takes
+/// the words straight in the link, so there is no copy-and-paste step.
+Future<void> _shareResult(
+  BuildContext context, {
+  required RoundState round,
+  required RoundVerdict verdict,
+}) async {
+  final text = shareTextFor(round: round, verdict: verdict);
+  final uri = Uri.parse('https://wa.me/?text=${Uri.encodeComponent(text)}');
+  var opened = false;
+  try {
+    opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } catch (_) {
+    opened = false;
+  }
+  if (!context.mounted || opened) return;
+  // مفيش واتساب على الجهاز: بنقول للطالب بدل ما الزرار يبان كأنه مابيعملش حاجة.
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text(Strings.playShareFailed)),
+  );
+}
+
+/// The words the student sends to a friend, in the old game's own shape:
+/// the points, how many were right, the accuracy, and the challenge.
+String shareTextFor(
+    {required RoundState round, required RoundVerdict verdict}) {
+  final grade = round.questions.isEmpty ? '' : round.questions.first.grade;
+  final gradeName = grade == '' ? '' : ' · ${Strings.gradeName(grade as int)}';
+  return 'جبت ${round.earned} نقطة في ${Strings.appName}$gradeName!\n'
+      '${verdict.correct} صح من ${round.questions.length}، ودقة ${verdict.accuracy}%.\n'
+      'تقدر تغلبني؟';
+}
+
+/// The question the student got wrong, from the round that is still on screen.
+String? _promptOf(RoundState round, String id) {
+  for (final question in round.questions) {
+    if (question.id == id) return question.prompt;
+  }
+  return null;
+}
+
+/// What the hint button says right now: free, then its price, then "nothing
+/// left", and "needs 5" when the purse cannot cover the second one.
+String _hintLabel(RoundState round, bool blocked) {
+  if (round.hintsExhausted) return Strings.playHintNone;
+  if (round.hints.length == 1) {
+    return blocked ? Strings.playHintNeedsFive : Strings.playHintPaid;
+  }
+  return Strings.playHintFree;
+}
+
+/// 1 easy, 2 medium, 3 hard, in the student's words.
+String _difficultyLabel(int difficulty) {
+  if (difficulty <= 1) return Strings.difficultyEasy;
+  if (difficulty == 2) return Strings.difficultyMedium;
+  return Strings.difficultyHard;
+}
+
+/// A small rounded label: the purse, the difficulty, the streak.
+class _Chip extends StatelessWidget {
+  const _Chip({this.icon, required this.label, required this.color});
+
+  final IconData? icon;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 15, color: color),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            label,
+            style: Theme.of(context)
+                .textTheme
+                .labelMedium
+                ?.copyWith(color: color, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// The two term names, in the words the app uses everywhere.
 String _termLabel(int term) =>
@@ -339,6 +572,21 @@ class _FinishedCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final character = ref.watch(roundCharacterProvider).valueOrNull;
+    final hasMistakes = ref.watch(mistakeStoreProvider).read().isNotEmpty;
+    // الحصالة وأفضل حصالة، زي كارت النتيجة القديم.
+    final purse = ref.watch(balanceControllerProvider)?.balance;
+    // أول مرة الشخصية تظهر للطالب، بتقدم نفسها مرة واحدة.
+    if (character != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        maybeIntroduceCharacter(context, ref, character);
+      });
+    }
+    final bestPurse = ref.watch(purseHistoryProvider).best();
+    final verdict = verdictFor(
+      correct: round.correct,
+      answered: round.answered,
+      total: round.questions.length,
+    );
 
     // The card is the last thing on a long page: a student who just answered
     // the final question would otherwise land in the middle of it.
@@ -353,55 +601,251 @@ class _FinishedCard extends ConsumerWidget {
       }
     });
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            if (character != null)
-              CharacterView(
-                character: character,
-                mood: CharacterMood.celebrating,
-                size: 140,
-              ),
-            const SizedBox(height: 12),
-            Text(
-              Strings.playFinish,
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800),
+    // الكونفيتي بيقع في الحواف حوالين الكارت، مش فوق الكلام: الكارت بيتحط
+    // فوقه فيغطي النص كله، فالكونفيتي يبان بس في المسافات حواليه.
+    return Stack(
+      children: [
+        if (verdict.accuracy >= 60)
+          const Positioned.fill(child: ConfettiBurst(pieces: 56)),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                if (character != null) ...[
+                  CharacterView(
+                    character: character,
+                    mood: CharacterMood.celebrating,
+                    size: 140,
+                  ),
+                  // «اعرف أكتر عن الشخصية» من شاشة النتيجة، زي القديمة.
+                  TextButton(
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: Text(character.name),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            CharacterView(
+                              character: character,
+                              mood: CharacterMood.idle,
+                              size: 110,
+                              showPlaceholder: true,
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              character.personality.isEmpty
+                                  ? Strings.characterIntroBody
+                                  : character.personality,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                        actions: [
+                          FilledButton(
+                            onPressed: () => Navigator.of(dialogContext).pop(),
+                            child: const Text(Strings.characterIntroOk),
+                          ),
+                        ],
+                      ),
+                    ),
+                    child: const Text(Strings.characterKnowMore),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                // الشهادة: عبارة على حسب المستوى ونجوم، زي اللعبة القديمة.
+                Text(
+                  verdict.title,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  verdict.sub,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    for (var i = 0; i < 3; i++)
+                      Icon(
+                        i < verdict.stars
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded,
+                        size: 26,
+                        color: AppTheme.gold,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  '${Strings.playScore} ${round.correct} ${Strings.playOf} ${round.questions.length}',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                if (purse != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      '${Strings.balanceLabel}: $purse · '
+                      '${Strings.playBestPurse}: ${bestPurse > purse ? bestPurse : purse}',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                const SizedBox(height: 4),
+                // عدد الصح والغلط والدقة، كل واحد لوحده.
+                Text(
+                  '${Strings.playCorrectCount}: ${verdict.correct} · '
+                  '${Strings.playWrongCount}: ${verdict.wrong} · '
+                  '${Strings.playAccuracy}: ${verdict.accuracy}%',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${Strings.playServerPoints}: ${round.earned}',
+                  style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.w800, color: AppTheme.seed),
+                ),
+                // متتالية واحد مش إنجاز يستاهل سطر، وبتلخبط لو الصح صفر.
+                if (round.skipped > 0 || round.bestStreak > 1)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      [
+                        if (round.skipped > 0)
+                          '${Strings.playSkipped}: ${round.skipped}',
+                        if (round.bestStreak > 1)
+                          '${Strings.playBestStreak}: ${round.bestStreak}',
+                      ].join(' · '),
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                const SizedBox(height: 6),
+                // Two numbers on one card need one line saying why they differ,
+                // otherwise "0 من 5" next to "20" reads as a contradiction.
+                Text(
+                  Strings.playScoreNote,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+                if (round.missed.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      Strings.playMissedTitle,
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  for (final id in round.missed.take(5))
+                    if (_promptOf(round, id) != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 6),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Icon(Icons.close_rounded,
+                                size: 16, color: Color(0xFFE4572E)),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                _promptOf(round, id)!,
+                                style: theme.textTheme.bodyMedium,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  if (round.missed.length > 5)
+                    Text(
+                      '+${round.missed.length - 5}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  // جولة من الأخطاء المحفوظة على الموبايل، زي «اختبر نفسك».
+                  if (hasMistakes)
+                    OutlinedButton.icon(
+                      onPressed: () => ref
+                          .read(playControllerProvider.notifier)
+                          .reviewMistakes(),
+                      icon: const Icon(Icons.replay_rounded, size: 18),
+                      label: const Text(Strings.playReviewMistakes),
+                    ),
+                ],
+                const SizedBox(height: 12),
+                // نفس نص اللعبة القديمة: النقاط، الدقة، و«تقدر تغلبني؟».
+                OutlinedButton.icon(
+                  onPressed: () =>
+                      _shareResult(context, round: round, verdict: verdict),
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: const Text(Strings.playShare),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: () =>
+                      ref.read(playControllerProvider.notifier).restart(),
+                  child: const Text(Strings.playAgain),
+                ),
+                const SizedBox(height: 4),
+                // Back to the subjects: a student who finishes one subject often
+                // wants another, not the same five questions again.
+                TextButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  child: const Text(Strings.playOtherSubject),
+                ),
+              ],
             ),
-            const SizedBox(height: 12),
-            Text(
-              '${Strings.playScore} ${round.correct} ${Strings.playOf} ${round.questions.length}',
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '${Strings.playServerPoints}: ${round.earned}',
-              style: theme.textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
-            ),
-            const SizedBox(height: 6),
-            // Two numbers on one card need one line saying why they differ,
-            // otherwise "0 من 5" next to "20" reads as a contradiction.
-            Text(
-              Strings.playScoreNote,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: () =>
-                  ref.read(playControllerProvider.notifier).restart(),
-              child: const Text(Strings.playAgain),
-            ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
+}
+
+/// ينزّل الشاشة على حاجة أول ما تظهر.
+///
+/// The next button appears only after an answer, and by then the question, the
+/// options and the hint boxes can push it below the fold. This scrolls it into
+/// view once, when it is first built.
+class _Reveal extends StatefulWidget {
+  const _Reveal({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_Reveal> createState() => _RevealState();
+}
+
+class _RevealState extends State<_Reveal> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.85,
+        duration: const Duration(milliseconds: 250),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// The answer box for a written question.

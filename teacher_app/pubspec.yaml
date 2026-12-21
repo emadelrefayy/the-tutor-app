@@ -1,0 +1,42 @@
+name: teacher_app
+description: "لوحة المدرّس: تطبيق منفصل عن لعبة الطالب، بيتكلم مع نفس السيرفر."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  flutter_riverpod: ^2.6.1
+  supabase_flutter: ^2.8.0
+  shared_preferences: ^2.3.2
+
+  # The game package is here for its core only: the Supabase client, the app
+  # config, the Arabic strings and the theme. No game screen is imported, and
+  # the game app does not import anything from this app.
+  exam_night:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    # The same Tajawal the game uses, shipped with this app too: one font, so a
+    # number, a letter and an Arabic word never come from three fonts. It is a
+    # copy rather than a reference into the game package, because a font that
+    # only works when the other app is built beside it is a font that breaks.
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700

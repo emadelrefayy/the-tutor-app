@@ -139,7 +139,7 @@ void main() {
           expect(
             character.artFor(mood),
             matches(RegExp(
-              '^assets/characters/${character.id}/${mood.key}\\.(png|jpg)\$',
+              '^assets/characters/${character.id}/${mood.key}\\.(png|jpg|webp)\$',
             )),
             reason: '${character.id} ${mood.key}',
           );

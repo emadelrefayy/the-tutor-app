@@ -22,6 +22,9 @@ class AppConfig {
   // still produces a working APK.
   // =======================================================================
 
+  /// رقم النسخة اللي بيظهر في الإعدادات. لازم يفضل مطابق لـ`pubspec.yaml`.
+  static const String appVersion = '0.1.0+1';
+
   /// Supabase project URL, e.g. https://abcdefghijkl.supabase.co
   ///
   /// The two values the code ships with. They are used whenever the build

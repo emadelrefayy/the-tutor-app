@@ -3,6 +3,22 @@
 /// Arabic is the language the students read. Keeping the strings together means
 /// changing a phrase, or adding a second language later, never means hunting
 /// through screens.
+/// عدّ عربي بسيط: الواحد والاتنين ليهم شكل، ومن ٣ لـ١٠ جمع، وأكتر من كده مفرد.
+///
+/// A small Arabic counter: one and two have their own words, three to ten take
+/// the plural, and eleven and up go back to the singular.
+String arabicCount(int count, {
+  required String one,
+  String? two,
+  required String few,
+  required String many,
+}) {
+  if (count == 1) return one;
+  if (count == 2) return two ?? few;
+  if (count >= 3 && count <= 10) return '$count $few';
+  return '$count $many';
+}
+
 class Strings {
   const Strings._();
 
@@ -38,6 +54,88 @@ class Strings {
   static const String tabBoard = 'الترتيب';
   static const String tabCharacters = 'الشخصيات';
   static const String tabMe = 'أنا';
+  static const String cancel = 'إلغاء';
+
+  // تقرير الأداء
+  // تحدي اليوم
+  static const String dailyTitle = 'تحدي اليوم';
+  static const String dailyNote = 'سؤال من كل مادة';
+  static const String dailyBest = 'أفضل نتيجة';
+  static const String dailyPlays = 'مرات اللعب';
+  static const String dailyPlay = 'العب';
+
+  static const String announcementOpen = 'افتح اللينك';
+  static const String inviteTitle = 'شارك اللعبة مع أصحابك';
+  static const String inviteNote = 'ابعتلهم رابط التحميل، واللي ياخد أعلى نقطة يكسب.';
+  static const String inviteSend = 'ابعت رابط التحميل';
+
+  /// رابط التحميل اللي بيتشارك. بيتغير لما الريبو يتحول private.
+  static const String downloadUrl =
+      'https://github.com/emadelrefayy/the-tutor-app/releases/download/apk-build-20261221b/app-release-arm64.apk';
+  static const String inviteMessage =
+      'جرّب لعبة ليلة الامتحان — أسئلة من المنهج ونقاط. نزّلها من هنا:';
+  static const String characterKnowMore = 'اعرف أكتر';
+  static const String backupTitle = 'النسخة الاحتياطية';
+  static const String backupNote =
+      'دي أرقام الموبايل بس: الإعدادات والأخطاء وأرقام الجولات وتحدي اليوم. '
+      'نقاطك وسجلك على السيرفر ومش محتاجين نسخة.';
+  static const String backupDeviceCode = 'كود الجهاز';
+  static const String backupExport = 'صدّر (هيتنسخ ويتكتب تحت)';
+  static const String backupExported = 'النسخة اتنسخت وظهرت تحت.';
+  static const String backupImport = 'استيراد من نص';
+  static const String backupImportButton = 'استورد';
+  static const String backupImported = 'النسخة اتحمّلت على الموبايل.';
+  static const String backupBadFile = 'النص ده مش نسخة احتياطية صحيحة.';
+  static const String settingsBackup = 'النسخة الاحتياطية';
+  static const String settingsTitle = 'الإعدادات';
+  static const String settingsSound = 'الصوت';
+  static const String settingsSoundNote = 'نغمة قصيرة على الصح، وتنبيه على الغلط.';
+  static const String settingsSubjects = 'المواد في الجولات';
+  static const String settingsSubjectsNote =
+      'اقفل أي مادة مش عايزها تظهر في الجولات ولا السلم ولا تحدي اليوم.';
+  static const String settingsSaveSafe = 'تقدمك محفوظ على السيرفر';
+  static const String settingsSaveSafeNote =
+      'مسح التطبيق أو تغيير الموبايل مش بيضيّع نقاطك ولا سجلك.';
+  static const String settingsGrade = 'السنة الدراسية';
+  static const String settingsGradeNote = 'صفك بيجي من المدرّس، مش من الموبايل.';
+  static const String settingsReset = 'إعادة الضبط';
+  static const String settingsResetNote = 'تمسح الأخطاء وأرقام الموبايل من الجهاز';
+  static const String settingsResetAsk =
+      'هتمسح الأخطاء المحفوظة، وأرقام الجولات، وتحدي اليوم، وأفضل حصالة من الموبايل. النقاط والسجل على السيرفر مش هيتأثروا.';
+  static const String settingsResetDone = 'اللي على الموبايل اتمسح.';
+  static const String settingsAbout = 'عن اللعبة';
+  static const String settingsAboutNote = 'اللعبة دي للمراجعة قبل الامتحان.';
+  static const String settingsAboutBody =
+      'بتلعب أسئلة من منهجك، وكل إجابة صح بتاخد نقاط. النقاط والترتيب بيتحسبوا على السيرفر، '
+      'فالتقدم بتاعك محفوظ ومش بيضيع لو غيّرت الموبايل.';
+  static const String settingsContent = 'أسئلة على الموبايل';
+  static const String settingsVersion = 'الإصدار';
+  static const String contentTitle = 'المحتوى';
+  static const String contentNeedsNet =
+      'محتواك الكامل هينزل أول ما النت يشتغل.';
+  static const String homeStatsTitle = 'إحصائياتك';
+  static const String reportTitle = 'تقرير الأداء';
+  static const String reportLastRound = 'آخر جولة';
+  static const String reportRounds = 'عدد الجولات';
+  static const String reportSavedMistakes = 'أخطاء محفوظة على الموبايل';
+  static const String reportOverall = 'الإجمالي';
+  static const String reportAnswered = 'اتجاوب';
+  static const String reportPoints = 'النقاط';
+  static const String reportDays = 'أيام';
+  static const String reportHintsFree = 'تلميحات مجانية';
+  static const String reportHintsPaid = 'تلميحات مدفوعة';
+  static const String reportSubjects = 'كل مادة لوحدها';
+  static const String reportLessons = 'دروس محتاجة مراجعة';
+  static const String reportMistakesNote =
+      'الأخطاء المحفوظة على الموبايل، بتتسجل لما السيرفر يقول إن الإجابة غلط.';
+  static const String reportTestYourself = 'اختبر نفسك';
+  static const String reportClearMistakes = 'امسح الأخطاء';
+  static const String reportClearMistakesAsk =
+      'هتمسح كل الأخطاء المحفوظة على الموبايل. النقاط والسجل على السيرفر مش هيتأثروا.';
+  static const String reportMistakesCleared = 'الأخطاء اتمسحت.';
+  static const String reportShareParent = 'شارك مع ولي الأمر';
+  static const String reportEmpty = 'لسه مفيش إجابات متسجلة. العب جولة وبعدها التقرير هيبان.';
+  static const String reportUnavailable = 'مش قادر أجيب التقرير دلوقتي. جرّب تاني لما النت يرجع.';
   static const String greeting = 'أهلاً';
 
   // Balance
@@ -46,6 +144,26 @@ class Strings {
   static const String balancePending = 'مستني النت';
 
   // Practice round
+  // Round modes, the difficulty of the question, and the two little chips
+  static const String modeQuick = 'جولة سريعة';
+  static const String modeDaily = 'تحدي اليوم';
+  static const String modeMistakes = 'مراجعة أخطائي';
+  static const String difficultyEasy = 'سهل';
+  static const String difficultyMedium = 'متوسط';
+  static const String difficultyHard = 'صعب';
+  static const String playFifty = 'شيل اتنين';
+  static const String playImageMissing = 'الرسم مش موجود على الموبايل.';
+  static const String playImageDemo = 'ديمو الصور';
+  static const String playImageDemoNote = 'أسئلة فيها رسم فوق النص';
+  static const String playHintFree = 'تلميح مجاني';
+  static const String playHintPaid = 'تلميح −٥';
+  static const String playHintNeedsFive = 'محتاج ٥ جنيه';
+  static const String playHintNone = 'مفيش تاني';
+  static const String playSkip = 'تخطي';
+  static const String playSkipped = 'تخطيت';
+  static const String playStreak = 'متتالية';
+  static const String playBestStreak = 'أفضل متتالية';
+
   static const String playQuestionOf = 'سؤال';
   static const String playOf = 'من';
   static const String playCorrect = 'صح!';
@@ -53,6 +171,15 @@ class Strings {
   static const String playNext = 'السؤال اللي بعده';
   static const String playFinish = 'خلصت الجولة';
   static const String playScore = 'جبت';
+  static const String playCorrectCount = 'صح';
+  static const String playWrongCount = 'غلط';
+  static const String playAccuracy = 'الدقة';
+  static const String playMissedTitle = 'أسئلة أخطأت فيها:';
+  static const String playReviewMistakes = 'راجع أخطائي';
+  static const String playBestPurse = 'أفضل حصالة';
+  static const String playShare = 'شارك النتيجة';
+  static const String playShareFailed =
+      'مش لاقي واتساب على الموبايل. نزّله وجرب تاني.';
   static const String playAgain = 'من الأول';
   static const String playEmpty = 'مفيش محتوى على الموبايل لسه.';
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
@@ -70,11 +197,40 @@ class Strings {
   static const String playTermOne = 'الترم الأول';
   static const String playTermTwo = 'الترم الثاني';
   static const String playCheck = 'تحقّق';
+  static const String playPickSubject = 'اختار مادة من تحت وابدأ جولة.';
+  static const String playQuickRound = 'جولة سريعة';
+  static const String playQuickRoundNote = '١٠ أسئلة من مادة عشوائية';
+  static const String playQuickRoundNone = 'مفيش مادة فيها أسئلة على الموبايل لسه.';
+  static const String playOtherSubject = 'مادة تانية';
+
+  // The school year screen
+  static const String gradeTitle = 'السنة الدراسية';
+  static const String gradeMine = 'صفّك';
+  static const String gradePickNote =
+      'أسئلة صفك هي اللي على الموبايل. الصف بيجي من السيرفر، ولو مش مظبوط كلّم المدرّس يعدّله.';
+  static const String gradeLocked = 'الصف بيتحدد من المدرّس مش من الموبايل.';
+  static const String gradeSubjects = 'مواد';
+  static const String gradeQuestions = 'سؤال';
+
+  /// The six grades, in the words the students use.
+  static const List<String> gradeNames = [
+    'الصف الأول',
+    'الصف الثاني',
+    'الصف الثالث',
+    'الصف الرابع',
+    'الصف الخامس',
+    'الصف السادس',
+  ];
+
+  static String gradeName(int grade) =>
+      grade >= 1 && grade <= gradeNames.length
+          ? gradeNames[grade - 1]
+          : 'الصف $grade';
 
   // Subjects the grade studies, and what is still on its way
   static const String offeringsTitle = 'مواد';
   static const String offeringsHint =
-      'كل مادة في صفك، واللي بنك أسئلتها لسه ما نزلش مكتوب عليه "قريبًا".';
+      'كل مواد صفك. اللي بنك أسئلته لسه ما نزلش، عليه علامة.';
   static const String comingSoon = 'قريبًا';
   static const String downloading = 'بيتنزّل';
   static const String notOnDevice = 'مش على الموبايل';
@@ -84,6 +240,44 @@ class Strings {
       'مش قادرين نسأل السيرفر دلوقتي، فالأرقام دي اللي على الموبايل بس — ممكن يكون فيه أكتر.';
   static const String termOne = 'الترم الأول';
   static const String termTwo = 'الترم الثاني';
+  static const String packGradeChanged =
+      'صفك على السيرفر مختلف عن الصف اللي في التطبيق، فمحتوى صفك ما نزلش. اعمل خروج وادخل تاني، وهينزل محتوى صفك الصح.';
+  static const String packDownloadFailed =
+      'مش قادرين ننزّل محتوى صفك دلوقتي. جرّب تاني لما النت يرجع.';
+  static const String packRetry = 'جرّب تاني';
+  static const String offeringsLanguageStandIn =
+      'النسخة الإنجليزية لسه مش متوفرة — دي العربي';
+
+  // السلم
+  static const String ladderTitle = 'السلم';
+  // الرقم ٥ بالخط العربي بيتكتب دايرة، وعلى الخط الصغير بيبان زي الصفر
+  // (المدرّس قراها ٠٠٠)، فالسطر الصغير ده بأرقام عادية.
+  static const String ladderButtonNote = '11 مستوى · 500 جنيه لو وصلت للقمة';
+  static const String ladderRules =
+      '١١ مستوى بيصعبوا بالتدريج. غلطة واحدة بتوقف الجولة كلها، واللي بيوقف ما بيكسبش حاجة. توصل للقمة تاخد ٥٠٠ جنيه. معاك تلميحين في الجولة كلها.';
+  static const String ladderStart = 'ابدأ السلم';
+  static const String ladderLevel = 'المستوى';
+  static const String ladderHints = 'تلميحات:';
+  static const String ladderSkip = 'تخطي';
+  static const String ladderTop = 'القمة';
+  static const String ladderTopped = 'وصلت للقمة!';
+  static const String ladderPoints = 'نقاطك';
+  static const String ladderBonus = 'مكافأة السلم';
+  static const String ladderFailed = 'الجولة وقفت';
+  static const String ladderFailedNote =
+      'غلطة واحدة بتوقف السلم، والجولة اللي بتقف ما بتاخدش أي نقاط.';
+  static const String ladderAgain = 'سلم جديد';
+  static const String ladderUnavailable =
+      'مش قادرين نبدأ السلم دلوقتي. جرّب تاني بعد شوية.';
+  static const String ladderNeedsBank =
+      'السلم محتاج بنك أسئلة صفك ينزل على الموبايل الأول. نزّله من شاشة المواد وجرّب تاني.';
+
+  // هدف النهاردة
+  static const String goalTitle = 'هدف النهاردة';
+  static const String goalOf = 'من';
+  static const String goalUnit = 'جنيه';
+  static const String goalDone = 'خلصت هدف النهاردة';
+  static const String goalRemaining = 'فاضل';
 
   // Board
   static const String boardTitle = 'الترتيب';
@@ -98,6 +292,9 @@ class Strings {
 
   // Characters
   static const String charactersTitle = 'الشخصيات';
+  static const String characterIntroTitle = 'أهلاً، أنا';
+  static const String characterIntroBody = 'هكون معاك في الجولات، وهشجعك على كل إجابة.';
+  static const String characterIntroOk = 'يلا نبدأ';
   static const String charactersSubtitle = 'كل شخصية ليها مادة وحكاية.';
 
   // Dashboard

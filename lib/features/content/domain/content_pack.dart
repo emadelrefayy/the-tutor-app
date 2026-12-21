@@ -274,9 +274,11 @@ class ContentPack {
   ///
   /// A term with nothing in it is not a choice a student should be offered:
   /// opening it would show an empty round.
-  List<int> termsFor(int grade) {
+  List<int> termsFor(int grade, {String? subjectId}) {
     final terms = questions
-        .where((question) => question.grade == grade)
+        .where((question) =>
+            question.grade == grade &&
+            (subjectId == null || question.subjectId == subjectId))
         .map((question) => question.term)
         .toSet()
         .toList()
@@ -290,16 +292,21 @@ class ContentPack {
   /// grade, so nobody lands on an empty round. When both terms have content the
   /// earliest one wins, because the school year starts there. One line to
   /// change if the open term should follow the calendar instead.
-  int? defaultTermFor(int grade) {
-    final terms = termsFor(grade);
+  int? defaultTermFor(int grade, {String? subjectId}) {
+    final terms = termsFor(grade, subjectId: subjectId);
     return terms.isEmpty ? null : terms.first;
   }
 
   /// The questions a round may draw: one grade, one term, no written question
   /// below [firstGradeWithWrittenQuestions], and no written question whose
   /// answer could be marked wrong while being right (see written_safety.dart).
-  List<Question> playableFor({required int grade, required int term}) {
-    return questionsFor(grade: grade, term: term).where((question) {
+  List<Question> playableFor({
+    required int grade,
+    required int term,
+    String? subjectId,
+  }) {
+    return questionsFor(grade: grade, term: term, subjectId: subjectId)
+        .where((question) {
       if (question.kind == QuestionKind.choice) return true;
       if (grade < firstGradeWithWrittenQuestions) return false;
       return writtenAnswerIsSafe(question.acceptedAnswers);

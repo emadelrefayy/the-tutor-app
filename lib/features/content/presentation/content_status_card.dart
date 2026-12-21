@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/strings.dart';
 import '../domain/content_pack.dart';
 import 'content_pack_controller.dart';
 
@@ -42,18 +44,21 @@ class _Body extends StatelessWidget {
           children: [
             const Icon(Icons.inventory_2_outlined, size: 20),
             const SizedBox(width: 8),
-            Text('المحتوى', style: theme.textTheme.titleSmall),
+            Text(Strings.contentTitle, style: theme.textTheme.titleSmall),
             const Spacer(),
-            Text(
-              'v${pack.version}',
-              style: theme.textTheme.labelMedium,
-            ),
+            // رقم نسخة البنك رقم مطوّرين، مش حاجة الطالب يشوفها في لعبة.
+            if (kDebugMode)
+              Text(
+                'v${pack.version}',
+                style: theme.textTheme.labelMedium,
+              ),
           ],
         ),
         const SizedBox(height: 8),
         Text(
-          '${pack.questions.length} سؤال، ${pack.subjects.length} مادة، '
-          '${pack.characters.length} شخصية',
+          '${arabicCount(pack.questions.length, one: 'سؤال', few: 'أسئلة', many: 'سؤال')}، '
+          '${arabicCount(pack.subjects.length, one: 'مادة واحدة', two: 'مادتين', few: 'مواد', many: 'مادة')}، '
+          '${arabicCount(pack.characters.length, one: 'شخصية واحدة', two: 'شخصيتين', few: 'شخصيات', many: 'شخصية')}',
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -82,7 +87,8 @@ class _Body extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'دي نسخة محدودة جوه التطبيق. باقي الأسئلة محتاجة نت عشان تنزل.',
+                    // رسالة قصيرة للطالب، مش تقرير مطوّرين.
+                    Strings.contentNeedsNet,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onErrorContainer,
                       fontWeight: FontWeight.w600,
