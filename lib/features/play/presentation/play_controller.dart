@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
+import '../../balance/presentation/balance_controller.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../characters/presentation/characters_controller.dart';
 import '../../content/domain/content_pack.dart';
@@ -107,6 +110,21 @@ class PlayController extends StateNotifier<RoundState?> {
     state = current.copyWith(hintUsed: true, eliminated: wrong);
   }
 
+  /// The student passes on a question.
+  ///
+  /// Nothing is sent: a skip earns no points, so there is nothing for the
+  /// server to score. The streak stays where it was, which is what the old game
+  /// did too, and the round moves on.
+  void skip() {
+    final current = state;
+    if (current == null || current.isAnswered || current.isFinished) return;
+    state = current.copyWith(
+      index: current.index + 1,
+      skipped: current.skipped + 1,
+      clearAnswer: true,
+    );
+  }
+
   void answer(int option) {
     final current = state;
     if (current == null || current.isAnswered || current.isFinished) return;
@@ -162,6 +180,9 @@ class PlayController extends StateNotifier<RoundState?> {
     // The answer was scored, so today's points changed: ask the server for the
     // new figure instead of adding it up on the phone.
     _ref.invalidate(dailyGoalProvider);
+    // The purse in the round header is the server's number, so ask for the new
+    // one instead of adding the points up on the phone.
+    unawaited(_ref.read(balanceControllerProvider.notifier).syncNow());
     final now = state;
     // The student may have moved on while the answer was in flight. Then the
     // outcome belongs to a question that is no longer on screen, and the total
@@ -171,9 +192,17 @@ class PlayController extends StateNotifier<RoundState?> {
       state = now.copyWith(earned: now.earned + outcome.points);
       return;
     }
+    // The streak counts only answers the server actually took: a duplicate is
+    // not a fresh right answer, and an unsaved one is not known at all.
+    final counted = outcome.saved && !outcome.duplicate;
+    final streak = !counted
+        ? now.streak
+        : (outcome.correct ? now.streak + 1 : 0);
     state = now.copyWith(
       submitting: false,
       outcome: outcome,
+      streak: streak,
+      bestStreak: streak > now.bestStreak ? streak : now.bestStreak,
       earned: now.earned + outcome.points,
       // A written answer is counted right only because the server said so.
       correct: question.kind == QuestionKind.written && outcome.correct

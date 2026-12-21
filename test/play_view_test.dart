@@ -17,6 +17,7 @@ import 'package:exam_night/features/play/domain/attempt_outcome.dart';
 import 'package:exam_night/features/play/domain/play_request.dart';
 import 'package:exam_night/features/play/presentation/play_controller.dart';
 import 'package:exam_night/features/play/presentation/play_view.dart';
+import 'helpers/fake_balance.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -96,6 +97,9 @@ void main() {
         // The round reads the pack through the school type now, so the store it
         // lives in has to exist even in a test that never shows that screen.
         keyValueStoreProvider.overrideWithValue(store),
+        // The round header shows the purse, which needs a balance with no
+        // server behind it.
+        balanceRepositoryProvider.overrideWithValue(FakeBalance()),
         currentSessionProvider.overrideWithValue(
           StudentSession(
             token: 't',

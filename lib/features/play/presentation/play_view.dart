@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../balance/presentation/balance_controller.dart';
 import '../../characters/domain/character.dart';
 import '../../characters/presentation/character_view.dart';
 import '../../content/domain/content_pack.dart';
@@ -95,6 +96,8 @@ class _QuestionCard extends ConsumerWidget {
     // Only the terms that hold questions for this grade are offered: a term
     // with nothing in it would open an empty round.
     final terms = ref.read(playControllerProvider.notifier).termsForRequest();
+    // الحصالة من السيرفر، مش مجموع على الموبايل.
+    final purse = ref.watch(balanceControllerProvider)?.balance;
 
     return Card(
       child: Padding(
@@ -120,13 +123,45 @@ class _QuestionCard extends ConsumerWidget {
                       .switchTerm(selection.first),
                 ),
               ),
+            // اسم الوضع والحصالة فوق، زي اللعبة القديمة: الطالب عارف هو في
+            // أنهي وضع، وقافل كام في حصالته وهو جوه الجولة.
+            Row(
+              children: [
+                Text(
+                  _modeLabel(round.mode),
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppTheme.seed,
+                  ),
+                ),
+                const Spacer(),
+                if (purse != null)
+                  _Chip(
+                    icon: Icons.savings_rounded,
+                    label: '$purse',
+                    color: AppTheme.gold,
+                  ),
+              ],
+            ),
+            const SizedBox(height: 8),
             Row(
               children: [
                 Text(
                   '${Strings.playQuestionOf} ${round.index + 1} ${Strings.playOf} ${round.questions.length}',
                   style: theme.textTheme.labelLarge,
                 ),
+                const SizedBox(width: 8),
+                _Chip(
+                  label: _difficultyLabel(question.difficulty),
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
                 const Spacer(),
+                if (round.streak > 1)
+                  _Chip(
+                    icon: Icons.local_fire_department_rounded,
+                    label: '${Strings.playStreak} ${round.streak}',
+                    color: AppTheme.seed,
+                  ),
                 // العلامة أيقونة مش حرف: خط التطبيق مش فيه ✓، والحرف الغريب
                 // بيطلع مربع فاضي على أجهزة كتير.
                 Row(
@@ -169,16 +204,27 @@ class _QuestionCard extends ConsumerWidget {
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 16),
-            if (question.kind == QuestionKind.choice &&
-                !round.isAnswered &&
-                !round.hintUsed)
+            if (!round.isAnswered)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: OutlinedButton.icon(
-                  onPressed: () =>
-                      ref.read(playControllerProvider.notifier).useHint(),
-                  icon: const Icon(Icons.lightbulb_outline, size: 18),
-                  label: const Text(Strings.playHint),
+                child: Row(
+                  children: [
+                    if (question.kind == QuestionKind.choice && !round.hintUsed)
+                      OutlinedButton.icon(
+                        onPressed: () =>
+                            ref.read(playControllerProvider.notifier).useHint(),
+                        icon: const Icon(Icons.lightbulb_outline, size: 18),
+                        label: const Text(Strings.playHint),
+                      ),
+                    const Spacer(),
+                    // التخطي بيعدي السؤال من غير ما يتبعت حاجة، فمفيش نقاط.
+                    TextButton.icon(
+                      onPressed: () =>
+                          ref.read(playControllerProvider.notifier).skip(),
+                      icon: const Icon(Icons.skip_next_rounded, size: 18),
+                      label: const Text(Strings.playSkip),
+                    ),
+                  ],
                 ),
               ),
             if (round.hintUsed && !round.isAnswered)
@@ -271,6 +317,61 @@ class _QuestionCard extends ConsumerWidget {
 }
 
 enum _OptionState { idle, correct, wrong, eliminated }
+
+/// The name of the round, the way the old game printed it above the question.
+String _modeLabel(RoundMode mode) {
+  switch (mode) {
+    case RoundMode.quick:
+      return Strings.modeQuick;
+    case RoundMode.daily:
+      return Strings.modeDaily;
+    case RoundMode.mistakes:
+      return Strings.modeMistakes;
+  }
+}
+
+/// 1 easy, 2 medium, 3 hard, in the student's words.
+String _difficultyLabel(int difficulty) {
+  if (difficulty <= 1) return Strings.difficultyEasy;
+  if (difficulty == 2) return Strings.difficultyMedium;
+  return Strings.difficultyHard;
+}
+
+/// A small rounded label: the purse, the difficulty, the streak.
+class _Chip extends StatelessWidget {
+  const _Chip({this.icon, required this.label, required this.color});
+
+  final IconData? icon;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 15, color: color),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            label,
+            style: Theme.of(context)
+                .textTheme
+                .labelMedium
+                ?.copyWith(color: color, fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// The two term names, in the words the app uses everywhere.
 String _termLabel(int term) =>
@@ -384,6 +485,20 @@ class _FinishedCard extends ConsumerWidget {
               style: theme.textTheme.titleLarge
                   ?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.seed),
             ),
+            if (round.skipped > 0 || round.bestStreak > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  [
+                    if (round.skipped > 0)
+                      '${Strings.playSkipped}: ${round.skipped}',
+                    if (round.bestStreak > 0)
+                      '${Strings.playBestStreak}: ${round.bestStreak}',
+                  ].join(' · '),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ),
             const SizedBox(height: 6),
             // Two numbers on one card need one line saying why they differ,
             // otherwise "0 من 5" next to "20" reads as a contradiction.

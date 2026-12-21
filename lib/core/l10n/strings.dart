@@ -46,6 +46,18 @@ class Strings {
   static const String balancePending = 'مستني النت';
 
   // Practice round
+  // Round modes, the difficulty of the question, and the two little chips
+  static const String modeQuick = 'جولة سريعة';
+  static const String modeDaily = 'تحدي اليوم';
+  static const String modeMistakes = 'مراجعة أخطائي';
+  static const String difficultyEasy = 'سهل';
+  static const String difficultyMedium = 'متوسط';
+  static const String difficultyHard = 'صعب';
+  static const String playSkip = 'تخطي';
+  static const String playSkipped = 'تخطيت';
+  static const String playStreak = 'متتالية';
+  static const String playBestStreak = 'أفضل متتالية';
+
   static const String playQuestionOf = 'سؤال';
   static const String playOf = 'من';
   static const String playCorrect = 'صح!';

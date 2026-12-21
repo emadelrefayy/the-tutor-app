@@ -2,6 +2,10 @@ import '../../characters/domain/character.dart';
 import '../../content/domain/content_pack.dart';
 import 'attempt_outcome.dart';
 
+/// Which kind of round this is. The header says it out loud, the way the old
+/// game did ("جولة سريعة" / "تحدي اليوم" / "السلم · المستوى ٣ من ١١").
+enum RoundMode { quick, daily, mistakes }
+
 /// One practice round: the questions, where the student is, and how they did.
 class RoundState {
   const RoundState({
@@ -16,6 +20,10 @@ class RoundState {
     this.submitting = false,
     this.hintUsed = false,
     this.eliminated,
+    this.mode = RoundMode.quick,
+    this.skipped = 0,
+    this.streak = 0,
+    this.bestStreak = 0,
   });
 
   final List<Question> questions;
@@ -50,6 +58,17 @@ class RoundState {
   /// An option the help ruled out, or null.
   final int? eliminated;
 
+  /// Which kind of round this is, so the header can name it.
+  final RoundMode mode;
+
+  /// Questions the student passed on. A skip sends nothing and earns nothing.
+  final int skipped;
+
+  /// Right answers in a row right now, and the best run this round. The old
+  /// game kept both and used the streak to pick the character's mood.
+  final int streak;
+  final int bestStreak;
+
   bool get isAnswered => selected != null || writtenAnswer != null;
 
   bool get isFinished => questions.isNotEmpty && index >= questions.length;
@@ -75,6 +94,10 @@ class RoundState {
     bool? submitting,
     bool? hintUsed,
     int? eliminated,
+    RoundMode? mode,
+    int? skipped,
+    int? streak,
+    int? bestStreak,
     bool clearAnswer = false,
   }) =>
       RoundState(
@@ -90,6 +113,10 @@ class RoundState {
         submitting: submitting ?? this.submitting,
         hintUsed: clearAnswer ? false : (hintUsed ?? this.hintUsed),
         eliminated: clearAnswer ? null : (eliminated ?? this.eliminated),
+        mode: mode ?? this.mode,
+        skipped: skipped ?? this.skipped,
+        streak: streak ?? this.streak,
+        bestStreak: bestStreak ?? this.bestStreak,
       );
 }
 

@@ -18,6 +18,7 @@ import 'package:exam_night/features/play/presentation/play_controller.dart';
 import 'package:exam_night/features/play/presentation/quick_round_button.dart';
 import 'package:exam_night/features/school/data/school_type_store.dart';
 import 'package:exam_night/features/school/domain/school_type.dart';
+import 'helpers/fake_balance.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +43,9 @@ void main() {
           {required int grade, ContentPack? withPack, Object? packError}) =>
       [
         keyValueStoreProvider.overrideWithValue(store),
+        // The round header shows the purse, which needs a balance with no
+        // server behind it.
+        balanceRepositoryProvider.overrideWithValue(FakeBalance()),
         currentSessionProvider.overrideWithValue(
           StudentSession(
             token: 't',
