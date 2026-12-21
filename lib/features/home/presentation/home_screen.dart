@@ -10,7 +10,9 @@ import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/quick_round_button.dart';
+import '../../announcement/presentation/announcement_card.dart';
 import '../../characters/presentation/characters_strip_card.dart';
+import 'invite_card.dart';
 import '../../daily/presentation/daily_challenge_card.dart';
 import '../../settings/presentation/settings_screen.dart';
 import '../../stats/presentation/home_stats_card.dart';
@@ -103,6 +105,7 @@ class _PlayTab extends ConsumerWidget {
         children: [
           const _GradePill(),
           const SizedBox(height: 12),
+          const AnnouncementCard(),
           const DailyGoalCard(),
           const SizedBox(height: 12),
           const BalanceCard(),
@@ -120,6 +123,8 @@ class _PlayTab extends ConsumerWidget {
           const CharactersStripCard(),
           const SizedBox(height: 16),
           const SubjectPickerCard(),
+          const SizedBox(height: 12),
+          const InviteCard(downloadUrl: Strings.downloadUrl),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),

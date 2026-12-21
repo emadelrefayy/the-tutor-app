@@ -64,6 +64,29 @@ class Strings {
   static const String dailyPlays = 'مرات اللعب';
   static const String dailyPlay = 'العب';
 
+  static const String announcementOpen = 'افتح اللينك';
+  static const String inviteTitle = 'شارك اللعبة مع أصحابك';
+  static const String inviteNote = 'ابعتلهم رابط التحميل، واللي ياخد أعلى نقطة يكسب.';
+  static const String inviteSend = 'ابعت رابط التحميل';
+
+  /// رابط التحميل اللي بيتشارك. بيتغير لما الريبو يتحول private.
+  static const String downloadUrl =
+      'https://github.com/emadelrefayy/the-tutor-app/releases/download/apk-build-20261221b/app-release-arm64.apk';
+  static const String inviteMessage =
+      'جرّب لعبة ليلة الامتحان — أسئلة من المنهج ونقاط. نزّلها من هنا:';
+  static const String characterKnowMore = 'اعرف أكتر';
+  static const String backupTitle = 'النسخة الاحتياطية';
+  static const String backupNote =
+      'دي أرقام الموبايل بس: الإعدادات والأخطاء وأرقام الجولات وتحدي اليوم. '
+      'نقاطك وسجلك على السيرفر ومش محتاجين نسخة.';
+  static const String backupDeviceCode = 'كود الجهاز';
+  static const String backupExport = 'صدّر (هيتنسخ ويتكتب تحت)';
+  static const String backupExported = 'النسخة اتنسخت وظهرت تحت.';
+  static const String backupImport = 'استيراد من نص';
+  static const String backupImportButton = 'استورد';
+  static const String backupImported = 'النسخة اتحمّلت على الموبايل.';
+  static const String backupBadFile = 'النص ده مش نسخة احتياطية صحيحة.';
+  static const String settingsBackup = 'النسخة الاحتياطية';
   static const String settingsTitle = 'الإعدادات';
   static const String settingsSound = 'الصوت';
   static const String settingsSoundNote = 'نغمة قصيرة على الصح، وتنبيه على الغلط.';

@@ -587,12 +587,47 @@ class _FinishedCard extends ConsumerWidget {
             padding: const EdgeInsets.all(24),
             child: Column(
               children: [
-                if (character != null)
+                if (character != null) ...[
                   CharacterView(
                     character: character,
                     mood: CharacterMood.celebrating,
                     size: 140,
                   ),
+                  // «اعرف أكتر عن الشخصية» من شاشة النتيجة، زي القديمة.
+                  TextButton(
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      builder: (dialogContext) => AlertDialog(
+                        title: Text(character.name),
+                        content: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            CharacterView(
+                              character: character,
+                              mood: CharacterMood.idle,
+                              size: 110,
+                              showPlaceholder: true,
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              character.personality.isEmpty
+                                  ? Strings.characterIntroBody
+                                  : character.personality,
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                        actions: [
+                          FilledButton(
+                            onPressed: () => Navigator.of(dialogContext).pop(),
+                            child: const Text(Strings.characterIntroOk),
+                          ),
+                        ],
+                      ),
+                    ),
+                    child: const Text(Strings.characterKnowMore),
+                  ),
+                ],
                 const SizedBox(height: 12),
                 // الشهادة: عبارة على حسب المستوى ونجوم، زي اللعبة القديمة.
                 Text(

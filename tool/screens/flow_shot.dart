@@ -23,6 +23,7 @@ import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
+import 'package:exam_night/features/content/presentation/grade_screen.dart';
 import 'package:exam_night/features/goal/domain/daily_goal.dart';
 import 'package:exam_night/features/ladder/data/ladder_remote_data_source.dart';
 import 'package:exam_night/features/ladder/presentation/ladder_controller.dart';
@@ -35,6 +36,8 @@ import 'package:exam_night/features/play/domain/round_state.dart';
 import 'package:exam_night/features/play/presentation/play_controller.dart';
 import 'package:exam_night/features/play/presentation/play_view.dart';
 import 'package:exam_night/features/report/domain/student_report.dart';
+import 'package:exam_night/features/announcement/domain/announcement.dart';
+import 'package:exam_night/features/announcement/presentation/announcement_controller.dart';
 import 'package:exam_night/features/report/presentation/report_controller.dart';
 import 'package:exam_night/features/presence/domain/presence_repository.dart';
 import 'package:exam_night/features/presence/domain/presence_snapshot.dart';
@@ -208,6 +211,19 @@ StudentReport _fakeReport() => StudentReport.fromJson(const {
 /// the characters), so a tap at a fixed position stops working the moment a
 /// card above it gets taller. This scrolls to the widget instead of guessing.
 Future<void> _tap(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    // لسه ما اتبناش (قايمة بتتبني بالتدريج): بننزل لحد ما يظهر.
+    try {
+      await tester.scrollUntilVisible(
+        finder.first,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+    } catch (_) {
+      return;
+    }
+  }
   if (finder.evaluate().isEmpty) return;
   final screen = tester.view.physicalSize.height / tester.view.devicePixelRatio;
   final box = finder.first.evaluate().first.renderObject;
@@ -309,6 +325,10 @@ void main() {
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
         // تقرير الأداء بييجي من السيرفر؛ الصورة بتاخد نفس الشكل اللي بيرجعه.
         studentReportProvider.overrideWith((ref) async => _fakeReport()),
+        announcementProvider.overrideWith((ref) async => const Announcement(
+              title: 'امتحان الترم قرب',
+              body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
+            )),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says
@@ -489,9 +509,12 @@ void main() {
     await _tap(tester, find.text('السنة الدراسية: الصف الرابع'));
     await _shoot(tester, '/downloads/flow_15_grade.png');
     // The grade screen pops itself: pageBack looks for a widget type this
-    // Material back button is not.
-    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-    await tester.pumpAndSettle();
+    // Material back button is not. وبنقفل بس لو الشاشة مفتوحة فعلًا، عشان
+    // ما نقفلش الرئيسية بالغلط لو الدوسة ما وصلتش.
+    if (find.byType(GradeScreen).evaluate().isNotEmpty) {
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
+    }
 
     await tester.tap(find.byIcon(Icons.leaderboard_outlined));
     await tester.pumpAndSettle();
@@ -516,6 +539,14 @@ void main() {
       await tester.tap(settings.first);
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/flow_16_settings.png');
+      // النسخة الاحتياطية من الإعدادات.
+      final backup = find.text('النسخة الاحتياطية');
+      if (backup.evaluate().isNotEmpty) {
+        await _tap(tester, backup);
+        await _shoot(tester, '/downloads/flow_17_backup.png');
+        tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+        await tester.pumpAndSettle();
+      }
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pumpAndSettle();
     }
@@ -562,6 +593,10 @@ void main() {
         attemptSubmitterProvider.overrideWithValue(_FakeSubmitter(pack)),
         // تقرير الأداء بييجي من السيرفر؛ الصورة بتاخد نفس الشكل اللي بيرجعه.
         studentReportProvider.overrideWith((ref) async => _fakeReport()),
+        announcementProvider.overrideWith((ref) async => const Announcement(
+              title: 'امتحان الترم قرب',
+              body: 'راجع الوحدة الأولى والتانية، وخد جولة كل يوم.',
+            )),
         leaderboardRepositoryProvider.overrideWithValue(_FakeLeaderboard()),
         contentRefreshProvider.overrideWith((ref) async => false),
         // Today's points come from the server in the real app; the harness says

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/announcement/data/announcement_store.dart';
 import '../../features/auth/data/auth_local_store.dart';
 import '../../features/auth/data/auth_remote_data_source.dart';
 import '../../features/auth/data/auth_repository_impl.dart';
@@ -67,6 +68,11 @@ final contentPackRepositoryProvider = Provider<ContentPackRepository>((ref) {
     local: ContentPackLocalStore(ref.watch(fileStoreProvider)),
     remote: ContentPackRemoteDataSource(rpc: ref.watch(typedRpcProvider)),
   );
+});
+
+/// The last announcement the phone saw, for the offline banner.
+final announcementStoreProvider = Provider<AnnouncementStore>((ref) {
+  return AnnouncementStore(ref.watch(keyValueStoreProvider));
 });
 
 /// Which characters were introduced to this student already.

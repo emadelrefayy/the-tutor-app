@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/l10n/strings.dart';
+import '../../backup/presentation/backup_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../stats/presentation/stats_controller.dart';
@@ -95,6 +96,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const GradeScreen()),
+            ),
+          ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.backup_outlined),
+            title: const Text(Strings.settingsBackup),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const BackupScreen()),
             ),
           ),
           const Divider(),
