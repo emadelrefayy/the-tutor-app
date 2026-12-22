@@ -7,6 +7,8 @@ import 'package:exam_night/core/storage/key_value_store.dart';
 import 'package:exam_night/features/auth/domain/auth_repository.dart';
 import 'package:exam_night/features/auth/domain/student_account.dart';
 import 'package:exam_night/features/auth/domain/student_session.dart';
+import 'package:exam_night/features/leaderboard/domain/leaderboard.dart';
+import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,4 +94,39 @@ Future<GlobalKey<NavigatorState>> pumpTestApp(
   ));
   await tester.pumpAndSettle();
   return navKey;
+}
+
+/// لوحة ترتيب فيها صفوف ١..٦ عشان شاشة الترتيب تبني شرائحها في التست.
+Leaderboard testLeaderboard() => Leaderboard(
+      grades: [
+        for (var g = 1; g <= 6; g++)
+          GradeBoard(
+            grade: g,
+            entries: [
+              LeaderboardEntry(
+                studentId: 's$g',
+                displayName: 'طالب $g',
+                grade: g,
+                points: 100 * g,
+                rank: 1,
+              ),
+            ],
+          ),
+      ],
+      overall: const [
+        LeaderboardEntry(
+          studentId: 's4',
+          displayName: 'إيماد',
+          grade: 4,
+          points: 400,
+          rank: 1,
+        ),
+      ],
+      asOf: DateTime(2026, 12, 22),
+    );
+
+/// بديل مستودع الترتيب: بيرجّع [testLeaderboard] على طول.
+class FakeLeaderboard implements LeaderboardRepository {
+  @override
+  Future<Leaderboard> fetch(String token) async => testLeaderboard();
 }
