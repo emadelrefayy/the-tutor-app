@@ -128,9 +128,15 @@ void main() {
 
     // Grade one studies four subjects, and the card names them.
     expect(find.text('عربي'), findsOneWidget);
-    // الترم الأول والترم الثاني زرارين كبار فوق، ومش جنب بعض على سطر مادة.
+    // الترم الأول والترم الثاني زرارين كبار فوق بعض، مش جنب بعض.
     expect(find.text(Strings.termOne), findsOneWidget);
     expect(find.text(Strings.termTwo), findsOneWidget);
+    final termOneBox = tester.getRect(find.text(Strings.termOne));
+    final termTwoBox = tester.getRect(find.text(Strings.termTwo));
+    expect(termTwoBox.top, greaterThan(termOneBox.bottom),
+        reason: 'الترم التاني تحت الأول، مش جنبه');
+    expect((termTwoBox.center.dx - termOneBox.center.dx).abs(),
+        lessThan(2), reason: 'الاتنين في نفس العمود');
 
     // زرار الترم الأول مفتوح أصلًا، فبنضغط زرار «العب» بتاع أول مادة.
     await tester.tap(find.text(Strings.offeringsStart).first);

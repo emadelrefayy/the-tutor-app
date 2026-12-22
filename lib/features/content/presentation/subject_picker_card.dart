@@ -194,26 +194,19 @@ class _BodyState extends ConsumerState<_Body> {
               ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: _TermSwitch(
-                label: Strings.termOne,
-                questionCount: countOf(1),
-                selected: _term == 1,
-                onTap: () => setState(() => _term = 1),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _TermSwitch(
-                label: Strings.termTwo,
-                questionCount: countOf(2),
-                selected: _term == 2,
-                onTap: () => setState(() => _term = 2),
-              ),
-            ),
-          ],
+        // فوق بعض، كل واحد بعرض الشاشة: الترمين مش جنب بعض خالص.
+        _TermSwitch(
+          label: Strings.termOne,
+          questionCount: countOf(1),
+          selected: _term == 1,
+          onTap: () => setState(() => _term = 1),
+        ),
+        const SizedBox(height: 10),
+        _TermSwitch(
+          label: Strings.termTwo,
+          questionCount: countOf(2),
+          selected: _term == 2,
+          onTap: () => setState(() => _term = 2),
         ),
         const SizedBox(height: 14),
         if (subjects.isEmpty)
@@ -272,33 +265,36 @@ class _TermSwitch extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      child: Material(
-        color: background,
-        borderRadius: BorderRadius.circular(14),
-        child: InkWell(
-          onTap: onTap,
+      child: SizedBox(
+        width: double.infinity,
+        child: Material(
+          color: background,
           borderRadius: BorderRadius.circular(14),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-            child: Column(
-              children: [
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    color: foreground,
-                    fontWeight: FontWeight.w800,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(14),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+              child: Column(
+                children: [
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: foreground,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '$questionCount ${Strings.offeringsTermQuestions}',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: foreground,
+                  const SizedBox(height: 2),
+                  Text(
+                    '$questionCount ${Strings.offeringsTermQuestions}',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: foreground,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

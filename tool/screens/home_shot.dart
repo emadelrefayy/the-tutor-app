@@ -204,10 +204,12 @@ void main() {
     if (scrollToTerms) {
       // كارت المواد تحت الهيدر، فبننزل له عشان الصورة توريه.
       await tester.scrollUntilVisible(
-        find.text('الترم الثاني'),
+        find.text('الترم الأول'),
         240,
         scrollable: find.byType(Scrollable).first,
       );
+      // ننزّل شوية كمان عشان الزرارين يبانوا كاملين تحت بعض.
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 140));
       await tester.pumpAndSettle();
     }
     await _shoot(tester, out);
