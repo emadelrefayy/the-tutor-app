@@ -386,3 +386,5 @@ begin
   ), '[]'::jsonb);
 end;
 $$;
+
+grant execute on function v2.teacher_login_numbers(text, integer) to anon, authenticated;
