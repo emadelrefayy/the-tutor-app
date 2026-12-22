@@ -108,7 +108,11 @@ void main() {
       find.textContaining('${wallet.points} نقطة · ${wallet.wins} فوز'),
       findsOneWidget,
     );
-    expect(find.text('${standings.first.score} نقطة · ${standings.first.correct} صح'), findsOneWidget);
+    expect(
+      find.text('${standings.first.score} نقطة · صح ${standings.first.correct} · '
+          'غلط ${standings.first.wrong}'),
+      findsOneWidget,
+    );
     // اسم المحفظة اللي إيماد اختاره بالحرف.
     expect(find.text('رصيد الجوالات'), findsOneWidget);
     expect(

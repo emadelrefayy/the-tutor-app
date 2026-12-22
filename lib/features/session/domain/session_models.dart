@@ -182,6 +182,7 @@ class SessionStanding {
     required this.name,
     required this.score,
     required this.correct,
+    required this.answered,
   });
 
   final int rank;
@@ -189,12 +190,19 @@ class SessionStanding {
   final int score;
   final int correct;
 
+  /// عدد الأسئلة اللي اللاعب جاوبها (صح + غلط).
+  final int answered;
+
+  /// عدد الإجابات الغلط = اللي جاوبه ناقص اللي صح.
+  int get wrong => answered - correct;
+
   factory SessionStanding.fromJson(Map<String, dynamic> json) {
     return SessionStanding(
       rank: (json['rank'] as num?)?.toInt() ?? 0,
       name: (json['name'] as String?) ?? '',
       score: (json['score'] as num?)?.toInt() ?? 0,
       correct: (json['correct'] as num?)?.toInt() ?? 0,
+      answered: (json['answered'] as num?)?.toInt() ?? 0,
     );
   }
 }

@@ -362,7 +362,9 @@ class SessionResultView extends StatelessWidget {
               (s) => ListTile(
                 leading: CircleAvatar(child: Text('${s.rank}')),
                 title: Text(s.name),
-                trailing: Text('${s.score} نقطة · ${s.correct} صح'),
+                trailing: Text(
+                  '${s.score} نقطة · صح ${s.correct} · غلط ${s.wrong}',
+                ),
               ),
             ),
             if (ui.standings.isEmpty) const Center(child: Text('مفيش نتائج')),
