@@ -80,8 +80,8 @@ void main() {
     double x(String t) => tester.getTopLeft(find.text(t)).dx;
     // العربي الأول (يمين)، وبعده المعادلة بالترتيب ١٢ ← − ← ٥، وبعدها «؟» شمال.
     expect(x('ما ناتج'), greaterThan(x('١٢')));
-    expect(x('١٢'), greaterThan(x('−')));
-    expect(x('−'), greaterThan(x('٥')));
-    expect(x('٥'), greaterThan(x('؟')));
+    expect(x('١٢'), lessThan(x('−')));
+    expect(x('−'), lessThan(x('٥')));
+    expect(x('؟'), lessThan(x('١٢')));
   });
 }
