@@ -151,3 +151,21 @@ session token or the teacher key itself.
 No secrets in this repository: no `service_role` key, no connection string, no
 PIN. Only the publishable key ships with the app, and it can do nothing beyond
 calling the student functions.
+
+### الإعلان (بوست من الداشبورد)
+المدرّس بيكتب جملة في الداشبورد ويضغط بوست، فتظهر في اللعبة في كارت على
+الرئيسية فوق «جدول المذاكرة». السلسلة كاملة:
+
+- **السيرفر:** جدول `v2.announcements` + الدوال `v2.announcement()` (قراءة،
+  من غير توكن)، `v2.teacher_set_announcement(...)`, `v2.teacher_clear_announcement(...)`,
+  `v2.teacher_announcements(...)` — كلها `SECURITY DEFINER`، والكتابة بمفتاح المدرّس.
+- **الداشبورد:** `lib/features/announcements/` (شاشة + repository + domain).
+- **اللعبة:** `lib/features/announcement/` — الكارت في `home_screen.dart`،
+  والقراءة من `announcement()` مع نسخة محفوظة على الجهاز للعرض أوفلاين.
+
+الحالة الحالية: مجرّبة لايف في ٢٢/١٢/٢٠٢٦ — كتابة ← ظهور في قراءة الطالب ←
+مسح ← رجوع `null`.
+
+### النسخة الحالية
+`0.3.6+9` — التحميل من ريبو
+[`the-tutor-downloads`](https://github.com/emadelrefayy/the-tutor-downloads/releases/latest).
