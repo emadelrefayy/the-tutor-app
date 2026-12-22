@@ -119,7 +119,8 @@ class SessionController extends StateNotifier<SessionUiState> {
     state = state.copyWith(
       busy: false,
       phase: SessionPhase.lobby,
-      code: info.code,
+      // لو السيرفر مارجّعش الكود، بنستخدم اللي الطالب كتبه.
+      code: info.code.isEmpty ? code.toUpperCase() : info.code,
       isHost: false,
       questionCount: info.questionCount,
       durationSeconds: info.durationSeconds,

@@ -166,7 +166,9 @@ begin
   select v_session.id, s.id, s.display_name from v2.students s where s.id = v_student
   on conflict do nothing;
 
-  return jsonb_build_object('session_id', v_session.id, 'status', v_session.status,
+  -- الكود بيرجع هنا كمان: التطبيق بيعتمد عليه في كل نداء بعده.
+  return jsonb_build_object('code', v_session.code,
+                            'session_id', v_session.id, 'status', v_session.status,
                             'question_count', v_session.question_count,
                             'duration_seconds', v_session.duration_seconds);
 end;

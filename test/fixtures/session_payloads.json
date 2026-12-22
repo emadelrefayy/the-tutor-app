@@ -1,0 +1,344 @@
+{
+ "create": {
+  "code": "EQKHKF",
+  "status": "lobby",
+  "session_id": "c4c20af9-80c1-46c8-9f1e-06823502aa58",
+  "question_count": 10,
+  "duration_seconds": 180
+ },
+ "join": {
+  "code": "EQKHKF",
+  "status": "lobby",
+  "session_id": "c4c20af9-80c1-46c8-9f1e-06823502aa58",
+  "question_count": 10,
+  "duration_seconds": 180
+ },
+ "lobby": {
+  "code": "EQKHKF",
+  "status": "lobby",
+  "is_host": true,
+  "players": [
+   {
+    "name": "سليم",
+    "joined_at": "2026-12-22T09:23:37.975261+02:00"
+   },
+   {
+    "name": "مريم",
+    "joined_at": "2026-12-22T09:23:37.979049+02:00"
+   }
+  ],
+  "question_count": 10,
+  "duration_seconds": 180
+ },
+ "start": {
+  "ends_at": "2026-12-22T09:26:37.980275+02:00",
+  "started_at": "2026-12-22T09:23:37.980275+02:00"
+ },
+ "state_running": {
+  "code": "EQKHKF",
+  "status": "running",
+  "answers": [],
+  "ends_at": "2026-12-22T09:26:37.980275+02:00",
+  "is_host": false,
+  "my_score": 0,
+  "questions": [
+   {
+    "id": "Q2-1",
+    "kind": "choice",
+    "prompt": "سؤال 2-1",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 1
+   },
+   {
+    "id": "Q1-1",
+    "kind": "choice",
+    "prompt": "سؤال 1-1",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 2
+   },
+   {
+    "id": "Q3-2",
+    "kind": "choice",
+    "prompt": "سؤال 3-2",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 3
+   },
+   {
+    "id": "Q2-4",
+    "kind": "choice",
+    "prompt": "سؤال 2-4",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 4
+   },
+   {
+    "id": "Q3-4",
+    "kind": "choice",
+    "prompt": "سؤال 3-4",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 5
+   },
+   {
+    "id": "Q1-3",
+    "kind": "choice",
+    "prompt": "سؤال 1-3",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 6
+   },
+   {
+    "id": "Q3-3",
+    "kind": "choice",
+    "prompt": "سؤال 3-3",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 7
+   },
+   {
+    "id": "Q2-3",
+    "kind": "choice",
+    "prompt": "سؤال 2-3",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 8
+   },
+   {
+    "id": "Q1-2",
+    "kind": "choice",
+    "prompt": "سؤال 1-2",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 9
+   },
+   {
+    "id": "Q2-2",
+    "kind": "choice",
+    "prompt": "سؤال 2-2",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 10
+   }
+  ],
+  "my_correct": 0,
+  "my_answered": 0,
+  "seconds_left": 180,
+  "question_count": 10
+ },
+ "answer_0": {
+  "correct": true
+ },
+ "answer_1": {
+  "correct": true
+ },
+ "answer_2": {
+  "correct": true
+ },
+ "answer_again": {
+  "error": "already_answered"
+ },
+ "state_after": {
+  "code": "EQKHKF",
+  "status": "running",
+  "answers": [
+   {
+    "chosen": 0,
+    "correct": true,
+    "position": 1
+   },
+   {
+    "chosen": 0,
+    "correct": true,
+    "position": 2
+   },
+   {
+    "chosen": 0,
+    "correct": true,
+    "position": 3
+   }
+  ],
+  "ends_at": "2026-12-22T09:26:37.980275+02:00",
+  "is_host": false,
+  "my_score": 30,
+  "questions": [
+   {
+    "id": "Q2-1",
+    "kind": "choice",
+    "prompt": "سؤال 2-1",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 1
+   },
+   {
+    "id": "Q1-1",
+    "kind": "choice",
+    "prompt": "سؤال 1-1",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 2
+   },
+   {
+    "id": "Q3-2",
+    "kind": "choice",
+    "prompt": "سؤال 3-2",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 3
+   },
+   {
+    "id": "Q2-4",
+    "kind": "choice",
+    "prompt": "سؤال 2-4",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 4
+   },
+   {
+    "id": "Q3-4",
+    "kind": "choice",
+    "prompt": "سؤال 3-4",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 5
+   },
+   {
+    "id": "Q1-3",
+    "kind": "choice",
+    "prompt": "سؤال 1-3",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 6
+   },
+   {
+    "id": "Q3-3",
+    "kind": "choice",
+    "prompt": "سؤال 3-3",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 7
+   },
+   {
+    "id": "Q2-3",
+    "kind": "choice",
+    "prompt": "سؤال 2-3",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 8
+   },
+   {
+    "id": "Q1-2",
+    "kind": "choice",
+    "prompt": "سؤال 1-2",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 9
+   },
+   {
+    "id": "Q2-2",
+    "kind": "choice",
+    "prompt": "سؤال 2-2",
+    "options": [
+     "أ",
+     "ب",
+     "ج"
+    ],
+    "position": 10
+   }
+  ],
+  "my_correct": 3,
+  "my_answered": 3,
+  "seconds_left": 180,
+  "question_count": 10
+ },
+ "finish": {
+  "status": "finished",
+  "standings": [
+   {
+    "name": "مريم",
+    "rank": 1,
+    "score": 30,
+    "correct": 3,
+    "answered": 3
+   },
+   {
+    "name": "سليم",
+    "rank": 2,
+    "score": 0,
+    "correct": 0,
+    "answered": 0
+   }
+  ]
+ },
+ "points": {
+  "wins": 0,
+  "points": 0,
+  "sessions_played": 4
+ },
+ "rematch": {
+  "code": "MSASQA",
+  "status": "lobby",
+  "session_id": "3a9dd30c-672d-423d-b7bf-dab294d7f11c",
+  "question_count": 10,
+  "duration_seconds": 180
+ }
+}
