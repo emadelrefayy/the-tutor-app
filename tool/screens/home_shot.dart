@@ -1,0 +1,188 @@
+// صورة حقيقية للصفحة الرئيسية بعد إضافة هيدر الأكونت.
+//
+//   flutter test tool/screens/home_shot.dart
+//
+// الصورة بتتحفظ في /downloads/home_header.png وبتبان فيها الأيقونة والاسم
+// والحاجات بتاعة الطالب من فوق.
+
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:exam_night/core/di/providers.dart';
+import 'package:exam_night/core/storage/file_store.dart';
+import 'package:exam_night/core/storage/key_value_store.dart';
+import 'package:exam_night/core/theme/app_theme.dart';
+import 'package:exam_night/features/auth/domain/auth_repository.dart';
+import 'package:exam_night/features/auth/domain/student_session.dart';
+import 'package:exam_night/features/balance/domain/balance_repository.dart';
+import 'package:exam_night/features/balance/presentation/balance_controller.dart';
+import 'package:exam_night/features/balance/domain/student_balance.dart';
+import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
+import 'package:exam_night/features/characters/presentation/avatar_controller.dart';
+import 'package:exam_night/features/characters/presentation/characters_controller.dart';
+import 'package:exam_night/features/home/presentation/home_screen.dart';
+import 'package:exam_night/features/play/domain/attempt_outcome.dart';
+import 'package:exam_night/features/play/domain/play_request.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _FakeBalance implements BalanceRepository {
+  @override
+  Future<StudentBalance?> localBalance(int grade) async => _row();
+  @override
+  Future<StudentBalance> applyDelta(int grade, int delta) async => _row();
+  @override
+  Future<StudentBalance?> refresh(int grade, String token) async => _row();
+  @override
+  Future<void> sync(String token) async {}
+  StudentBalance _row() => StudentBalance(
+      grade: 4, balance: 480, updatedAt: DateTime.utc(2026, 12, 22));
+}
+
+class _FakeAuth implements AuthRepository {
+  @override
+  Future<StudentSession?> restoreSession() async => StudentSession(
+        token: 'shot-token',
+        studentId: 'shot-student',
+        displayName: 'إيماد',
+        grade: 4,
+        signedInAt: DateTime.utc(2026, 12, 22),
+      );
+  @override
+  Future<StudentSession> login({
+    required String name,
+    required String number,
+    required String pin,
+  }) async =>
+      StudentSession(
+        token: 'shot-token',
+        studentId: 'shot-student',
+        displayName: name,
+        grade: 4,
+        signedInAt: DateTime.utc(2026, 12, 22),
+      );
+  @override
+  Future<void> signOut() async {}
+}
+
+class _FakeSubmitter implements AttemptSubmitter {
+  @override
+  Future<AttemptOutcome> submit({
+    required String token,
+    required String questionId,
+    required int hintsUsed,
+    int? chosenIndex,
+    String? writtenAnswer,
+  }) async =>
+      const AttemptOutcome(
+        saved: true,
+        correct: true,
+        points: 15,
+        duplicate: false,
+        capped: false,
+      );
+}
+
+Future<void> _shoot(WidgetTester tester, String path) async {
+  final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey('shot-root')),
+  );
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 2);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    File(path).writeAsBytesSync(data!.buffer.asUint8List());
+  });
+}
+
+void main() {
+  late ContentPack pack;
+
+  setUpAll(() async {
+    pack = ContentPack.fromJson(
+      jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+
+    const families = {
+      'ReadexPro': 'assets/fonts/ReadexPro-Regular.ttf',
+      'Cairo': 'assets/fonts/Cairo-Regular.ttf',
+      'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
+      'Roboto': 'assets/fonts/ReadexPro-Regular.ttf',
+      'MaterialIcons':
+          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    };
+    for (final entry in families.entries) {
+      final file = File(entry.value);
+      if (!file.existsSync()) continue;
+      final loader = FontLoader(entry.key)
+        ..addFont(Future.value(ByteData.view(file.readAsBytesSync().buffer)));
+      await loader.load();
+    }
+  });
+
+  Future<void> pumpHome(
+      WidgetTester tester, ThemeData theme, String out) async {
+    SharedPreferences.setMockInitialValues({});
+    final kv = await KeyValueStore.open();
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(kv),
+        fileStoreProvider.overrideWithValue(
+            FileStore(directory: Directory.systemTemp.createTempSync('hs'))),
+        authRepositoryProvider.overrideWithValue(_FakeAuth()),
+        balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
+        contentPackProvider.overrideWith((ref) async => pack),
+        charactersProvider.overrideWith((ref) async => pack.characters),
+        attemptSubmitterProvider.overrideWithValue(_FakeSubmitter()),
+      ],
+      child: RepaintBoundary(
+        key: const ValueKey('shot-root'),
+        child: MaterialApp(
+          theme: theme,
+          debugShowCheckedModeBanner: false,
+          locale: const Locale('ar'),
+          builder: (context, child) => Directionality(
+            textDirection: TextDirection.rtl,
+            child: child ?? const SizedBox.shrink(),
+          ),
+          home: const HomeScreen(),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    // صور الشخصيات لازم تكون محمّلة قبل الصورة، وإلا الوش بيطلع مربع فاضي.
+    await tester.runAsync(() async {
+      for (final c in pack.characters) {
+        await precacheImage(
+          AssetImage('assets/characters/${c.id}/avatar.png'),
+          tester.element(find.byType(HomeScreen)),
+        );
+      }
+    });
+    await tester.pumpAndSettle();
+    // الرصيد بيتقري أول ما الكونترولر يتعمل؛ في الاختبار الجلسة بتوصل بعد أول
+    // بناء، فبنعيد تشغيله بعد ما الجلسة ثبتت عشان الصورة تطلع برصيد حقيقي.
+    final container =
+        ProviderScope.containerOf(tester.element(find.byType(HomeScreen)));
+    container.invalidate(balanceControllerProvider);
+    // وش سليم، زي أيقونة التطبيق، بدل أول شخصية في البنك.
+    await container.read(avatarProvider.notifier).choose('salim');
+    await tester.pumpAndSettle();
+    await _shoot(tester, out);
+  }
+
+  testWidgets('home header light', (tester) async {
+    await pumpHome(tester, AppTheme.light(), '/downloads/home_header.png');
+  });
+}

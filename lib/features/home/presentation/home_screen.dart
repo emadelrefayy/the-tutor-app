@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
 import '../../balance/presentation/balance_card.dart';
+import '../../balance/presentation/balance_controller.dart';
 import '../../characters/presentation/characters_screen.dart';
 import '../../characters/presentation/student_avatar.dart';
 import '../../content/presentation/content_status_card.dart';
@@ -24,7 +25,6 @@ import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
 import '../../session/presentation/session_screens.dart';
-import '../../presence/presentation/online_badge.dart';
 import '../../presence/presentation/presence_card.dart';
 import '../../presence/presentation/presence_controller.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -85,22 +85,88 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
+/// هيدر الرئيسية: وش الطالب، واسمه، وسنه الدراسي وترمه، ونقطه، وحالة الاتصال.
+///
+/// الوش من الشخصية اللي الطالب اختارها (`StudentAvatar`)، والضغط عليه بيفتح
+/// شاشة الشخصيات عشان يغيّرها. الأرقام كلها من نفس المصادر اللي الكروت
+/// بتقرا منها، فمفيش رقم بيتحسب مرتين بطريقتين.
+class _AccountHeader extends ConsumerWidget {
+  const _AccountHeader();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final session = ref.watch(currentSessionProvider);
+    final balance = ref.watch(balanceControllerProvider);
+    final grade = session?.grade;
+
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 4),
+      child: Row(
+        children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(999),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const CharactersScreen()),
+            ),
+            child: const StudentAvatar(size: 52, showName: false),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '${Strings.greeting} ${session?.displayName ?? ''}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        [
+                          if (grade != null) Strings.gradeName(grade),
+                          '${balance?.balance ?? 0} نقطة',
+                        ].join(' · '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _PlayTab extends ConsumerWidget {
   const _PlayTab();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final session = ref.watch(currentSessionProvider);
     final theme = Theme.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('${Strings.greeting} ${session?.displayName ?? ''}'),
+        toolbarHeight: 84,
+        titleSpacing: 12,
+        // هيدر الأكونت: وش الطالب واسمه وحاجاته، من فوق كل حاجة في الرئيسية.
+        title: const _AccountHeader(),
         actions: [
-          const Padding(
-            padding: EdgeInsetsDirectional.only(end: 12),
-            child: Center(child: OnlineBadge()),
-          ),
           // زرار الإعدادات، وعليه شارة عدد الأخطاء المحفوظة (زي القديمة).
           _SettingsButton(),
         ],
