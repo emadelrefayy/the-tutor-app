@@ -11,10 +11,6 @@ library;
 
 import 'package:flutter/widgets.dart';
 
-const String _mathChars = '0123456789٠١٢٣٤٥٦٧٨٩.,٫٬+-−×÷=<>≤≥%٪()_';
-
-bool _isMathChar(String ch) =>
-    _mathChars.contains(ch) || ch == ' ' || ch == '\u00a0';
 
 bool _hasDigitOrOperator(String s) =>
     RegExp(r'[0-9٠-٩=+\-−×÷<>_%٪]').hasMatch(s);
@@ -49,6 +45,12 @@ List<MathSegment> mathSegments(String text) {
   }
 
   for (final part in parts) {
+    // المسافة لوحدها ما بتقطعش المقطع وما بتغيّرش نوعه — عشان «= ______»
+    // يفضلوا مقطع واحد بترتيبهم الصح.
+    if (part.trim().isEmpty && bufferIsMath != null) {
+      buffer.write(part);
+      continue;
+    }
     final isMath = _hasDigitOrOperator(part);
     if (bufferIsMath == null || bufferIsMath == isMath) {
       bufferIsMath = isMath;
@@ -91,38 +93,65 @@ Widget mathText(String text, {TextStyle? style, TextAlign? textAlign}) {
         for (final segment in math)
           Padding(
             padding: const EdgeInsets.only(bottom: 2),
-            child: Text(
-              segment.text,
-              style: style,
+            // سطر كامل LTR، والكلمات مرتّبة من الشمال لليمين واحدة ورا التانية
+            // من غير ما نسيب محرك الاتجاهات يرتّبها بنفسه.
+            child: Directionality(
               textDirection: TextDirection.ltr,
-              textAlign: TextAlign.left,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  textDirection: TextDirection.ltr,
+                  spacing: 6,
+                  runSpacing: 2,
+                  children: _mathTokens(segment.text, style),
+                ),
+              ),
             ),
           ),
       ],
     );
   }
 
-  return Text.rich(
-    TextSpan(
-      children: [
-        for (final segment in segments)
-          if (segment.isMath)
-            WidgetSpan(
-              alignment: PlaceholderAlignment.baseline,
-              baseline: TextBaseline.alphabetic,
-              child: Text(
-                segment.text,
-                style: style,
-                textDirection: TextDirection.ltr,
-              ),
-            )
-          else
-            TextSpan(text: segment.text, style: style),
-      ],
-    ),
-    style: style,
-    textAlign: textAlign,
+  // سطر واحد بيرتّب المقاطع بنفسه: العربي RTL والتعبير LTR، والترتيب
+  // المنطقي محفوظ مهما كان اتجاه السطر اللي حواليه.
+  return Wrap(
+    textDirection: TextDirection.rtl,
+    alignment: WrapAlignment.start,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    spacing: 4,
+    runSpacing: 4,
+    children: [
+      for (final segment in segments)
+        if (segment.isMath)
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              textDirection: TextDirection.ltr,
+              children: _mathTokens(segment.text, style),
+            ),
+          )
+        else
+          Text(
+            segment.text.trim(),
+            style: style,
+            textDirection: TextDirection.rtl,
+          ),
+    ],
   );
+}
+
+/// كلمات المقطع الرياضي كـ[Text] منفصلين بالترتيب المنطقي.
+///
+/// ليه مش [Text] واحد؟ لأن محرك الاتجاهات بيرتّب المقاطع اللي كلها أرقام
+/// وعمليات (كلها محايدة) من اليمين للشمال جوه نص عربي، فتطلع المعادلة
+/// مقلوبة. لما كل كلمة تبقى عنصر لوحده في [Row] بـLTR، الترتيب بيبقى
+/// ترتيب الكتابة بالحرف مهما كان اتجاه السطر اللي حواليه.
+List<Widget> _mathTokens(String text, TextStyle? style) {
+  return [
+    for (final token in text.trim().split(RegExp(r'\s+')))
+      if (token.isNotEmpty) Text(token, style: style),
+  ];
 }
 
 /// أطول تعبير يتحطّ جوه السطر؛ الأطول منه بياخد سطر لوحده.

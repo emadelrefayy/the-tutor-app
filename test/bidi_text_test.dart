@@ -1,6 +1,6 @@
 // التعبيرات الرياضية جوه النص العربي: الأرقام والعلامات بترتيبها.
 import 'package:exam_night/core/l10n/bidi_text.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -39,8 +39,11 @@ void main() {
       textDirection: TextDirection.rtl,
       child: Center(child: mathText('٢٠ ÷ ٤ = ؟')),
     ));
-    final texts = tester.widgetList<Text>(find.byType(Text));
-    expect(texts.any((t) => t.textDirection == TextDirection.ltr), isTrue);
+    expect(find.byType(Directionality), findsWidgets);
+    final ltr = tester
+        .widgetList<Directionality>(find.byType(Directionality))
+        .where((d) => d.textDirection == TextDirection.ltr);
+    expect(ltr, isNotEmpty);
   });
 
   testWidgets('التعبير الطويل بياخد سطر لوحده ويلف', (tester) async {
@@ -55,10 +58,30 @@ void main() {
       ),
     ));
     final ltr = tester
-        .widgetList<Text>(find.byType(Text))
-        .where((t) => t.textDirection == TextDirection.ltr)
-        .toList();
+        .widgetList<Directionality>(find.byType(Directionality))
+        .where((d) => d.textDirection == TextDirection.ltr);
     expect(ltr, isNotEmpty);
-    expect(ltr.first.data, contains('٤٧٫١٨'));
+    expect(find.textContaining('٤٧٫١٨'), findsWidgets);
+  });
+
+  testWidgets('المعادلة بتتقرأ من الشمال لليمين والعربي حواليها صح', (tester) async {
+    // مواضع الكلمات الحقيقية على الشاشة — مش شكل الكود.
+    await tester.pumpWidget(MaterialApp(
+      home: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          body: Center(
+            child: mathText('ما ناتج ١٢ − ٥ ؟',
+                style: const TextStyle(fontSize: 24)),
+          ),
+        ),
+      ),
+    ));
+    double x(String t) => tester.getTopLeft(find.text(t)).dx;
+    // العربي الأول (يمين)، وبعده المعادلة بالترتيب ١٢ ← − ← ٥، وبعدها «؟» شمال.
+    expect(x('ما ناتج'), greaterThan(x('١٢')));
+    expect(x('١٢'), greaterThan(x('−')));
+    expect(x('−'), greaterThan(x('٥')));
+    expect(x('٥'), greaterThan(x('؟')));
   });
 }

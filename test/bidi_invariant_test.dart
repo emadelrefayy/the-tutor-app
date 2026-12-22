@@ -17,6 +17,20 @@ void main() {
     }
   });
 
+  test('كل علامة رياضية بتظهر مرة واحدة بعددها في النص الخام', () {
+    final raw = jsonDecode(
+        File('test/fixtures_100_prompts.json').readAsStringSync()) as List;
+    const ops = ['=', '+', '−', '×', '÷', '<', '>'];
+    for (final prompt in raw.cast<String>()) {
+      final rendered = mathSegments(prompt).map((s) => s.text).join();
+      for (final op in ops) {
+        final before = op.allMatches(prompt).length;
+        final after = op.allMatches(rendered).length;
+        expect(after, before, reason: '$op اتكرر أو ضاع في: $prompt');
+      }
+    }
+  });
+
   test('مفيش قطع جوه كلمة عربية', () {
     final raw = jsonDecode(
         File('test/fixtures_100_prompts.json').readAsStringSync()) as List;
