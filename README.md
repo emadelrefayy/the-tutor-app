@@ -14,6 +14,9 @@ schema next to the old live game so nothing there is touched.
 تطبيق موبايل بيسأل الطالب أسئلة من منهجه (صف + مادة + ترم)، بيحسب النقاط على
 السيرفر مش على الموبايل، وبيفضل شغال من غير نت ويزامن لوحده لما النت يرجع.
 
+وفيه **جدول مذاكرة** الطالب بيعمله بنفسه (مادة → يوم → وقت) في ٣ ضغطات، بيتحفظ
+على جهازه وبيشتغل أوفلاين. التفاصيل في [`docs/study-plan.md`](docs/study-plan.md).
+
 ### إيه اللي محتاج يتسطّب على اللابتوب
 1. **Flutter** (القناة المستقرة). اتأكد بالأمر:
    ```
@@ -50,7 +53,7 @@ build/app/outputs/flutter-apk/app-release.apk
 ```
 flutter test
 ```
-٤٢ اختبار. آخر مرة كلهم نجحوا و`flutter analyze` طلع «No issues found».
+١٥٤ اختبار. آخر مرة كلهم نجحوا و`flutter analyze` طلع «No issues found».
 
 وفي اختبارات SQL على قاعدة البيانات في `supabase/tests/` — بتتشغّل في SQL editor.
 
@@ -66,6 +69,7 @@ flutter test
 | [`docs/content-pipeline.md`](docs/content-pipeline.md) | خط إنتاج المحتوى: الكتب ← الفهارس ← البنوك ← السيرفر ← التطبيق |
 | [`docs/answers-and-folding.md`](docs/answers-and-folding.md) | قواعد التصحيح والطيّة (الإجابة المكتوبة إمتى تتحسب صح) |
 | [`docs/adding-subject-or-grade.md`](docs/adding-subject-or-grade.md) | إزاي تضيف مادة أو صف جديد |
+| [`docs/study-plan.md`](docs/study-plan.md) | جدول المذاكرة: الطالب بيعمله بنفسه، محفوظ على الجهاز، وشغال أوفلاين |
 | [`docs/known-gaps.md`](docs/known-gaps.md) | الفجوات المعروفة والناقص |
 | [`docs/first_run_ar.md`](docs/first_run_ar.md) | خطوات أول تشغيل بالترتيب |
 | [`docs/data_gaps.md`](docs/data_gaps.md) | سجل كل قرار وكل فجوة في المحتوى بالتفصيل |
@@ -101,6 +105,10 @@ A Flutter revision game for students. Questions come from the school curriculum
 (grade + subject + term). Points are computed on the server, never on the phone.
 The app works offline and syncs by itself when the network comes back.
 
+It also has a **study timetable** the student builds in three taps (subject →
+day → time). It is stored on the phone and works fully offline; see
+[`docs/study-plan.md`](docs/study-plan.md).
+
 ### Requirements
 - Flutter (stable channel) with a working Android toolchain (`flutter doctor`)
 - Android Studio (brings the SDK and Java)
@@ -123,7 +131,7 @@ works offline.
 ```
 flutter test
 ```
-42 widget/unit tests, plus SQL checks under `supabase/tests/` that run in the
+154 widget/unit tests, plus SQL checks under `supabase/tests/` that run in the
 SQL editor.
 
 ### Before the first run

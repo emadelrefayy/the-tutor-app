@@ -55,6 +55,12 @@
 | `teacher_week_board(key)` / `teacher_honour_entries(key)` | لوحات المدرّس |
 | `teacher_grant_honour` / `teacher_honour_candidates` / `teacher_record_consent` / `teacher_review_honour_photo` | التكريم وصوره |
 | `teacher_settings(key)` / `teacher_set_setting(key, ...)` | الإعدادات |
+| `teacher_roster(key)` | كل الطلبة **مع الرصيد** في نفس الرد (من غير نداء تاني) |
+| `teacher_update_student(key, student_id, name, grade)` | تعديل اسم/صف؛ لو الصف اتغيّر الرصيد بينتقل معاه لصفه الجديد |
+| `teacher_set_balance(key, student_id, grade, balance)` | تحديد الرصيد بقيمة مطلقة (مش فرق)، مع رفع `revision` |
+| `teacher_set_announcement(key, text)` / `teacher_clear_announcement(key)` | إعلان للمدرّس/المدرسة يظهر لكل الطلبة |
+| `teacher_announcements(key)` | الإعلانات الحالية + سجلها |
+| `teacher_add_login_no(key, ...)` | إضافة رقم دخول يدويًا (لو التسلسل التلقائي مش مطلوب) |
 
 ### داخلية (مش متاحة للعميل)
 `assert_teacher`, `auth_student`, `norm_name`, `norm_number`, `token_hash`,
@@ -97,6 +103,12 @@
 20261219001200_fold_letter_forms.sql      أشكال الحروف
 20261219001300_fold_order.sql             ترتيب الطيّة
 20261219001400_fold_plain_literals.sql    الطيّة بحروف عادية
+20261222000700_accepted_indices.sql       قبول أكتر من إجابة مكتوبة
+20261222000800_login_accounts.sql         حساب دخول لكل طالب
+20261222000900_teacher_add_login_no.sql   إضافة رقم دخول يدويًا
+20261222001000_login_no_counter.sql       رقم الدخول بقى عدّاد (١٠، ١١، ١٢ …)
+20261222001100_teacher_announcement.sql   دوال الإعلان (set/clear/list)
+20261222001200_teacher_student_admin.sql  أدمن الطالب: الرصيد مع نقل الصف
 ```
 
 **مهم**: الملفات دي بتتلصق في SQL editor. الـeditor بينفّذ الجملة لوحدها، فأي
