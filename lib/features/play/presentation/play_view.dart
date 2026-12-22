@@ -279,7 +279,7 @@ class _QuestionCard extends ConsumerWidget {
                 ),
               ),
             Text(
-              isolateMath(question.prompt),
+              question.prompt,
               style: theme.textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
@@ -370,7 +370,7 @@ class _QuestionCard extends ConsumerWidget {
                     Expanded(
                       child: _OptionButton(
                         minHeight: 84,
-                        label: isolateMath(question.options[option]),
+                        label: question.options[option],
                         state: _optionState(question, option, round),
                         onTap: round.isAnswered
                             ? null
@@ -388,7 +388,7 @@ class _QuestionCard extends ConsumerWidget {
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _OptionButton(
                     minHeight: 60,
-                    label: isolateMath(question.options[option]),
+                    label: question.options[option],
                     state: _optionState(question, option, round),
                     onTap:
                         round.isAnswered || round.fiftyHidden.contains(option)
@@ -412,7 +412,7 @@ class _QuestionCard extends ConsumerWidget {
               ),
               if (question.explanation.isNotEmpty) ...[
                 const SizedBox(height: 4),
-                Text(isolateMath(question.explanation), style: theme.textTheme.bodyMedium),
+                mathText(question.explanation, style: theme.textTheme.bodyMedium),
               ],
               const SizedBox(height: 6),
               if (round.submitting)
@@ -851,7 +851,7 @@ class _FinishedCard extends ConsumerWidget {
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
-                                isolateMath(_promptOf(round, id)!),
+                                _promptOf(round, id)!,
                                 style: theme.textTheme.bodyMedium,
                               ),
                             ),

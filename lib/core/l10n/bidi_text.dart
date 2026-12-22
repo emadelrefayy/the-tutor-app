@@ -1,58 +1,126 @@
-/// عزل التعبيرات الرياضية جوه النص العربي.
+/// عرض التعبيرات الرياضية جوه نص عربي من غير ما ترتيبها يتقلب.
 ///
-/// المشكلة: النص عربي (RTL) وجواه «٧ × ٨» أو «١٢ − ٥». علامات × − ÷ محايدة
-/// (neutral) في Unicode، فالـbidi بيعيد ترتيب الأجزاء حوالين الأرقام، و«١٢ − ٥»
-/// تظهر «٥ − ١٢» — سؤال مختلف تمامًا في الطرح والقسمة.
+/// المشكلة: «١٢ − ٥» جوه سطر عربي بتظهر «٥ − ١٢»، و«٢٠ ÷ ٤ =» بتظهر بترتيب
+/// مقلوب — وده بيخلّي الطالب يحل سؤال غير اللي مكتوب. علامات العزل بالـUnicode
+/// (LRI/PDI) مش كفاية مع الأرقام العربية-الهندية، لأن محرك الرسم بيقرر بنفسه.
 ///
-/// الحل: نحط كل مقطع فيه أرقام بين U+2066 (LRI) وU+2069 (PDI). العزل بيخلّي
-/// المقطع يترسم زي ما هو مكتوب من غير ما يتأثر باتجاه النص العربي حواليه،
-/// وده معيار Unicode للغرض ده بالظبط — مش قلب نص يدوي.
+/// الحل: تقسيم النص لمقاطع، وكل مقطع فيه أرقام/عمليات بيترسم كـ[TextSpan]
+/// بـ`textDirection: TextDirection.ltr`. النص المنطوق (toPlainText) بيفضل زي
+/// ما هو من غير أي حروف مخفية، والتعبير بيلف على السطور عادي لأنه TextSpan.
 library;
 
-const String _lri = '\u2066';
-const String _pdi = '\u2069';
+import 'package:flutter/widgets.dart';
 
-/// الأرقام (عربية-هندية ولاتينية) وما ينفعش يكون جوه التعبير.
-const String _mathChars = '0123456789٠١٢٣٤٥٦٧٨٩.,٫٬+-−×÷=<>≤≥%٪():/÷';
+const String _mathChars = '0123456789٠١٢٣٤٥٦٧٨٩.,٫٬+-−×÷=<>≤≥%٪()_';
 
-bool _isMath(String ch) => _mathChars.contains(ch) || ch == ' ' || ch == '\u00a0';
+bool _isMathChar(String ch) =>
+    _mathChars.contains(ch) || ch == ' ' || ch == '\u00a0';
 
-bool _hasDigit(String s) => RegExp(r'[0-9٠-٩]').hasMatch(s);
+bool _hasDigitOrOperator(String s) =>
+    RegExp(r'[0-9٠-٩=+\-−×÷<>_%٪]').hasMatch(s);
 
-/// بيحط العزل حوالين كل مقطع فيه أرقام، وبيرجّع النص زي ما هو لو مفيش أرقام.
-String isolateMath(String text) {
-  if (text.isEmpty) return text;
-  final buffer = StringBuffer();
+/// مقطع من النص: رياضيات (يترسم LTR) أو نص عادي.
+class MathSegment {
+  const MathSegment(this.text, {required this.isMath});
+  final String text;
+  final bool isMath;
+}
+
+/// تقسيم النص لمقاطع رياضية وغير رياضية.
+List<MathSegment> mathSegments(String text) {
+  final segments = <MathSegment>[];
+  if (text.isEmpty) return segments;
   final run = StringBuffer();
 
   void flush() {
     final chunk = run.toString();
     run.clear();
     if (chunk.isEmpty) return;
-    // مسافة زيادة في الآخر بتفضل برّه العزل عشان الكلمة اللي بعدها ما تلزقش.
     final withoutTail = chunk.trimRight();
     final tail = chunk.substring(withoutTail.length);
-    final head = withoutTail.substring(0, withoutTail.length - withoutTail.trimLeft().length);
-    final trimmed = withoutTail.trimLeft();
-    buffer.write(head);
-    if (_hasDigit(trimmed)) {
-      buffer.write(_lri);
-      buffer.write(trimmed);
-      buffer.write(_pdi);
-    } else {
-      buffer.write(trimmed);
+    final head = withoutTail.substring(
+        0, withoutTail.length - withoutTail.trimLeft().length);
+    final core = withoutTail.trimLeft();
+    if (head.isNotEmpty) segments.add(MathSegment(head, isMath: false));
+    if (core.isNotEmpty) {
+      segments.add(MathSegment(core, isMath: _hasDigitOrOperator(core)));
     }
-    buffer.write(tail);
+    if (tail.isNotEmpty) segments.add(MathSegment(tail, isMath: false));
   }
 
   for (final ch in text.split('')) {
-    if (_isMath(ch)) {
+    if (_isMathChar(ch)) {
       run.write(ch);
     } else {
       flush();
-      buffer.write(ch);
+      segments.add(MathSegment(ch, isMath: false));
     }
   }
   flush();
-  return buffer.toString();
+  return segments;
 }
+
+/// [Text] جاهز: العربي باتجاهه، والتعبير الرياضي بـLTR.
+///
+/// [TextSpan] مفيهاش اتجاه لوحدها، فالتعبير بيترسم كـ[WidgetSpan] جواه
+/// `Text(textDirection: ltr)`. ولو التعبير طويل (أطول من [_inlineLimit])،
+/// بيتحطّ في سطر لوحده تحت النص العربي عشان يلف على السطور بدل ما يتقطع.
+Widget mathText(String text, {TextStyle? style, TextAlign? textAlign}) {
+  final segments = mathSegments(text);
+  final math = segments.where((s) => s.isMath).toList();
+  if (math.isEmpty) {
+    return Text(text, style: style, textAlign: textAlign);
+  }
+
+  final longest = math.map((s) => s.text.length).reduce((a, b) => a > b ? a : b);
+  if (longest > _inlineLimit) {
+    final arabic = segments
+        .where((s) => !s.isMath)
+        .map((s) => s.text)
+        .join(' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (arabic.isNotEmpty) Text(arabic, style: style, textAlign: textAlign),
+        const SizedBox(height: 6),
+        for (final segment in math)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 2),
+            child: Text(
+              segment.text,
+              style: style,
+              textDirection: TextDirection.ltr,
+              textAlign: TextAlign.left,
+            ),
+          ),
+      ],
+    );
+  }
+
+  return Text.rich(
+    TextSpan(
+      children: [
+        for (final segment in segments)
+          if (segment.isMath)
+            WidgetSpan(
+              alignment: PlaceholderAlignment.baseline,
+              baseline: TextBaseline.alphabetic,
+              child: Text(
+                segment.text,
+                style: style,
+                textDirection: TextDirection.ltr,
+              ),
+            )
+          else
+            TextSpan(text: segment.text, style: style),
+      ],
+    ),
+    style: style,
+    textAlign: textAlign,
+  );
+}
+
+/// أطول تعبير يتحطّ جوه السطر؛ الأطول منه بياخد سطر لوحده.
+const int _inlineLimit = 18;

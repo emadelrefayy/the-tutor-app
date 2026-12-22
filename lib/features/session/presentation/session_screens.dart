@@ -269,7 +269,7 @@ class _SessionPlayViewState extends State<SessionPlayView> {
           children: [
             LinearProgressIndicator(value: (index + 1) / questions.length),
             const SizedBox(height: 20),
-            Text(isolateMath(question.prompt), style: const TextStyle(fontSize: 20)),
+            mathText(question.prompt, style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 20),
             ...List.generate(question.options.length, (i) {
               final isChosen = _chosen == i;

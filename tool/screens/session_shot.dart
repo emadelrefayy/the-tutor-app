@@ -124,6 +124,52 @@ void main() {
     ),
   );
 
+  final longExpr = SessionUiState(
+    phase: SessionPhase.playing,
+    code: 'DEHAGB',
+    questionCount: 10,
+    state: const SessionState(
+      status: 'running',
+      secondsLeft: 84,
+      myScore: 40,
+      myCorrect: 4,
+      isHost: false,
+      answers: [],
+      questions: [
+        SessionQuestion(
+          position: 3,
+          id: 'q3',
+          prompt: 'أوجد قيمة التعبير: ٣٠ × ٢٫٥ + ٤٧٫١٨ − ٣٫١٢ ÷ ٠٫١ = ______',
+          options: ['٧٥', '٨٠', '٨٥', '٩٠'],
+          kind: 'choice',
+        ),
+      ],
+    ),
+  );
+
+  final mixed = SessionUiState(
+    phase: SessionPhase.playing,
+    code: 'DEHAGB',
+    questionCount: 10,
+    state: const SessionState(
+      status: 'running',
+      secondsLeft: 72,
+      myScore: 50,
+      myCorrect: 5,
+      isHost: false,
+      answers: [],
+      questions: [
+        SessionQuestion(
+          position: 4,
+          id: 'q4',
+          prompt: 'هل التحويل صحيح؟ ٧٨٢ مم = ______ سم باستخدام ٧٨٢ × ١٠',
+          options: ['نعم', 'لا'],
+          kind: 'choice',
+        ),
+      ],
+    ),
+  );
+
   for (final entry in {'light': AppTheme.light(), 'dark': AppTheme.dark()}.entries) {
     final mode = entry.key;
     testWidgets('lobby $mode', (tester) async {
@@ -140,6 +186,16 @@ void main() {
       await _pump(tester, entry.value,
           SessionPlayView(ui: divide, onAnswer: (p, c) async {}),
           '/downloads/session_divide_$mode.png');
+    });
+    testWidgets('long $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionPlayView(ui: longExpr, onAnswer: (p, c) async {}),
+          '/downloads/session_long_$mode.png');
+    });
+    testWidgets('mixed $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionPlayView(ui: mixed, onAnswer: (p, c) async {}),
+          '/downloads/session_mixed_$mode.png');
     });
     testWidgets('result $mode', (tester) async {
       await _pump(tester, entry.value,
