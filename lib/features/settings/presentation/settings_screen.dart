@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/l10n/strings.dart';
-import '../../backup/presentation/backup_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import 'about_screen.dart';
@@ -152,15 +151,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               MaterialPageRoute<void>(builder: (_) => const GradeScreen()),
             ),
           ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.backup_outlined),
-            title: const Text(Strings.settingsBackup),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const BackupScreen()),
-            ),
-          ),
+
           const Divider(),
           // إعادة الربط بالداتابيز (كانت «إعادة الضبط»): بتشوف الاتصال من
           // جديد، وبتوريك مين أونلاين ومين مش فاتح اللعبة دلوقتي.

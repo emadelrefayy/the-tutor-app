@@ -29,6 +29,55 @@ class ContentStatusCard extends ConsumerWidget {
   }
 }
 
+/// «نزّل المحتوى الكامل»: زرار + سبب الفشل الحقيقي (لو فشل).
+///
+/// الزر بيطلب الباكدج من جديد من غير ما يستنى حد. والسبب بيتكتب بالحرف
+/// (شبكة / جلسة / سيرفر) عشان ما نقولش «اتأكد من النت» على كل حاجة.
+class _DownloadPrompt extends ConsumerWidget {
+  const _DownloadPrompt();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final refresh = ref.watch(contentRefreshProvider);
+    final error = refresh.hasError ? '${refresh.error}' : '';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton.icon(
+          onPressed: refresh.isLoading
+              ? null
+              : () {
+                  ref.invalidate(contentPackProvider);
+                  ref.invalidate(contentRefreshProvider);
+                },
+          icon: refresh.isLoading
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.cloud_download_rounded, size: 18),
+          label: Text(
+            refresh.isLoading
+                ? Strings.contentDownloading
+                : Strings.contentRefreshNow,
+          ),
+        ),
+        if (error.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(
+            'رد السيرفر: $error',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 class _Body extends StatelessWidget {
   const _Body({required this.pack, required this.theme});
 
@@ -74,6 +123,9 @@ class _Body extends StatelessWidget {
         // The starter pack is a taste, not the bank. Saying so out loud is the
         // difference between "the game is small" and "the game is broken".
         if (!pack.downloaded) ...[
+          const SizedBox(height: 10),
+          const _DownloadPrompt(),
+
           const SizedBox(height: 10),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

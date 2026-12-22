@@ -22,7 +22,7 @@ String arabicCount(int count, {
 class Strings {
   const Strings._();
 
-  static const String appName = 'لعبة ليلة الامتحان';
+  static const String appName = 'ذا تيوتور';
 
   // الحساب: تسجيل جديد ودخول
   static const String loginTitle = 'لعبتك — حسابك';
@@ -198,9 +198,8 @@ class Strings {
       'والرصيد بيتحسب على السيرفر مش على الموبايل.';
   static const String aboutSourcesTitle = 'المصادر';
   static const String aboutSourcesBody =
-      'الأسئلة متجمّعة من كتب وزارة التربية والتعليم المصرية (نسخ PDF المنشورة)، '
-      'ومراجعة على الكتاب نفسه. مفيش سؤال متألّف ولا مترجم: كل سؤال من الكتاب بنصه، '
-      'والسؤال اللي مش واضح بيتشال ومش بيتخمّن.';
+      'الأسئلة مبنية على كتب وزارة التربية والتعليم المصرية (نسخ PDF المنشورة) ومراجعة على الكتاب نفسه. '
+      'مفيش سؤال مؤلَّف ولا مترجم، وكل سؤال مبني على محتوى الكتاب، والسؤال اللي مش واضح بيتشال ومش بيتخمّن.';
   static const String aboutHowTitle = 'بتتحسب إزاي';
   static const String aboutHowBody =
       'الإجابة الصح = جنيه. الإجابة الغلط بتتحفظ في «الأخطاء» وتقدر تراجعها في أي وقت. '
@@ -212,6 +211,8 @@ class Strings {
   static const String settingsContent = 'أسئلة على الموبايل';
   static const String settingsVersion = 'الإصدار';
   static const String contentTitle = 'المحتوى';
+  static const String contentRefreshNow = 'نزّل المحتوى الكامل دلوقتي';
+  static const String contentDownloading = 'بينزّل المحتوى…';
   static const String contentNeedsNet =
       'محتواك الكامل هينزل أول ما النت يشتغل.';
   static const String homeStatsTitle = 'إحصائياتك';
