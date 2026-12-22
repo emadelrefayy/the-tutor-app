@@ -352,7 +352,9 @@ class SessionResultView extends StatelessWidget {
                       const Text('رصيد الجوالات',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(height: 4),
-                      Text('${ui.wallet!.points} نقطة · ${ui.wallet!.wins} فوز · '
+                      // الوحدة جنيه زي باقي اللعبة، والمحفظة نفسها منفصلة
+                      // واسمها «رصيد الجوالات».
+                      Text('${ui.wallet!.points} جنيه · ${ui.wallet!.wins} فوز · '
                           '${ui.wallet!.sessionsPlayed} جولة'),
                     ],
                   ),
@@ -363,7 +365,7 @@ class SessionResultView extends StatelessWidget {
                 leading: CircleAvatar(child: Text('${s.rank}')),
                 title: Text(s.name),
                 trailing: Text(
-                  '${s.score} نقطة · صح ${s.correct} · غلط ${s.wrong}',
+                  '${s.score} جنيه · صح ${s.correct} · غلط ${s.wrong}',
                 ),
               ),
             ),
