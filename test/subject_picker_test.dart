@@ -252,7 +252,13 @@ void main() {
 
     // A round opened on its own screen, with questions in it.
     expect(find.byType(AppBar), findsOneWidget);
-    expect(find.textContaining(Strings.playQuestionOf), findsOneWidget);
+    // العنوان بيفتح على السؤال الأول، فالعداد بيبقى «سؤال 1 من …».
+    // بنقارن بالشكل الكامل مش كلمة «سؤال» لوحدها، لأن وصف الشخصية فيه
+    // كلمة «السؤال» كمان، فالمطابقة العامة بتلاقي عنصرين.
+    expect(
+      find.textContaining('${Strings.playQuestionOf} 1 ${Strings.playOf}'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 }
