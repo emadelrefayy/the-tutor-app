@@ -601,4 +601,23 @@ void main() {
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/changes_name_dialog.png');
   });
+
+  // نفس الحوارين في الوضع الغامق — السطح والكتابة من الثيم.
+  testWidgets('name change dialog dark', (tester) async {
+    await pump(tester, AppTheme.dark(), const HomeScreen());
+    await tester.tap(find.text(Strings.tabMe).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(Strings.accountName).first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/dialog_name_dark.png');
+  });
+
+  testWidgets('password dialog dark', (tester) async {
+    await pump(tester, AppTheme.dark(), const HomeScreen());
+    await tester.tap(find.text(Strings.tabMe).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(Strings.accountPassword).first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/dialog_password_dark.png');
+  });
 }
