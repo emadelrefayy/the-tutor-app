@@ -23,6 +23,7 @@ import '../../report/presentation/report_screen.dart';
 import '../../school/presentation/school_type_controller.dart';
 import '../../school/presentation/school_type_screen.dart';
 import '../../leaderboard/presentation/leaderboard_screen.dart';
+import '../../session/presentation/session_screens.dart';
 import '../../presence/presentation/online_badge.dart';
 import '../../presence/presentation/presence_card.dart';
 import '../../presence/presentation/presence_controller.dart';
@@ -122,6 +123,8 @@ class _PlayTab extends ConsumerWidget {
           const SizedBox(height: 12),
           const _LadderButton(),
           const SizedBox(height: 12),
+          const _SessionButton(),
+          const SizedBox(height: 12),
           const DailyChallengeCard(),
           const SizedBox(height: 12),
           const CharactersStripCard(),
@@ -166,6 +169,48 @@ class _SettingsButton extends ConsumerWidget {
       ),
       onPressed: () => Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+      ),
+    );
+  }
+}
+
+/// زرار «السيشن»: اللعب الجماعي بكود واحد في نفس الوقت.
+class _SessionButton extends StatelessWidget {
+  const _SessionButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.tertiaryContainer,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const SessionScreen()),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              const Icon(Icons.groups_rounded, size: 26),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('السيشن', style: theme.textTheme.titleMedium),
+                    Text(
+                      'العب مع أصحابك بكود واحد',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_left),
+            ],
+          ),
+        ),
       ),
     );
   }

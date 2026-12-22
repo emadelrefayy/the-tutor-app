@@ -1,0 +1,236 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/supabase/supabase_providers.dart';
+import '../../auth/presentation/auth_controller.dart';
+import '../data/session_remote_data_source.dart';
+import '../domain/session_models.dart';
+
+/// مصدر بيانات السيشن للتطبيق كله.
+final sessionDataSourceProvider = Provider<SessionRemoteDataSource>((ref) {
+  return SessionRemoteDataSource(ref.watch(typedRpcProvider));
+});
+
+/// مرحلة السيشن اللي الشاشة بتعرضها.
+enum SessionPhase { idle, lobby, playing, result }
+
+/// حالة السيشن عند اللاعب.
+class SessionUiState {
+  const SessionUiState({
+    this.phase = SessionPhase.idle,
+    this.code = '',
+    this.isHost = false,
+    this.players = const [],
+    this.questionCount = 0,
+    this.durationSeconds = 0,
+    this.state,
+    this.standings = const [],
+    this.error,
+    this.busy = false,
+  });
+
+  final SessionPhase phase;
+  final String code;
+  final bool isHost;
+  final List<SessionPlayer> players;
+  final int questionCount;
+  final int durationSeconds;
+  final SessionState? state;
+  final List<SessionStanding> standings;
+  final String? error;
+  final bool busy;
+
+  SessionUiState copyWith({
+    SessionPhase? phase,
+    String? code,
+    bool? isHost,
+    List<SessionPlayer>? players,
+    int? questionCount,
+    int? durationSeconds,
+    SessionState? state,
+    List<SessionStanding>? standings,
+    String? error,
+    bool? busy,
+    bool clearError = false,
+  }) {
+    return SessionUiState(
+      phase: phase ?? this.phase,
+      code: code ?? this.code,
+      isHost: isHost ?? this.isHost,
+      players: players ?? this.players,
+      questionCount: questionCount ?? this.questionCount,
+      durationSeconds: durationSeconds ?? this.durationSeconds,
+      state: state ?? this.state,
+      standings: standings ?? this.standings,
+      error: clearError ? null : (error ?? this.error),
+      busy: busy ?? this.busy,
+    );
+  }
+}
+
+/// بيدير السيشن من أول ما تتفتح لحد الترتيب النهائي.
+///
+/// القاعدة: مفيش أي حساب محلي. الوقت والتصحيح والترتيب كلهم من السيرفر،
+/// والتطبيق بيسأل بانتظام (polling) عشان يعرف الحالة.
+class SessionController extends StateNotifier<SessionUiState> {
+  SessionController(this._ref) : super(const SessionUiState());
+
+  final Ref _ref;
+  Timer? _poll;
+
+  String? get _token => _ref.read(currentSessionProvider)?.token;
+
+  /// إنشاء سيشن جديدة وفتح غرفة الانتظار.
+  Future<void> create({String? subject, int questionCount = 10}) async {
+    final token = _token;
+    if (token == null) return;
+    state = state.copyWith(busy: true, clearError: true);
+    final info = await _ref.read(sessionDataSourceProvider).create(
+          token: token,
+          subject: subject,
+          questionCount: questionCount,
+        );
+    if (info == null) {
+      state = state.copyWith(busy: false, error: 'مش قادر أفتح السيشن');
+      return;
+    }
+    state = state.copyWith(
+      busy: false,
+      phase: SessionPhase.lobby,
+      code: info.code,
+      isHost: true,
+      questionCount: info.questionCount,
+      durationSeconds: info.durationSeconds,
+    );
+    _startPolling();
+  }
+
+  /// الانضمام بكود.
+  Future<void> join(String code) async {
+    final token = _token;
+    if (token == null) return;
+    state = state.copyWith(busy: true, clearError: true);
+    final info = await _ref.read(sessionDataSourceProvider).join(token: token, code: code);
+    if (info == null) {
+      state = state.copyWith(busy: false, error: 'الكود غلط أو السيشن بدأت');
+      return;
+    }
+    state = state.copyWith(
+      busy: false,
+      phase: SessionPhase.lobby,
+      code: info.code,
+      isHost: false,
+      questionCount: info.questionCount,
+      durationSeconds: info.durationSeconds,
+    );
+    _startPolling();
+  }
+
+  /// البدء (صاحب السيشن بس).
+  Future<void> start() async {
+    final token = _token;
+    if (token == null || state.code.isEmpty) return;
+    await _ref.read(sessionDataSourceProvider).start(token: token, code: state.code);
+    await refresh();
+  }
+
+  /// إرسال إجابة واحدة.
+  Future<void> answer({required int position, required int chosen}) async {
+    final token = _token;
+    if (token == null || state.code.isEmpty) return;
+    await _ref.read(sessionDataSourceProvider).answer(
+          token: token,
+          code: state.code,
+          position: position,
+          chosen: chosen,
+        );
+    await refresh();
+  }
+
+  /// تحديث الحالة من السيرفر.
+  Future<void> refresh() async {
+    final token = _token;
+    if (token == null || state.code.isEmpty) return;
+
+    final data = _ref.read(sessionDataSourceProvider);
+    final snapshot = await data.state(token: token, code: state.code);
+    if (snapshot == null) return;
+
+    if (snapshot.isFinished) {
+      final standings = await data.finish(token: token, code: state.code);
+      _stopPolling();
+      state = state.copyWith(phase: SessionPhase.result, standings: standings, state: snapshot);
+      return;
+    }
+
+    if (snapshot.isRunning) {
+      state = state.copyWith(phase: SessionPhase.playing, state: snapshot);
+      return;
+    }
+
+    final lobby = await data.lobby(token: token, code: state.code);
+    state = state.copyWith(
+      phase: SessionPhase.lobby,
+      players: lobby?.players ?? const [],
+      isHost: lobby?.isHost ?? state.isHost,
+    );
+  }
+
+  /// إنهاء السيشن يدويًا (صاحب السيشن).
+  Future<void> finish() async {
+    final token = _token;
+    if (token == null || state.code.isEmpty) return;
+    final standings = await _ref
+        .read(sessionDataSourceProvider)
+        .finish(token: token, code: state.code);
+    _stopPolling();
+    state = state.copyWith(phase: SessionPhase.result, standings: standings);
+  }
+
+  /// ريماتش: سيشن جديدة بنفس الأسئلة.
+  Future<void> rematch() async {
+    final token = _token;
+    if (token == null) return;
+    final info = await _ref.read(sessionDataSourceProvider).create(
+          token: token,
+          questionCount: state.questionCount,
+        );
+    if (info == null) return;
+    state = SessionUiState(
+      phase: SessionPhase.lobby,
+      code: info.code,
+      isHost: true,
+      questionCount: info.questionCount,
+      durationSeconds: info.durationSeconds,
+    );
+    _startPolling();
+  }
+
+  void leave() {
+    _stopPolling();
+    state = const SessionUiState();
+  }
+
+  void _startPolling() {
+    _poll?.cancel();
+    // كل ٣ ثواني كفاية: الوقت الباقي بيتحسب من ends_at مش من العدّاد ده.
+    _poll = Timer.periodic(const Duration(seconds: 3), (_) => refresh());
+  }
+
+  void _stopPolling() {
+    _poll?.cancel();
+    _poll = null;
+  }
+
+  @override
+  void dispose() {
+    _stopPolling();
+    super.dispose();
+  }
+}
+
+final sessionControllerProvider =
+    StateNotifierProvider<SessionController, SessionUiState>((ref) {
+  return SessionController(ref);
+});
