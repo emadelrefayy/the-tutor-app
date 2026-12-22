@@ -5,7 +5,12 @@ import '../../../core/di/providers.dart';
 import '../../balance/presentation/balance_card.dart';
 import '../../balance/presentation/balance_controller.dart';
 import '../../characters/presentation/characters_screen.dart';
+import '../../characters/presentation/avatar_controller.dart';
+import '../../characters/domain/character.dart';
+import '../../characters/presentation/characters_controller.dart';
 import '../../characters/presentation/student_avatar.dart';
+import '../../content/domain/content_pack.dart';
+import '../../content/presentation/content_pack_controller.dart';
 import '../../content/presentation/content_status_card.dart';
 import '../../goal/presentation/daily_goal_card.dart';
 import '../../ladder/presentation/ladder_screen.dart';
@@ -378,6 +383,163 @@ class _GradePill extends ConsumerWidget {
   }
 }
 
+/// «صورتي»: اختيار شخصية الطالب من جوه «أنا».
+///
+/// نفس الشخصيات اللي في تاب الشخصيات ونفس الحفظ (`avatarProvider`)، بس
+/// متجمّعة هنا في مكان واحد واضح إنها صورة الطالب، جنب بياناته.
+class _MyPictureCard extends ConsumerWidget {
+  const _MyPictureCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final characters = ref.watch(charactersProvider).valueOrNull ?? const [];
+    if (characters.isEmpty) return const SizedBox.shrink();
+    final chosen = ref.watch(avatarProvider);
+    final current = chosen ?? characters.first.id;
+    // فيه أكتر من شخصية بنفس الاسم (سليم عربي وسليم أزهري)، فبنكتب المادة
+    // تحت الاسم عشان الطالب يفرّق بينهم.
+    final subjects = ref.watch(contentPackProvider).valueOrNull?.subjects ??
+        const <Subject>[];
+    String subjectName(String id) {
+      for (final s in subjects) {
+        if (s.id == id) return s.name;
+      }
+      return '';
+    }
+
+    final nameCount = <String, int>{};
+    for (final c in characters) {
+      nameCount[c.name] = (nameCount[c.name] ?? 0) + 1;
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.face_rounded, size: 22),
+                const SizedBox(width: 8),
+                Text(
+                  'صورتي',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ],
+            ),
+            const SizedBox(height: 2),
+            Text(
+              'دي الصورة اللي بتظهر في الهيدر وفي النتيجة. اختار الشخصية اللي تحبها.',
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 14,
+              runSpacing: 12,
+              children: [
+                for (final c in characters)
+                  _PictureChoice(
+                    character: c,
+                    selected: c.id == current,
+                    subtitle: (nameCount[c.name] ?? 0) > 1
+                        ? subjectName(c.subject)
+                        : null,
+                    onTap: () => ref.read(avatarProvider.notifier).choose(c.id),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// شخصية واحدة في «صورتي»: دايرتها، واسمها تحتها، وحلقة على المختارة.
+class _PictureChoice extends StatelessWidget {
+  const _PictureChoice({
+    required this.character,
+    required this.selected,
+    required this.onTap,
+    this.subtitle,
+  });
+
+  final Character character;
+  final bool selected;
+  final VoidCallback onTap;
+
+  /// سطر صغير تحت الاسم لما يكون فيه اسمين متكررين.
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: SizedBox(
+        width: 72,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color:
+                      selected ? theme.colorScheme.primary : Colors.transparent,
+                  width: 3,
+                ),
+              ),
+              child: ClipOval(
+                child: Image.asset(
+                  character.avatarPath,
+                  width: 56,
+                  height: 56,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stack) => SizedBox(
+                    width: 56,
+                    height: 56,
+                    child: Icon(
+                      Icons.person,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              character.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelSmall?.copyWith(
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
+                color: selected ? theme.colorScheme.primary : null,
+              ),
+            ),
+            if (subtitle != null && subtitle!.isNotEmpty)
+              Text(
+                subtitle!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontSize: 10,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _MeTab extends ConsumerWidget {
   const _MeTab();
 
@@ -404,6 +566,9 @@ class _MeTab extends ConsumerWidget {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          // «صورتي»: الطالب يختار شخصيته من هنا، مش بس من تاب الشخصيات.
+          const _MyPictureCard(),
           const SizedBox(height: 12),
           // تقرير الأداء: مكانه الطبيعي في «أنا»، زي ما كان في القديمة من الإعدادات.
           ListTile(

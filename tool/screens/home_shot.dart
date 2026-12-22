@@ -126,8 +126,8 @@ void main() {
     }
   });
 
-  Future<void> pumpHome(
-      WidgetTester tester, ThemeData theme, String out) async {
+  Future<void> pumpHome(WidgetTester tester, ThemeData theme, String out,
+      {bool openMeTab = false}) async {
     SharedPreferences.setMockInitialValues({});
     final kv = await KeyValueStore.open();
     tester.view.physicalSize = const Size(1170, 2400);
@@ -179,10 +179,19 @@ void main() {
     // وش سليم، زي أيقونة التطبيق، بدل أول شخصية في البنك.
     await container.read(avatarProvider.notifier).choose('salim');
     await tester.pumpAndSettle();
+    if (openMeTab) {
+      await tester.tap(find.text('أنا').last);
+      await tester.pumpAndSettle();
+    }
     await _shoot(tester, out);
   }
 
   testWidgets('home header light', (tester) async {
     await pumpHome(tester, AppTheme.light(), '/downloads/home_header.png');
+  });
+
+  testWidgets('me tab', (tester) async {
+    await pumpHome(tester, AppTheme.light(), '/downloads/me_tab.png',
+        openMeTab: true);
   });
 }

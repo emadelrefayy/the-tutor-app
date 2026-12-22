@@ -13,6 +13,7 @@ import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
+import 'package:exam_night/features/characters/presentation/avatar_controller.dart';
 import 'package:exam_night/features/characters/presentation/student_avatar.dart';
 import 'package:exam_night/features/home/presentation/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -50,8 +51,8 @@ class _Balance implements BalanceRepository {
   Future<StudentBalance?> refresh(int grade, String token) async => _row(grade);
   @override
   Future<void> sync(String token) async {}
-  StudentBalance _row(int grade) =>
-      StudentBalance(grade: grade, balance: 480, updatedAt: DateTime.utc(2026, 12, 22));
+  StudentBalance _row(int grade) => StudentBalance(
+      grade: grade, balance: 480, updatedAt: DateTime.utc(2026, 12, 22));
 }
 
 void main() {
@@ -104,5 +105,45 @@ void main() {
     expect(find.textContaining('إيماد'), findsWidgets);
     expect(find.textContaining('الصف الرابع'), findsWidgets);
     expect(find.textContaining('نقطة'), findsWidgets);
+  });
+
+  testWidgets('«صورتي» في تاب أنا بتغيّر صورة الطالب', (tester) async {
+    final pack = ContentPack.fromJson(
+      jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    SharedPreferences.setMockInitialValues({});
+    final kv = await KeyValueStore.open();
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(kv),
+        fileStoreProvider.overrideWithValue(
+            FileStore(directory: Directory.systemTemp.createTempSync('hp'))),
+        authRepositoryProvider.overrideWithValue(_Auth()),
+        balanceRepositoryProvider.overrideWithValue(_Balance()),
+        contentPackProvider.overrideWith((ref) async => pack),
+        charactersProvider.overrideWith((ref) async => pack.characters),
+      ],
+      child: const MaterialApp(home: HomeScreen()),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('أنا').last);
+    await tester.pumpAndSettle();
+
+    // الكارت موجود، وفيه كل الشخصيات، والمختارة واحدة بس.
+    expect(find.text('صورتي'), findsOneWidget);
+    final container =
+        ProviderScope.containerOf(tester.element(find.byType(HomeScreen)));
+    expect(container.read(avatarProvider), isNull);
+
+    // نختار «روما» من الكارت، والاختيار لازم يتحفظ.
+    await tester.tap(find.text('روما').first);
+    await tester.pumpAndSettle();
+    expect(container.read(avatarProvider), 'roma');
   });
 }
