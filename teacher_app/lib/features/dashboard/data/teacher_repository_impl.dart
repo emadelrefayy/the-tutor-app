@@ -1,5 +1,6 @@
 import '../domain/honour_entry_row.dart';
 import '../domain/roster_student.dart';
+import '../domain/student_login.dart';
 import '../domain/teacher_repository.dart';
 import '../domain/week_board_row.dart';
 import 'teacher_remote_data_source.dart';
@@ -11,7 +12,29 @@ class TeacherRepositoryImpl implements TeacherRepository {
 
   @override
   Future<TeacherRoster> roster(String teacherKey) async {
-    final students = await remote.roster(teacherKey);
+    var students = await remote.roster(teacherKey);
+
+    // أرقام الدخول بتيجي من دالة تانية. لو الدالة لسه ما اتنشرتش على السيرفر
+    // (ترحيل جديد)، اللوحة بتفضل شغالة زي ما هي والرقم بس هو اللي بيغيب —
+    // مفيش سبب إن المدرّس يخسر الطلبة كلهم عشان رقم.
+    try {
+      final logins = await remote.loginNumbers(teacherKey);
+      final byId = <String, StudentLogin>{
+        for (final login in logins) login.studentId: login,
+      };
+      students = [
+        for (final student in students)
+          byId.containsKey(student.studentId)
+              ? student.withLogin(
+                  loginNo: byId[student.studentId]!.loginNo,
+                  schoolType: byId[student.studentId]!.schoolType,
+                )
+              : student,
+      ];
+    } catch (_) {
+      // الشكل القديم للوحة: من غير أرقام دخول.
+    }
+
     final cutoff = DateTime.now().toUtc().subtract(const Duration(seconds: 90));
     final online = students
         .where((student) =>

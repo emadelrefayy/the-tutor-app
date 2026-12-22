@@ -11,6 +11,8 @@ class RosterStudent {
     required this.balance,
     required this.pinSet,
     this.lastSeenAt,
+    this.loginNo,
+    this.schoolType,
   });
 
   final String studentId;
@@ -24,6 +26,28 @@ class RosterStudent {
   /// False until the student has claimed the row by choosing a PIN.
   final bool pinSet;
   final DateTime? lastSeenAt;
+
+  /// رقم الدخول اللي الطالب بيكتبه مع اسمه. بييجي من دالة تانية على السيرفر،
+  /// فممكن يكون null لو الدالة لسه ما اتنشرتش.
+  final String? loginNo;
+
+  /// 'government' أو 'languages'.
+  final String? schoolType;
+
+  /// بيرجّع نفس الطالب وبيحط عليه رقم الدخول ونوع المدرسة.
+  /// (مش بنعدّل الكائن الأصلي لأنه const.)
+  RosterStudent withLogin({String? loginNo, String? schoolType}) =>
+      RosterStudent(
+        studentId: studentId,
+        displayName: displayName,
+        grade: grade,
+        studentNumber: studentNumber,
+        balance: balance,
+        pinSet: pinSet,
+        lastSeenAt: lastSeenAt,
+        loginNo: loginNo,
+        schoolType: schoolType,
+      );
 
   factory RosterStudent.fromJson(Map<String, dynamic> json) => RosterStudent(
         studentId: json['student_id'] as String,

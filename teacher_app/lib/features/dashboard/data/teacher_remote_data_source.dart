@@ -2,6 +2,7 @@ import 'package:exam_night/core/supabase/supabase_providers.dart';
 import 'package:exam_night/core/supabase/typed_client.dart';
 import '../domain/honour_entry_row.dart';
 import '../domain/roster_student.dart';
+import '../domain/student_login.dart';
 import '../domain/week_board_row.dart';
 
 class TeacherRemoteDataSource {
@@ -18,6 +19,22 @@ class TeacherRemoteDataSource {
     return rows
         .whereType<Map>()
         .map((row) => RosterStudent.fromJson(row.cast<String, dynamic>()))
+        .toList();
+  }
+
+  /// أرقام الدخول بتاعة كل الطلبة (٦ أرقام لكل واحد).
+  ///
+  /// دالة منفصلة عن الـroster لأن الرقم ده بيتفك تشفيره على السيرفر بمفتاح
+  /// المدرّس، ومش عايزينه يتحمّل مع كل فتحة للوحة لو مش محتاجينه.
+  Future<List<StudentLogin>> loginNumbers(String teacherKey) async {
+    final rows = await guardServerCall(() => _rpc.call<List<dynamic>>(
+          'teacher_login_numbers',
+          params: {'p_token': teacherKey},
+          parse: (data) => (data as List?) ?? const [],
+        ));
+    return rows
+        .whereType<Map>()
+        .map((row) => StudentLogin.fromJson(row.cast<String, dynamic>()))
         .toList();
   }
 

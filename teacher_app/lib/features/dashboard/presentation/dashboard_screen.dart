@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:exam_night/core/l10n/failure_text.dart';
@@ -138,7 +139,7 @@ class _RosterTab extends ConsumerWidget {
         ),
         const SizedBox(height: 12),
         for (final student in roster.students)
-          _RosterRow(
+          RosterRow(
             student: student,
             onResetPin: () => ref
                 .read(dashboardControllerProvider.notifier)
@@ -154,11 +155,19 @@ class _RosterTab extends ConsumerWidget {
   }
 }
 
-class _RosterRow extends StatelessWidget {
-  const _RosterRow({required this.student, required this.onResetPin});
+/// صف واحد في اللوحة. عام (مش _) عشان الاختبار يقدر يعرضه لوحده.
+class RosterRow extends StatelessWidget {
+  const RosterRow({super.key, required this.student, required this.onResetPin});
 
   final RosterStudent student;
   final VoidCallback onResetPin;
+
+  /// نوع المدرسة بالعربي، أو null لو مش متسجل.
+  String? get _schoolLabel => switch (student.schoolType) {
+        'government' => Strings.dashboardSchoolGovernment,
+        'languages' => Strings.dashboardSchoolLanguages,
+        _ => null,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -196,10 +205,51 @@ class _RosterRow extends StatelessWidget {
                   ),
                   Text(
                     '${Strings.boardGrade} ${student.grade}، '
-                    '${student.pinSet ? Strings.dashboardPinSet : Strings.dashboardPinMissing}',
+                    '${student.pinSet ? Strings.dashboardPinSet : Strings.dashboardPinMissing}'
+                    '${_schoolLabel == null ? '' : '، $_schoolLabel'}',
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
+                  ),
+                  // Wrap مش Row: على شاشة ضيقة الرقم والأيقونة بينزلوا سطر
+                  // تاني بدل ما يتقطّعوا بره الكارت.
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        '${Strings.dashboardLoginNo}: ',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      Text(
+                        student.loginNo ?? Strings.dashboardLoginMissing,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.2,
+                        ),
+                      ),
+                      if (student.loginNo != null)
+                        IconButton(
+                          tooltip: Strings.dashboardCopy,
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          iconSize: 16,
+                          onPressed: () async {
+                            await Clipboard.setData(
+                              ClipboardData(text: student.loginNo!),
+                            );
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(Strings.dashboardCopied),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.copy),
+                        ),
+                    ],
                   ),
                 ],
               ),

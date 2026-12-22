@@ -347,6 +347,12 @@ class Strings {
       'مفيش حذف هنا بالقصد: الطالب بيتوقف مش بيتمسح.';
 
   // Dashboard tabs
+  static const String dashboardLoginNo = 'رقم الدخول';
+  static const String dashboardLoginMissing = 'لسه ما اتولّدش';
+  static const String dashboardCopy = 'نسخ';
+  static const String dashboardCopied = 'رقم الدخول اتنسخ';
+  static const String dashboardSchoolGovernment = 'حكومة';
+  static const String dashboardSchoolLanguages = 'لغات';
   static const String dashboardTabStudents = 'الطلبة';
   static const String dashboardTabWeek = 'جنيه الأسبوع';
   static const String dashboardTabHonour = 'لوحة الشرف';

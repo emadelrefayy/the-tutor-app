@@ -5,6 +5,7 @@ import 'package:teacher_app/features/dashboard/domain/roster_student.dart';
 import 'package:teacher_app/features/dashboard/domain/teacher_repository.dart';
 import 'package:teacher_app/features/dashboard/domain/week_board_row.dart';
 import 'package:teacher_app/features/dashboard/presentation/dashboard_controller.dart';
+import 'package:teacher_app/features/dashboard/presentation/dashboard_screen.dart';
 import 'package:teacher_app/features/dashboard/presentation/honour_tab.dart';
 import 'package:teacher_app/features/dashboard/presentation/week_board_tab.dart';
 import 'package:flutter/material.dart';
@@ -209,5 +210,68 @@ void main() {
 
     expect(find.text(Strings.dashboardConsent), findsWidgets);
     expect(find.text(Strings.dashboardApprove), findsNothing);
+  });
+
+  test('رقم الدخول بيتحط على الطالب من غير ما يضيّع الرصيد ولا الاسم', () {
+    const before = RosterStudent(
+      studentId: 's1',
+      displayName: 'نور',
+      grade: 3,
+      studentNumber: 41,
+      balance: 450,
+      pinSet: true,
+    );
+    final after = before.withLogin(loginNo: '418072', schoolType: 'government');
+    expect(after.loginNo, '418072');
+    expect(after.schoolType, 'government');
+    expect(after.balance, 450);
+    expect(after.displayName, 'نور');
+    expect(before.loginNo, isNull);
+  });
+
+  testWidgets('صف الطالب في اللوحة بيعرض رقم الدخول ونوع المدرسة',
+      (tester) async {
+    await tester.pumpWidget(_wrap(
+      RosterRow(
+        student: const RosterStudent(
+          studentId: 's1',
+          displayName: 'نور',
+          grade: 3,
+          studentNumber: 41,
+          balance: 450,
+          pinSet: true,
+          loginNo: '418072',
+          schoolType: 'government',
+        ),
+        onResetPin: () {},
+      ),
+      const [],
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text('418072'), findsOneWidget);
+    expect(find.textContaining(Strings.dashboardSchoolGovernment), findsOneWidget);
+    expect(find.text('450'), findsOneWidget);
+  });
+
+  testWidgets('صف من غير رقم دخول بيقول إنه لسه ما اتولّدش', (tester) async {
+    await tester.pumpWidget(_wrap(
+      RosterRow(
+        student: const RosterStudent(
+          studentId: 's2',
+          displayName: 'سيف',
+          grade: 3,
+          studentNumber: 42,
+          balance: 0,
+          pinSet: false,
+        ),
+        onResetPin: () {},
+      ),
+      const [],
+    ));
+    await tester.pumpAndSettle();
+
+    expect(find.text(Strings.dashboardLoginMissing), findsOneWidget);
+    expect(find.byIcon(Icons.copy), findsNothing);
   });
 }
