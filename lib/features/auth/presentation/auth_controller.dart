@@ -30,6 +30,7 @@ class AuthController extends StateNotifier<AsyncValue<StudentSession?>> {
     required int grade,
     required String schoolType,
   }) async {
+    _ref.read(sessionExpiredProvider.notifier).state = false;
     state = const AsyncValue.loading();
     try {
       state = AsyncValue.data(await _ref.read(authRepositoryProvider).signUp(
@@ -50,6 +51,7 @@ class AuthController extends StateNotifier<AsyncValue<StudentSession?>> {
     required String loginNo,
     required String password,
   }) async {
+    _ref.read(sessionExpiredProvider.notifier).state = false;
     state = const AsyncValue.loading();
     try {
       state = AsyncValue.data(await _ref.read(authRepositoryProvider).signIn(
@@ -79,11 +81,23 @@ class AuthController extends StateNotifier<AsyncValue<StudentSession?>> {
     _ref.invalidate(myAccountProvider);
   }
 
+  /// الجلسة بقت غير صالحة على السيرفر: بنمسحها من الموبايل، فالشاشة ترجع
+  /// لشاشة الدخول. (من غير نداء `student_logout` — التوكن مرفوض أصلًا.)
+  Future<void> expireSession() async {
+    if (state.valueOrNull == null) return;
+    _ref.read(sessionExpiredProvider.notifier).state = true;
+    await _ref.read(authRepositoryProvider).signOut();
+    state = const AsyncValue.data(null);
+  }
+
   Future<void> signOut() async {
     await _ref.read(authRepositoryProvider).signOut();
     state = const AsyncValue.data(null);
   }
 }
+
+/// هل آخر خروج كان بسبب جلسة رفضها السيرفر؟ الشاشة بتقول للطالب السبب.
+final sessionExpiredProvider = StateProvider<bool>((ref) => false);
 
 final authControllerProvider =
     StateNotifierProvider<AuthController, AsyncValue<StudentSession?>>((ref) {

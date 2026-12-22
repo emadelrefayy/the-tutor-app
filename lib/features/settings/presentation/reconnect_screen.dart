@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
+import '../../../core/errors/app_failure.dart';
 import '../../../core/l10n/strings.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../balance/presentation/balance_controller.dart';
@@ -53,11 +54,19 @@ class _ReconnectScreenState extends ConsumerState<ReconnectScreen> {
     // فحص مباشر لسيرفر واحد: `my_account`. لو الاتصال شغال بيرجّع الاسم،
     // ولو وقع بيقول السبب بالحرف (شبكة / توكن / سيرفر).
     var probe = '';
+    var expired = false;
     final token = ref.read(currentSessionProvider)?.token ?? '';
     try {
       final account =
           await ref.read(authRepositoryProvider).myAccount(token);
       probe = 'السيرفر رد: ${account.displayName}';
+    } on AppFailure catch (failure) {
+      expired = failure.code == FailureCode.unauthenticated;
+      probe = expired
+          ? Strings.sessionExpired
+          : failure.code == FailureCode.network
+              ? Strings.reconnectDoneOffline
+              : 'رد السيرفر: $failure';
     } catch (error) {
       probe = 'رد السيرفر: $error';
     }
@@ -68,8 +77,11 @@ class _ReconnectScreenState extends ConsumerState<ReconnectScreen> {
       _busy = false;
       _checkedAt = DateTime.now();
       _probe = probe;
-      _message =
-          online ? Strings.reconnectDoneOnline : Strings.reconnectDoneOffline;
+      _message = online
+          ? Strings.reconnectDoneOnline
+          : expired
+              ? Strings.sessionExpired
+              : Strings.reconnectDoneOffline;
     });
   }
 

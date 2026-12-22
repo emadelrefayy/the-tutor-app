@@ -151,10 +151,35 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
         ),
         body: SafeArea(
-          child: TabBarView(
+          child: Column(
             children: [
-              _signUpTab(theme),
-              _signInTab(theme),
+              // لو آخر مرة السيرفر رفض الجلسة، بنقول السبب صريح بدل ما
+              // الطالب يفتكر إن النت هو المشكلة.
+              if (ref.watch(sessionExpiredProvider))
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.errorContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    Strings.sessionExpired,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onErrorContainer,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    _signUpTab(theme),
+                    _signInTab(theme),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

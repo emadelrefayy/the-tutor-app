@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/di/providers.dart';
 import 'core/l10n/strings.dart';
 import 'core/theme/app_theme.dart';
+import 'core/errors/app_failure.dart';
 import 'features/auth/presentation/auth_controller.dart';
 import 'features/auth/presentation/login_screen.dart';
 import 'features/home/presentation/home_screen.dart';
@@ -49,6 +50,15 @@ class _AuthGate extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // جلسة على الموبايل بس السيرفر رافضها (توكن قديم/متلغي): بنخرج الطالب
+    // لشاشة الدخول بدل ما كل شاشة تقوله «مش متصل» وهو مش عارف يعمل إيه.
+    ref.listen(myAccountProvider, (previous, next) {
+      final error = next.hasError ? next.error : null;
+      if (error is AppFailure && error.code == FailureCode.unauthenticated) {
+        ref.read(authControllerProvider.notifier).expireSession();
+      }
+    });
+
     final auth = ref.watch(authControllerProvider);
     final school = ref.watch(schoolTypeControllerProvider);
     return auth.when(

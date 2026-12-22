@@ -141,6 +141,9 @@ class Strings {
   static const String studyPlanHint =
       'ضيف جدول مذاكرة — خلي اللعبة تفكّرك بأوقات المذاكرة.';
   static const String brandName = 'ذا تيوتور';
+  // الجلسة بقت غير صالحة على السيرفر (مش مشكلة نت).
+  static const String sessionExpired =
+      'انتهت الجلسة — ادخل تاني بالاسم ورقمك والباسورد.';
   static const String settingsBackup = 'النسخة الاحتياطية';
   static const String settingsTitle = 'الإعدادات';
   static const String settingsTheme = 'ألوان الشاشة';
