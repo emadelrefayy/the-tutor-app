@@ -18,7 +18,11 @@ import 'characters_screen.dart';
 /// سليم التاني (الأزهر) مش شخصية لوحده — بقى سلايد في كاروسيل بسهم شمال على
 /// صورة سليم، فمفيش اتنين «سليم» واقفين جنب بعض.
 class CharactersStripCard extends ConsumerStatefulWidget {
-  const CharactersStripCard({super.key});
+  const CharactersStripCard({super.key, this.maxSlots = 4});
+
+  /// كام خانة تظهر في الصف. الافتراضي ٤ (وسلايد اللبس معاهم بالسهم).
+  /// لو الرقم ٥ أو أكتر، لبس الأزهر بياخد خانته لوحده والسهم بيتشال.
+  final int maxSlots;
 
   @override
   ConsumerState<CharactersStripCard> createState() => _CharactersStripCardState();
@@ -58,15 +62,18 @@ class _CharactersStripCardState extends ConsumerState<CharactersStripCard> {
 
     // الترتيب: سليم بلبسه الحالي، وبعده يحيى على طول، وبعدهم الباقي بترتيب
     // الباكدج. اللبس التاني مش بياخد خانة لوحده.
+    final fiveUp = widget.maxSlots >= 5 && azhar != null;
     final ordered = <Character>[
-      if (outfits.isNotEmpty) outfits[_outfit % outfits.length],
+      if (outfits.isNotEmpty) outfits[fiveUp ? 0 : _outfit % outfits.length],
       if (yahya != null) yahya,
       for (final character in characters)
         if (character.id != 'salim' &&
-            character.id != 'salim_azhar' &&
-            character.id != 'yahya')
+            character.id != 'yahya' &&
+            (fiveUp || character.id != 'salim_azhar'))
           character,
-    ].take(4).toList();
+    ].take(widget.maxSlots).toList();
+    // خمس خانات = شخصيات أصغر شوية عشان تعدّي في الصف.
+    final figureSize = ordered.length >= 5 ? 56.0 : 74.0;
 
     return Card(
       child: InkWell(
@@ -98,11 +105,13 @@ class _CharactersStripCardState extends ConsumerState<CharactersStripCard> {
                       child: _Slot(
                         character: character,
                         subjectName: subjectName(character.subject),
+                        size: figureSize,
                         // السهم على أول خانة بس (سليم)، وبيظهر لما يكون فيه
-                        // لبس تاني أصلًا.
-                        onNextOutfit: index == 0 && outfits.length > 1
-                            ? () => setState(() => _outfit++)
-                            : null,
+                        // لبس تاني مش واقف في الصف أصلًا.
+                        onNextOutfit:
+                            index == 0 && outfits.length > 1 && !fiveUp
+                                ? () => setState(() => _outfit++)
+                                : null,
                       ),
                     ),
                 ],
@@ -121,11 +130,13 @@ class _Slot extends StatelessWidget {
   const _Slot({
     required this.character,
     required this.subjectName,
+    required this.size,
     this.onNextOutfit,
   });
 
   final Character character;
   final String subjectName;
+  final double size;
   final VoidCallback? onNextOutfit;
 
   @override
@@ -141,7 +152,7 @@ class _Slot extends StatelessWidget {
             CharacterView(
               character: character,
               mood: CharacterMood.idle,
-              size: 74,
+              size: size,
             ),
             if (onNextOutfit != null)
               // السهم جوّه حدود الصورة: لو طلع بره الـStack الضغطة بتفوت

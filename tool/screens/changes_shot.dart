@@ -383,6 +383,25 @@ void main() {
       await _shoot(tester, '/downloads/changes_strip_azhar_$mode.png');
     });
 
+    testWidgets('strip five $mode', (tester) async {
+      // اختيار «خمس خانات في صف واحد» (٥٦ بكسل) للمقارنة.
+      await pump(
+        tester,
+        theme,
+        Scaffold(
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: const CharactersStripCard(maxSlots: 5),
+          ),
+        ),
+      );
+      await tester.runAsync(
+        () async => Future<void>.delayed(const Duration(milliseconds: 400)),
+      );
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/changes_strip_five_$mode.png');
+    });
+
     testWidgets('characters $mode', (tester) async {
       await pump(tester, theme, const HomeScreen());
       await tester.tap(find.text(Strings.tabCharacters).last);
