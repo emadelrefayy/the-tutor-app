@@ -26,34 +26,37 @@ class MathSegment {
   final bool isMath;
 }
 
-/// تقسيم النص لمقاطع رياضية وغير رياضية.
+/// تقسيم النص لمقاطع رياضية وغير رياضية — **من غير ما يقطع كلمة عربية**.
+///
+/// القاعدة: النص بيتقسّم على حدود الكلمات. الكلمة اللي فيها رقم أو علامة
+/// رياضية بتبقى مقطع رياضي (بيترسم LTR)، وغيرها مقطع عربي بيتكتب زي ما هو
+/// في مقطع واحد — لأن تقطيع الكلمة العربية لحروف بيخليها تطلع منفصلة
+/// («ا ل ت ع ب ي ر») وبلا وصل.
 List<MathSegment> mathSegments(String text) {
   final segments = <MathSegment>[];
   if (text.isEmpty) return segments;
-  final run = StringBuffer();
+
+  // كل كلمة مع المسافات اللي بعدها، عشان إعادة الجمع ترجّع النص بالحرف.
+  final parts = RegExp(r'\S+\s*|\s+').allMatches(text).map((m) => m[0]!).toList();
+
+  final buffer = StringBuffer();
+  bool? bufferIsMath;
 
   void flush() {
-    final chunk = run.toString();
-    run.clear();
-    if (chunk.isEmpty) return;
-    final withoutTail = chunk.trimRight();
-    final tail = chunk.substring(withoutTail.length);
-    final head = withoutTail.substring(
-        0, withoutTail.length - withoutTail.trimLeft().length);
-    final core = withoutTail.trimLeft();
-    if (head.isNotEmpty) segments.add(MathSegment(head, isMath: false));
-    if (core.isNotEmpty) {
-      segments.add(MathSegment(core, isMath: _hasDigitOrOperator(core)));
-    }
-    if (tail.isNotEmpty) segments.add(MathSegment(tail, isMath: false));
+    if (buffer.isEmpty) return;
+    segments.add(MathSegment(buffer.toString(), isMath: bufferIsMath ?? false));
+    buffer.clear();
   }
 
-  for (final ch in text.split('')) {
-    if (_isMathChar(ch)) {
-      run.write(ch);
+  for (final part in parts) {
+    final isMath = _hasDigitOrOperator(part);
+    if (bufferIsMath == null || bufferIsMath == isMath) {
+      bufferIsMath = isMath;
+      buffer.write(part);
     } else {
       flush();
-      segments.add(MathSegment(ch, isMath: false));
+      bufferIsMath = isMath;
+      buffer.write(part);
     }
   }
   flush();
