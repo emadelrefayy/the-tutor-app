@@ -24,12 +24,24 @@ class CharactersScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text(Strings.charactersTitle)),
       body: characters.when(
         loading: () => const Center(child: CircularProgressIndicator()),
+        // شاشة فشلت من غير زرار إعادة محاولة = طريق مسدود للطفل.
         error: (error, stack) => Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
-            child: Text(
-              logServerError(error, stack: stack),
-              textAlign: TextAlign.center,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  logServerError(error, stack: stack),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () => ref.invalidate(charactersProvider),
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: const Text('جرّب تاني'),
+                ),
+              ],
             ),
           ),
         ),

@@ -14,7 +14,7 @@ void main() {
   test('تفاصيل الخطأ بتتسجل للمطوّر', () {
     appLastErrors.clear();
     logServerError(
-        "Failed assertion: package:supabase_flutter/src/supabase.dart line 46");
+        'Failed assertion: package:supabase_flutter/src/supabase.dart line 46');
     expect(appLastErrors, isNotEmpty);
     expect(appLastErrors.last, contains('supabase_flutter'));
   });
