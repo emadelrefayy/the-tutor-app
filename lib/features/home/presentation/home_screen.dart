@@ -14,6 +14,7 @@ import '../../content/domain/content_pack.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../content/presentation/content_status_card.dart';
 import '../../goal/presentation/daily_goal_card.dart';
+import '../../plan/presentation/study_plan_card.dart';
 import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/play_now_button.dart';
@@ -186,6 +187,8 @@ class _PlayTab extends ConsumerWidget {
           const SizedBox(height: 12),
           const AnnouncementCard(),
           const DailyGoalCard(),
+          const SizedBox(height: 12),
+          const StudyPlanCard(),
           const SizedBox(height: 12),
           const BalanceCard(),
           const SizedBox(height: 12),
