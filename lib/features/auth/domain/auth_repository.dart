@@ -35,5 +35,11 @@ abstract class AuthRepository {
     required String newPassword,
   });
 
+  /// تغيير اسم الطالب. الاسم هو نفسه اسم الدخول، فالجلسة المحفوظة بتتحدّث.
+  Future<StudentSession> updateName({
+    required StudentSession session,
+    required String name,
+  });
+
   Future<void> signOut();
 }

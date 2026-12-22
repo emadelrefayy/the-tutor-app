@@ -64,6 +64,21 @@ class AuthController extends StateNotifier<AsyncValue<StudentSession?>> {
     }
   }
 
+  /// تغيير اسم الطالب. الاسم هو نفسه اسم الدخول، فالجلسة (والمحفوظ على
+  /// الموبايل) بيتحدّثوا بالاسم الجديد، والشاشات بتقرا من هنا.
+  Future<void> rename(String name) async {
+    final session = state.valueOrNull;
+    if (session == null) return;
+    final updated =
+        await _ref.read(authRepositoryProvider).updateName(
+              session: session,
+              name: name,
+            );
+    state = AsyncValue.data(updated);
+    // بيانات الحساب من السيرفر (والاسم فيها) بترجع من جديد.
+    _ref.invalidate(myAccountProvider);
+  }
+
   Future<void> signOut() async {
     await _ref.read(authRepositoryProvider).signOut();
     state = const AsyncValue.data(null);

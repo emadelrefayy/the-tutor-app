@@ -42,7 +42,8 @@ class _Body extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final done = goal.done;
-    final shown = goal.points > goal.goal ? goal.goal : goal.points;
+    // العدد المعروض أسئلة (مش نقاط)، زي ما الهدف بقى بالأسئلة.
+    final shown = goal.answered > goal.goal ? goal.goal : goal.answered;
 
     return Card(
       child: Padding(

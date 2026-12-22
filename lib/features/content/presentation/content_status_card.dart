@@ -58,7 +58,8 @@ class _Body extends StatelessWidget {
         Text(
           '${arabicCount(pack.questions.length, one: 'سؤال', few: 'أسئلة', many: 'سؤال')}، '
           '${arabicCount(pack.subjects.length, one: 'مادة واحدة', two: 'مادتين', few: 'مواد', many: 'مادة')}، '
-          '${arabicCount(pack.characters.length, one: 'شخصية واحدة', two: 'شخصيتين', few: 'شخصيات', many: 'شخصية')}',
+          // الشخصيات في اللعبة هم المدرسين، فالاسم هنا زي صفحتهم.
+          '${arabicCount(pack.characters.length, one: 'مدرّس واحد', two: 'مدرّسين', few: 'مدرّسين', many: 'مدرّس')}',
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),

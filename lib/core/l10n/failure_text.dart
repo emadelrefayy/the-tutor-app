@@ -19,6 +19,12 @@ String failureText(Object? error) {
         return Strings.errorInvalidCredentials;
       case FailureCode.notAllowed:
         return Strings.errorWrongKey;
+      case FailureCode.nameTooShort:
+        return Strings.accountNameShort;
+      case FailureCode.nameTaken:
+        return Strings.accountNameTaken;
+      case FailureCode.nameInvalid:
+        return Strings.accountNameLetters;
       case FailureCode.rateLimited:
       case FailureCode.server:
       case FailureCode.unknown:

@@ -7,7 +7,8 @@ import '../../../core/l10n/strings.dart';
 import '../../backup/presentation/backup_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/content_pack_controller.dart';
-import '../../stats/presentation/stats_controller.dart';
+import 'about_screen.dart';
+import 'reconnect_screen.dart';
 import 'sound.dart';
 
 /// الإعدادات: الصوت، السنة الدراسية، إعادة الضبط، وعن اللعبة.
@@ -29,7 +30,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final pack = ref.watch(schoolPackProvider).valueOrNull;
-    final mistakes = ref.watch(mistakeStoreProvider).read().length;
     final subjects = pack?.subjects ?? const [];
     final locked = _locked;
 
@@ -162,92 +162,35 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           const Divider(),
+          // إعادة الربط بالداتابيز (كانت «إعادة الضبط»): بتشوف الاتصال من
+          // جديد، وبتوريك مين أونلاين ومين مش فاتح اللعبة دلوقتي.
           ListTile(
-            leading: const Icon(Icons.delete_outline),
-            title: const Text(Strings.settingsReset),
-            subtitle: Text(
-              mistakes == 0
-                  ? Strings.settingsResetNote
-                  : '${Strings.settingsResetNote} · ${Strings.reportSavedMistakes}: $mistakes',
+            leading: const Icon(Icons.sync_rounded),
+            title: const Text(Strings.settingsReconnect),
+            subtitle: const Text(Strings.settingsReconnectNote),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ReconnectScreen()),
             ),
-            onTap: () => _reset(context),
           ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: const Text(Strings.settingsAbout),
-            subtitle: Text(Strings.settingsAboutNote),
-            onTap: () => showAboutDialog(
-              context: context,
-              applicationName: Strings.appName,
-              applicationVersion: AppConfig.appVersion,
-              applicationIcon: const Icon(Icons.auto_stories_rounded, size: 36),
-              children: [
-                const Text(Strings.settingsAboutBody),
-                const SizedBox(height: 8),
-                Text(
-                  '${Strings.settingsContent}: ${pack?.questions.length ?? 0}',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
+            subtitle: const Text(Strings.settingsAboutNote),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const AboutScreen()),
             ),
           ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.tag_rounded),
             title: const Text(Strings.settingsVersion),
-            subtitle: Text(AppConfig.appVersion),
+            subtitle: Text('\u2066${AppConfig.appVersion}\u2069'),
           ),
         ],
       ),
     );
   }
-
-  /// إعادة الضبط: بتمسح اللي على الموبايل بس — الأخطاء، أرقام الجولات، تحدي
-  /// اليوم، وأفضل حصالة. النقاط والسجل على السيرفر مابيتلمسوش.
-  Future<void> _reset(BuildContext context) async {
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text(Strings.settingsReset),
-        content: const Text(Strings.settingsResetAsk),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text(Strings.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text(Strings.settingsReset),
-          ),
-        ],
-      ),
-    );
-    if (sure != true) return;
-
-    final store = ref.read(keyValueStoreProvider);
-    await ref.read(mistakeStoreProvider).clear();
-    await store.remove(StatsStoreKeys.stats);
-    await store.remove(StatsStoreKeys.daily);
-    await store.remove(StatsStoreKeys.purse);
-    // الأرقام اللي في الذاكرة بترجع من جديد.
-    ref.invalidate(statsControllerProvider);
-    ref.invalidate(dailyStoreProvider);
-    ref.invalidate(purseHistoryProvider);
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text(Strings.settingsResetDone)),
-    );
-    setState(() {});
-  }
-}
-
-/// The keys the phone keeps the numbers under, in one place so a reset can
-/// clear exactly them and nothing else.
-class StatsStoreKeys {
-  const StatsStoreKeys._();
-
-  static const String stats = 'stats_v1';
-  static const String daily = 'daily_challenge_v1';
-  static const String purse = 'best_purse_v1';
 }

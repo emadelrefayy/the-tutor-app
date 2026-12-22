@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/strings.dart';
 import '../domain/study_plan.dart';
 import 'study_plan_controller.dart';
 import 'study_plan_screen.dart';
@@ -84,6 +85,17 @@ class StudyPlanCard extends ConsumerWidget {
               onPressed: () => _open(context),
               icon: const Icon(Icons.calendar_month),
               label: const Text('جدولي', style: TextStyle(fontSize: 20)),
+            ),
+            const SizedBox(height: 8),
+            // السطر التعريفي: بارز بلون التطبيق الأساسي، مش رمادي باهت،
+            // عشان الطالب يعرف إن ده مكان عمل الجدول وإن اللعبة هتفكّره.
+            Text(
+              Strings.studyPlanHint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),

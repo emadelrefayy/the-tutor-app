@@ -11,6 +11,7 @@ class FakeAuth implements AuthRepository {
   final int grade;
   final String loginNo;
   String? lastPassword;
+  String? lastName;
 
   StudentSession _session() => StudentSession(
         token: 'fake-token',
@@ -61,6 +62,15 @@ class FakeAuth implements AuthRepository {
     required String newPassword,
   }) async {
     lastPassword = newPassword;
+  }
+
+  @override
+  Future<StudentSession> updateName({
+    required StudentSession session,
+    required String name,
+  }) async {
+    lastName = name;
+    return session.copyWith(displayName: name);
   }
 
   @override

@@ -38,6 +38,8 @@ import '../../auth/presentation/auth_controller.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/l10n/failure_text.dart';
 import '../../../core/l10n/strings.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/ui/badge_icon.dart';
 
 /// The shell the game screens will live inside.
 class HomeScreen extends ConsumerStatefulWidget {
@@ -73,19 +75,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             selectedIcon: Icon(Icons.play_circle),
             label: Strings.tabPlay,
           ),
+          // التلاتة دول ليهم أيقونات 3D مرسومة (نفس عيلة الذهب).
           NavigationDestination(
-            icon: Icon(Icons.leaderboard_outlined),
-            selectedIcon: Icon(Icons.leaderboard),
+            icon: BadgeIcon(glyph: BadgeGlyph.leaderboard, size: 26),
+            selectedIcon: BadgeIcon(glyph: BadgeGlyph.leaderboard, size: 30),
             label: Strings.tabBoard,
           ),
           NavigationDestination(
-            icon: Icon(Icons.emoji_people_outlined),
-            selectedIcon: Icon(Icons.emoji_people),
+            icon: BadgeIcon(glyph: BadgeGlyph.teachers, size: 26),
+            selectedIcon: BadgeIcon(glyph: BadgeGlyph.teachers, size: 30),
             label: Strings.tabCharacters,
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
+            icon: BadgeIcon(glyph: BadgeGlyph.me, size: 26),
+            selectedIcon: BadgeIcon(glyph: BadgeGlyph.me, size: 30),
             label: Strings.tabMe,
           ),
         ],
@@ -109,18 +112,23 @@ class _AccountHeader extends ConsumerWidget {
     final balance = ref.watch(balanceControllerProvider);
     final grade = session?.grade;
 
+    // الهيدر من ناحيتين: يمين الشاشة هوية الطالب (زرار الإعدادات، ووشه،
+    // واسمه وصفه ورصيده)، وشمال الشاشة البراند (لوجو البروفيسور + «ذا تيوتور»).
+    // الترتيب ده مقصود: في العربي أول عنصر في الـRow بيقعد على اليمين.
     return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 4),
+      padding: const EdgeInsetsDirectional.only(end: 6),
       child: Row(
         children: [
+          _SettingsButton(),
+          const SizedBox(width: 2),
           InkWell(
             borderRadius: BorderRadius.circular(999),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const CharactersScreen()),
             ),
-            child: const StudentAvatar(size: 52, showName: false),
+            child: const StudentAvatar(size: 46, showName: false),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -130,34 +138,74 @@ class _AccountHeader extends ConsumerWidget {
                   '${Strings.greeting} ${session?.displayName ?? ''}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleMedium?.copyWith(
+                  style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        [
-                          if (grade != null) Strings.gradeName(grade),
-                          '${balance?.balance ?? 0} جنيه',
-                        ].join(' · '),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: 2),
+                Text(
+                  [
+                    if (grade != null) Strings.gradeName(grade),
+                    '${balance?.balance ?? 0} ${Strings.moneyUnit}',
+                  ].join(' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
           ),
+          const SizedBox(width: 8),
+          const _BrandLockup(),
         ],
       ),
+    );
+  }
+}
+
+/// البراند في شمال الهيدر: لوجو البروفيسور من غير خلفية + «ذا تيوتور».
+class _BrandLockup extends StatelessWidget {
+  const _BrandLockup();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // إطار دايرة بيضا نضيف (من غير ظل ولا بوردر): في الدارك بيميّز
+        // اللوجو عن الخلفية، وفي اللايت بيدوب في الصفحة فبيبان زي ما هو.
+        Container(
+          width: 38,
+          height: 38,
+          decoration: const BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.white,
+          ),
+          clipBehavior: Clip.antiAlias,
+          padding: const EdgeInsets.all(3),
+          child: Image.asset(
+            'assets/icon/game_512.png',
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.high,
+            semanticLabel: Strings.brandName,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          Strings.brandName,
+          style: TextStyle(
+            fontFamily: AppTheme.headingFontFamily,
+            fontSize: 15,
+            fontWeight: FontWeight.w800,
+            color: AppTheme.brandGold(theme.brightness),
+            height: 1.1,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -173,12 +221,9 @@ class _PlayTab extends ConsumerWidget {
       appBar: AppBar(
         toolbarHeight: 84,
         titleSpacing: 12,
-        // هيدر الأكونت: وش الطالب واسمه وحاجاته، من فوق كل حاجة في الرئيسية.
+        // الهيدر كله: براند اللعبة شمال، وهوية الطالب يمين.
+        automaticallyImplyLeading: false,
         title: const _AccountHeader(),
-        actions: [
-          // زرار الإعدادات، وعليه شارة عدد الأخطاء المحفوظة (زي القديمة).
-          _SettingsButton(),
-        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -242,7 +287,7 @@ class _SettingsButton extends ConsumerWidget {
       icon: Badge(
         isLabelVisible: mistakes > 0,
         label: Text('$mistakes'),
-        child: const Icon(Icons.settings_outlined),
+        child: const BadgeIcon(glyph: BadgeGlyph.settings, size: 30),
       ),
       onPressed: () => Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
@@ -602,13 +647,21 @@ class _AccountCard extends ConsumerWidget {
             if (school != null)
               _AccountLine(label: 'نوع المدرسة', value: school),
             const SizedBox(height: 4),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: TextButton.icon(
-                onPressed: () => _changePassword(context, ref),
-                icon: const Icon(Icons.lock_reset_rounded),
-                label: const Text(Strings.accountPassword),
-              ),
+            // زرارين جنب بعض: تغيير الاسم وتغيير الباسورد.
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton.icon(
+                  onPressed: () => _changeName(context, ref),
+                  icon: const Icon(Icons.edit_rounded),
+                  label: const Text(Strings.accountName),
+                ),
+                TextButton.icon(
+                  onPressed: () => _changePassword(context, ref),
+                  icon: const Icon(Icons.lock_reset_rounded),
+                  label: const Text(Strings.accountPassword),
+                ),
+              ],
             ),
           ],
         ),
@@ -620,6 +673,132 @@ class _AccountCard extends ConsumerWidget {
     await showDialog<void>(
       context: context,
       builder: (_) => const _ChangePasswordDialog(),
+    );
+  }
+
+  Future<void> _changeName(BuildContext context, WidgetRef ref) async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => const _ChangeNameDialog(),
+    );
+  }
+}
+
+/// نافذة تغيير الاسم: الاسم الحالي فوق، والجديد في خانة، وتحته تنبيه إن
+/// الاسم ده هو نفسه اللي بيدخل بيه مع رقمه.
+///
+/// الودجت لوحده عشان يملك الـcontroller ويصرّفه في وقته.
+class _ChangeNameDialog extends ConsumerStatefulWidget {
+  const _ChangeNameDialog();
+
+  @override
+  ConsumerState<_ChangeNameDialog> createState() => _ChangeNameDialogState();
+}
+
+class _ChangeNameDialogState extends ConsumerState<_ChangeNameDialog> {
+  final _name = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  String? _error;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _name.text = ref.read(currentSessionProvider)?.displayName ?? '';
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(authControllerProvider.notifier).rename(_name.text);
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text(Strings.accountNameChanged)),
+      );
+    } on AppFailure catch (failure) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = switch (failure.code) {
+          FailureCode.nameTooShort => Strings.accountNameShort,
+          FailureCode.nameTaken => Strings.accountNameTaken,
+          FailureCode.nameInvalid => Strings.accountNameLetters,
+          _ => failureText(failure),
+        };
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final current = ref.watch(currentSessionProvider)?.displayName ?? '';
+    return AlertDialog(
+      title: const Text(Strings.accountName),
+      content: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '${Strings.accountNameCurrent}: $current',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _name,
+                textInputAction: TextInputAction.done,
+                decoration: const InputDecoration(
+                  labelText: Strings.accountNameNew,
+                ),
+                validator: (value) {
+                  final text = (value ?? '').trim();
+                  if (text.length < 3) return Strings.accountNameShort;
+                  if (text.length > 40) return Strings.accountNameLong;
+                  return null;
+                },
+                onFieldSubmitted: (_) => _busy ? null : _save(),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                Strings.accountNameNote,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 12),
+                Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          child: const Text(Strings.cancel),
+        ),
+        FilledButton(
+          onPressed: _busy ? null : _save,
+          child: const Text(Strings.accountSave),
+        ),
+      ],
     );
   }
 }

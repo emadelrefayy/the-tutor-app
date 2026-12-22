@@ -47,7 +47,7 @@ class Strings {
   static const String signUpNoTitle = 'ده رقمك في اللعبة';
   static const String signUpNoNote =
       'احفظ الرقم ده. بتدخل بيه مع اسمك والباسورد، ولو مسحت اللعبة أو غيّرت الموبايل هتحتاجه. '
-      'هتلاقيه في أي وقت في تاب «أنا».';
+      'هتلاقيه في أي وقت في تاب «أنت».';
   static const String signUpNoCopy = 'انسخ الرقم';
   static const String signUpNoCopied = 'الرقم اتنسخ';
   static const String signUpNoDone = 'تمام، حفظته';
@@ -59,6 +59,18 @@ class Strings {
   static const String accountPasswordWeak = 'الباسورد لازم ٤ حروف أو أكتر.';
   static const String accountPasswordWrong = 'الباسورد الحالي مش مظبوط.';
   static const String accountSave = 'حفظ';
+  // ---- تغيير الاسم (اسم الطالب هو نفسه اسم الدخول) ----
+  static const String accountName = 'تغيير الاسم';
+  static const String accountNameCurrent = 'اسمك دلوقتي';
+  static const String accountNameNew = 'الاسم الجديد';
+  static const String accountNameNote =
+      'الاسم ده هو اللي بتدخل بيه مع رقمك والباسورد، فبعد التغيير هتدخل بالاسم الجديد.';
+  static const String accountNameChanged = 'الاسم اتغيّر.';
+  static const String accountNameShort = 'الاسم لازم ٣ حروف على الأقل.';
+  static const String accountNameLong = 'الاسم أطول من ٤٠ حرف.';
+  static const String accountNameLetters = 'الاسم لازم يكون فيه حروف.';
+  static const String accountNameTaken = 'الاسم ده موجود في صفك. جرّب اسم تاني.';
+  static const String accountNameSame = 'ده اسمك الحالي بالفعل.';
 
   // Errors
   static const String errorInvalidCredentials =
@@ -77,8 +89,8 @@ class Strings {
   // Home
   static const String tabPlay = 'العب';
   static const String tabBoard = 'الترتيب';
-  static const String tabCharacters = 'الشخصيات';
-  static const String tabMe = 'أنا';
+  static const String tabCharacters = 'مدرسين اللعبة';
+  static const String tabMe = 'أنت';
   static const String cancel = 'إلغاء';
 
   // تقرير الأداء
@@ -100,17 +112,35 @@ class Strings {
   static const String inviteMessage =
       'جرّب لعبة ليلة الامتحان — أسئلة من المنهج وجنيهات. نزّلها من هنا:';
   static const String characterKnowMore = 'اعرف أكتر';
-  static const String backupTitle = 'النسخة الاحتياطية';
+  static const String backupTitle = 'نسخة أرقام الموبايل';
   static const String backupNote =
-      'دي أرقام الموبايل بس: الإعدادات والأخطاء وأرقام الجولات وتحدي اليوم. '
-      'رصيدك وسجلك على السيرفر ومش محتاجين نسخة.';
+      'رصيدك وسجلك وترتيبك على السيرفر — دول مش محتاجين نسخة. '
+      'النسخة دي للأرقام اللي على الموبايل بس: الإعدادات، الأخطاء المحفوظة، أرقام الجولات، تحدي اليوم، وأفضل حصالة.';
+  static const String backupWhatInside = 'اللي جوه النسخة';
   static const String backupDeviceCode = 'كود الجهاز';
-  static const String backupExport = 'صدّر (هيتنسخ ويتكتب تحت)';
-  static const String backupExported = 'النسخة اتنسخت وظهرت تحت.';
-  static const String backupImport = 'استيراد من نص';
-  static const String backupImportButton = 'استورد';
-  static const String backupImported = 'النسخة اتحمّلت على الموبايل.';
+  static const String backupDeviceNote =
+      'رقم بيتولد مرة واحدة وبيفضل مع الموبايل. قوله للمدرّس لو حصلت مشكلة.';
+  static const String backupExport = 'انسخ النسخة';
+  static const String backupExported =
+      'النسخة اتنسخت من غير ما تظهر. الصقها في أي مكان تحبه (ملاحظات، واتساب…).';
+  static const String backupExportShow = 'اعرضها على الشاشة';
+  static const String backupExportHide = 'اخفيها';
+  static const String backupImport = 'استعادة من نص';
+  static const String backupImportHint = 'الصق هنا النص اللي نسخته قبل كده.';
+  static const String backupImportButton = 'استعيد';
+  static const String backupImportPaste = 'الصق';
+  static const String backupImported = 'النسخة رجعت على الموبايل.';
   static const String backupBadFile = 'النص ده مش نسخة احتياطية صحيحة.';
+  static const String backupImportAsk =
+      'الاستعادة هتستبدل الأرقام اللي على الموبايل دلوقتي بالأرقام اللي في النسخة. الرصيد على السيرفر مش هيتأثر.';
+  static const String backupEmpty =
+      'لسه مفيش أرقام على الموبايل — العب جولة الأول وبعدين اعمل نسخة.';
+  static const String backupMistakes = 'أخطاء محفوظة';
+  static const String backupRounds = 'جولات محفوظة';
+  // ---- جدول المذاكرة: السطر اللي بيلفت نظر الطالب ----
+  static const String studyPlanHint =
+      'ضيف جدول مذاكرة — خلي اللعبة تفكّرك بأوقات المذاكرة.';
+  static const String brandName = 'ذا تيوتور';
   static const String settingsBackup = 'النسخة الاحتياطية';
   static const String settingsTitle = 'الإعدادات';
   static const String settingsTheme = 'ألوان الشاشة';
@@ -130,16 +160,52 @@ class Strings {
       'مسح التطبيق أو تغيير الموبايل مش بيضيّع رصيدك ولا سجلك.';
   static const String settingsGrade = 'السنة الدراسية';
   static const String settingsGradeNote = 'صفك بيجي من المدرّس، مش من الموبايل.';
-  static const String settingsReset = 'إعادة الضبط';
+  static const String settingsReset = 'مسح أرقام الموبايل';
   static const String settingsResetNote = 'تمسح الأخطاء وأرقام الموبايل من الجهاز';
   static const String settingsResetAsk =
       'هتمسح الأخطاء المحفوظة، وأرقام الجولات، وتحدي اليوم، وأفضل حصالة من الموبايل. الرصيد والسجل على السيرفر مش هيتأثروا.';
   static const String settingsResetDone = 'اللي على الموبايل اتمسح.';
+  // ---- إعادة الربط بالداتابيز (كان اسمها «إعادة الضبط») ----
+  static const String settingsReconnect = 'إعادة ربط بالداتابيز';
+  static const String settingsReconnectNote =
+      'بيشوف الاتصال من جديد، ومين أونلاين ومين أوفلاين';
+  static const String reconnectTitle = 'إعادة الربط بالداتابيز';
+  static const String reconnectDo = 'اربط من جديد';
+  static const String reconnectChecking = 'بيشوف الاتصال…';
+  static const String reconnectOnline = 'متصل';
+  static const String reconnectOffline = 'مش متصل';
+  static const String reconnectDoneOnline = 'الاتصال تمام.';
+  static const String reconnectDoneOffline =
+      'لسه مفيش اتصال. اتأكد من النت وجرّب تاني.';
+  static const String reconnectWhoTitle = 'مين أونلاين دلوقتي';
+  static const String reconnectNobody = 'مفيش حد تاني أونلاين دلوقتي.';
+  static const String reconnectGradeOnly =
+      'اللي بيظهر هنا طلبة صفك بس، واللي فاتح اللعبة دلوقتي.';
+  static const String reconnectUpdated = 'آخر تحديث';
+  static const String reconnectYourStatus = 'حالة جهازك';
   static const String settingsAbout = 'عن اللعبة';
-  static const String settingsAboutNote = 'اللعبة دي للمراجعة قبل الامتحان.';
+  static const String settingsAboutNote = 'الهدف والمصادر والأرقام';
   static const String settingsAboutBody =
       'بتلعب أسئلة من منهجك، وكل إجابة صح بتاخد جنيهات. الرصيد والترتيب بيتحسبوا على السيرفر، '
       'فالتقدم بتاعك محفوظ ومش بيضيع لو غيّرت الموبايل.';
+  // ---- صفحة «عن اللعبة» ----
+  static const String aboutGoalTitle = 'هدف اللعبة';
+  static const String aboutGoalBody =
+      'اللعبة دي للمراجعة قبل الامتحان. بتلعب أسئلة من منهج الوزارة، وكل إجابة صح بتاخد جنيه، '
+      'والرصيد بيتحسب على السيرفر مش على الموبايل.';
+  static const String aboutSourcesTitle = 'المصادر';
+  static const String aboutSourcesBody =
+      'الأسئلة متجمّعة من كتب وزارة التربية والتعليم المصرية (نسخ PDF المنشورة)، '
+      'ومراجعة على الكتاب نفسه. مفيش سؤال متألّف ولا مترجم: كل سؤال من الكتاب بنصه، '
+      'والسؤال اللي مش واضح بيتشال ومش بيتخمّن.';
+  static const String aboutHowTitle = 'بتتحسب إزاي';
+  static const String aboutHowBody =
+      'الإجابة الصح = جنيه. الإجابة الغلط بتتحفظ في «الأخطاء» وتقدر تراجعها في أي وقت. '
+      'الرصيد والترتيب على السيرفر، فتغيير الموبايل أو مسح التطبيق مش بيضيّع تقدمك.';
+  static const String aboutContentTitle = 'المحتوى';
+  static const String aboutContentQuestions = 'سؤال';
+  static const String aboutContentGrades = 'من أولى ابتدائي لستة ابتدائي';
+  static const String aboutVersionTitle = 'الإصدار';
   static const String settingsContent = 'أسئلة على الموبايل';
   static const String settingsVersion = 'الإصدار';
   static const String contentTitle = 'المحتوى';
@@ -216,7 +282,7 @@ class Strings {
   static const String playEmpty = 'مفيش محتوى على الموبايل لسه.';
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
   static const String playNoContentForGradeNote =
-      'بنك أسئلة صفك بيتضاف أول ما يجهز. لحد ساعتها تقدر تشوف الترتيب والشخصيات، والجولة بتفتح لما الأسئلة توصل.';
+      'بنك أسئلة صفك بيتضاف أول ما يجهز. لحد ساعتها تقدر تشوف الترتيب والمدرسين، والجولة بتفتح لما الأسئلة توصل.';
   static const String playLocalNote =
       'الجنيه بييجي من السيرفر بعد كل إجابة، مش من الموبايل. لو النت قطع، الإجابة بتتسجل على الشاشة من غير جنيه.';
   static const String playHint = 'مساعدة';
@@ -316,7 +382,11 @@ class Strings {
   // هدف النهاردة
   static const String goalTitle = 'هدف النهاردة';
   static const String goalOf = 'من';
-  static const String goalUnit = 'جنيه';
+  // وحدة الهدف اليومي: بقى بالأسئلة (١٥ سؤال)، مش بالنقاط.
+  static const String goalUnit = 'سؤال';
+
+  // وحدة الفلوس في اللعبة. منفصلة عن وحدة الهدف عشان ما يتلخبطوش.
+  static const String moneyUnit = 'جنيه';
   static const String goalDone = 'خلصت هدف النهاردة';
   static const String goalRemaining = 'فاضل';
 
@@ -332,11 +402,11 @@ class Strings {
       'الترتيب بجنيه الأسبوع اللي السيرفر حسابه من الإجابات. الرصيد اللي على الموبايل مش داخل فيه.';
 
   // Characters
-  static const String charactersTitle = 'الشخصيات';
+  static const String charactersTitle = 'مدرسين اللعبة';
   static const String characterIntroTitle = 'أهلاً، أنا';
   static const String characterIntroBody = 'هكون معاك في الجولات، وهشجعك على كل إجابة.';
   static const String characterIntroOk = 'يلا نبدأ';
-  static const String charactersSubtitle = 'كل شخصية ليها مادة وحكاية.';
+  static const String charactersSubtitle = 'كل مدرّس في اللعبة ليه مادة وحكاية.';
 
   // Dashboard
   static const String dashboardTitle = 'لوحة المدرّس';

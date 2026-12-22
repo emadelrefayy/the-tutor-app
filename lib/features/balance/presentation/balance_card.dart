@@ -45,7 +45,7 @@ class BalanceCard extends ConsumerWidget {
                       const SizedBox(width: 6),
                       // الوحدة هي الجنيه، زي كل أرقام اللعبة.
                       Text(
-                        Strings.goalUnit,
+                        Strings.moneyUnit,
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),

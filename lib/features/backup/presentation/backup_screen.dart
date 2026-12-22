@@ -8,13 +8,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/l10n/strings.dart';
 
-/// النسخة الاحتياطية: تصدير واستيراد أرقام الموبايل كنص JSON.
+/// نسخة أرقام الموبايل: تصدير واستيراد أرقام الجهاز كنص JSON.
 ///
-/// The old game exported a JSON file and kept a device code. Progress now lives
-/// on the server, so this is only the phone's own numbers (settings, mistakes,
-/// round totals, the challenge). Export puts the JSON on the clipboard and on
-/// screen; import takes the same text back. No file picker and no new package,
-/// which keeps it working on every phone.
+/// الفكرة اللي الطالب لازم يفهمها من أول سطر: رصيده وسجله وترتيبه على
+/// السيرفر، فمش محتاج نسخة عشانهم. اللي هنا أرقام الموبايل بس — الإعدادات،
+/// الأخطاء المحفوظة، أرقام الجولات، تحدي اليوم، وأفضل حصالة.
+///
+/// مفيش ملف بيتكتب على الجهاز ولا file picker: النسخة بتتنسخ في الحافظة،
+/// والاستعادة بتاخد نفس النص ملزوق. ده بيشتغل على أي موبايل من غير أي package
+/// زيادة، وبيخلي الطالب شايف اللي بيتحفظ بالظبط.
 class BackupScreen extends ConsumerStatefulWidget {
   const BackupScreen({super.key});
 
@@ -26,6 +28,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   final _import = TextEditingController();
   String _exported = '';
   String _message = '';
+  bool _showExport = false;
 
   @override
   void dispose() {
@@ -43,6 +46,14 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final code = List.generate(6, (_) => random.nextInt(10)).join();
     store.writeString('device_code_v1', code);
     return code;
+  }
+
+  /// الأرقام اللي على الموبايل دلوقتي، من غير ما نكتب حاجة.
+  ({int mistakes, int rounds}) _localCounts() {
+    final store = ref.read(keyValueStoreProvider);
+    final mistakes = store.readMap('mistakes_v1') ?? const {};
+    final stats = store.readMap('stats_v1') ?? const {};
+    return (mistakes: mistakes.length, rounds: stats.length);
   }
 
   String _export() {
@@ -70,6 +81,16 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     });
   }
 
+  Future<void> _pasteFromClipboard() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text ?? '';
+    if (text.isEmpty || !mounted) return;
+    setState(() {
+      _import.text = text;
+      _message = '';
+    });
+  }
+
   Future<void> _doImport() async {
     final raw = _import.text.trim();
     Map<String, dynamic> data;
@@ -85,6 +106,27 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       setState(() => _message = Strings.backupBadFile);
       return;
     }
+
+    // الاستعادة بتستبدل أرقام الموبايل، فبنأكد الأول.
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text(Strings.backupImport),
+        content: const Text(Strings.backupImportAsk),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text(Strings.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text(Strings.backupImportButton),
+          ),
+        ],
+      ),
+    );
+    if (sure != true) return;
+
     final store = ref.read(keyValueStoreProvider);
     for (final key in [
       'settings_v1',
@@ -108,55 +150,169 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final counts = _localCounts();
+    final empty = counts.mistakes == 0 && counts.rounds == 0;
+
     return Scaffold(
       appBar: AppBar(title: const Text(Strings.backupTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(Strings.backupNote, style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 12),
-          ListTile(
-            leading: const Icon(Icons.tag_rounded),
-            title: const Text(Strings.backupDeviceCode),
-            subtitle: SelectableText(_deviceCode()),
+          // السطر اللي بيفهم الطالب إنه مش محتاج نسخة عشان رصيده.
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.cloud_done_rounded,
+                      color: theme.colorScheme.tertiary),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      Strings.backupNote,
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
+          // اللي جوه النسخة دلوقتي، بالأرقام.
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    Strings.backupWhatInside,
+                    style: theme.textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 8),
+                  if (empty)
+                    Text(Strings.backupEmpty, style: theme.textTheme.bodyMedium)
+                  else
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        Chip(
+                          label: Text(
+                            '${Strings.backupMistakes}: ${counts.mistakes}',
+                          ),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                        Chip(
+                          label: Text(
+                            '${Strings.backupRounds}: ${counts.rounds}',
+                          ),
+                          visualDensity: VisualDensity.compact,
+                        ),
+                      ],
+                    ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Icon(Icons.tag_rounded,
+                          size: 18, color: theme.colorScheme.onSurfaceVariant),
+                      const SizedBox(width: 8),
+                      Text(
+                        '${Strings.backupDeviceCode}: ',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      SelectableText(
+                        _deviceCode(),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    Strings.backupDeviceNote,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           FilledButton.icon(
-            onPressed: _doExport,
-            icon: const Icon(Icons.upload_file_rounded, size: 18),
+            onPressed: empty ? null : _doExport,
+            icon: const Icon(Icons.copy_rounded, size: 18),
             label: const Text(Strings.backupExport),
           ),
           if (_exported.isNotEmpty) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: SelectableText(
-                _exported,
-                style: theme.textTheme.bodySmall,
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => setState(() => _showExport = !_showExport),
+                icon: Icon(
+                  _showExport ? Icons.visibility_off : Icons.visibility,
+                  size: 18,
+                ),
+                label: Text(
+                  _showExport ? Strings.backupExportHide : Strings.backupExportShow,
+                ),
               ),
             ),
+            if (_showExport)
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: SelectableText(
+                  _exported,
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
           ],
-          const SizedBox(height: 20),
-          Text(Strings.backupImport, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 24),
+          Text(
+            Strings.backupImport,
+            style: theme.textTheme.titleSmall
+                ?.copyWith(fontWeight: FontWeight.w800),
+          ),
           const SizedBox(height: 8),
           TextField(
             controller: _import,
-            minLines: 4,
-            maxLines: 8,
+            minLines: 3,
+            maxLines: 6,
             decoration: const InputDecoration(
               border: OutlineInputBorder(),
-              hintText: '{"app":"exam_night", ...}',
+              hintText: Strings.backupImportHint,
             ),
           ),
           const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: _doImport,
-            icon: const Icon(Icons.download_rounded, size: 18),
-            label: const Text(Strings.backupImportButton),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _pasteFromClipboard,
+                  icon: const Icon(Icons.content_paste_rounded, size: 18),
+                  label: const Text(Strings.backupImportPaste),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: _doImport,
+                  icon: const Icon(Icons.restore_rounded, size: 18),
+                  label: const Text(Strings.backupImportButton),
+                ),
+              ),
+            ],
           ),
           if (_message.isNotEmpty) ...[
             const SizedBox(height: 12),

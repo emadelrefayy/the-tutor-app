@@ -76,6 +76,33 @@ class AuthRepositoryImpl implements AuthRepository {
     );
   }
 
+  /// تغيير الاسم: تحقق محلي خفيف الأول (عشان الرسالة تطلع فورًا)، وبعدين
+  /// السيرفر. الاسم هو نفسه اسم الدخول، فالجلسة المحفوظة على الموبايل
+  /// بتتحدّث بالاسم الجديد — وإلا الشاشات هتفضل تعرض الاسم القديم.
+  @override
+  Future<StudentSession> updateName({
+    required StudentSession session,
+    required String name,
+  }) async {
+    final trimmed = name.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (trimmed.length < 3) {
+      throw const AppFailure(FailureCode.nameTooShort);
+    }
+    if (trimmed.length > 40) {
+      throw const AppFailure(FailureCode.nameInvalid);
+    }
+    if (!RegExp(r'[A-Za-z\u0621-\u064A]').hasMatch(trimmed)) {
+      throw const AppFailure(FailureCode.nameInvalid);
+    }
+    final saved = await remote.updateName(
+      token: session.token,
+      name: trimmed,
+    );
+    final updated = session.copyWith(displayName: saved);
+    await local.write(updated);
+    return updated;
+  }
+
   @override
   Future<void> signOut() async {
     final session = local.read();

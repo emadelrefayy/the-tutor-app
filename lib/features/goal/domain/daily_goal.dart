@@ -20,19 +20,20 @@ class DailyGoal {
   final int answered;
   final int correct;
 
-  /// The target, in points. The old game's was 45.
+  /// الهدف اليومي بعدد الأسئلة (مش بالنقاط). عماد حدّده ١٥ سؤال، والقيمة
+  /// بتيجي من `daily_goal_questions` على السيرفر، فالهدف بيتغيّر من غير بناء.
   final int goal;
   final bool done;
 
-  /// How far along, 0 to 1, for the bar.
+  /// How far along, 0 to 1, for the bar — بعدد الأسئلة اللي اتجاوبت.
   double get progress {
     if (goal <= 0) return 0;
-    final value = points / goal;
+    final value = answered / goal;
     return value < 0 ? 0 : (value > 1 ? 1 : value);
   }
 
-  /// What is still missing, never below zero.
-  int get remaining => points >= goal ? 0 : goal - points;
+  /// كام سؤال فاضل، مش أقل من صفر.
+  int get remaining => answered >= goal ? 0 : goal - answered;
 
   factory DailyGoal.fromJson(Map<String, dynamic> json) {
     int number(Object? value) => value is num ? value.toInt() : 0;

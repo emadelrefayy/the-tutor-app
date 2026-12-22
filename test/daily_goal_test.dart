@@ -11,26 +11,29 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('هدف النهاردة', () {
     test('reads the server figure, and the bar follows it', () {
+      // الهدف بقى بالأسئلة: ١٥ سؤال في اليوم.
       final goal = DailyGoal.fromJson(const {
         'day': '2026-12-21',
         'points': 30,
         'answered': 4,
         'correct': 3,
-        'goal': 45,
+        'goal': 15,
         'done': false,
       });
 
       expect(goal.points, 30);
-      expect(goal.goal, 45);
+      expect(goal.answered, 4);
+      expect(goal.goal, 15);
       expect(goal.done, isFalse);
-      expect(goal.remaining, 15);
-      expect(goal.progress, closeTo(30 / 45, 0.0001));
+      expect(goal.remaining, 11);
+      expect(goal.progress, closeTo(4 / 15, 0.0001));
     });
 
     test('a day past the target is done, and the bar does not overflow', () {
       final goal = DailyGoal.fromJson(const {
-        'points': 60,
-        'goal': 45,
+        'points': 260,
+        'answered': 20,
+        'goal': 15,
         'done': true,
       });
 
@@ -40,7 +43,7 @@ void main() {
     });
 
     test('a target of zero never divides', () {
-      final goal = DailyGoal.fromJson(const {'points': 5, 'goal': 0});
+      final goal = DailyGoal.fromJson(const {'points': 5, 'answered': 1, 'goal': 0});
       expect(goal.progress, 0);
     });
   });
@@ -70,21 +73,23 @@ void main() {
   testWidgets('the card says how much is left today', (tester) async {
     await tester.pumpWidget(wrap(DailyGoal.fromJson(const {
       'points': 30,
-      'goal': 45,
+      'answered': 4,
+      'goal': 15,
       'done': false,
     })));
     await tester.pumpAndSettle();
 
     expect(find.text(Strings.goalTitle), findsOneWidget);
-    expect(find.textContaining('30'), findsOneWidget);
-    expect(find.textContaining('15'), findsOneWidget);
+    expect(find.textContaining('4 ${Strings.goalOf} 15'), findsOneWidget);
+    expect(find.textContaining('11 ${Strings.goalUnit}'), findsOneWidget);
     expect(find.textContaining(Strings.goalDone), findsNothing);
   });
 
   testWidgets('a finished day says so', (tester) async {
     await tester.pumpWidget(wrap(DailyGoal.fromJson(const {
-      'points': 45,
-      'goal': 45,
+      'points': 150,
+      'answered': 15,
+      'goal': 15,
       'done': true,
     })));
     await tester.pumpAndSettle();

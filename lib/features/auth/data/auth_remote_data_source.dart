@@ -81,6 +81,25 @@ class AuthRemoteDataSource {
     if (error is String) throw AppFailure.fromServer(error);
   }
 
+  /// تغيير الاسم من التطبيق. السيرفر بيرفض الاسم القصير أو المكرر في نفس
+  /// الصف، وبيرجع `display_name` اللي اتخزن.
+  Future<String> updateName({
+    required String token,
+    required String name,
+  }) async {
+    final data = await guardServerCall(() => _rpc.call<Map<String, dynamic>>(
+          'student_update_name',
+          params: {
+            'p_token': token,
+            'p_name': name,
+          },
+          parse: (data) => (data as Map).cast<String, dynamic>(),
+        ));
+    final error = data['error'];
+    if (error is String) throw AppFailure.fromServer(error);
+    return data['display_name'] as String? ?? name;
+  }
+
   StudentSession _session(Map<String, dynamic> data) =>
       StudentSession.fromJson({
         ...data,

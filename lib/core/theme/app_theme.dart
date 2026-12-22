@@ -20,6 +20,14 @@ class AppTheme {
   /// أخضر «متصل دلوقتي» في شارة الحضور.
   static const Color onlineGreen = Color(0xFF2EB872);
 
+  /// دهبي البراند (كلمة «ذا تيوتور» في الهيدر). في اللايت أغمق شوية عشان
+  /// يتقري على الخلفية الفاتحة، وفي الدارك أفتح عشان يبان.
+  static const Color brandGoldLight = Color(0xFF9A6A12);
+  static const Color brandGoldDark = Color(0xFFE7B23F);
+
+  static Color brandGold(Brightness brightness) =>
+      brightness == Brightness.dark ? brandGoldDark : brandGoldLight;
+
   /// خط النصوص. أي TextStyle بيتكتب من الأول لازم ياخد الاسم ده بنفسه،
   /// لأن الستايل الجديد مش بيورّث خط الثيم.
   static const String fontFamily = 'ReadexPro';
@@ -82,42 +90,50 @@ class AppTheme {
     scrim: Color(0x66000000),
   );
 
-  /// دارك «إيدج». الهيكسات منقولة حرفيًا من جدول العميل.
+  /// دارك «الرمادي الأردوازي» (طلب عماد، ٢٢/١٢/٢٠٢٦).
   ///
-  /// قاعدة الجدول: `primary` الفاتح (#7CC4F2) للنصوص والأيقونات بس، ممنوع
-  /// يبقى خلفية لنص أبيض. الزر الممتلئ ليه لونه الخاص في [EdgeColors].
+  /// التلات ألوان الأساسية اللي حدّدها:
+  /// خلفية الشاشة `#1B2026`، الكروت `#242B33`، النص `#E8EBEF`.
+  /// الباقي (الحاويات، الحدود، النص الثانوي) مشتق منها على نفس درجة الرمادي،
+  /// والأزرق/السماوي/الأخضر فضلوا زي ما هم لأنهم معنى (رابط، تقدم، مكافأة)
+  /// مش خلفية.
+  ///
+  /// قاعدة الجدول: `primary` الفاتح للنصوص والأيقونات بس، ممنوع يبقى خلفية
+  /// لنص فاتح. الزر الممتلئ ليه لونه الخاص في [EdgeColors].
   static const ColorScheme darkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: Color(0xFF7CC4F2),
-    onPrimary: Color(0xFF08243C),
-    primaryContainer: Color(0xFF16304A),
-    onPrimaryContainer: Color(0xFFBFE0F7),
-    secondary: Color(0xFF4FA3D8),
-    onSecondary: Color(0xFF06202F),
-    secondaryContainer: Color(0xFF142A42),
-    onSecondaryContainer: Color(0xFF8FD3F5),
+    primary: Color(0xFF8FC7EE),
+    onPrimary: Color(0xFF101B24),
+    primaryContainer: Color(0xFF2B3A46),
+    onPrimaryContainer: Color(0xFFCFE6F7),
+    secondary: Color(0xFF6FB3DC),
+    onSecondary: Color(0xFF101D26),
+    secondaryContainer: Color(0xFF2C3944),
+    onSecondaryContainer: Color(0xFFA8D6F0),
     tertiary: Color(0xFF9BE3A8),
-    onTertiary: Color(0xFF0B2A16),
-    tertiaryContainer: Color(0xFF16351F),
-    onTertiaryContainer: Color(0xFF9BE3A8),
-    surface: Color(0xFF08131F),
-    onSurface: Color(0xFFE9F3FC),
-    surfaceContainerLowest: Color(0xFF122234),
-    surfaceContainer: Color(0xFF182C42),
-    onSurfaceVariant: Color(0xFFAEC5DB),
-    outline: Color(0xFF263D56),
-    outlineVariant: Color(0xFF1B3450),
-    error: Color(0xFFFFB3BE),
-    onError: Color(0xFF3A0A14),
-    // ---- أدوار الجدول ما سمّاهاش، وخدناها من ألوانه هو نفسه ----
-    surfaceContainerLow: Color(0xFF122234),
-    surfaceContainerHigh: Color(0xFF1B3450),
-    surfaceContainerHighest: Color(0xFF263D56),
-    errorContainer: Color(0xFF4A1220),
-    onErrorContainer: Color(0xFFFFB3BE),
-    inverseSurface: Color(0xFFE9F3FC),
-    onInverseSurface: Color(0xFF08131F),
-    shadow: Color(0x61000000),
+    onTertiary: Color(0xFF12261A),
+    tertiaryContainer: Color(0xFF2A3A2F),
+    onTertiaryContainer: Color(0xFFA9E7B4),
+    // خلفية الشاشة.
+    surface: Color(0xFF1B2026),
+    onSurface: Color(0xFFE8EBEF),
+    // الكروت.
+    surfaceContainerLowest: Color(0xFF242B33),
+    // الحاويات: من الكارت لفوق درجة درجة، كلها رمادي أردوازي.
+    surfaceContainerLow: Color(0xFF20262D),
+    surfaceContainer: Color(0xFF2A323B),
+    surfaceContainerHigh: Color(0xFF323B45),
+    surfaceContainerHighest: Color(0xFF3B4550),
+    onSurfaceVariant: Color(0xFFB4BEC9),
+    outline: Color(0xFF3C4650),
+    outlineVariant: Color(0xFF2E3740),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF3B0A0A),
+    errorContainer: Color(0xFF4A2422),
+    onErrorContainer: Color(0xFFFFDAD5),
+    inverseSurface: Color(0xFFE8EBEF),
+    onInverseSurface: Color(0xFF1B2026),
+    shadow: Color(0x66000000),
     scrim: Color(0x99000000),
   );
 

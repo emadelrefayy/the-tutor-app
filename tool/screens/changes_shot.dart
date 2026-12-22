@@ -1,0 +1,369 @@
+// صور الشاشات اللي اتغيّرت في دفعة تعديلات عماد (٢٢/١٢/٢٠٢٦).
+//
+//   flutter test tool/screens/changes_shot.dart
+//
+// الصور بتتحفظ في /downloads/changes_*.png — كل شاشة فاتح وغامق.
+
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:exam_night/core/di/providers.dart';
+import 'package:exam_night/core/l10n/strings.dart';
+import 'package:exam_night/core/storage/file_store.dart';
+import 'package:exam_night/core/storage/key_value_store.dart';
+import 'package:exam_night/core/theme/app_theme.dart';
+import 'package:exam_night/core/ui/badge_icon.dart';
+import 'package:exam_night/features/auth/domain/auth_repository.dart';
+import 'package:exam_night/features/auth/domain/student_account.dart';
+import 'package:exam_night/features/auth/domain/student_session.dart';
+import 'package:exam_night/features/balance/domain/balance_repository.dart';
+import 'package:exam_night/features/balance/domain/student_balance.dart';
+import 'package:exam_night/features/balance/presentation/purse_icon.dart';
+import 'package:exam_night/features/backup/presentation/backup_screen.dart';
+import 'package:exam_night/features/characters/presentation/characters_controller.dart';
+import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
+import 'package:exam_night/features/goal/domain/daily_goal.dart';
+import 'package:exam_night/features/goal/presentation/daily_goal_controller.dart';
+import 'package:exam_night/features/home/presentation/home_screen.dart';
+import 'package:exam_night/features/presence/domain/presence_repository.dart';
+import 'package:exam_night/features/presence/domain/presence_snapshot.dart';
+import 'package:exam_night/features/settings/presentation/about_screen.dart';
+import 'package:exam_night/features/settings/presentation/reconnect_screen.dart';
+import 'package:exam_night/features/settings/presentation/settings_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class _FakeBalance implements BalanceRepository {
+  @override
+  Future<StudentBalance?> localBalance(int grade) async => _row();
+  @override
+  Future<StudentBalance> applyDelta(int grade, int delta) async => _row();
+  @override
+  Future<StudentBalance?> refresh(int grade, String token) async => _row();
+  @override
+  Future<void> sync(String token) async {}
+  StudentBalance _row() => StudentBalance(
+      grade: 4, balance: 480, updatedAt: DateTime.utc(2026, 12, 22));
+}
+
+class _ShotAuth implements AuthRepository {
+  @override
+  Future<StudentSession?> restoreSession() async => _session;
+  @override
+  Future<StudentSession> signUp({
+    required String name,
+    required String password,
+    required int grade,
+    required String schoolType,
+  }) async =>
+      _session;
+  @override
+  Future<StudentSession> signIn({
+    required String name,
+    required String loginNo,
+    required String password,
+  }) async =>
+      _session;
+  @override
+  Future<StudentAccount> myAccount(String token) async => const StudentAccount(
+        displayName: 'إيماد',
+        grade: 4,
+        loginNo: '42',
+        schoolType: 'government',
+      );
+  @override
+  Future<void> changePassword({
+    required String token,
+    required String oldPassword,
+    required String newPassword,
+  }) async {}
+  @override
+  Future<StudentSession> updateName({
+    required StudentSession session,
+    required String name,
+  }) async =>
+      session.copyWith(displayName: name);
+  @override
+  Future<void> signOut() async {}
+
+  static final StudentSession _session = StudentSession(
+    token: 'shot-token',
+    studentId: 'shot-student',
+    displayName: 'إيماد',
+    grade: 4,
+    loginNo: '42',
+    schoolType: 'government',
+    signedInAt: DateTime.utc(2026, 12, 22),
+  );
+}
+
+class _FakePresence implements PresenceRepository {
+  @override
+  Stream<PresenceSnapshot> watch({
+    required String token,
+    required String studentId,
+    required String displayName,
+    required int grade,
+  }) =>
+      Stream<PresenceSnapshot>.value(PresenceSnapshot(
+        online: const [
+          OnlineStudent(studentId: 'shot-student', displayName: 'إيماد', grade: 4),
+          OnlineStudent(studentId: 's2', displayName: 'يوسف', grade: 4),
+          OnlineStudent(studentId: 's3', displayName: 'مريم', grade: 4),
+        ],
+        source: PresenceSource.heartbeat,
+        updatedAt: DateTime(2026, 12, 22, 21, 24),
+      ));
+
+  @override
+  Future<void> stop() async {}
+}
+
+Future<void> _shoot(WidgetTester tester, String path) async {
+  final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey('shot-root')),
+  );
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 2);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    File(path).writeAsBytesSync(data!.buffer.asUint8List());
+  });
+}
+
+void main() {
+  late ContentPack pack;
+
+  setUpAll(() async {
+    pack = ContentPack.fromJson(
+      jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    const families = {
+      'ReadexPro': 'assets/fonts/ReadexPro-Regular.ttf',
+      'Cairo': 'assets/fonts/Cairo-Regular.ttf',
+      'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
+      'Roboto': 'assets/fonts/ReadexPro-Regular.ttf',
+      'MaterialIcons':
+          '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    };
+    for (final entry in families.entries) {
+      final file = File(entry.value);
+      if (!file.existsSync()) continue;
+      final loader = FontLoader(entry.key)
+        ..addFont(Future.value(ByteData.view(file.readAsBytesSync().buffer)));
+      await loader.load();
+    }
+  });
+
+  Future<void> pump(
+    WidgetTester tester,
+    ThemeData theme,
+    Widget home, {
+    List<Override> extra = const [],
+    String out = '',
+  }) async {
+    SharedPreferences.setMockInitialValues({});
+    final kv = await KeyValueStore.open();
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(ProviderScope(
+      overrides: [
+        keyValueStoreProvider.overrideWithValue(kv),
+        fileStoreProvider.overrideWithValue(
+            FileStore(directory: Directory.systemTemp.createTempSync('cs'))),
+        authRepositoryProvider.overrideWithValue(_ShotAuth()),
+        balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
+        presenceRepositoryProvider.overrideWithValue(_FakePresence()),
+        contentPackProvider.overrideWith((ref) async => pack),
+        charactersProvider.overrideWith((ref) async => pack.characters),
+        dailyGoalProvider.overrideWith((ref) async => DailyGoal.fromJson(const {
+              'day': '2026-12-22',
+              'points': 45,
+              'answered': 6,
+              'correct': 4,
+              'goal': 15,
+              'done': false,
+            })),
+        ...extra,
+      ],
+      child: RepaintBoundary(
+        key: const ValueKey('shot-root'),
+        child: MaterialApp(
+          theme: theme,
+          debugShowCheckedModeBanner: false,
+          locale: const Locale('ar'),
+          builder: (context, child) => Directionality(
+            textDirection: TextDirection.rtl,
+            child: child ?? const SizedBox.shrink(),
+          ),
+          home: home,
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    // صور الشخصيات لازم تكون محمّلة قبل الصورة.
+    final context = tester.element(find.byType(Scaffold).first);
+    await tester.runAsync(() async {
+      for (final c in pack.characters) {
+        await precacheImage(AssetImage(c.avatarPath), context);
+      }
+    });
+    await tester.pumpAndSettle();
+    if (out.isNotEmpty) await _shoot(tester, out);
+  }
+
+  for (final entry in {
+    'light': AppTheme.light(),
+    'dark': AppTheme.dark(),
+  }.entries) {
+    final mode = entry.key;
+    final theme = entry.value;
+
+    testWidgets('home $mode', (tester) async {
+      await pump(tester, theme, const HomeScreen(),
+          out: '/downloads/changes_home_$mode.png');
+    });
+
+    testWidgets('me tab $mode', (tester) async {
+      await pump(tester, theme, const HomeScreen());
+      await tester.tap(find.text(Strings.tabMe).last);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/changes_me_$mode.png');
+    });
+
+    testWidgets('settings $mode', (tester) async {
+      await pump(tester, theme, const SettingsScreen());
+      await tester.scrollUntilVisible(
+        find.text(Strings.settingsAbout),
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/changes_settings_$mode.png');
+    });
+
+    testWidgets('about $mode', (tester) async {
+      await pump(tester, theme, const AboutScreen(),
+          out: '/downloads/changes_about_$mode.png');
+    });
+
+    testWidgets('reconnect $mode', (tester) async {
+      await pump(tester, theme, const ReconnectScreen(),
+          out: '/downloads/changes_reconnect_$mode.png');
+    });
+
+    testWidgets('backup $mode', (tester) async {
+      await pump(tester, theme, const BackupScreen(),
+          out: '/downloads/changes_backup_$mode.png');
+    });
+
+    testWidgets('purse $mode', (tester) async {
+      await pump(
+        tester,
+        theme,
+        Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const PurseIcon(size: 160),
+                    const SizedBox(width: 24),
+                    Image.asset('assets/icon/safe.png', width: 160),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    PurseIcon(size: 22),
+                    SizedBox(width: 12),
+                    PurseIcon(size: 48),
+                    SizedBox(width: 12),
+                    PurseIcon(size: 64),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        out: '/downloads/changes_purse_$mode.png',
+      );
+    });
+
+    testWidgets('study plan card $mode', (tester) async {
+      await pump(
+        tester,
+        theme,
+        const HomeScreen(),
+      );
+      await tester.scrollUntilVisible(
+        find.text(Strings.studyPlanHint),
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/changes_plan_$mode.png');
+    });
+
+    testWidgets('badges $mode', (tester) async {
+      await pump(
+        tester,
+        theme,
+        Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    for (final glyph in BadgeGlyph.values)
+                      BadgeIcon(glyph: glyph, size: 96),
+                  ],
+                ),
+                const SizedBox(height: 28),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    for (final size in [26.0, 30.0, 34.0])
+                      for (final glyph in BadgeGlyph.values)
+                        BadgeIcon(glyph: glyph, size: size),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        out: '/downloads/changes_badges_$mode.png',
+      );
+    });
+
+    testWidgets('characters $mode', (tester) async {
+      await pump(tester, theme, const HomeScreen());
+      await tester.tap(find.text(Strings.tabCharacters).last);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/changes_characters_$mode.png');
+    });
+  }
+
+  testWidgets('name change dialog', (tester) async {
+    await pump(tester, AppTheme.light(), const HomeScreen());
+    await tester.tap(find.text(Strings.tabMe).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(Strings.accountName).first);
+    await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/changes_name_dialog.png');
+  });
+}

@@ -12,6 +12,15 @@ enum FailureCode {
   unauthenticated,
   notAllowed,
   rateLimited,
+  // ---- تغيير الاسم ----
+  /// أقل من ٣ حروف.
+  nameTooShort,
+
+  /// حروف/طول مش مسموح بيهم (أرقام بس، أو أطول من ٤٠).
+  nameInvalid,
+
+  /// الاسم ده موجود عند طالب تاني في نفس الصف.
+  nameTaken,
   server,
   unknown,
 }
@@ -43,6 +52,15 @@ class AppFailure implements Exception {
     }
     if (text.contains('rate_limited')) {
       return const AppFailure(FailureCode.rateLimited);
+    }
+    if (text.contains('name_too_short')) {
+      return const AppFailure(FailureCode.nameTooShort);
+    }
+    if (text.contains('name_needs_letters') || text.contains('name_too_long')) {
+      return const AppFailure(FailureCode.nameInvalid);
+    }
+    if (text.contains('name_taken')) {
+      return const AppFailure(FailureCode.nameTaken);
     }
     if (text.contains('socketexception') ||
         text.contains('failed host lookup') ||

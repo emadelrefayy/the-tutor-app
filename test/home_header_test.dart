@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:exam_night/core/di/providers.dart';
+import 'package:exam_night/core/l10n/strings.dart';
 import 'package:exam_night/core/storage/file_store.dart';
 import 'package:exam_night/core/storage/key_value_store.dart';
 import 'package:exam_night/features/balance/domain/balance_repository.dart';
@@ -112,7 +113,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('أنا').last);
+    await tester.tap(find.text(Strings.tabMe).last);
     await tester.pumpAndSettle();
 
     // الكارت موجود، وفيه كل الشخصيات، والمختارة واحدة بس.

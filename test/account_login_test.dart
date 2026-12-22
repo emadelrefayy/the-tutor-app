@@ -106,7 +106,7 @@ void main() {
     expect(find.text('42'), findsWidgets);
   });
 
-  testWidgets('«أنا» بتعرض رقم الدخول وتغيّر الباسورد', (tester) async {
+  testWidgets('«أنت» بتعرض رقم الدخول وتغيّر الباسورد والاسم', (tester) async {
     final pack = ContentPack.fromJson(
       jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
           as Map<String, dynamic>,
@@ -132,7 +132,7 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('أنا').last);
+    await tester.tap(find.text(Strings.tabMe).last);
     await tester.pumpAndSettle();
 
     expect(find.text(Strings.accountTitle), findsOneWidget);

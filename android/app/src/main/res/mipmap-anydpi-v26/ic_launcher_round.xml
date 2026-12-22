@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- أندرويد ٨+ بيستخدم الطبقتين دول: الخلفية شفافة (مفيش لون ورا الوش)،
-     والبروفيسور في الطبقة الأمامية جوه المنطقة الآمنة (٦٦dp من ١٠٨) عشان
-     ميتقصّش تحت أي قناع. -->
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_background" />
-    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
-</adaptive-icon>
