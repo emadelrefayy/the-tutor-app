@@ -137,14 +137,18 @@ class _Slot extends StatelessWidget {
           clipBehavior: Clip.none,
           alignment: Alignment.center,
           children: [
+            // الجسم كامل (من الراس للجزمة) زي ما هو، مش وش ولا نص جسم.
             CharacterView(
               character: character,
               mood: CharacterMood.idle,
-              size: 64,
+              size: 74,
             ),
             if (onNextOutfit != null)
+              // السهم جوّه حدود الصورة: لو طلع بره الـStack الضغطة بتفوت
+              // للكارت اللي بيفتح صفحة المدرسين بدل ما تقلب اللبس.
               PositionedDirectional(
-                start: -8,
+                start: 0,
+                bottom: 0,
                 child: Semantics(
                   button: true,
                   label: 'اللبس التاني',

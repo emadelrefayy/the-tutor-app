@@ -21,7 +21,9 @@ import 'package:exam_night/features/balance/domain/balance_repository.dart';
 import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/balance/presentation/purse_icon.dart';
 import 'package:exam_night/features/backup/presentation/backup_screen.dart';
+import 'package:exam_night/features/characters/domain/character.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
+import 'package:exam_night/features/characters/presentation/characters_strip_card.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
 import 'package:exam_night/features/goal/domain/daily_goal.dart';
@@ -215,6 +217,10 @@ void main() {
     await tester.runAsync(() async {
       for (final c in pack.characters) {
         await precacheImage(AssetImage(c.avatarPath), context);
+        await precacheImage(
+          AssetImage(c.artFor(CharacterMood.idle)),
+          context,
+        );
       }
     });
     await tester.pumpAndSettle();
@@ -352,6 +358,29 @@ void main() {
         ),
         out: '/downloads/changes_badges_$mode.png',
       );
+    });
+
+    testWidgets('strip $mode', (tester) async {
+      await pump(tester, theme, const HomeScreen());
+      // ننزل لكارت الشخصيات في الرئيسية.
+      await tester.scrollUntilVisible(
+        find.byType(CharactersStripCard),
+        260,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      // صور الشخصيات بتتحمّل من الـbundle بشكل غير متزامن حقيقي، ولازم
+      // runAsync عشان تخلص قبل التصوير.
+      await tester.runAsync(
+        () async => Future<void>.delayed(const Duration(milliseconds: 400)),
+      );
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/changes_strip_$mode.png');
+
+      // بعد ضغطة السهم الشمال: سليم بلبس الأزهر، واقف بالطول.
+      await tester.tap(find.byIcon(Icons.chevron_left_rounded).first);
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/changes_strip_azhar_$mode.png');
     });
 
     testWidgets('characters $mode', (tester) async {
