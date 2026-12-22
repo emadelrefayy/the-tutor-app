@@ -37,6 +37,8 @@ import 'package:exam_night/features/goal/presentation/daily_goal_controller.dart
 import 'package:exam_night/features/home/presentation/home_screen.dart';
 import 'package:exam_night/features/presence/domain/presence_repository.dart';
 import 'package:exam_night/features/presence/domain/presence_snapshot.dart';
+import 'package:exam_night/features/plan/presentation/study_plan_screen.dart';
+import 'package:exam_night/features/report/presentation/report_screen.dart';
 import 'package:exam_night/features/settings/presentation/about_screen.dart';
 import 'package:exam_night/features/settings/presentation/reconnect_screen.dart';
 import 'package:exam_night/features/settings/presentation/settings_screen.dart';
@@ -620,4 +622,45 @@ void main() {
     await tester.pumpAndSettle();
     await _shoot(tester, '/downloads/dialog_password_dark.png');
   });
+  // شاشات مفتوحة كـroute (مش كـhome) عشان سهم الرجوع يبان في الصورة.
+  for (final entry in {
+    'settings': () => const SettingsScreen(),
+    'about': () => const AboutScreen(),
+    'reconnect': () => const ReconnectScreen(),
+    'plan': () => const StudyPlanScreen(),
+    'leaderboard': () => const LeaderboardScreen(),
+    'report': () => const ReportScreen(),
+    'grade': () => const GradeScreen(),
+  }.entries) {
+    testWidgets('pushed ${entry.key} dark', (tester) async {
+      await pump(tester, AppTheme.dark(), _Pushed(entry.value()));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/pushed_${entry.key}_dark.png');
+    });
+  }
+
+}
+
+
+/// بيفتح [child] كـroute فوق شاشة جذر — عشان سهم الرجوع يظهر زي التطبيق.
+class _Pushed extends StatefulWidget {
+  const _Pushed(this.child);
+  final Widget child;
+  @override
+  State<_Pushed> createState() => _PushedState();
+}
+
+class _PushedState extends State<_Pushed> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => widget.child),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(body: SizedBox.shrink());
 }
