@@ -14,6 +14,14 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // لينت أندرويد في بناء الـrelease بيقع على GitHub Actions بـOutOfMemoryError
+    // جوه مكتبة shared_preferences (باج في lint نفسه، مش في كودنا). الـanalyze
+    // والاختبارات بتشتغل في الـworkflow، فاللينت مش محتاجينه في البناء.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.examnight.exam_night"
