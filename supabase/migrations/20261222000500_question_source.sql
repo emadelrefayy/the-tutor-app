@@ -77,6 +77,14 @@ end;
 $$;
 
 -- الدالة دي للأدمن بس: الطلبة مش بيكتبوا في بنك الأسئلة.
+-- مهم: بعد السحب لازم ندي الصلاحية لـservice_role، وإلا التعبئة بترجع 403.
 revoke all on function v2.set_question_source(jsonb) from public;
 revoke all on function v2.set_question_source(jsonb) from anon;
 revoke all on function v2.set_question_source(jsonb) from authenticated;
+
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'service_role') then
+    grant execute on function v2.set_question_source(jsonb) to service_role;
+  end if;
+end $$;
