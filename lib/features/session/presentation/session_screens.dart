@@ -58,7 +58,8 @@ class _JoinOrCreateScreenState extends ConsumerState<_JoinOrCreateScreen> {
           padding: const EdgeInsets.all(20),
           children: [
             if (ui.error != null)
-              Text(ui.error!, style: const TextStyle(color: Colors.red)),
+              Text(ui.error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error)),
             const SizedBox(height: 8),
             // ---- إنشاء سيشن ----
             const Text('اعمل سيشن جديدة', style: TextStyle(fontWeight: FontWeight.bold)),

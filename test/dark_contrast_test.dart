@@ -30,7 +30,7 @@ void main() {
       'onSecondaryContainer / secondaryContainer': [s.onSecondaryContainer, s.secondaryContainer],
       'onErrorContainer / errorContainer': [s.onErrorContainer, s.errorContainer],
       'error / surface': [s.error, s.surface],
-      'Colors.red / surface (نص الخطأ المكتوب في الكود)': [Colors.red, s.surface],
+      'Colors.red / surface (لو رجع حد كتب لون مكتوب)': [Colors.red, s.surface],
       'onInverseSurface / inverseSurface (snackbar)': [s.onInverseSurface, s.inverseSurface],
       'outline / surface': [s.outline, s.surface],
     };

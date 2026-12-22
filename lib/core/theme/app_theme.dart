@@ -125,7 +125,8 @@ class AppTheme {
     surfaceContainerHigh: Color(0xFF323B45),
     surfaceContainerHighest: Color(0xFF3B4550),
     onSurfaceVariant: Color(0xFFB4BEC9),
-    outline: Color(0xFF3C4650),
+    // الحدود لازم تبان: #3C4650 كان ١٫٧٠:١ على الخلفية (أقل من ٣:١).
+    outline: Color(0xFF606D7A),
     outlineVariant: Color(0xFF2E3740),
     error: Color(0xFFFFB4AB),
     onError: Color(0xFF3B0A0A),
