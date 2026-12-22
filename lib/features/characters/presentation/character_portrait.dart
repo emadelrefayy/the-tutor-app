@@ -50,8 +50,9 @@ class CharacterPortrait extends StatelessWidget {
     'yahya': _Crop(zoom: 3.0, topGap: 10),
   };
 
-  /// خلفية الصورة في الوضع الدارك. أبيض عن قصد (مش لون ثيم).
-  static const Color _artBackdrop = Color(0xFFFFFFFF);
+  /// خلفية پانل الصورة في الوضع الفاتح. في الدارك بتاخد لون من الثيم
+  /// (surfaceContainerHighest) عشان ما تبقاش مستطيل أبيض ساطع جوه كارت غامق.
+  static const Color _lightBackdrop = Color(0xFFFFFFFF);
 
   /// حرف پانل الصورة من الناحية اللي جوه الكارت.
   static const BorderRadiusDirectional _innerCorners =
@@ -72,7 +73,9 @@ class CharacterPortrait extends StatelessWidget {
     // ده اللون الوحيد في التطبيق اللي مش جاي من الثيم، وده عن قصد.
     // أبيض في الوضعين، بالطلب: الرسومات نفسها فيها بقايا هالة فاتحة، وعلى
     // خلفية غامقة كانت بتبان كعيب في الكارت. على أبيض الرسم بيركب طبيعي.
-    const panel = _artBackdrop;
+    final panel = Theme.of(context).brightness == Brightness.dark
+        ? Theme.of(context).colorScheme.surfaceContainerHighest
+        : _lightBackdrop;
 
     return DecoratedBox(
       decoration: BoxDecoration(color: panel, borderRadius: corners),

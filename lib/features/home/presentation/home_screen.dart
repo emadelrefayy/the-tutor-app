@@ -195,14 +195,16 @@ class _BrandLockup extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // إطار دايرة بيضا نضيف (من غير ظل ولا بوردر): في الدارك بيميّز
-        // اللوجو عن الخلفية، وفي اللايت بيدوب في الصفحة فبيبان زي ما هو.
+        // إطار دايرة نضيف (من غير ظل ولا بوردر): في الدارك بياخد لون من
+        // الثيم بدل الأبيض الساطع، وفي اللايت بيدوب في الصفحة.
         Container(
           width: 38,
           height: 38,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white,
+            color: Theme.of(context).brightness == Brightness.dark
+                ? Theme.of(context).colorScheme.surfaceContainerHighest
+                : Colors.white,
           ),
           clipBehavior: Clip.antiAlias,
           padding: const EdgeInsets.all(3),

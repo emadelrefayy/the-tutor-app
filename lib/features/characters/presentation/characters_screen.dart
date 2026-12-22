@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/errors/server_error_log.dart';
+
 import '../../../core/l10n/strings.dart';
 import '../domain/character.dart';
 import 'character_portrait.dart';
@@ -22,7 +24,15 @@ class CharactersScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text(Strings.charactersTitle)),
       body: characters.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (error, _) => Center(child: Text('$error')),
+        error: (error, stack) => Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              logServerError(error, stack: stack),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
         data: (list) => Column(
           children: [
             Padding(

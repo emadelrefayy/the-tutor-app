@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
 import '../../../core/errors/app_failure.dart';
+import '../../../core/errors/server_error_log.dart';
 import '../../../core/l10n/strings.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../balance/presentation/balance_controller.dart';
@@ -66,9 +67,9 @@ class _ReconnectScreenState extends ConsumerState<ReconnectScreen> {
           ? Strings.sessionExpired
           : failure.code == FailureCode.network
               ? Strings.reconnectDoneOffline
-              : 'رد السيرفر: $failure';
+              : userServerMessage(failure);
     } catch (error) {
-      probe = 'رد السيرفر: $error';
+      probe = logServerError(error);
     }
 
     if (!mounted) return;

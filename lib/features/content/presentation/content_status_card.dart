@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/errors/server_error_log.dart';
 import '../../../core/l10n/strings.dart';
 import '../domain/content_pack.dart';
 import 'content_pack_controller.dart';
@@ -21,7 +22,11 @@ class ContentStatusCard extends ConsumerWidget {
         padding: const EdgeInsets.all(20),
         child: pack.when(
           loading: () => const LinearProgressIndicator(),
-          error: (error, _) => Text('$error'),
+          // التفاصيل التقنية تروح للمطوّر، والطالب بيشوف جملة واحدة.
+          error: (error, stack) => Text(
+            logServerError(error, stack: stack),
+            style: TextStyle(color: theme.colorScheme.error),
+          ),
           data: (data) => _Body(pack: data, theme: theme),
         ),
       ),
@@ -43,7 +48,10 @@ class _DownloadPrompt extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final refresh = ref.watch(contentRefreshProvider);
-    final error = refresh.hasError ? '${refresh.error}' : '';
+    // جملة عربية للطالب + تسجيل التفاصيل للمطوّر (مش النص الخام).
+    final error = refresh.hasError
+        ? logServerError(refresh.error!, stack: refresh.stackTrace)
+        : '';
     // تقدّم حقيقي: كام سؤال نزل من كام، وآخر دفعة وصلها لو وقف.
     final progress = ref.watch(contentDownloadProgressProvider);
     final stoppedAt = ref.watch(contentDownloadStoppedAtProvider);
@@ -139,7 +147,7 @@ class _DownloadPrompt extends ConsumerWidget {
         if (error.isNotEmpty) ...[
           const SizedBox(height: 6),
           Text(
-            'رد السيرفر: $error',
+            error,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
