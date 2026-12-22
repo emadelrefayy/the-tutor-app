@@ -20,12 +20,13 @@ import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/balance/domain/balance_repository.dart';
 import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/balance/presentation/purse_icon.dart';
-import 'package:exam_night/features/backup/presentation/backup_screen.dart';
 import 'package:exam_night/features/characters/domain/character.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/characters/presentation/characters_strip_card.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/core/errors/app_failure.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
+import 'package:exam_night/features/content/presentation/content_status_card.dart';
 import 'package:exam_night/features/goal/domain/daily_goal.dart';
 import 'package:exam_night/features/goal/presentation/daily_goal_controller.dart';
 import 'package:exam_night/features/home/presentation/home_screen.dart';
@@ -267,11 +268,6 @@ void main() {
           out: '/downloads/changes_reconnect_$mode.png');
     });
 
-    testWidgets('backup $mode', (tester) async {
-      await pump(tester, theme, const BackupScreen(),
-          out: '/downloads/changes_backup_$mode.png');
-    });
-
     testWidgets('purse $mode', (tester) async {
       await pump(
         tester,
@@ -400,6 +396,29 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/changes_strip_five_$mode.png');
+    });
+
+    testWidgets('content prompt $mode', (tester) async {
+      // كارت المحتوى زي ما الطالب شايفه: الشريط الأحمر + زرار التنزيل + سبب
+      // الفشل. الباكدج هنا هو «محتوى البداية» (169 سؤال، مش منزّل).
+      await pump(
+        tester,
+        theme,
+        const Scaffold(
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: ContentStatusCard(),
+          ),
+        ),
+        extra: [
+          contentPackProvider.overrideWith((ref) async => pack),
+          schoolPackProvider.overrideWith((ref) async => pack),
+          contentRefreshProvider.overrideWith(
+            (ref) async => throw const AppFailure(FailureCode.network),
+          ),
+        ],
+      );
+      await _shoot(tester, '/downloads/changes_content_prompt_$mode.png');
     });
 
     testWidgets('characters $mode', (tester) async {
