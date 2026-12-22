@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
+import '../domain/student_account.dart';
 import '../../../core/errors/app_failure.dart';
 import '../domain/student_session.dart';
 
@@ -21,19 +22,41 @@ class AuthController extends StateNotifier<AsyncValue<StudentSession?>> {
     }
   }
 
-  Future<void> signIn({
+  /// تسجيل جديد: السيرفر يولّد رقم الدخول ويرجّعه، فبنحفظه مع الجلسة عشان
+  /// الطالب يشوفه في «أنا» على طول.
+  Future<void> signUp({
     required String name,
-    required String number,
-    required String pin,
+    required String password,
+    required int grade,
+    required String schoolType,
   }) async {
     state = const AsyncValue.loading();
     try {
-      final session = await _ref.read(authRepositoryProvider).login(
+      state = AsyncValue.data(await _ref.read(authRepositoryProvider).signUp(
             name: name,
-            number: number,
-            pin: pin,
-          );
-      state = AsyncValue.data(session);
+            password: password,
+            grade: grade,
+            schoolType: schoolType,
+          ));
+    } on AppFailure catch (error, stack) {
+      state = AsyncValue.error(error, stack);
+    } catch (error, stack) {
+      state = AsyncValue.error(error, stack);
+    }
+  }
+
+  Future<void> signIn({
+    required String name,
+    required String loginNo,
+    required String password,
+  }) async {
+    state = const AsyncValue.loading();
+    try {
+      state = AsyncValue.data(await _ref.read(authRepositoryProvider).signIn(
+            name: name,
+            loginNo: loginNo,
+            password: password,
+          ));
     } on AppFailure catch (error, stack) {
       state = AsyncValue.error(error, stack);
     } catch (error, stack) {
@@ -55,4 +78,14 @@ final authControllerProvider =
 /// The signed-in student, or null. Screens that need a session read this.
 final currentSessionProvider = Provider<StudentSession?>((ref) {
   return ref.watch(authControllerProvider).valueOrNull;
+});
+
+/// بيانات الحساب من السيرفر: الاسم والصف ونوع المدرسة ورقم الدخول.
+///
+/// المصدر الرسمي لرقم الدخول، وبيتقرا في «أنا». لو الشبكة قطعت، الشاشة
+/// بتستخدم اللي محفوظ مع الجلسة بدل ما تفضل فاضية.
+final myAccountProvider = FutureProvider<StudentAccount?>((ref) async {
+  final session = ref.watch(currentSessionProvider);
+  if (session == null) return null;
+  return ref.read(authRepositoryProvider).myAccount(session.token);
 });

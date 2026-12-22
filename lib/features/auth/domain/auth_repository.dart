@@ -1,3 +1,4 @@
+import 'student_account.dart';
 import 'student_session.dart';
 
 /// What the app can do about identity.
@@ -9,11 +10,29 @@ abstract class AuthRepository {
   /// The session saved on this device, if it is still valid.
   Future<StudentSession?> restoreSession();
 
-  /// One server call: name + short number + PIN.
-  Future<StudentSession> login({
+  /// تسجيل جديد: السيرفر يولّد رقم دخول ويرجّعه مع الجلسة.
+  Future<StudentSession> signUp({
     required String name,
-    required String number,
-    required String pin,
+    required String password,
+    required int grade,
+    required String schoolType,
+  });
+
+  /// دخول: الاسم + رقم الدخول + الباسورد.
+  Future<StudentSession> signIn({
+    required String name,
+    required String loginNo,
+    required String password,
+  });
+
+  /// بيانات الحساب لصاحبه: الاسم والصف ونوع المدرسة ورقم الدخول.
+  Future<StudentAccount> myAccount(String token);
+
+  /// تغيير الباسورد: القديم لازم يطابق.
+  Future<void> changePassword({
+    required String token,
+    required String oldPassword,
+    required String newPassword,
   });
 
   Future<void> signOut();

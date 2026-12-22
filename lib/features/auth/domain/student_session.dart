@@ -11,6 +11,8 @@ class StudentSession {
     required this.displayName,
     required this.grade,
     required this.signedInAt,
+    this.loginNo,
+    this.schoolType,
   });
 
   /// Opaque session token issued by `student_login`. Stored on the device and
@@ -25,12 +27,21 @@ class StudentSession {
   final int grade;
   final DateTime signedInAt;
 
+  /// رقم الدخول اللي السيرفر ولّده. بيتخزن مع الجلسة عشان يظهر في «أنا» من
+  /// غير ما نستنى السيرفر، والمصدر الرسمي ليه `my_account`.
+  final String? loginNo;
+
+  /// 'languages' أو 'government' — بيتحدد وقت التسجيل.
+  final String? schoolType;
+
   factory StudentSession.fromJson(Map<String, dynamic> json) {
     return StudentSession(
       token: json['token'] as String,
       studentId: json['student_id'] as String,
       displayName: json['display_name'] as String,
       grade: (json['grade'] as num).toInt(),
+      loginNo: json['login_no'] as String?,
+      schoolType: json['school_type'] as String?,
       signedInAt: DateTime.tryParse(json['signed_in_at'] as String? ?? '') ??
           DateTime.now(),
     );
@@ -41,6 +52,8 @@ class StudentSession {
         'student_id': studentId,
         'display_name': displayName,
         'grade': grade,
+        'login_no': loginNo,
+        'school_type': schoolType,
         'signed_in_at': signedInAt.toIso8601String(),
       };
 

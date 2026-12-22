@@ -1,5 +1,3 @@
-import 'package:exam_night/features/auth/domain/auth_repository.dart';
-import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/auth/presentation/login_screen.dart';
 import 'package:exam_night/features/characters/domain/character.dart';
 import 'package:exam_night/features/characters/presentation/character_view.dart';
@@ -10,35 +8,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-class _FakeAuth implements AuthRepository {
-  @override
-  Future<StudentSession?> restoreSession() async => null;
-
-  @override
-  Future<StudentSession> login({
-    required String name,
-    required String number,
-    required String pin,
-  }) async {
-    return StudentSession(
-      token: 'token',
-      studentId: 'student',
-      displayName: name,
-      grade: 3,
-      signedInAt: DateTime.utc(2026, 12, 18),
-    );
-  }
-
-  @override
-  Future<void> signOut() async {}
-}
+import 'helpers/fake_auth.dart';
 
 void main() {
   testWidgets('the login screen renders in Arabic, right to left',
       (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(_FakeAuth())],
+        overrides: [authRepositoryProvider.overrideWithValue(FakeAuth())],
         child: MaterialApp(
           theme: AppTheme.light(),
           locale: const Locale('ar'),

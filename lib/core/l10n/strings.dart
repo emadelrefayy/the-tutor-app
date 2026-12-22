@@ -24,20 +24,43 @@ class Strings {
 
   static const String appName = 'لعبة ليلة الامتحان';
 
-  // Login
-  static const String loginTitle = 'ادخل على لعبتك';
+  // الحساب: تسجيل جديد ودخول
+  static const String loginTitle = 'لعبتك — حسابك';
+  static const String loginTabSignUp = 'تسجيل جديد';
+  static const String loginTabSignIn = 'دخول';
   static const String loginName = 'اسمك في اللعبة';
-  static const String loginNumber = 'رقمك';
-  static const String loginPin = 'الرقم السري';
+  static const String loginPassword = 'الباسورد';
+  static const String loginPasswordAgain = 'الباسورد تاني';
+  static const String loginGrade = 'صفك';
+  static const String loginSchoolType = 'نوع المدرسة';
+  static const String loginSchoolLanguages = 'لغات';
+  static const String loginSchoolGovernment = 'حكومة';
   static const String loginButton = 'دخول';
-  static const String loginHint =
-      'الاسم والرقم من المدرّس، والرقم السري بتاعك انت. متقولش حد عليهم.';
-  static const String loginFirstTime =
-      'أول مرة تدخل: اكتب الرقم السري اللي انت عايزه، وهو ده اللي هتستخدمه بعد كده.';
+  static const String signUpButton = 'سجّل وابدأ';
+  static const String loginHint = 'الاسم والباسورد بتوعك. متقولش حد عليهم.';
+  static const String signUpHint =
+      'اكتب اسمك واختار باسورد وصفك، وإحنا هنطلعلك رقم دخول تحفظه.';
+  static const String loginNumber = 'رقم الدخول';
+  static const String loginNoHint = 'الرقم اللي التطبيق طلعه لك وقت التسجيل';
+  static const String signUpNoTitle = 'ده رقم الدخول بتاعك';
+  static const String signUpNoNote =
+      'احفظ الرقم ده. بتدخل بيه مع اسمك والباسورد، ولو مسحت اللعبة أو غيّرت الموبايل هتحتاجه. '
+      'هتلاقيه في أي وقت في تاب «أنا».';
+  static const String signUpNoCopy = 'انسخ الرقم';
+  static const String signUpNoCopied = 'الرقم اتنسخ';
+  static const String signUpNoDone = 'تمام، حفظته';
+  static const String accountTitle = 'بيانات الدخول';
+  static const String accountPassword = 'تغيير الباسورد';
+  static const String accountOldPassword = 'الباسورد الحالي';
+  static const String accountNewPassword = 'الباسورد الجديد';
+  static const String accountPasswordChanged = 'الباسورد اتغيّر.';
+  static const String accountPasswordWeak = 'الباسورد لازم ٤ حروف أو أكتر.';
+  static const String accountPasswordWrong = 'الباسورد الحالي مش مظبوط.';
+  static const String accountSave = 'حفظ';
 
   // Errors
   static const String errorInvalidCredentials =
-      'الاسم أو الرقم أو الرقم السري مش مظبوطين.';
+      'الاسم أو رقم الدخول أو الباسورد مش مظبوطين.';
   static const String errorLocked =
       'حاولت كتير. استنى ربع ساعة وجرب تاني، أو كلّم المدرّس.';
   static const String errorAmbiguous =

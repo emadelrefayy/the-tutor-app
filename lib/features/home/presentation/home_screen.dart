@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
@@ -33,6 +34,8 @@ import '../../session/presentation/session_screens.dart';
 import '../../presence/presentation/presence_card.dart';
 import '../../presence/presentation/presence_controller.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../../core/errors/app_failure.dart';
+import '../../../core/l10n/failure_text.dart';
 import '../../../core/l10n/strings.dart';
 
 /// The shell the game screens will live inside.
@@ -540,6 +543,234 @@ class _PictureChoice extends StatelessWidget {
   }
 }
 
+/// «بيانات الدخول»: كل اللي الطالب محتاجه عشان يرجع لحسابه من أي جهاز.
+///
+/// رقم الدخول بييجي من `my_account` (السيرفر بيفكّه من التشفير لصاحب الحساب
+/// بس). لو الشبكة قطعت، بنعرض الرقم اللي محفوظ مع الجلسة.
+class _AccountCard extends ConsumerWidget {
+  const _AccountCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final session = ref.watch(currentSessionProvider);
+    final account = ref.watch(myAccountProvider).valueOrNull;
+
+    final name = account?.displayName ?? session?.displayName ?? '';
+    final grade = account?.grade ?? session?.grade;
+    final loginNo = account?.loginNo ?? session?.loginNo;
+    final school = account?.schoolTypeLabel;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.badge_outlined, size: 22),
+                const SizedBox(width: 8),
+                Text(
+                  Strings.accountTitle,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            _AccountLine(label: 'الاسم', value: name),
+            _AccountLine(
+              label: Strings.loginNumber,
+              value: loginNo ?? '—',
+              copyable: loginNo != null,
+              onCopy: loginNo == null
+                  ? null
+                  : () async {
+                      await Clipboard.setData(ClipboardData(text: loginNo));
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text(Strings.signUpNoCopied)),
+                      );
+                    },
+            ),
+            if (grade != null)
+              _AccountLine(label: 'الصف', value: Strings.gradeName(grade)),
+            if (school != null)
+              _AccountLine(label: 'نوع المدرسة', value: school),
+            const SizedBox(height: 4),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => _changePassword(context, ref),
+                icon: const Icon(Icons.lock_reset_rounded),
+                label: const Text(Strings.accountPassword),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _changePassword(BuildContext context, WidgetRef ref) async {
+    await showDialog<void>(
+      context: context,
+      builder: (_) => const _ChangePasswordDialog(),
+    );
+  }
+}
+
+/// نافذة تغيير الباسورد: القديم لازم يطابق، والجديد ٤ حروف على الأقل.
+///
+/// ودجت لوحده عشان يملك الـcontrollers ويصرفها في وقته، مش بعد ما النافذة
+/// تتقفل ولسه بتترسم.
+class _ChangePasswordDialog extends ConsumerStatefulWidget {
+  const _ChangePasswordDialog();
+
+  @override
+  ConsumerState<_ChangePasswordDialog> createState() =>
+      _ChangePasswordDialogState();
+}
+
+class _ChangePasswordDialogState extends ConsumerState<_ChangePasswordDialog> {
+  final _old = TextEditingController();
+  final _new = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  String? _error;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _old.dispose();
+    _new.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final session = ref.read(currentSessionProvider);
+    try {
+      await ref.read(authRepositoryProvider).changePassword(
+            token: session?.token ?? '',
+            oldPassword: _old.text,
+            newPassword: _new.text,
+          );
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text(Strings.accountPasswordChanged)),
+      );
+    } on AppFailure catch (failure) {
+      setState(() {
+        _busy = false;
+        _error = failure.code == FailureCode.invalidCredentials
+            ? Strings.accountPasswordWrong
+            : failureText(failure);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AlertDialog(
+      title: const Text(Strings.accountPassword),
+      content: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextFormField(
+                controller: _old,
+                obscureText: true,
+                decoration: const InputDecoration(
+                    labelText: Strings.accountOldPassword),
+                validator: (v) => (v ?? '').trim().isEmpty ? ' ' : null,
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _new,
+                obscureText: true,
+                decoration: const InputDecoration(
+                    labelText: Strings.accountNewPassword),
+                validator: (v) => (v ?? '').trim().length < 4 ? ' ' : null,
+              ),
+              if (_error != null) ...[
+                const SizedBox(height: 12),
+                Text(_error!, style: TextStyle(color: theme.colorScheme.error)),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _busy ? null : () => Navigator.of(context).pop(),
+          child: const Text('إلغاء'),
+        ),
+        FilledButton(
+          onPressed: _busy ? null : _save,
+          child: const Text(Strings.accountSave),
+        ),
+      ],
+    );
+  }
+}
+
+/// سطر في كارت بيانات الدخول: عنوان صغير وقيمة، والقيمة تتنسخ لو ليها.
+class _AccountLine extends StatelessWidget {
+  const _AccountLine({
+    required this.label,
+    required this.value,
+    this.copyable = false,
+    this.onCopy,
+  });
+
+  final String label;
+  final String value;
+  final bool copyable;
+  final VoidCallback? onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 96,
+            child: Text(
+              label,
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              value,
+              style: theme.textTheme.bodyLarge
+                  ?.copyWith(fontWeight: FontWeight.w700, letterSpacing: 1),
+            ),
+          ),
+          if (copyable)
+            IconButton(
+              tooltip: Strings.signUpNoCopy,
+              onPressed: onCopy,
+              icon: const Icon(Icons.copy_rounded, size: 20),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _MeTab extends ConsumerWidget {
   const _MeTab();
 
@@ -566,6 +797,9 @@ class _MeTab extends ConsumerWidget {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          // «بيانات الدخول»: الاسم ورقم الدخول والصف ونوع المدرسة، وتغيير الباسورد.
+          const _AccountCard(),
           const SizedBox(height: 12),
           // «صورتي»: الطالب يختار شخصيته من هنا، مش بس من تاب الشخصيات.
           const _MyPictureCard(),

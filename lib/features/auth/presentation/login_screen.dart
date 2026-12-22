@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/failure_text.dart';
 import '../../../core/l10n/strings.dart';
 import 'auth_controller.dart';
 
-/// The only way in: name, short number, PIN. One server call.
+/// صفحة واحدة، تابين: تسجيل جديد ودخول.
+///
+/// التسجيل: الاسم + الباسورد + الصف + نوع المدرسة، والسيرفر بيولّد رقم دخول
+/// بيظهر للطالب مرة واحدة هنا، وبيبقى ظاهر بعد كده في «أنا».
+/// الدخول: الاسم + رقم الدخول + الباسورد.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -14,144 +19,310 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _name = TextEditingController();
-  final _number = TextEditingController();
-  final _pin = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-  bool _busy = false;
-  String? _error;
+  // تسجيل جديد
+  final _suName = TextEditingController();
+  final _suPassword = TextEditingController();
+  final _suPasswordAgain = TextEditingController();
+  final _suForm = GlobalKey<FormState>();
+  int _grade = 4;
+  String _schoolType = 'government';
+  bool _suBusy = false;
+  String? _suError;
+
+  // دخول
+  final _inName = TextEditingController();
+  final _inNo = TextEditingController();
+  final _inPassword = TextEditingController();
+  final _inForm = GlobalKey<FormState>();
+  bool _inBusy = false;
+  String? _inError;
 
   @override
   void dispose() {
-    _name.dispose();
-    _number.dispose();
-    _pin.dispose();
+    _suName.dispose();
+    _suPassword.dispose();
+    _suPasswordAgain.dispose();
+    _inName.dispose();
+    _inNo.dispose();
+    _inPassword.dispose();
     super.dispose();
   }
 
-  Future<void> _submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+  Future<void> _signUp() async {
+    if (!(_suForm.currentState?.validate() ?? false)) return;
     setState(() {
-      _busy = true;
-      _error = null;
+      _suBusy = true;
+      _suError = null;
     });
-    await ref.read(authControllerProvider.notifier).signIn(
-          name: _name.text,
-          number: _number.text,
-          pin: _pin.text,
+    await ref.read(authControllerProvider.notifier).signUp(
+          name: _suName.text,
+          password: _suPassword.text,
+          grade: _grade,
+          schoolType: _schoolType,
         );
     if (!mounted) return;
     final state = ref.read(authControllerProvider);
     setState(() {
-      _busy = false;
-      _error = state.hasError ? failureText(state.error) : null;
+      _suBusy = false;
+      _suError = state.hasError ? failureText(state.error) : null;
     });
+
+    final loginNo = state.valueOrNull?.loginNo;
+    if (loginNo != null && mounted) {
+      await _showLoginNo(loginNo);
+    }
+  }
+
+  Future<void> _signIn() async {
+    if (!(_inForm.currentState?.validate() ?? false)) return;
+    setState(() {
+      _inBusy = true;
+      _inError = null;
+    });
+    await ref.read(authControllerProvider.notifier).signIn(
+          name: _inName.text,
+          loginNo: _inNo.text,
+          password: _inPassword.text,
+        );
+    if (!mounted) return;
+    final state = ref.read(authControllerProvider);
+    setState(() {
+      _inBusy = false;
+      _inError = state.hasError ? failureText(state.error) : null;
+    });
+  }
+
+  /// رقم الدخول بيتعرض مرة واحدة بشكل واضح، وبعد كده بيفضل في «أنا».
+  Future<void> _showLoginNo(String loginNo) async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text(Strings.signUpNoTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SelectableText(
+              loginNo,
+              style: const TextStyle(
+                fontSize: 40,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 6,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(Strings.signUpNoNote),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: loginNo));
+              if (!context.mounted) return;
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text(Strings.signUpNoCopied)),
+              );
+            },
+            child: const Text(Strings.signUpNoCopy),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text(Strings.signUpNoDone),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // الشعار. مفيش وراه أي باب: تطبيق الطالب مالوش أي طريق
-                    // لشاشة المدرّس — الداشبورد تطبيق تاني خالص.
-                    Center(
-                      child: Container(
-                        height: 84,
-                        width: 84,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.tertiary,
-                          shape: BoxShape.circle,
-                        ),
-                        // أيقونة من التطبيق نفسه، مش حرف ★: الحرف ده مش في
-                        // خط التطبيق، وبيطلع مربع فاضي على أي جهاز مالوش خط
-                        // رموز. الأيقونة مضمونة على كل موبايل.
-                        child: Icon(
-                          Icons.star_rounded,
-                          size: 46,
-                          color: theme.colorScheme.surfaceContainer,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Text(
-                      Strings.loginTitle,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      Strings.loginHint,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                    ),
-                    const SizedBox(height: 28),
-                    TextFormField(
-                      controller: _name,
-                      textInputAction: TextInputAction.next,
-                      decoration:
-                          const InputDecoration(labelText: Strings.loginName),
-                      validator: (value) =>
-                          (value ?? '').trim().isEmpty ? ' ' : null,
-                    ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _number,
-                      keyboardType: TextInputType.number,
-                      textInputAction: TextInputAction.next,
-                      decoration:
-                          const InputDecoration(labelText: Strings.loginNumber),
-                      validator: (value) =>
-                          (value ?? '').trim().isEmpty ? ' ' : null,
-                    ),
-                    const SizedBox(height: 12),
-                    TextFormField(
-                      controller: _pin,
-                      keyboardType: TextInputType.number,
-                      obscureText: true,
-                      decoration: const InputDecoration(
-                        labelText: Strings.loginPin,
-                        helperText: Strings.loginFirstTime,
-                        helperMaxLines: 3,
-                      ),
-                      validator: (value) =>
-                          (value ?? '').trim().isEmpty ? ' ' : null,
-                      onFieldSubmitted: (_) => _submit(),
-                    ),
-                    if (_error != null) ...[
-                      const SizedBox(height: 16),
-                      Text(
-                        _error!,
-                        style: TextStyle(color: theme.colorScheme.error),
-                      ),
-                    ],
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: _busy ? null : _submit,
-                      child: _busy
-                          ? const SizedBox(
-                              height: 22,
-                              width: 22,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Text(Strings.loginButton),
-                    ),
-                  ],
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text(Strings.loginTitle),
+          bottom: const TabBar(
+            tabs: [
+              Tab(text: Strings.loginTabSignUp),
+              Tab(text: Strings.loginTabSignIn),
+            ],
+          ),
+        ),
+        body: SafeArea(
+          child: TabBarView(
+            children: [
+              _signUpTab(theme),
+              _signInTab(theme),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _signUpTab(ThemeData theme) {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Form(
+            key: _suForm,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  Strings.signUpHint,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 ),
-              ),
+                const SizedBox(height: 20),
+                TextFormField(
+                  controller: _suName,
+                  textInputAction: TextInputAction.next,
+                  decoration:
+                      const InputDecoration(labelText: Strings.loginName),
+                  validator: (value) =>
+                      (value ?? '').trim().isEmpty ? ' ' : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _suPassword,
+                  obscureText: true,
+                  textInputAction: TextInputAction.next,
+                  decoration:
+                      const InputDecoration(labelText: Strings.loginPassword),
+                  validator: (value) =>
+                      (value ?? '').trim().length < 4 ? ' ' : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _suPasswordAgain,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                      labelText: Strings.loginPasswordAgain),
+                  validator: (value) =>
+                      (value ?? '').trim() != _suPassword.text.trim()
+                          ? ' '
+                          : null,
+                ),
+                const SizedBox(height: 12),
+                DropdownButtonFormField<int>(
+                  initialValue: _grade,
+                  decoration:
+                      const InputDecoration(labelText: Strings.loginGrade),
+                  items: [
+                    for (var g = 1; g <= 6; g++)
+                      DropdownMenuItem(
+                          value: g, child: Text(Strings.gradeName(g))),
+                  ],
+                  onChanged: (value) =>
+                      setState(() => _grade = value ?? _grade),
+                ),
+                const SizedBox(height: 12),
+                SegmentedButton<String>(
+                  segments: const [
+                    ButtonSegment(
+                        value: 'government',
+                        label: Text(Strings.loginSchoolGovernment)),
+                    ButtonSegment(
+                        value: 'languages',
+                        label: Text(Strings.loginSchoolLanguages)),
+                  ],
+                  selected: {_schoolType},
+                  onSelectionChanged: (value) =>
+                      setState(() => _schoolType = value.first),
+                ),
+                if (_suError != null) ...[
+                  const SizedBox(height: 16),
+                  Text(_suError!,
+                      style: TextStyle(color: theme.colorScheme.error)),
+                ],
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: _suBusy ? null : _signUp,
+                  child: _suBusy
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text(Strings.signUpButton),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _signInTab(ThemeData theme) {
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Form(
+            key: _inForm,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  Strings.loginHint,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+                const SizedBox(height: 20),
+                TextFormField(
+                  controller: _inName,
+                  textInputAction: TextInputAction.next,
+                  decoration:
+                      const InputDecoration(labelText: Strings.loginName),
+                  validator: (value) =>
+                      (value ?? '').trim().isEmpty ? ' ' : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _inNo,
+                  keyboardType: TextInputType.number,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    labelText: Strings.loginNumber,
+                    helperText: Strings.loginNoHint,
+                    helperMaxLines: 2,
+                  ),
+                  validator: (value) =>
+                      (value ?? '').trim().isEmpty ? ' ' : null,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  controller: _inPassword,
+                  obscureText: true,
+                  decoration:
+                      const InputDecoration(labelText: Strings.loginPassword),
+                  validator: (value) =>
+                      (value ?? '').trim().isEmpty ? ' ' : null,
+                  onFieldSubmitted: (_) => _signIn(),
+                ),
+                if (_inError != null) ...[
+                  const SizedBox(height: 16),
+                  Text(_inError!,
+                      style: TextStyle(color: theme.colorScheme.error)),
+                ],
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: _inBusy ? null : _signIn,
+                  child: _inBusy
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text(Strings.loginButton),
+                ),
+              ],
             ),
           ),
         ),

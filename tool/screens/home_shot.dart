@@ -14,6 +14,7 @@ import 'package:exam_night/core/storage/file_store.dart';
 import 'package:exam_night/core/storage/key_value_store.dart';
 import 'package:exam_night/core/theme/app_theme.dart';
 import 'package:exam_night/features/auth/domain/auth_repository.dart';
+import 'package:exam_night/features/auth/domain/student_account.dart';
 import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/balance/domain/balance_repository.dart';
 import 'package:exam_night/features/balance/presentation/balance_controller.dart';
@@ -45,28 +46,45 @@ class _FakeBalance implements BalanceRepository {
       grade: 4, balance: 480, updatedAt: DateTime.utc(2026, 12, 22));
 }
 
-class _FakeAuth implements AuthRepository {
+class _ShotAuth implements AuthRepository {
   @override
   Future<StudentSession?> restoreSession() async => StudentSession(
         token: 'shot-token',
         studentId: 'shot-student',
         displayName: 'إيماد',
         grade: 4,
+        loginNo: '418072',
+        schoolType: 'government',
         signedInAt: DateTime.utc(2026, 12, 22),
       );
   @override
-  Future<StudentSession> login({
+  Future<StudentSession> signUp({
     required String name,
-    required String number,
-    required String pin,
+    required String password,
+    required int grade,
+    required String schoolType,
   }) async =>
-      StudentSession(
-        token: 'shot-token',
-        studentId: 'shot-student',
-        displayName: name,
+      throw UnimplementedError();
+  @override
+  Future<StudentSession> signIn({
+    required String name,
+    required String loginNo,
+    required String password,
+  }) async =>
+      throw UnimplementedError();
+  @override
+  Future<StudentAccount> myAccount(String token) async => const StudentAccount(
+        displayName: 'إيماد',
         grade: 4,
-        signedInAt: DateTime.utc(2026, 12, 22),
+        loginNo: '418072',
+        schoolType: 'government',
       );
+  @override
+  Future<void> changePassword({
+    required String token,
+    required String oldPassword,
+    required String newPassword,
+  }) async {}
   @override
   Future<void> signOut() async {}
 }
@@ -139,7 +157,7 @@ void main() {
         keyValueStoreProvider.overrideWithValue(kv),
         fileStoreProvider.overrideWithValue(
             FileStore(directory: Directory.systemTemp.createTempSync('hs'))),
-        authRepositoryProvider.overrideWithValue(_FakeAuth()),
+        authRepositoryProvider.overrideWithValue(_ShotAuth()),
         balanceRepositoryProvider.overrideWithValue(_FakeBalance()),
         contentPackProvider.overrideWith((ref) async => pack),
         charactersProvider.overrideWith((ref) async => pack.characters),

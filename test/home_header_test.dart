@@ -6,8 +6,6 @@ import 'dart:io';
 import 'package:exam_night/core/di/providers.dart';
 import 'package:exam_night/core/storage/file_store.dart';
 import 'package:exam_night/core/storage/key_value_store.dart';
-import 'package:exam_night/features/auth/domain/auth_repository.dart';
-import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/balance/domain/balance_repository.dart';
 import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
@@ -20,27 +18,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-class _Auth implements AuthRepository {
-  @override
-  Future<StudentSession?> restoreSession() async => StudentSession(
-        token: 't',
-        studentId: 's',
-        displayName: 'إيماد',
-        grade: 4,
-        signedInAt: DateTime.utc(2026, 12, 22),
-      );
-  @override
-  Future<StudentSession> login({
-    required String name,
-    required String number,
-    required String pin,
-  }) async =>
-      throw UnimplementedError();
-  @override
-  Future<void> signOut() async {}
-}
+import 'helpers/fake_auth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _Balance implements BalanceRepository {
   @override
@@ -91,7 +71,7 @@ void main() {
         keyValueStoreProvider.overrideWithValue(kv),
         fileStoreProvider.overrideWithValue(
             FileStore(directory: Directory.systemTemp.createTempSync('hh'))),
-        authRepositoryProvider.overrideWithValue(_Auth()),
+        authRepositoryProvider.overrideWithValue(FakeAuth()),
         balanceRepositoryProvider.overrideWithValue(_Balance()),
         contentPackProvider.overrideWith((ref) async => pack),
         charactersProvider.overrideWith((ref) async => pack.characters),
@@ -123,7 +103,7 @@ void main() {
         keyValueStoreProvider.overrideWithValue(kv),
         fileStoreProvider.overrideWithValue(
             FileStore(directory: Directory.systemTemp.createTempSync('hp'))),
-        authRepositoryProvider.overrideWithValue(_Auth()),
+        authRepositoryProvider.overrideWithValue(FakeAuth()),
         balanceRepositoryProvider.overrideWithValue(_Balance()),
         contentPackProvider.overrideWith((ref) async => pack),
         charactersProvider.overrideWith((ref) async => pack.characters),

@@ -1,39 +1,91 @@
 import '../../../core/errors/app_failure.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/supabase/typed_client.dart';
+import '../domain/student_account.dart';
 import '../domain/student_session.dart';
 
-/// The only login path: `student_login(name, number, pin)`.
+/// الحساب: تسجيل جديد (`student_sign_up`)، دخول (`student_sign_in`)،
+/// وبياناتي (`my_account`).
 ///
-/// The server hashes the PIN, compares it, and returns a session token plus the
-/// display name and grade. It never returns the PIN, and it never returns the
-/// short student number: once a student is signed in, their number is not on
-/// their device at all.
+/// السيرفر هو اللي بيولّد رقم الدخول، وبيحفظه مشفّر + هاش للبحث. الباسورد
+/// بيتحفظ bcrypt ومش بيرجع للجهاز أبدًا.
 class AuthRemoteDataSource {
   AuthRemoteDataSource(this._rpc);
 
   final TypedRpc _rpc;
 
-  Future<StudentSession> login({
+  Future<StudentSession> signUp({
     required String name,
-    required String number,
-    required String pin,
+    required String password,
+    required int grade,
+    required String schoolType,
   }) async {
     final data = await guardServerCall(() => _rpc.call<Map<String, dynamic>>(
-          'student_login',
-          params: {'p_name': name, 'p_number': number, 'p_pin': pin},
+          'student_sign_up',
+          params: {
+            'p_name': name,
+            'p_password': password,
+            'p_grade': grade,
+            'p_school_type': schoolType,
+          },
           parse: (data) => (data as Map).cast<String, dynamic>(),
         ));
-    // A refusal comes back as {"error": "..."} rather than as a thrown error:
-    // the server has to be able to count a failed attempt and log it, and a
-    // raised exception would roll that write back.
     final error = data['error'];
     if (error is String) throw AppFailure.fromServer(error);
-    return StudentSession.fromJson({
-      ...data,
-      'signed_in_at': DateTime.now().toUtc().toIso8601String(),
-    });
+    return _session(data);
   }
+
+  Future<StudentSession> signIn({
+    required String name,
+    required String loginNo,
+    required String password,
+  }) async {
+    final data = await guardServerCall(() => _rpc.call<Map<String, dynamic>>(
+          'student_sign_in',
+          params: {
+            'p_name': name,
+            'p_login_no': loginNo,
+            'p_password': password,
+          },
+          parse: (data) => (data as Map).cast<String, dynamic>(),
+        ));
+    final error = data['error'];
+    if (error is String) throw AppFailure.fromServer(error);
+    return _session(data);
+  }
+
+  Future<StudentAccount> myAccount(String token) async {
+    final data = await guardServerCall(() => _rpc.call<Map<String, dynamic>>(
+          'my_account',
+          params: {'p_token': token},
+          parse: (data) => (data as Map).cast<String, dynamic>(),
+        ));
+    return StudentAccount.fromJson(data);
+  }
+
+  Future<void> changePassword({
+    required String token,
+    required String oldPassword,
+    required String newPassword,
+  }) async {
+    final data = await guardServerCall(() => _rpc.call<Map<String, dynamic>>(
+          'change_password',
+          params: {
+            'p_token': token,
+            'p_old': oldPassword,
+            'p_new': newPassword,
+          },
+          parse: (data) => (data as Map).cast<String, dynamic>(),
+        ));
+    final error = data['error'];
+    if (error is String) throw AppFailure.fromServer(error);
+  }
+
+  StudentSession _session(Map<String, dynamic> data) =>
+      StudentSession.fromJson({
+        ...data,
+        'signed_in_at': DateTime.now().toUtc().toIso8601String(),
+      });
 
   /// Ends the session server-side so a stolen token stops working.
   Future<void> logout(String token) async {
