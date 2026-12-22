@@ -4,7 +4,7 @@ import '../../../core/sync/sync_queue.dart';
 import '../domain/balance_repository.dart';
 import '../domain/student_balance.dart';
 import 'balance_local_store.dart';
-import 'balance_remote_data_source.dart';
+import '../domain/balance_remote.dart';
 
 class BalanceRepositoryImpl implements BalanceRepository {
   BalanceRepositoryImpl({
@@ -22,7 +22,7 @@ class BalanceRepositoryImpl implements BalanceRepository {
   static const String balanceOperation = 'balance.set';
 
   final BalanceLocalStore local;
-  final BalanceRemoteDataSource remote;
+  final BalanceRemote remote;
   final SyncQueue queue;
 
   late final SyncProcessor processor;
@@ -34,13 +34,21 @@ class BalanceRepositoryImpl implements BalanceRepository {
 
   @override
   Future<StudentBalance> applyDelta(int grade, int delta) async {
-    final existing = await local.read(grade);
-    final current = existing ??
-        StudentBalance(
-          grade: grade,
-          balance: 0,
-          updatedAt: DateTime.now().toUtc(),
+    var existing = await local.read(grade);
+    if (existing == null) {
+      // قاعدة الأمان: ممنوع نحسب رصيد من الصفر.
+      // جهاز جديد مالوش رصيد محلي لازم يقرا السيرفر الأول، وإلا أول خصم
+      // هيرفع رقم مبني على صفر ويمسح رصيد الطالب الحقيقي.
+      final token = _token;
+      if (token != null) existing = await refresh(grade, token);
+      if (existing == null) {
+        throw StateError(
+          'الرصيد مش معروف على الجهاز ومش قادر أقراه من السيرفر، '
+          'فمش هعدّل فيه.',
         );
+      }
+    }
+    final current = existing;
     final updated = current.changeBy(delta);
     await local.write(updated);
     await queue.add(

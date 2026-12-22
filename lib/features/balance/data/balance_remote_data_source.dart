@@ -1,13 +1,15 @@
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/supabase/typed_client.dart';
+import '../domain/balance_remote.dart';
 import '../domain/student_balance.dart';
 
-class BalanceRemoteDataSource {
+class BalanceRemoteDataSource implements BalanceRemote {
   BalanceRemoteDataSource(this._rpc);
 
   final TypedRpc _rpc;
 
   /// The server's copy of this student's balances, one row per grade.
+  @override
   Future<List<StudentBalance>> fetch(String token) async {
     final rows = await guardServerCall(() => _rpc.call<List<dynamic>>(
           'student_balance',
@@ -25,6 +27,7 @@ class BalanceRemoteDataSource {
 
   /// Sends one grade's balance. The server keeps whichever write is newer and
   /// answers with the row that stands, so the device learns if it lost.
+  @override
   Future<StudentBalance> push({
     required String token,
     required StudentBalance balance,
