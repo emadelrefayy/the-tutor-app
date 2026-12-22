@@ -8,7 +8,6 @@ import '../../balance/presentation/balance_controller.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../presence/domain/presence_snapshot.dart';
 import '../../presence/presentation/presence_controller.dart';
-import '../../stats/presentation/stats_controller.dart';
 
 /// «إعادة ربط بالداتابيز» — كانت «إعادة الضبط».
 ///
@@ -26,6 +25,7 @@ class _ReconnectScreenState extends ConsumerState<ReconnectScreen> {
   bool _busy = false;
   String? _message;
   DateTime? _checkedAt;
+  String _probe = '';
 
   /// بيعيد الربط: يطلب من كل حاجة بتتكلم مع السيرفر إنها تبدأ من جديد،
   /// وبعدين يستنى أول رد (أو ١٢ ثانية وخلاص).
@@ -50,51 +50,27 @@ class _ReconnectScreenState extends ConsumerState<ReconnectScreen> {
       // مفيش رد — يعني لسه أوفلاين.
     }
 
+    // فحص مباشر لسيرفر واحد: `my_account`. لو الاتصال شغال بيرجّع الاسم،
+    // ولو وقع بيقول السبب بالحرف (شبكة / توكن / سيرفر).
+    var probe = '';
+    final token = ref.read(currentSessionProvider)?.token ?? '';
+    try {
+      final account =
+          await ref.read(authRepositoryProvider).myAccount(token);
+      probe = 'السيرفر رد: ${account.displayName}';
+    } catch (error) {
+      probe = 'رد السيرفر: $error';
+    }
+
     if (!mounted) return;
     final online = snapshot.source != PresenceSource.unknown;
     setState(() {
       _busy = false;
       _checkedAt = DateTime.now();
+      _probe = probe;
       _message =
           online ? Strings.reconnectDoneOnline : Strings.reconnectDoneOffline;
     });
-  }
-
-  /// مسح أرقام الموبايل بس — الأخطاء وأرقام الجولات وتحدي اليوم وأفضل حصالة.
-  /// الرصيد والسجل على السيرفر ما بيتلمسوش.
-  Future<void> _wipeLocal() async {
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text(Strings.settingsReset),
-        content: const Text(Strings.settingsResetAsk),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text(Strings.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text(Strings.settingsReset),
-          ),
-        ],
-      ),
-    );
-    if (sure != true) return;
-
-    final store = ref.read(keyValueStoreProvider);
-    await ref.read(mistakeStoreProvider).clear();
-    await store.remove('stats_v1');
-    await store.remove('daily_challenge_v1');
-    await store.remove('best_purse_v1');
-    ref.invalidate(statsControllerProvider);
-    ref.invalidate(dailyStoreProvider);
-    ref.invalidate(purseHistoryProvider);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text(Strings.settingsResetDone)),
-    );
-    setState(() {});
   }
 
   String _time(DateTime? value) {
@@ -264,15 +240,15 @@ class _ReconnectScreenState extends ConsumerState<ReconnectScreen> {
             ),
           ),
           const SizedBox(height: 24),
-          // اللي كان الزرار القديم بيعمله — تحت، وبهدوء.
-          TextButton.icon(
-            onPressed: _wipeLocal,
-            style: TextButton.styleFrom(
-              foregroundColor: theme.colorScheme.onSurfaceVariant,
+          // تشخيص: آخر رسالة خطأ من السيرفر بالحرف، عشان لو الاتصال وقع
+          // نعرف السبب من غير تخمين.
+          if (_probe.isNotEmpty)
+            Text(
+              _probe,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
-            icon: const Icon(Icons.delete_outline, size: 18),
-            label: const Text(Strings.settingsReset),
-          ),
         ],
       ),
     );
