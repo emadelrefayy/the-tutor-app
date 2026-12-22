@@ -5,6 +5,7 @@ import 'package:exam_night/features/session/domain/session_models.dart';
 import 'package:exam_night/features/session/presentation/session_controller.dart';
 import 'package:exam_night/features/session/presentation/session_screens.dart';
 import 'package:flutter/material.dart';
+import 'package:exam_night/core/l10n/bidi_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// الشاشات بتتجرّب هنا على نفس الردود الحقيقية اللي جاية من Postgres محلي،
@@ -68,10 +69,10 @@ void main() {
     )));
 
     final first = state.questions.first;
-    expect(find.text(first.prompt), findsOneWidget);
+    expect(find.text(isolateMath(first.prompt)), findsOneWidget);
     expect(find.text('${state.secondsLeft} ث'), findsOneWidget);
 
-    await tester.tap(find.text(first.options.first));
+    await tester.tap(find.text(isolateMath(first.options.first)));
     await tester.pump();
 
     expect(sentPosition, first.position);
