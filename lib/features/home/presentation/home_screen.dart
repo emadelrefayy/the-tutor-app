@@ -71,8 +71,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         onDestinationSelected: (index) => setState(() => _index = index),
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.play_circle_outline),
-            selectedIcon: Icon(Icons.play_circle),
+            icon: BadgeIcon(glyph: BadgeGlyph.play, size: 26),
+            selectedIcon: BadgeIcon(glyph: BadgeGlyph.play, size: 30),
             label: Strings.tabPlay,
           ),
           // التلاتة دول ليهم أيقونات 3D مرسومة (نفس عيلة الذهب).

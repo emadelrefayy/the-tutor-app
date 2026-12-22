@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 ///
 /// الرسم بالكود (vector) مش صور: بيطلع نضيف على ٢٨px في القائمة، وبيتحجّم من
 /// غير بكسلة، وبيتبدّل مع الفاتح والغامق.
-enum BadgeGlyph { settings, teachers, me, leaderboard }
+enum BadgeGlyph { play, settings, teachers, me, leaderboard }
 
 class BadgeIcon extends StatelessWidget {
   const BadgeIcon({super.key, required this.glyph, this.size = 30});
@@ -110,6 +110,8 @@ class _BadgePainter extends CustomPainter {
   // ------------------------------------------------------------- الرمز ----
   void _glyph(Canvas canvas) {
     switch (glyph) {
+      case BadgeGlyph.play:
+        _play(canvas);
       case BadgeGlyph.settings:
         _gear(canvas);
       case BadgeGlyph.teachers:
@@ -126,6 +128,34 @@ class _BadgePainter extends CustomPainter {
   Paint get _softShadow => Paint()
     ..color = _deepGold.withValues(alpha: 0.45)
     ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.014);
+
+  /// مثلث التشغيل، مائل شوية عشان يبان حركة مش شكل مسطّح.
+  void _play(Canvas canvas) {
+    final triangle = Path()
+      ..moveTo(0.36, 0.26)
+      ..lineTo(0.74, 0.50)
+      ..lineTo(0.36, 0.74)
+      ..close();
+    canvas.save();
+    canvas.translate(0, 0.025);
+    canvas.drawPath(triangle, _softShadow);
+    canvas.restore();
+    canvas.drawPath(
+      triangle,
+      Paint()
+        ..color = _ink
+        ..style = PaintingStyle.fill,
+    );
+    // لمعة صغيرة على الحرف الشمال من المثلث.
+    canvas.drawLine(
+      const Offset(0.38, 0.30),
+      const Offset(0.38, 0.70),
+      Paint()
+        ..color = Colors.white.withValues(alpha: 0.55)
+        ..strokeWidth = 0.02
+        ..strokeCap = StrokeCap.round,
+    );
+  }
 
   void _gear(Canvas canvas) {
     const center = Offset(0.5, 0.5);

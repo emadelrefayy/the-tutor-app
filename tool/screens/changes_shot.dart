@@ -326,16 +326,20 @@ void main() {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
                   children: [
                     for (final glyph in BadgeGlyph.values)
-                      BadgeIcon(glyph: glyph, size: 96),
+                      BadgeIcon(glyph: glyph, size: 68),
                   ],
                 ),
                 const SizedBox(height: 28),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
                   children: [
                     for (final size in [26.0, 30.0, 34.0])
                       for (final glyph in BadgeGlyph.values)
