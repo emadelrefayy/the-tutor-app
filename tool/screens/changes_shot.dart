@@ -4,6 +4,7 @@
 //
 // الصور بتتحفظ في /downloads/changes_*.png — كل شاشة فاتح وغامق.
 
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -170,6 +171,7 @@ void main() {
     Widget home, {
     List<Override> extra = const [],
     String out = '',
+    bool settle = true,
   }) async {
     SharedPreferences.setMockInitialValues({});
     final kv = await KeyValueStore.open();
@@ -211,7 +213,12 @@ void main() {
         ),
       ),
     ));
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 250));
+    }
 
     // صور الشخصيات لازم تكون محمّلة قبل الصورة.
     final context = tester.element(find.byType(Scaffold).first);
@@ -224,7 +231,11 @@ void main() {
         );
       }
     });
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
     if (out.isNotEmpty) await _shoot(tester, out);
   }
 
@@ -419,6 +430,62 @@ void main() {
         ],
       );
       await _shoot(tester, '/downloads/changes_content_prompt_$mode.png');
+    });
+
+    testWidgets('content downloading $mode', (tester) async {
+      // التحميل المجزّأ شغّال: تقدّم حقيقي «نزّل ٣٠٠٠ من ٨٨٧٤» بدل سبينر
+      // ما بيقولش حاجة، والشريط الأحمر لسه موجود لحد ما الدفعات تخلص.
+      await pump(
+        tester,
+        theme,
+        const Scaffold(
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: ContentStatusCard(),
+          ),
+        ),
+        extra: [
+          contentPackProvider.overrideWith((ref) async => pack),
+          schoolPackProvider.overrideWith((ref) async => pack),
+          contentRefreshProvider
+              .overrideWith((ref) => Completer<bool>().future),
+          contentDownloadProgressProvider
+              .overrideWith((ref) => (done: 3000, total: 8874)),
+        ],
+        settle: false,
+      );
+      await _shoot(tester, '/downloads/changes_content_downloading_$mode.png');
+    });
+
+    testWidgets('content done $mode', (tester) async {
+      // بعد ما كل الدفعات خلصت: مفيش شريط أحمر، والزرار رجع طبيعي.
+      final done = ContentPack(
+        version: pack.version,
+        label: pack.label,
+        schemaVersion: pack.schemaVersion,
+        publishedAt: pack.publishedAt,
+        subjects: pack.subjects,
+        questions: pack.questions,
+        characters: pack.characters,
+        grade: pack.grade,
+        downloaded: true,
+      );
+      await pump(
+        tester,
+        theme,
+        const Scaffold(
+          body: SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: ContentStatusCard(),
+          ),
+        ),
+        extra: [
+          contentPackProvider.overrideWith((ref) async => done),
+          schoolPackProvider.overrideWith((ref) async => done),
+          contentRefreshProvider.overrideWith((ref) async => false),
+        ],
+      );
+      await _shoot(tester, '/downloads/changes_content_done_$mode.png');
     });
 
     testWidgets('characters $mode', (tester) async {
