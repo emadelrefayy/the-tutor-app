@@ -182,7 +182,7 @@ void main() {
 
     expect(find.textContaining(Strings.playWrong), findsOneWidget);
     expect(submitter.calls, 1, reason: 'the answer goes to the server');
-    expect(find.textContaining('مافيش نقاط'), findsOneWidget);
+    expect(find.textContaining('مافيش جنيه'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

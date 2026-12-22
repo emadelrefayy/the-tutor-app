@@ -501,7 +501,7 @@ String shareTextFor(
     {required RoundState round, required RoundVerdict verdict}) {
   final grade = round.questions.isEmpty ? '' : round.questions.first.grade;
   final gradeName = grade == '' ? '' : ' · ${Strings.gradeName(grade as int)}';
-  return 'جبت ${round.earned} نقطة في ${Strings.appName}$gradeName!\n'
+  return 'جبت ${round.earned} جنيه في ${Strings.appName}$gradeName!\n'
       '${verdict.correct} صح من ${round.questions.length}، ودقة ${verdict.accuracy}%.\n'
       'تقدر تغلبني؟';
 }

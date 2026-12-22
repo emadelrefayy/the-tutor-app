@@ -104,7 +104,7 @@ void main() {
     expect(find.byType(StudentAvatar), findsWidgets);
     expect(find.textContaining('إيماد'), findsWidgets);
     expect(find.textContaining('الصف الرابع'), findsWidgets);
-    expect(find.textContaining('نقطة'), findsWidgets);
+    expect(find.textContaining('جنيه'), findsWidgets);
   });
 
   testWidgets('«صورتي» في تاب أنا بتغيّر صورة الطالب', (tester) async {

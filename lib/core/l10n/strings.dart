@@ -66,19 +66,19 @@ class Strings {
 
   static const String announcementOpen = 'افتح اللينك';
   static const String inviteTitle = 'شارك اللعبة مع أصحابك';
-  static const String inviteNote = 'ابعتلهم رابط التحميل، واللي ياخد أعلى نقطة يكسب.';
+  static const String inviteNote = 'ابعتلهم رابط التحميل، واللي يجمع أكتر جنيه يكسب.';
   static const String inviteSend = 'ابعت رابط التحميل';
 
   /// رابط التحميل اللي بيتشارك. بيتغير لما الريبو يتحول private.
   static const String downloadUrl =
       'https://github.com/emadelrefayy/the-tutor-app/releases/download/apk-build-20261221b/app-release-arm64.apk';
   static const String inviteMessage =
-      'جرّب لعبة ليلة الامتحان — أسئلة من المنهج ونقاط. نزّلها من هنا:';
+      'جرّب لعبة ليلة الامتحان — أسئلة من المنهج وجنيهات. نزّلها من هنا:';
   static const String characterKnowMore = 'اعرف أكتر';
   static const String backupTitle = 'النسخة الاحتياطية';
   static const String backupNote =
       'دي أرقام الموبايل بس: الإعدادات والأخطاء وأرقام الجولات وتحدي اليوم. '
-      'نقاطك وسجلك على السيرفر ومش محتاجين نسخة.';
+      'رصيدك وسجلك على السيرفر ومش محتاجين نسخة.';
   static const String backupDeviceCode = 'كود الجهاز';
   static const String backupExport = 'صدّر (هيتنسخ ويتكتب تحت)';
   static const String backupExported = 'النسخة اتنسخت وظهرت تحت.';
@@ -102,18 +102,18 @@ class Strings {
       'اقفل أي مادة مش عايزها تظهر في الجولات ولا السلم ولا تحدي اليوم.';
   static const String settingsSaveSafe = 'تقدمك محفوظ على السيرفر';
   static const String settingsSaveSafeNote =
-      'مسح التطبيق أو تغيير الموبايل مش بيضيّع نقاطك ولا سجلك.';
+      'مسح التطبيق أو تغيير الموبايل مش بيضيّع رصيدك ولا سجلك.';
   static const String settingsGrade = 'السنة الدراسية';
   static const String settingsGradeNote = 'صفك بيجي من المدرّس، مش من الموبايل.';
   static const String settingsReset = 'إعادة الضبط';
   static const String settingsResetNote = 'تمسح الأخطاء وأرقام الموبايل من الجهاز';
   static const String settingsResetAsk =
-      'هتمسح الأخطاء المحفوظة، وأرقام الجولات، وتحدي اليوم، وأفضل حصالة من الموبايل. النقاط والسجل على السيرفر مش هيتأثروا.';
+      'هتمسح الأخطاء المحفوظة، وأرقام الجولات، وتحدي اليوم، وأفضل حصالة من الموبايل. الرصيد والسجل على السيرفر مش هيتأثروا.';
   static const String settingsResetDone = 'اللي على الموبايل اتمسح.';
   static const String settingsAbout = 'عن اللعبة';
   static const String settingsAboutNote = 'اللعبة دي للمراجعة قبل الامتحان.';
   static const String settingsAboutBody =
-      'بتلعب أسئلة من منهجك، وكل إجابة صح بتاخد نقاط. النقاط والترتيب بيتحسبوا على السيرفر، '
+      'بتلعب أسئلة من منهجك، وكل إجابة صح بتاخد جنيهات. الرصيد والترتيب بيتحسبوا على السيرفر، '
       'فالتقدم بتاعك محفوظ ومش بيضيع لو غيّرت الموبايل.';
   static const String settingsContent = 'أسئلة على الموبايل';
   static const String settingsVersion = 'الإصدار';
@@ -127,7 +127,7 @@ class Strings {
   static const String reportSavedMistakes = 'أخطاء محفوظة على الموبايل';
   static const String reportOverall = 'الإجمالي';
   static const String reportAnswered = 'اتجاوب';
-  static const String reportPoints = 'النقاط';
+  static const String reportPoints = 'الجنيه';
   static const String reportDays = 'أيام';
   static const String reportHintsFree = 'تلميحات مجانية';
   static const String reportHintsPaid = 'تلميحات مدفوعة';
@@ -138,7 +138,7 @@ class Strings {
   static const String reportTestYourself = 'اختبر نفسك';
   static const String reportClearMistakes = 'امسح الأخطاء';
   static const String reportClearMistakesAsk =
-      'هتمسح كل الأخطاء المحفوظة على الموبايل. النقاط والسجل على السيرفر مش هيتأثروا.';
+      'هتمسح كل الأخطاء المحفوظة على الموبايل. الرصيد والسجل على السيرفر مش هيتأثروا.';
   static const String reportMistakesCleared = 'الأخطاء اتمسحت.';
   static const String reportShareParent = 'شارك مع ولي الأمر';
   static const String reportEmpty = 'لسه مفيش إجابات متسجلة. العب جولة وبعدها التقرير هيبان.';
@@ -193,13 +193,13 @@ class Strings {
   static const String playNoContentForGradeNote =
       'بنك أسئلة صفك بيتضاف أول ما يجهز. لحد ساعتها تقدر تشوف الترتيب والشخصيات، والجولة بتفتح لما الأسئلة توصل.';
   static const String playLocalNote =
-      'النقاط بتيجي من السيرفر بعد كل إجابة، مش من الموبايل. لو النت قطع، الإجابة بتتسجل على الشاشة من غير نقاط.';
+      'الجنيه بييجي من السيرفر بعد كل إجابة، مش من الموبايل. لو النت قطع، الإجابة بتتسجل على الشاشة من غير جنيه.';
   static const String playHint = 'مساعدة';
-  static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من نقاط السؤال.';
+  static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من جنيه السؤال.';
   static const String playSaving = 'بيتبعت للسيرفر...';
-  static const String playServerPoints = 'نقاط الجولة من السيرفر';
+  static const String playServerPoints = 'جنيه الجولة من السيرفر';
   static const String playScoreNote =
-      'النقاط دي اللي السيرفر حسبها من إجاباتك، وكل سؤال له نقاطه — فمش لازم تساوي عدد الصح.';
+      'الجنيه ده اللي السيرفر حسابه من إجاباتك، وكل سؤال له جنيهه — فمش لازم يساوي عدد الصح.';
   static const String playWriteAnswer = 'اكتب الإجابة';
   static const String playTermOne = 'الترم الأول';
   static const String playTermTwo = 'الترم الثاني';
@@ -272,11 +272,11 @@ class Strings {
   static const String ladderSkip = 'تخطي';
   static const String ladderTop = 'القمة';
   static const String ladderTopped = 'وصلت للقمة!';
-  static const String ladderPoints = 'نقاطك';
+  static const String ladderPoints = 'رصيدك';
   static const String ladderBonus = 'مكافأة السلم';
   static const String ladderFailed = 'الجولة وقفت';
   static const String ladderFailedNote =
-      'غلطة واحدة بتوقف السلم، والجولة اللي بتقف ما بتاخدش أي نقاط.';
+      'غلطة واحدة بتوقف السلم، والجولة اللي بتقف ما بتاخدش أي جنيه.';
   static const String ladderAgain = 'سلم جديد';
   static const String ladderUnavailable =
       'مش قادرين نبدأ السلم دلوقتي. جرّب تاني بعد شوية.';
@@ -299,7 +299,7 @@ class Strings {
   static const String boardEmpty = 'مفيش نتايج لسه.';
   static const String boardRefresh = 'تحديث';
   static const String boardWeekNote =
-      'الترتيب بنقاط الأسبوع اللي السيرفر حسبها من الإجابات. الرصيد اللي على الموبايل مش داخل فيه.';
+      'الترتيب بجنيه الأسبوع اللي السيرفر حسابه من الإجابات. الرصيد اللي على الموبايل مش داخل فيه.';
 
   // Characters
   static const String charactersTitle = 'الشخصيات';
@@ -325,16 +325,16 @@ class Strings {
 
   // Dashboard tabs
   static const String dashboardTabStudents = 'الطلبة';
-  static const String dashboardTabWeek = 'نقاط الأسبوع';
+  static const String dashboardTabWeek = 'جنيه الأسبوع';
   static const String dashboardTabHonour = 'لوحة الشرف';
 
   // Week board
-  static const String dashboardWeekEmpty = 'مفيش نقاط لسه في الأسبوع ده.';
-  static const String dashboardWeekPoints = 'نقطة';
+  static const String dashboardWeekEmpty = 'مفيش جنيه لسه في الأسبوع ده.';
+  static const String dashboardWeekPoints = 'جنيه';
   static const String dashboardDays = 'أيام';
   static const String dashboardCorrect = 'صح';
   static const String dashboardWeekNote =
-      'النقاط دي هي نفس نقاط لوحة الطالب، محسوبة على السيرفر من الإجابات.';
+      'الجنيه ده هو نفس جنيه لوحة الطالب، محسوب على السيرفر من الإجابات.';
 
   // Honour board
   static const String dashboardHonourPending = 'صور مستنية موافقتك';

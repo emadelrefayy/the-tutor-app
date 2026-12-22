@@ -137,7 +137,7 @@ class _AccountHeader extends ConsumerWidget {
                       child: Text(
                         [
                           if (grade != null) Strings.gradeName(grade),
-                          '${balance?.balance ?? 0} نقطة',
+                          '${balance?.balance ?? 0} جنيه',
                         ].join(' · '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

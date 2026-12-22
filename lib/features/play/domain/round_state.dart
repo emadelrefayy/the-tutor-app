@@ -194,7 +194,7 @@ RoundVerdict verdictFor({
   final String sub;
   if (perfect) {
     title = 'ممتاز! جولة كاملة بدون خطأ';
-    sub = 'جولة نضيفة، كل سؤال صح بنقاطه الكاملة';
+    sub = 'جولة نضيفة، كل سؤال صح بجنيهه الكامل';
   } else if (accuracy >= 70) {
     title = 'أحسنت!';
     sub = 'نتيجة حلوة، كمّل كده';
@@ -240,19 +240,19 @@ CharacterMood moodForRound(RoundState round) {
 /// a help cost are all explained by the same rule the server applied.
 String attemptMessage(AttemptOutcome outcome) {
   if (!outcome.saved) {
-    return 'الإجابة ما وصلتش للسيرفر، فمافيش نقاط محسوبة. جرّب تاني لما النت يرجع.';
+    return 'الإجابة ما وصلتش للسيرفر، فمافيش جنيه محسوب. جرّب تاني لما النت يرجع.';
   }
   if (outcome.duplicate) {
     return 'السؤال ده اتجاوب النهاردة قبل كده، فالنتيجة الأولى هي اللي محسوبة.';
   }
   if (outcome.capped) {
-    return 'وصلت لحد الأسئلة المحسوبة النهاردة، فالإجابة اتسجلت من غير نقاط.';
+    return 'وصلت لحد الأسئلة المحسوبة النهاردة، فالإجابة اتسجلت من غير جنيه.';
   }
   if (outcome.points > 0) {
-    return 'السيرفر حسبلك +${outcome.points} نقطة.';
+    return 'السيرفر حسبلك +${outcome.points} جنيه.';
   }
   if (outcome.correct) {
-    return 'إجابة صح، بس مافيش نقاط (المساعدة بتخصم من نقاط السؤال).';
+    return 'إجابة صح، بس مافيش جنيه (المساعدة بتخصم من جنيه السؤال).';
   }
-  return 'إجابة غلط، مافيش نقاط.';
+  return 'إجابة غلط، مافيش جنيه.';
 }
