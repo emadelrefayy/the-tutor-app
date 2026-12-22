@@ -16,11 +16,11 @@ class SessionScreen extends ConsumerWidget {
       case SessionPhase.idle:
         return const _JoinOrCreateScreen();
       case SessionPhase.lobby:
-        return const _LobbyScreen();
+        return _LobbyScreen();
       case SessionPhase.playing:
-        return const _PlayScreen();
+        return _PlayScreen();
       case SessionPhase.result:
-        return const _ResultScreen();
+        return _ResultScreen();
     }
   }
 }
@@ -118,20 +118,35 @@ class _JoinOrCreateScreenState extends ConsumerState<_JoinOrCreateScreen> {
 // ===== غرفة الانتظار =====
 
 class _LobbyScreen extends ConsumerWidget {
-  const _LobbyScreen();
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(sessionControllerProvider);
+    return SessionLobbyView(
+      ui: ui,
+      onStart: () => ref.read(sessionControllerProvider.notifier).start(),
+      onLeave: () => ref.read(sessionControllerProvider.notifier).leave(),
+    );
+  }
+}
+
+/// غرفة الانتظار بشكلها بس، من غير أي قراءة من السيرفر.
+///
+/// الشكل مفصول عن الحالة عشان ينفع يتجرّب لوحده في الاختبارات.
+class SessionLobbyView extends StatelessWidget {
+  const SessionLobbyView({super.key, required this.ui, required this.onStart, required this.onLeave});
+
+  final SessionUiState ui;
+  final VoidCallback onStart;
+  final VoidCallback onLeave;
+
+  @override
+  Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('غرفة الانتظار'),
-          leading: IconButton(
-            icon: const Icon(Icons.close),
-            onPressed: () => ref.read(sessionControllerProvider.notifier).leave(),
-          ),
+          leading: IconButton(icon: const Icon(Icons.close), onPressed: onLeave),
         ),
         body: ListView(
           padding: const EdgeInsets.all(20),
@@ -157,10 +172,7 @@ class _LobbyScreen extends ConsumerWidget {
             if (ui.players.isEmpty) const Center(child: Text('لسه محدش دخل')),
             const SizedBox(height: 24),
             if (ui.isHost)
-              FilledButton(
-                onPressed: () => ref.read(sessionControllerProvider.notifier).start(),
-                child: const Text('ابدأ'),
-              )
+              FilledButton(onPressed: onStart, child: const Text('ابدأ'))
             else
               const Center(child: Text('مستنيين صاحب السيشن يبدأ')),
           ],
@@ -172,14 +184,33 @@ class _LobbyScreen extends ConsumerWidget {
 
 // ===== شاشة اللعب =====
 
-class _PlayScreen extends ConsumerStatefulWidget {
-  const _PlayScreen();
-
+class _PlayScreen extends ConsumerWidget {
   @override
-  ConsumerState<_PlayScreen> createState() => _PlayScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ui = ref.watch(sessionControllerProvider);
+    return SessionPlayView(
+      ui: ui,
+      onAnswer: (position, chosen) =>
+          ref.read(sessionControllerProvider.notifier).answer(position: position, chosen: chosen),
+    );
+  }
 }
 
-class _PlayScreenState extends ConsumerState<_PlayScreen> {
+/// شاشة اللعب بشكلها: السؤال والخيارات والتايمر.
+///
+/// بتستقبل الحالة من بره، وبتنبّه بالسؤال اللي الطالب جاوبه،
+/// فبتنفع تتجرّب من غير سيرفر.
+class SessionPlayView extends StatefulWidget {
+  const SessionPlayView({super.key, required this.ui, required this.onAnswer});
+
+  final SessionUiState ui;
+  final Future<void> Function(int position, int chosen) onAnswer;
+
+  @override
+  State<SessionPlayView> createState() => _SessionPlayViewState();
+}
+
+class _SessionPlayViewState extends State<SessionPlayView> {
   Timer? _ticker;
   int _position = 0;
   int? _chosen;
@@ -202,9 +233,10 @@ class _PlayScreenState extends ConsumerState<_PlayScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ui = ref.watch(sessionControllerProvider);
-    final state = ui.state;
-    if (state == null) return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    final state = widget.ui.state;
+    if (state == null) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
 
     final questions = state.questions;
     if (questions.isEmpty) {
@@ -233,9 +265,7 @@ class _PlayScreenState extends ConsumerState<_PlayScreen> {
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            LinearProgressIndicator(
-              value: questions.isEmpty ? 0 : (index + 1) / questions.length,
-            ),
+            LinearProgressIndicator(value: (index + 1) / questions.length),
             const SizedBox(height: 20),
             Text(question.prompt, style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 20),
@@ -252,10 +282,7 @@ class _PlayScreenState extends ConsumerState<_PlayScreen> {
                       ? null
                       : () async {
                           setState(() => _chosen = i);
-                          await ref.read(sessionControllerProvider.notifier).answer(
-                                position: question.position,
-                                chosen: i,
-                              );
+                          await widget.onAnswer(question.position, i);
                           if (!mounted) return;
                           setState(() {
                             _chosen = null;
@@ -281,11 +308,32 @@ class _PlayScreenState extends ConsumerState<_PlayScreen> {
 // ===== شاشة النتيجة =====
 
 class _ResultScreen extends ConsumerWidget {
-  const _ResultScreen();
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(sessionControllerProvider);
+    return SessionResultView(
+      ui: ui,
+      onRematch: () => ref.read(sessionControllerProvider.notifier).rematch(),
+      onLeave: () => ref.read(sessionControllerProvider.notifier).leave(),
+    );
+  }
+}
+
+/// الترتيب النهائي: المراكز، وريماتش، وخروج.
+class SessionResultView extends StatelessWidget {
+  const SessionResultView({
+    super.key,
+    required this.ui,
+    required this.onRematch,
+    required this.onLeave,
+  });
+
+  final SessionUiState ui;
+  final VoidCallback onRematch;
+  final VoidCallback onLeave;
+
+  @override
+  Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -302,15 +350,9 @@ class _ResultScreen extends ConsumerWidget {
             ),
             if (ui.standings.isEmpty) const Center(child: Text('مفيش نتائج')),
             const SizedBox(height: 24),
-            FilledButton(
-              onPressed: () => ref.read(sessionControllerProvider.notifier).rematch(),
-              child: const Text('ريماتش'),
-            ),
+            FilledButton(onPressed: onRematch, child: const Text('ريماتش')),
             const SizedBox(height: 8),
-            OutlinedButton(
-              onPressed: () => ref.read(sessionControllerProvider.notifier).leave(),
-              child: const Text('خروج'),
-            ),
+            OutlinedButton(onPressed: onLeave, child: const Text('خروج')),
           ],
         ),
       ),
