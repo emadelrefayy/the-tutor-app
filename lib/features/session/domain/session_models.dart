@@ -5,6 +5,27 @@
 library;
 
 /// معلومات السيشن وقت الإنشاء أو الانضمام.
+/// نتيجة محاولة الانضمام: إما سيشن، أو سبب رفض مفهوم للطالب.
+class SessionJoinOutcome {
+  const SessionJoinOutcome.info(this.info)
+      : error = null,
+        sessionGrade = null,
+        studentGrade = null;
+  const SessionJoinOutcome.error(
+    this.error, {
+    this.sessionGrade,
+    this.studentGrade,
+  }) : info = null;
+
+  final SessionInfo? info;
+
+  /// كود الخطأ من السيرفر: not_found / wrong_grade / already_started /
+  /// ended / full.
+  final String? error;
+  final int? sessionGrade;
+  final int? studentGrade;
+}
+
 class SessionInfo {
   const SessionInfo({
     required this.code,

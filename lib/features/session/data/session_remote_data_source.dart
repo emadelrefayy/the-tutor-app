@@ -34,17 +34,30 @@ class SessionRemoteDataSource {
     return SessionInfo.fromJson(json);
   }
 
-  /// الانضمام بكود. بيرجّع null لو الكود غلط أو السيشن بدأت.
-  Future<SessionInfo?> join({required String token, required String code}) async {
+  /// الانضمام بكود. بيرجّع سبب الرفض زي ما السيرفر قاله (كود غلط، صف
+  /// مختلف، السيشن بدأت أو خلصت، أو كامل) عشان الشاشة تقول السبب بالظبط.
+  Future<SessionJoinOutcome> join({
+    required String token,
+    required String code,
+  }) async {
     final data = await guardServerCall(() => _rpc.call<Object?>(
           'session_join',
           params: {'p_token': token, 'p_code': code},
           parse: (data) => data,
         ));
-    if (data is! Map) return null;
+    if (data is! Map) {
+      return const SessionJoinOutcome.error('not_found');
+    }
     final json = Map<String, dynamic>.from(data);
-    if (SessionInfo.errorOf(json) != null) return null;
-    return SessionInfo.fromJson(json);
+    final error = SessionInfo.errorOf(json);
+    if (error != null) {
+      return SessionJoinOutcome.error(
+        error,
+        sessionGrade: (json['session_grade'] as num?)?.toInt(),
+        studentGrade: (json['student_grade'] as num?)?.toInt(),
+      );
+    }
+    return SessionJoinOutcome.info(SessionInfo.fromJson(json));
   }
 
   /// غرفة الانتظار: الأسماء وحالة السيشن.

@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/l10n/strings.dart';
+
 import '../../../core/supabase/supabase_providers.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../data/session_remote_data_source.dart';
@@ -115,14 +117,40 @@ class SessionController extends StateNotifier<SessionUiState> {
     _startPolling();
   }
 
+  /// رسالة الرفض بالكلام اللي الطالب يفهمه، مش «غير مسموح».
+  String _joinErrorText(SessionJoinOutcome outcome) {
+    switch (outcome.error) {
+      case 'wrong_grade':
+        final mine = outcome.studentGrade;
+        final theirs = outcome.sessionGrade;
+        if (mine != null && theirs != null) {
+          return 'السيشن ده للصف ${Strings.gradeName(theirs)}، انت في ${Strings.gradeName(mine)}';
+        }
+        return 'السيشن ده لصف تاني';
+      case 'ended':
+        return 'السيشن ده خلص — اطلب كود جديد';
+      case 'already_started':
+        return 'السيشن بدأ خلاص — استنى الجولة الجاية';
+      case 'full':
+        return 'السيشن كامل (٣٠ لاعب)';
+      default:
+        return 'مفيش سيشن بالكود ده — اتأكد من الحروف';
+    }
+  }
+
   /// الانضمام بكود.
   Future<void> join(String code) async {
     final token = _token;
     if (token == null) return;
     state = state.copyWith(busy: true, clearError: true);
-    final info = await _ref.read(sessionDataSourceProvider).join(token: token, code: code);
+    final outcome =
+        await _ref.read(sessionDataSourceProvider).join(token: token, code: code);
+    final info = outcome.info;
     if (info == null) {
-      state = state.copyWith(busy: false, error: 'الكود غلط أو السيشن بدأت');
+      state = state.copyWith(
+        busy: false,
+        error: _joinErrorText(outcome),
+      );
       return;
     }
     state = state.copyWith(
@@ -150,12 +178,25 @@ class SessionController extends StateNotifier<SessionUiState> {
   Future<void> answer({required int position, required int chosen}) async {
     final token = _token;
     if (token == null || state.code.isEmpty) return;
-    await _ref.read(sessionDataSourceProvider).answer(
-          token: token,
-          code: state.code,
-          position: position,
-          chosen: chosen,
-        );
+    // الإجابة ممكن تفشل لو النت قطع في اللحظة الحرجة، فبنجرّب ٣ مرات
+    // بتباعد قصير قبل ما نسيبها. السيرفر بيحسب أول إجابة بس، فالتكرار آمن.
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try {
+        await _ref.read(sessionDataSourceProvider).answer(
+              token: token,
+              code: state.code,
+              position: position,
+              chosen: chosen,
+            );
+        break;
+      } catch (_) {
+        if (attempt == 2) {
+          state = state.copyWith(error: 'الإجابة ما وصلتش — بنحاول تاني');
+          return;
+        }
+        await Future<void>.delayed(Duration(seconds: attempt + 1));
+      }
+    }
     await refresh();
   }
 
