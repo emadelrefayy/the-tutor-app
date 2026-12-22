@@ -1,0 +1,122 @@
+// صور شاشات السيشن الجماعي: غرفة الانتظار، السؤال، النتيجة.
+// flutter test tool/screens/session_shot.dart
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:exam_night/core/theme/app_theme.dart';
+import 'package:exam_night/features/session/domain/session_models.dart';
+import 'package:exam_night/features/session/presentation/session_controller.dart';
+import 'package:exam_night/features/session/presentation/session_screens.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<void> _shoot(WidgetTester tester, String path) async {
+  final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
+    find.byKey(const ValueKey('shot-root')),
+  );
+  await tester.runAsync(() async {
+    final image = await boundary.toImage(pixelRatio: 2);
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    File(path).writeAsBytesSync(data!.buffer.asUint8List());
+  });
+}
+
+Future<void> _pump(WidgetTester tester, ThemeData theme, Widget home, String out) async {
+  tester.view.physicalSize = const Size(1170, 2400);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(MaterialApp(
+    theme: theme,
+    debugShowCheckedModeBanner: false,
+    locale: const Locale('ar'),
+    home: RepaintBoundary(key: const ValueKey('shot-root'), child: home),
+  ));
+  await tester.pump(const Duration(milliseconds: 300));
+  await _shoot(tester, out);
+}
+
+void main() {
+  setUpAll(() async {
+    for (final entry in {
+      'ReadexPro': 'assets/fonts/ReadexPro-Regular.ttf',
+      'Cairo': 'assets/fonts/Cairo-Regular.ttf',
+      'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
+      'Roboto': 'assets/fonts/ReadexPro-Regular.ttf',
+      'MaterialIcons': '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    }.entries) {
+      final file = File(entry.value);
+      if (!file.existsSync()) continue;
+      final loader = FontLoader(entry.key)
+        ..addFont(Future.value(ByteData.view(file.readAsBytesSync().buffer)));
+      await loader.load();
+    }
+  });
+
+  final lobby = SessionUiState(
+    phase: SessionPhase.lobby,
+    code: 'DEHAGB',
+    isHost: true,
+    questionCount: 10,
+    durationSeconds: 180,
+    players: const [
+      SessionPlayer(name: 'إيماد'),
+      SessionPlayer(name: 'يوسف'),
+      SessionPlayer(name: 'مريم'),
+    ],
+  );
+
+  final play = SessionUiState(
+    phase: SessionPhase.playing,
+    code: 'DEHAGB',
+    questionCount: 10,
+    state: const SessionState(
+      status: 'running',
+      secondsLeft: 118,
+      myScore: 20,
+      myCorrect: 2,
+      isHost: false,
+      answers: [],
+      questions: [
+        SessionQuestion(
+          position: 1,
+          id: 'q1',
+          prompt: 'ما ناتج ٧ × ٨ ؟',
+          options: ['54', '56', '63', '64'],
+          kind: 'choice',
+        ),
+      ],
+    ),
+  );
+
+  final result = SessionUiState(
+    phase: SessionPhase.result,
+    code: 'DEHAGB',
+    questionCount: 10,
+    standings: const [
+      SessionStanding(rank: 1, name: 'مريم', score: 90, correct: 9, answered: 10),
+      SessionStanding(rank: 2, name: 'إيماد', score: 70, correct: 7, answered: 10),
+      SessionStanding(rank: 3, name: 'يوسف', score: 50, correct: 5, answered: 9),
+    ],
+  );
+
+  for (final entry in {'light': AppTheme.light(), 'dark': AppTheme.dark()}.entries) {
+    final mode = entry.key;
+    testWidgets('lobby $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionLobbyView(ui: lobby, onStart: () {}, onLeave: () {}),
+          '/downloads/session_lobby_$mode.png');
+    });
+    testWidgets('play $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionPlayView(ui: play, onAnswer: (p, c) async {}),
+          '/downloads/session_play_$mode.png');
+    });
+    testWidgets('result $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionResultView(ui: result, onRematch: () {}, onLeave: () {}),
+          '/downloads/session_result_$mode.png');
+    });
+  }
+}
