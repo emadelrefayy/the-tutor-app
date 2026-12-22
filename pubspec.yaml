@@ -2,7 +2,7 @@ name: exam_night
 description: "Exam-night game: offline-first quiz game for grades 1-6."
 publish_to: 'none'
 
-version: 0.3.5+8
+version: 0.3.6+9
 
 environment:
   sdk: ^3.6.0
