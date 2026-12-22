@@ -20,6 +20,7 @@ class SessionUiState {
   const SessionUiState({
     this.phase = SessionPhase.idle,
     this.code = '',
+    this.sessionId = '',
     this.isHost = false,
     this.players = const [],
     this.questionCount = 0,
@@ -32,6 +33,7 @@ class SessionUiState {
 
   final SessionPhase phase;
   final String code;
+  final String sessionId;
   final bool isHost;
   final List<SessionPlayer> players;
   final int questionCount;
@@ -44,6 +46,7 @@ class SessionUiState {
   SessionUiState copyWith({
     SessionPhase? phase,
     String? code,
+    String? sessionId,
     bool? isHost,
     List<SessionPlayer>? players,
     int? questionCount,
@@ -57,6 +60,7 @@ class SessionUiState {
     return SessionUiState(
       phase: phase ?? this.phase,
       code: code ?? this.code,
+      sessionId: sessionId ?? this.sessionId,
       isHost: isHost ?? this.isHost,
       players: players ?? this.players,
       questionCount: questionCount ?? this.questionCount,
@@ -99,6 +103,7 @@ class SessionController extends StateNotifier<SessionUiState> {
       busy: false,
       phase: SessionPhase.lobby,
       code: info.code,
+      sessionId: info.sessionId,
       isHost: true,
       questionCount: info.questionCount,
       durationSeconds: info.durationSeconds,
@@ -121,6 +126,7 @@ class SessionController extends StateNotifier<SessionUiState> {
       phase: SessionPhase.lobby,
       // لو السيرفر مارجّعش الكود، بنستخدم اللي الطالب كتبه.
       code: info.code.isEmpty ? code.toUpperCase() : info.code,
+      sessionId: info.sessionId,
       isHost: false,
       questionCount: info.questionCount,
       durationSeconds: info.durationSeconds,
@@ -193,14 +199,18 @@ class SessionController extends StateNotifier<SessionUiState> {
   Future<void> rematch() async {
     final token = _token;
     if (token == null) return;
+    // الريماتش بيبني سيشن جديدة على نفس أسئلة السيشن اللي فاتت
+    // (بالبطاقة source)، عشان يبقى نفس الامتحان مش امتحان تاني.
     final info = await _ref.read(sessionDataSourceProvider).create(
           token: token,
           questionCount: state.questionCount,
+          sourceSession: state.sessionId.isEmpty ? null : state.sessionId,
         );
     if (info == null) return;
     state = SessionUiState(
       phase: SessionPhase.lobby,
       code: info.code,
+      sessionId: info.sessionId,
       isHost: true,
       questionCount: info.questionCount,
       durationSeconds: info.durationSeconds,

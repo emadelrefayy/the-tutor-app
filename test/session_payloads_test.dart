@@ -79,6 +79,19 @@ void main() {
     expect(rematch.questionCount, created.questionCount);
   });
 
+  test('الريماتش بيلعب نفس أسئلة السيشن الأصلية بالظبط', () {
+    final original = SessionState.fromJson(
+      Map<String, dynamic>.from(p['state_running'] as Map),
+    );
+    final rematch = SessionState.fromJson(
+      Map<String, dynamic>.from(p['rematch_state'] as Map),
+    );
+    expect(
+      rematch.questions.map((q) => q.id).toList(),
+      original.questions.map((q) => q.id).toList(),
+    );
+  });
+
   test('رصيد نقاط السيشن منفصل وبيتقري', () {
     final points = Map<String, dynamic>.from(p['points'] as Map);
     expect(points['points'], isA<num>());
