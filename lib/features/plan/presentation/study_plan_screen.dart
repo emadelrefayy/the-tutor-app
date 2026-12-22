@@ -42,29 +42,48 @@ class StudyPlanScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('جدولي')),
-      body: sessions.isEmpty
-          ? _EmptyPlan(theme: theme)
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-              children: [
-                _DaySection(day: today, title: 'النهاردة', sessions: sessions),
-                const SizedBox(height: 8),
-                for (var day = 0; day < 7; day++)
-                  if (day != today && sessionsOfDay(sessions, day).isNotEmpty)
-                    _DaySection(
-                      day: day,
-                      title: studyDayNames[day],
-                      sessions: sessions,
-                    ),
-              ],
+      // الزرار تحت بعرض الشاشة، مش عايم فوق المحتوى: الطفل بيلاقيه في نفس
+      // المكان كل مرة، ومش بيغطي أي حصة.
+      body: Column(
+        children: [
+          Expanded(
+            child: sessions.isEmpty
+                ? _EmptyPlan(theme: theme)
+                : ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    children: [
+                      _DaySection(
+                          day: today, title: 'النهاردة', sessions: sessions),
+                      const SizedBox(height: 8),
+                      for (var day = 0; day < 7; day++)
+                        if (day != today &&
+                            sessionsOfDay(sessions, day).isNotEmpty)
+                          _DaySection(
+                            day: day,
+                            title: studyDayNames[day],
+                            sessions: sessions,
+                          ),
+                    ],
+                  ),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(60),
+                ),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => const AddStudySessionScreen()),
+                ),
+                icon: const Icon(Icons.add, size: 28),
+                label: const Text('ضيف مذاكرة', style: TextStyle(fontSize: 22)),
+              ),
             ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-              builder: (_) => const AddStudySessionScreen()),
-        ),
-        icon: const Icon(Icons.add, size: 30),
-        label: const Text('ضيف مذاكرة', style: TextStyle(fontSize: 20)),
+          ),
+        ],
       ),
     );
   }

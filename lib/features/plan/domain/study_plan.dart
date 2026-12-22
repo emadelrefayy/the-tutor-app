@@ -11,8 +11,10 @@ import 'package:flutter/material.dart';
 /// الاسم اللي بيتعرض، والأيقونة، واللون — كلهم ثابتين عشان الطفل من أولى
 /// ابتدائي يتعرف على المادة من الشكل قبل ما يقرا الاسم.
 enum StudySubject {
-  arabic('عربي', Icons.menu_book, 0xFF1E88E5),
+  // رياضيات الأول: هو أول مادة بيدور عليها الطفل، وبيطلع أول مربع في الشاشة
+  // (فوق يمين في RTL).
   math('رياضيات', Icons.calculate, 0xFF43A047),
+  arabic('عربي', Icons.menu_book, 0xFF1E88E5),
   science('علوم', Icons.science, 0xFFF4511E),
   english('إنجليزي', Icons.translate, 0xFF00897B),
   studies('دراسات', Icons.public, 0xFF6D4C41),
