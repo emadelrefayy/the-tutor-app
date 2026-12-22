@@ -128,10 +128,12 @@ void main() {
 
     // Grade one studies four subjects, and the card names them.
     expect(find.text('عربي'), findsOneWidget);
-    expect(find.text(Strings.termOne), findsWidgets);
+    // الترم الأول والترم الثاني زرارين كبار فوق، ومش جنب بعض على سطر مادة.
+    expect(find.text(Strings.termOne), findsOneWidget);
+    expect(find.text(Strings.termTwo), findsOneWidget);
 
-    // Tap the term-one button of the first subject.
-    await tester.tap(find.text(Strings.termOne).first);
+    // زرار الترم الأول مفتوح أصلًا، فبنضغط زرار «العب» بتاع أول مادة.
+    await tester.tap(find.text(Strings.offeringsStart).first);
     await tester.pumpAndSettle();
 
     // A round opened on its own screen, titled with the subject.
@@ -172,6 +174,29 @@ void main() {
     await tester.tap(find.text('علوم'));
     await tester.pumpAndSettle();
     expect(find.byType(AppBar), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('term two opens its own subjects, not both terms at once',
+      (tester) async {
+    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(wrap(const SubjectPickerCard(), grade: 1));
+    await tester.pumpAndSettle();
+
+    // مواد الترم الأول ظاهرة، والترم التاني مش مختلط معاها.
+    expect(find.text('عربي'), findsOneWidget);
+
+    await tester.tap(find.text(Strings.termTwo));
+    await tester.pumpAndSettle();
+
+    // بعد اختيار الترم التاني، الشاشة بتعرض مواد الترم التاني بس: نفس المواد
+    // بأسئلتها التانية، ومفيش زرارين ترمين جنب بعض.
+    expect(find.text(Strings.termOne), findsOneWidget);
+    expect(find.text(Strings.termTwo), findsOneWidget);
+    expect(find.text('عربي'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

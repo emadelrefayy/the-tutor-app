@@ -1,5 +1,5 @@
 -- حساب الطالب الجديد: تسجيل من التطبيق (اسم + باسورد + صف + نوع مدرسة)،
--- والسيرفر يولّد رقم دخول من ٦ أرقام. الرقم ده بيتشاف في «أنا» في أي وقت،
+-- والسيرفر يولّد رقم لعبة من عدّاد يبدأ من ١٠. الرقم ده بيتشاف في «أنا» في أي وقت،
 -- فبيتخزن مشفّر بمفتاح (pin_enc) + هاش للبحث (login_no_hash) — مش hash بس.
 --
 -- الطلبة القدام (٣٣) بيتولّدلهم رقم دخول في نفس الترحيل، مربوط بنفس صف
@@ -50,27 +50,20 @@ $$;
 
 revoke all on function v2.pin_key() from public;
 
--- ------------------------------------------------------ رقم دخول جديد ----
--- ٦ أرقام، فريد بين كل الطلبة، وبعيد عن الأرقام اللي بتتلبس (مفيش بادئ بصفر
--- عشان ما يتكتبش غلط على الباب).
+-- ------------------------------------------- رقم اللعبة (عدّاد) ----
+-- عدّاد عادي: ١٠، ١١، ١٢ … ٩٩، ١٠٠ — من غير أصفار على الشمال ومن غير سقف،
+-- واللي بيتخزن هو نفسه اللي بيتعرض. (كان ٦ أرقام عشوائية، واتغيّر في الترحيل
+-- 20261222001000 لأن الأطفال مش بيحفظوا ٦ أرقام.)
+create sequence if not exists v2.student_login_no_seq start with 10;
+
 create or replace function v2.new_login_no()
 returns text
 language plpgsql
 security definer
 set search_path = v2, extensions
 as $$
-declare
-  v_no text;
 begin
-  for i in 1..50 loop
-    v_no := (floor(random() * 900000) + 100000)::int::text;
-    if not exists (
-      select 1 from v2.students s where s.login_no_hash = v2.token_hash(v_no)
-    ) then
-      return v_no;
-    end if;
-  end loop;
-  raise exception 'login_no_space_exhausted';
+  return nextval('v2.student_login_no_seq')::text;
 end;
 $$;
 

@@ -7,7 +7,7 @@ import '../domain/student_session.dart';
 /// الحساب: تسجيل جديد (`student_sign_up`)، دخول (`student_sign_in`)،
 /// وبياناتي (`my_account`).
 ///
-/// السيرفر هو اللي بيولّد رقم الدخول، وبيحفظه مشفّر + هاش للبحث. الباسورد
+/// السيرفر هو اللي بيولّد رقم اللعبة، وبيحفظه مشفّر + هاش للبحث. الباسورد
 /// بيتحفظ bcrypt ومش بيرجع للجهاز أبدًا.
 class AuthRemoteDataSource {
   AuthRemoteDataSource(this._rpc);

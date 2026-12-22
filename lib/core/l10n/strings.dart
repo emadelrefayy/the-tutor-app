@@ -39,10 +39,12 @@ class Strings {
   static const String signUpButton = 'سجّل وابدأ';
   static const String loginHint = 'الاسم والباسورد بتوعك. متقولش حد عليهم.';
   static const String signUpHint =
-      'اكتب اسمك واختار باسورد وصفك، وإحنا هنطلعلك رقم دخول تحفظه.';
-  static const String loginNumber = 'رقم الدخول';
+      'اكتب اسمك واختار باسورد وصفك، وإحنا هنطلعلك رقمك في اللعبة تحفظه.';
+  // الرقم بقى عدّاد قصير (١٠، ١١، ١٢ …): أطفال أولى ابتدائي مش بيحفظوا ٦
+  // أرقام، واسم «رقم دخول» كان بيلبّس عليهم إنه الباسورد، فبقى «رقمك في اللعبة».
+  static const String loginNumber = 'رقمك في اللعبة';
   static const String loginNoHint = 'الرقم اللي التطبيق طلعه لك وقت التسجيل';
-  static const String signUpNoTitle = 'ده رقم الدخول بتاعك';
+  static const String signUpNoTitle = 'ده رقمك في اللعبة';
   static const String signUpNoNote =
       'احفظ الرقم ده. بتدخل بيه مع اسمك والباسورد، ولو مسحت اللعبة أو غيّرت الموبايل هتحتاجه. '
       'هتلاقيه في أي وقت في تاب «أنا».';
@@ -60,7 +62,7 @@ class Strings {
 
   // Errors
   static const String errorInvalidCredentials =
-      'الاسم أو رقم الدخول أو الباسورد مش مظبوطين.';
+      'الاسم أو رقمك في اللعبة أو الباسورد مش مظبوطين.';
   static const String errorLocked =
       'حاولت كتير. استنى ربع ساعة وجرب تاني، أو كلّم المدرّس.';
   static const String errorAmbiguous =
@@ -281,6 +283,11 @@ class Strings {
   static const String packRetry = 'جرّب تاني';
   static const String offeringsLanguageStandIn =
       'النسخة الإنجليزية لسه مش متوفرة — دي العربي';
+  static const String offeringsTermHint =
+      'اختار الترم الأول، وبعدها اختار المادة اللي عايز تلعبها.';
+  static const String offeringsTermQuestions = 'سؤال';
+  static const String offeringsStart = 'العب';
+  static const String boardUnit = 'جنيه';
 
   // السلم
   static const String ladderTitle = 'السلم';
@@ -347,10 +354,10 @@ class Strings {
       'مفيش حذف هنا بالقصد: الطالب بيتوقف مش بيتمسح.';
 
   // Dashboard tabs
-  static const String dashboardLoginNo = 'رقم الدخول';
+  static const String dashboardLoginNo = 'رقم اللعبة';
   static const String dashboardLoginMissing = 'لسه ما اتولّدش';
   static const String dashboardCopy = 'نسخ';
-  static const String dashboardCopied = 'رقم الدخول اتنسخ';
+  static const String dashboardCopied = 'رقم اللعبة اتنسخ';
   static const String dashboardSchoolGovernment = 'حكومة';
   static const String dashboardSchoolLanguages = 'لغات';
   static const String dashboardTabStudents = 'الطلبة';

@@ -8,9 +8,10 @@ import 'auth_controller.dart';
 
 /// صفحة واحدة، تابين: تسجيل جديد ودخول.
 ///
-/// التسجيل: الاسم + الباسورد + الصف + نوع المدرسة، والسيرفر بيولّد رقم دخول
-/// بيظهر للطالب مرة واحدة هنا، وبيبقى ظاهر بعد كده في «أنا».
-/// الدخول: الاسم + رقم الدخول + الباسورد.
+/// التسجيل: الاسم + الباسورد + الصف + نوع المدرسة، والسيرفر بيولّد رقم اللعبة
+/// (عدّاد قصير: ١٠، ١١، ١٢ …) بيظهر للطالب مرة واحدة هنا، وبيبقى ظاهر بعد
+/// كده في «أنا» باسم «رقمك في اللعبة».
+/// الدخول: الاسم + رقم اللعبة + الباسورد.
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -92,7 +93,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     });
   }
 
-  /// رقم الدخول بيتعرض مرة واحدة بشكل واضح، وبعد كده بيفضل في «أنا».
+  /// رقم اللعبة بيتعرض مرة واحدة بشكل واضح، وبعد كده بيفضل في «أنا».
   Future<void> _showLoginNo(String loginNo) async {
     await showDialog<void>(
       context: context,
@@ -288,6 +289,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   controller: _inNo,
                   keyboardType: TextInputType.number,
                   textInputAction: TextInputAction.next,
+                  // أرقام بس: الرقم عدّاد قصير (١٠، ١١، ١٢ …) ومفيش حروف فيه.
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   decoration: const InputDecoration(
                     labelText: Strings.loginNumber,
                     helperText: Strings.loginNoHint,

@@ -27,7 +27,7 @@ class StudentSession {
   final int grade;
   final DateTime signedInAt;
 
-  /// رقم الدخول اللي السيرفر ولّده. بيتخزن مع الجلسة عشان يظهر في «أنا» من
+  /// رقم اللعبة اللي السيرفر ولّده. بيتخزن مع الجلسة عشان يظهر في «أنا» من
   /// غير ما نستنى السيرفر، والمصدر الرسمي ليه `my_account`.
   final String? loginNo;
 

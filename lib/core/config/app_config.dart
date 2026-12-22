@@ -23,7 +23,7 @@ class AppConfig {
   // =======================================================================
 
   /// رقم النسخة اللي بيظهر في الإعدادات. لازم يفضل مطابق لـ`pubspec.yaml`.
-  static const String appVersion = '0.3.1+4';
+  static const String appVersion = '0.3.2+5';
 
   /// Supabase project URL, e.g. https://abcdefghijkl.supabase.co
   ///

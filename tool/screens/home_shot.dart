@@ -53,7 +53,7 @@ class _ShotAuth implements AuthRepository {
         studentId: 'shot-student',
         displayName: 'إيماد',
         grade: 4,
-        loginNo: '418072',
+        loginNo: '42',
         schoolType: 'government',
         signedInAt: DateTime.utc(2026, 12, 22),
       );
@@ -76,7 +76,7 @@ class _ShotAuth implements AuthRepository {
   Future<StudentAccount> myAccount(String token) async => const StudentAccount(
         displayName: 'إيماد',
         grade: 4,
-        loginNo: '418072',
+        loginNo: '42',
         schoolType: 'government',
       );
   @override
@@ -145,7 +145,7 @@ void main() {
   });
 
   Future<void> pumpHome(WidgetTester tester, ThemeData theme, String out,
-      {bool openMeTab = false}) async {
+      {bool openMeTab = false, bool scrollToTerms = false}) async {
     SharedPreferences.setMockInitialValues({});
     final kv = await KeyValueStore.open();
     tester.view.physicalSize = const Size(1170, 2400);
@@ -201,11 +201,25 @@ void main() {
       await tester.tap(find.text('أنا').last);
       await tester.pumpAndSettle();
     }
+    if (scrollToTerms) {
+      // كارت المواد تحت الهيدر، فبننزل له عشان الصورة توريه.
+      await tester.scrollUntilVisible(
+        find.text('الترم الثاني'),
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+    }
     await _shoot(tester, out);
   }
 
   testWidgets('home header light', (tester) async {
     await pumpHome(tester, AppTheme.light(), '/downloads/home_header.png');
+  });
+
+  testWidgets('subjects with the two term buttons', (tester) async {
+    await pumpHome(tester, AppTheme.light(), '/downloads/home_terms.png',
+        scrollToTerms: true);
   });
 
   testWidgets('me tab', (tester) async {

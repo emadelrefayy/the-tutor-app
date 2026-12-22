@@ -110,7 +110,14 @@ class _PackError extends ConsumerWidget {
   }
 }
 
-class _Body extends ConsumerWidget {
+/// مواد الصف، مقسومة على ترمين: زرارين كبار فوق، وواحد بس شغّال في المرة.
+///
+/// الترم الأول والترم الثاني مش جنب بعض على نفس السطر (كان بيبقى زرارين صغيرين
+/// جنب اسم المادة، والطالب بيضغط الغلط). دلوقتي الطالب بيختار الترم الأول
+/// الأول، وبعدها بتظهر مواد الترم ده لوحدها، وكل مادة ليها زرار واحد بيبدأ
+/// الجولة. الاختيار محفوظ في الشاشة نفسها (مش على السيرفر) لأن ده اختيار
+/// عرض مش جزء من الحساب.
+class _Body extends ConsumerStatefulWidget {
   const _Body({
     required this.pack,
     required this.grade,
@@ -128,12 +135,16 @@ class _Body extends ConsumerWidget {
   /// and the card says so where the English bank has not arrived yet.
   final bool languageSchool;
 
+  @override
+  ConsumerState<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends ConsumerState<_Body> {
+  /// الترم المفتوح دلوقتي. الأول هو الافتراضي لأن معظم الأسئلة فيه.
+  int _term = 1;
+
   /// Opens a round for one subject and term.
-  void _startRound(
-    BuildContext context,
-    WidgetRef ref,
-    SubjectOffering offering,
-  ) {
+  void _startRound(SubjectOffering offering) {
     ref.read(playControllerProvider.notifier).start(
           PlayRequest(
             grade: offering.grade,
@@ -149,25 +160,33 @@ class _Body extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final offerings = offeringsFor(pack, grade);
-    // One row per subject, one button per term.
-    final subjects = <String, List<SubjectOffering>>{};
+  Widget build(BuildContext context) {
+    final theme = widget.theme;
+    final offerings = offeringsFor(widget.pack, widget.grade);
+
+    // عدد أسئلة كل ترم على الزرار، عشان الطالب يشوف قبل ما يضغط.
+    int countOf(int term) => offerings
+        .where((offering) => offering.term == term)
+        .fold(0, (sum, offering) => sum + offering.questionCount);
+
+    // مواد الترم المختار بس، بترتيب المنهج، ومادة واحدة لكل صف.
+    final subjects = <String, SubjectOffering>{};
     for (final offering in offerings) {
-      subjects.putIfAbsent(offering.subjectId, () => []).add(offering);
+      if (offering.term != _term) continue;
+      subjects.putIfAbsent(offering.subjectId, () => offering);
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '${Strings.offeringsTitle} ${Strings.gradeName(grade)}',
+          '${Strings.offeringsTitle} ${Strings.gradeName(widget.grade)}',
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: 4),
         Text(
-          switch (sync) {
-            OfferingSync.synced => Strings.offeringsHint,
+          switch (widget.sync) {
+            OfferingSync.synced => Strings.offeringsTermHint,
             OfferingSync.checking => Strings.offeringsChecking,
             OfferingSync.offline => Strings.offeringsOffline,
           },
@@ -175,54 +194,199 @@ class _Body extends ConsumerWidget {
               ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 12),
-        for (final entry in subjects.entries)
+        Row(
+          children: [
+            Expanded(
+              child: _TermSwitch(
+                label: Strings.termOne,
+                questionCount: countOf(1),
+                selected: _term == 1,
+                onTap: () => setState(() => _term = 1),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: _TermSwitch(
+                label: Strings.termTwo,
+                questionCount: countOf(2),
+                selected: _term == 2,
+                onTap: () => setState(() => _term = 2),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        if (subjects.isEmpty)
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text(
+              Strings.comingSoon,
+              style: theme.textTheme.bodyMedium
+                  ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          )
+        else
+          for (final offering in subjects.values)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _SubjectRow(
+                offering: offering,
+                sync: widget.sync,
+                languageStandIn: widget.languageSchool &&
+                    widget.pack.isArabicStandIn(
+                        offering.subjectId, widget.grade),
+                onTap: offering.isComingSoon
+                    ? null
+                    : () => _startRound(offering),
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+/// زرار ترم واحد: كبير، وواضح إنه مختار أو لأ.
+class _TermSwitch extends StatelessWidget {
+  const _TermSwitch({
+    required this.label,
+    required this.questionCount,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final int questionCount;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final background = selected
+        ? theme.colorScheme.primary
+        : theme.colorScheme.surfaceContainerHighest;
+    final foreground = selected
+        ? theme.colorScheme.onPrimary
+        : theme.colorScheme.onSurfaceVariant;
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: background,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      subjectIcon(entry.key),
-                      size: 20,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: 8),
-                    // A long name ("تكنولوجيا المعلومات") wraps instead of
-                    // pushing the row past the card on a narrow phone.
-                    Flexible(
-                      child: Text(
-                        entry.value.first.subjectName,
-                        style: theme.textTheme.bodyLarge,
-                      ),
-                    ),
-                  ],
-                ),
-                if (languageSchool && pack.isArabicStandIn(entry.key, grade))
-                  Text(
-                    Strings.offeringsLanguageStandIn,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: foreground,
+                    fontWeight: FontWeight.w800,
                   ),
-                const SizedBox(height: 4),
-                // One button per term, and they wrap on a narrow phone instead
-                // of pushing the subject name off the card.
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final offering in entry.value)
-                      _TermButton(
-                        offering: offering,
-                        sync: sync,
-                        onTap: offering.isComingSoon
-                            ? null
-                            : () => _startRound(context, ref, offering),
-                      ),
-                  ],
                 ),
+                const SizedBox(height: 2),
+                Text(
+                  '$questionCount ${Strings.offeringsTermQuestions}',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: foreground,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// مادة واحدة في الترم المفتوح: الاسم، وزرار واحد بيبدأ الجولة.
+///
+/// مادة بنك أسئلتها لسه ما نزلش بتقول «قريبًا» (أو «بيتنزّل»/«مش على الموبايل»
+/// حسب حالة السيرفر) ومالهاش زرار، فمفيش ضغطة بتودّي على جولة فاضية.
+class _SubjectRow extends StatelessWidget {
+  const _SubjectRow({
+    required this.offering,
+    required this.sync,
+    required this.languageStandIn,
+    required this.onTap,
+  });
+
+  final SubjectOffering offering;
+  final OfferingSync sync;
+  final bool languageStandIn;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final coming = offering.isComingSoon;
+    final emptyLabel = switch (sync) {
+      OfferingSync.synced => Strings.comingSoon,
+      OfferingSync.checking => Strings.downloading,
+      OfferingSync.offline => Strings.notOnDevice,
+    };
+
+    return Row(
+      children: [
+        Icon(
+          subjectIcon(offering.subjectId),
+          size: 20,
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+        const SizedBox(width: 8),
+        // اسم طويل («تكنولوجيا المعلومات») بيلف بدل ما يزق الزرار برة الكارت.
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(offering.subjectName, style: theme.textTheme.bodyLarge),
+              if (languageStandIn)
+                Text(
+                  Strings.offeringsLanguageStandIn,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        if (coming)
+          Text(
+            emptyLabel,
+            style: theme.textTheme.labelMedium
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          )
+        else
+          FilledButton.tonal(
+            onPressed: onTap,
+            // الثيم بيعمل أزرار بعرض الشاشة (minimumSize بعرض لانهائي)، والزرار
+            // ده جوه صف جنب اسم المادة، فبنسيبه على مقاسه الطبيعي.
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(Strings.offeringsStart),
+                const SizedBox(width: 4),
+                Text(
+                  '${offering.questionCount}',
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(width: 2),
+                const Icon(Icons.play_arrow_rounded, size: 16),
               ],
             ),
           ),
@@ -246,70 +410,3 @@ IconData subjectIcon(String subjectId) => switch (subjectId) {
       'art' => Icons.palette_rounded,
       _ => Icons.book_rounded,
     };
-
-/// One term of one subject: a button that starts the round, or a quiet label
-/// saying why it cannot start yet.
-class _TermButton extends StatelessWidget {
-  const _TermButton({
-    required this.offering,
-    required this.sync,
-    required this.onTap,
-  });
-
-  final SubjectOffering offering;
-  final OfferingSync sync;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final term = offering.term == 1 ? Strings.termOne : Strings.termTwo;
-    final coming = offering.isComingSoon;
-    // An empty subject says "قريبًا" only once we know the device holds the
-    // whole bank; before that it is still downloading, or we cannot tell.
-    final emptyLabel = switch (sync) {
-      OfferingSync.synced => Strings.comingSoon,
-      OfferingSync.checking => Strings.downloading,
-      OfferingSync.offline => Strings.notOnDevice,
-    };
-    final background = coming
-        ? theme.colorScheme.surfaceContainerHighest
-        : theme.colorScheme.secondaryContainer;
-    final foreground = coming
-        ? theme.colorScheme.onSurfaceVariant
-        : theme.colorScheme.onSecondaryContainer;
-
-    final label = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(term,
-            style: theme.textTheme.labelMedium?.copyWith(color: foreground)),
-        const SizedBox(width: 6),
-        Text(
-          coming ? emptyLabel : '${offering.questionCount}',
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: foreground,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        if (!coming) ...[
-          const SizedBox(width: 4),
-          Icon(Icons.play_arrow_rounded, size: 16, color: foreground),
-        ],
-      ],
-    );
-
-    return Material(
-      color: background,
-      borderRadius: BorderRadius.circular(999),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(999),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          child: label,
-        ),
-      ),
-    );
-  }
-}

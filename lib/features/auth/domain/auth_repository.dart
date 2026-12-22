@@ -18,14 +18,14 @@ abstract class AuthRepository {
     required String schoolType,
   });
 
-  /// دخول: الاسم + رقم الدخول + الباسورد.
+  /// دخول: الاسم + رقم اللعبة + الباسورد.
   Future<StudentSession> signIn({
     required String name,
     required String loginNo,
     required String password,
   });
 
-  /// بيانات الحساب لصاحبه: الاسم والصف ونوع المدرسة ورقم الدخول.
+  /// بيانات الحساب لصاحبه: الاسم والصف ونوع المدرسة ورقم اللعبة.
   Future<StudentAccount> myAccount(String token);
 
   /// تغيير الباسورد: القديم لازم يطابق.

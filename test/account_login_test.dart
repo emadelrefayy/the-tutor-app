@@ -90,7 +90,7 @@ void main() {
     await tester.pumpWidget(ProviderScope(
       overrides: [
         keyValueStoreProvider.overrideWithValue(kv),
-        authRepositoryProvider.overrideWithValue(FakeAuth(loginNo: '445566')),
+        authRepositoryProvider.overrideWithValue(FakeAuth(loginNo: '42')),
       ],
       child: const MaterialApp(home: LoginScreen()),
     ));
@@ -103,7 +103,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(Strings.signUpNoTitle), findsOneWidget);
-    expect(find.text('445566'), findsWidgets);
+    expect(find.text('42'), findsWidgets);
   });
 
   testWidgets('«أنا» بتعرض رقم الدخول وتغيّر الباسورد', (tester) async {
@@ -117,7 +117,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
 
-    final auth = FakeAuth(loginNo: '778899');
+    final auth = FakeAuth(loginNo: '57');
     await tester.pumpWidget(ProviderScope(
       overrides: [
         keyValueStoreProvider.overrideWithValue(kv),
@@ -136,7 +136,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text(Strings.accountTitle), findsOneWidget);
-    expect(find.text('778899'), findsOneWidget);
+    expect(find.text('57'), findsOneWidget);
 
     await tester.tap(find.text(Strings.accountPassword));
     await tester.pumpAndSettle();

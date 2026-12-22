@@ -183,8 +183,9 @@ class _BoardRow extends StatelessWidget {
               ),
             ),
           ),
+          // الوحدة جنب الرصيد زي باقي الشاشات: «٤٨٠ جنيه» مش «٤٨٠» لوحده.
           Text(
-            '${entry.points}',
+            '${entry.points} ${Strings.boardUnit}',
             style: theme.textTheme.titleMedium
                 ?.copyWith(fontWeight: FontWeight.w800),
           ),

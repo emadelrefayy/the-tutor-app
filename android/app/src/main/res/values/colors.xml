@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- خلفية الأيقونة التكيفية: نفس أزرق التطبيق (primary). -->
-    <color name="ic_launcher_background">#0C59A4</color>
+    <!-- خلفية الأيقونة التكيفية شفافة بالكامل: المطلوب إن اللي يظهر على
+         اللانشر هو البروفيسور لوحده من غير أي مربع لون وراه. -->
+    <color name="ic_launcher_background">#00000000</color>
 </resources>

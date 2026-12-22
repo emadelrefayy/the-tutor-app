@@ -22,7 +22,7 @@ class AuthController extends StateNotifier<AsyncValue<StudentSession?>> {
     }
   }
 
-  /// تسجيل جديد: السيرفر يولّد رقم الدخول ويرجّعه، فبنحفظه مع الجلسة عشان
+  /// تسجيل جديد: السيرفر يولّد رقم اللعبة ويرجّعه، فبنحفظه مع الجلسة عشان
   /// الطالب يشوفه في «أنا» على طول.
   Future<void> signUp({
     required String name,
@@ -80,9 +80,9 @@ final currentSessionProvider = Provider<StudentSession?>((ref) {
   return ref.watch(authControllerProvider).valueOrNull;
 });
 
-/// بيانات الحساب من السيرفر: الاسم والصف ونوع المدرسة ورقم الدخول.
+/// بيانات الحساب من السيرفر: الاسم والصف ونوع المدرسة ورقم اللعبة.
 ///
-/// المصدر الرسمي لرقم الدخول، وبيتقرا في «أنا». لو الشبكة قطعت، الشاشة
+/// المصدر الرسمي لرقم اللعبة، وبيتقرا في «أنا». لو الشبكة قطعت، الشاشة
 /// بتستخدم اللي محفوظ مع الجلسة بدل ما تفضل فاضية.
 final myAccountProvider = FutureProvider<StudentAccount?>((ref) async {
   final session = ref.watch(currentSessionProvider);
