@@ -187,6 +187,14 @@ class Strings {
   static const String contentTitle = 'المحتوى';
   static const String contentRefreshNow = 'نزّل المحتوى الكامل دلوقتي';
   static const String contentDownloading = 'بينزّل المحتوى…';
+
+  /// تقدّم التحميل المجزّأ: «نزّل ٣٠٠٠ من ٨٨٧٤».
+  static String contentDownloadProgress(int done, int total) =>
+      'نزّل $done من $total';
+
+  /// التحميل وقف في النص: نقول وقف عند أنهي دفعة، ونطمّن إن القديم شغال.
+  static String contentDownloadStopped(int done, int total) =>
+      'وقف عند $done من $total — المحتوى القديم لسه شغال';
   static const String contentNeedsNet =
       'محتواك الكامل هينزل أول ما النت يشتغل.';
   static const String homeStatsTitle = 'إحصائياتك';

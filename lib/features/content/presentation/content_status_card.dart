@@ -41,6 +41,9 @@ class _DownloadPrompt extends ConsumerWidget {
     final theme = Theme.of(context);
     final refresh = ref.watch(contentRefreshProvider);
     final error = refresh.hasError ? '${refresh.error}' : '';
+    // تقدّم حقيقي: كام سؤال نزل من كام، وآخر دفعة وصلها لو وقف.
+    final progress = ref.watch(contentDownloadProgressProvider);
+    final stoppedAt = ref.watch(contentDownloadStoppedAtProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -59,11 +62,22 @@ class _DownloadPrompt extends ConsumerWidget {
                 )
               : const Icon(Icons.cloud_download_rounded, size: 18),
           label: Text(
-            refresh.isLoading
-                ? Strings.contentDownloading
-                : Strings.contentRefreshNow,
+            progress != null
+                ? Strings.contentDownloadProgress(progress.done, progress.total)
+                : refresh.isLoading
+                    ? Strings.contentDownloading
+                    : Strings.contentRefreshNow,
           ),
         ),
+        if (stoppedAt != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            Strings.contentDownloadStopped(stoppedAt.done, stoppedAt.total),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
         if (error.isNotEmpty) ...[
           const SizedBox(height: 6),
           Text(

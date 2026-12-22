@@ -24,14 +24,46 @@ final schoolPackProvider = FutureProvider<ContentPack>((ref) async {
   return pack.forSchool(school);
 });
 
+/// تقدّم التحميل: كام سؤال نزل من كام. null لما مفيش تحميل شغّال.
+///
+/// الشاشة بتقرأه وتعرض «نزّل ٣ من ٩» بدل سبينر ما بيقولش حاجة.
+final contentDownloadProgressProvider =
+    StateProvider<({int done, int total})?>((ref) => null);
+
+/// آخر دفعة نجحت قبل ما التحميل يقف. بتفضل بعد الفشل عشان الشاشة تقول
+/// «وقف عند الدفعة ٣ من ٩» مش مجرد خطأ.
+final contentDownloadStoppedAtProvider =
+    StateProvider<({int done, int total})?>((ref) => null);
+
 /// Pulls a newer pack when the server has one. Safe to call on every start:
 /// it checks a version number first and downloads only when it changed.
+///
+/// التنزيل بقى على دفعات (~١٠٠٠ سؤال)، وكل دفعة بتتحفظ على الجهاز فورًا،
+/// ولو دفعة فشلت بيتعاد عليها ٣ مرات بتباعد وبيكمّل من آخر دفعة نجحت.
 final contentRefreshProvider = FutureProvider<bool>((ref) async {
   final session = ref.watch(currentSessionProvider);
   if (session == null) return false;
-  final changed = await ref
-      .watch(contentPackRepositoryProvider)
-      .refresh(session.token, grade: session.grade);
-  if (changed) ref.invalidate(contentPackProvider);
-  return changed;
+  final progress = ref.read(contentDownloadProgressProvider.notifier);
+  final stoppedAt = ref.read(contentDownloadStoppedAtProvider.notifier);
+  progress.state = null;
+  stoppedAt.state = null;
+  ({int done, int total})? last;
+  try {
+    final changed = await ref.watch(contentPackRepositoryProvider).refresh(
+          session.token,
+          grade: session.grade,
+          onProgress: (done, total) {
+            last = (done: done, total: total);
+            progress.state = (done: done, total: total);
+          },
+        );
+    if (changed) ref.invalidate(contentPackProvider);
+    return changed;
+  } catch (_) {
+    // الفشل بيتسجل قبل ما يتعاد رميه، عشان الشاشة تعرف وقف فين.
+    stoppedAt.state = last;
+    rethrow;
+  } finally {
+    progress.state = null;
+  }
 });
