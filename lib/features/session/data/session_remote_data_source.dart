@@ -108,6 +108,17 @@ class SessionRemoteDataSource {
     return data['correct'] == true;
   }
 
+  /// رصيد الجوالات (نقاط السيشن) للطالب.
+  Future<SessionWallet?> wallet({required String token}) async {
+    final data = await guardServerCall(() => _rpc.call<Object?>(
+          'session_points_balance',
+          params: {'p_token': token},
+          parse: (data) => data,
+        ));
+    if (data is! Map) return null;
+    return SessionWallet.fromJson(Map<String, dynamic>.from(data));
+  }
+
   /// إنهاء السيشن والترتيب النهائي.
   Future<List<SessionStanding>> finish({required String token, required String code}) async {
     final data = await guardServerCall(() => _rpc.call<Object?>(

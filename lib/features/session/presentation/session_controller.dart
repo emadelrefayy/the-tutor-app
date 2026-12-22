@@ -27,6 +27,7 @@ class SessionUiState {
     this.durationSeconds = 0,
     this.state,
     this.standings = const [],
+    this.wallet,
     this.error,
     this.busy = false,
   });
@@ -40,6 +41,7 @@ class SessionUiState {
   final int durationSeconds;
   final SessionState? state;
   final List<SessionStanding> standings;
+  final SessionWallet? wallet;
   final String? error;
   final bool busy;
 
@@ -53,6 +55,7 @@ class SessionUiState {
     int? durationSeconds,
     SessionState? state,
     List<SessionStanding>? standings,
+    SessionWallet? wallet,
     String? error,
     bool? busy,
     bool clearError = false,
@@ -67,6 +70,7 @@ class SessionUiState {
       durationSeconds: durationSeconds ?? this.durationSeconds,
       state: state ?? this.state,
       standings: standings ?? this.standings,
+      wallet: wallet ?? this.wallet,
       error: clearError ? null : (error ?? this.error),
       busy: busy ?? this.busy,
     );
@@ -166,8 +170,15 @@ class SessionController extends StateNotifier<SessionUiState> {
 
     if (snapshot.isFinished) {
       final standings = await data.finish(token: token, code: state.code);
+      // رصيد الجوالات منفصل عن نقاط اللعب الفردي، فبيتجاب لوحده.
+      final wallet = await data.wallet(token: token);
       _stopPolling();
-      state = state.copyWith(phase: SessionPhase.result, standings: standings, state: snapshot);
+      state = state.copyWith(
+        phase: SessionPhase.result,
+        standings: standings,
+        wallet: wallet,
+        state: snapshot,
+      );
       return;
     }
 

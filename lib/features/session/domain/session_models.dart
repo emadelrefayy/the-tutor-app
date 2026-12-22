@@ -198,3 +198,24 @@ class SessionStanding {
     );
   }
 }
+
+/// رصيد الجوالات: نقاط السيشن للطالب، منفصلة عن نقاط اللعب الفردي.
+class SessionWallet {
+  const SessionWallet({
+    required this.points,
+    required this.wins,
+    required this.sessionsPlayed,
+  });
+
+  final int points;
+  final int wins;
+  final int sessionsPlayed;
+
+  factory SessionWallet.fromJson(Map<String, dynamic> json) {
+    return SessionWallet(
+      points: (json['points'] as num?)?.toInt() ?? 0,
+      wins: (json['wins'] as num?)?.toInt() ?? 0,
+      sessionsPlayed: (json['sessions_played'] as num?)?.toInt() ?? 0,
+    );
+  }
+}

@@ -341,6 +341,23 @@ class SessionResultView extends StatelessWidget {
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
+            if (ui.wallet != null)
+              Card(
+                margin: const EdgeInsets.only(bottom: 16),
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('رصيد الجوالات',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 4),
+                      Text('${ui.wallet!.points} نقطة · ${ui.wallet!.wins} فوز · '
+                          '${ui.wallet!.sessionsPlayed} جولة'),
+                    ],
+                  ),
+                ),
+              ),
             ...ui.standings.map(
               (s) => ListTile(
                 leading: CircleAvatar(child: Text('${s.rank}')),

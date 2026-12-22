@@ -87,15 +87,34 @@ void main() {
         .map((r) => SessionStanding.fromJson(Map<String, dynamic>.from(r as Map)))
         .toList();
     var rematch = false;
+    final wallet = SessionWallet.fromJson(
+      Map<String, dynamic>.from(p['points'] as Map),
+    );
 
     await tester.pumpWidget(wrap(SessionResultView(
-      ui: SessionUiState(phase: SessionPhase.result, standings: standings),
+      ui: SessionUiState(
+        phase: SessionPhase.result,
+        standings: standings,
+        wallet: wallet,
+      ),
       onRematch: () => rematch = true,
       onLeave: () {},
     )));
 
     expect(find.text('مريم'), findsOneWidget);
+    // اسم المحفظة اللي إيماد اختاره بالحرف.
+    expect(find.text('رصيد الجوالات'), findsOneWidget);
+    expect(
+      find.textContaining('${wallet.points} نقطة · ${wallet.wins} فوز'),
+      findsOneWidget,
+    );
     expect(find.text('${standings.first.score} نقطة · ${standings.first.correct} صح'), findsOneWidget);
+    // اسم المحفظة اللي إيماد اختاره بالحرف.
+    expect(find.text('رصيد الجوالات'), findsOneWidget);
+    expect(
+      find.textContaining('${wallet.points} نقطة · ${wallet.wins} فوز'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('ريماتش'));
     expect(rematch, isTrue);
