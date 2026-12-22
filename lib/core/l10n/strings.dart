@@ -188,6 +188,33 @@ class Strings {
   static const String contentRefreshNow = 'نزّل المحتوى الكامل دلوقتي';
   static const String contentDownloading = 'بينزّل المحتوى…';
 
+  /// رقم مقروء: ٨٨٧٤ → «8,874». الأرقام اللاتينية أوضح في العربي مع الفاصلة.
+  static String number(int value) {
+    final digits = value.abs().toString();
+    final buffer = StringBuffer();
+    for (var i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) buffer.write(',');
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
+  }
+
+  /// «صفك الخامس · 8,874 سؤال» على كارت المحتوى.
+  static String contentGradeLine(String gradeName, int count) =>
+      'صفك $gradeName · ${number(count)} سؤال';
+
+  /// عدد أسئلة صف على شاشة الصفوف.
+  static String gradeCount(int count) => '${number(count)} سؤال';
+
+  // ---- زرار «شارك اللعبة» ----
+  static const String shareGame = 'شارك اللعبة';
+  static const String shareGameHint = 'ابعت اللينك لصاحبك على واتساب أو أي حاجة';
+
+  /// نص المشاركة: جملة قصيرة + لينك التحميل.
+  static const String shareGameText =
+      'العب «ذا تيوتور» — أسئلة من كتب الوزارة المصرية. نزّلها من هنا: '
+      'https://github.com/emadelrefayy/the-tutor-downloads/releases/latest';
+
   /// تقدّم التحميل المجزّأ: «نزّل ٣٠٠٠ من ٨٨٧٤».
   static String contentDownloadProgress(int done, int total) =>
       'نزّل $done من $total';

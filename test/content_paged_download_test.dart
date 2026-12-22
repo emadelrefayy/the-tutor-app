@@ -242,6 +242,28 @@ void main() {
     expect(partial.downloaded, isFalse);
   });
 
+  test('تليفون واحد، طالبين: بنك كل طالب بيتنزّل لوحده ويستبدل التاني', () async {
+    final remote = _FakeRemote(all);
+    final local = _FakeLocal();
+    final repository = repo(remote, local);
+
+    // طالب أ (صف ٥) نزّل بنكه.
+    await repository.refresh('token', grade: 5, studentId: 'student-a');
+    expect(local.stored!.studentId, 'student-a');
+    expect(local.stored!.questions.length, 8874);
+
+    // طالب ب دخل من نفس التليفون: ما يشوفش بنك طالب أ خالص.
+    final forB = await repository.current(grade: 5, studentId: 'student-b');
+    expect(forB.studentId, isNot('student-a'));
+    expect(forB.questions.length, isNot(8874),
+        reason: 'بنك طالب تاني ما يتقراش');
+
+    // وأول ما طالب ب ينزّل، البنك بيتبدّل لبنكه هو.
+    await repository.refresh('token', grade: 5, studentId: 'student-b');
+    expect(local.stored!.studentId, 'student-b');
+    expect(local.stored!.downloaded, isTrue);
+  });
+
   test('بنك حقيقي (اختياري): التحميل المجزّأ يجمع نفس عدد الأسئلة', () async {
     final path = Platform.environment['PACK_FIXTURE'];
     if (path == null || !File(path).existsSync()) {

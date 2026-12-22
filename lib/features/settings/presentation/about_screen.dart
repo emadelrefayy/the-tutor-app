@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'share_game_card.dart';
+
 import '../../../core/config/app_config.dart';
 import '../../../core/l10n/strings.dart';
 import '../../content/presentation/content_pack_controller.dart';
@@ -24,6 +26,7 @@ class AboutScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const ShareGameCard(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),

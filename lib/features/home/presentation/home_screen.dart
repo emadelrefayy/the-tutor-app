@@ -75,24 +75,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         onDestinationSelected: (index) => setState(() => _index = index),
         destinations: const [
           NavigationDestination(
-            icon: BadgeIcon(glyph: BadgeGlyph.play, size: 26),
-            selectedIcon: BadgeIcon(glyph: BadgeGlyph.play, size: 30),
+            icon: BadgeIcon(
+                glyph: BadgeGlyph.play, size: 26, tint: _playTint),
+            selectedIcon: BadgeIcon(
+                glyph: BadgeGlyph.play, size: 30, tint: _playTint),
             label: Strings.tabPlay,
           ),
-          // التلاتة دول ليهم أيقونات 3D مرسومة (نفس عيلة الذهب).
+          // الأربعة من نفس العيلة، وكل واحد بلونه: أزرق للّعب، ذهبي للترتيب،
+          // تركواز للمدرّسين، مرجاني لـ«أنت».
           NavigationDestination(
-            icon: BadgeIcon(glyph: BadgeGlyph.leaderboard, size: 26),
-            selectedIcon: BadgeIcon(glyph: BadgeGlyph.leaderboard, size: 30),
+            icon: BadgeIcon(
+                glyph: BadgeGlyph.leaderboard, size: 26, tint: _boardTint),
+            selectedIcon: BadgeIcon(
+                glyph: BadgeGlyph.leaderboard, size: 30, tint: _boardTint),
             label: Strings.tabBoard,
           ),
           NavigationDestination(
-            icon: BadgeIcon(glyph: BadgeGlyph.teachers, size: 26),
-            selectedIcon: BadgeIcon(glyph: BadgeGlyph.teachers, size: 30),
+            icon: BadgeIcon(
+                glyph: BadgeGlyph.teachers, size: 26, tint: _teachersTint),
+            selectedIcon: BadgeIcon(
+                glyph: BadgeGlyph.teachers, size: 30, tint: _teachersTint),
             label: Strings.tabCharacters,
           ),
           NavigationDestination(
-            icon: BadgeIcon(glyph: BadgeGlyph.me, size: 26),
-            selectedIcon: BadgeIcon(glyph: BadgeGlyph.me, size: 30),
+            icon:
+                BadgeIcon(glyph: BadgeGlyph.me, size: 26, tint: _meTint),
+            selectedIcon:
+                BadgeIcon(glyph: BadgeGlyph.me, size: 30, tint: _meTint),
             label: Strings.tabMe,
           ),
         ],
@@ -100,6 +109,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 }
+
+// ألوان أيقونات الشريط السفلي — من بالِت اللعبة، وكلها واضحة فاتح وغامق.
+const Color _playTint = Color(0xFF2E7DF6);
+const Color _boardTint = Color(0xFFE9A227);
+const Color _teachersTint = Color(0xFF17A398);
+const Color _meTint = Color(0xFFE4572E);
 
 /// هيدر الرئيسية: وش الطالب، واسمه، وسنه الدراسي وترمه، ونقطه، وحالة الاتصال.
 ///

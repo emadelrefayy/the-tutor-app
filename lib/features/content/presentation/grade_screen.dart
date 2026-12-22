@@ -21,6 +21,8 @@ class GradeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(currentSessionProvider);
     final pack = ref.watch(schoolPackProvider).valueOrNull;
+    // أعداد الأسئلة لكل صف من السيرفر (ومحفوظة محليًا لو النت قطع).
+    final counts = ref.watch(gradeCountsProvider).valueOrNull ?? const <int, int>{};
     final theme = Theme.of(context);
     final grade = session?.grade;
 
@@ -43,6 +45,7 @@ class GradeScreen extends ConsumerWidget {
                   number: number,
                   isMine: number == grade,
                   pack: pack,
+                  serverCount: counts[number],
                 ),
               ),
           ],
@@ -57,11 +60,16 @@ class _GradeCard extends StatelessWidget {
     required this.number,
     required this.isMine,
     required this.pack,
+    this.serverCount,
   });
 
   final int number;
   final bool isMine;
   final ContentPack? pack;
+
+  /// عدد أسئلة الصف من السيرفر. لو مش موجود، بنرجع للي على الجهاز (صف
+  /// الطالب بس) بدل ما نكتب صفر.
+  final int? serverCount;
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +78,11 @@ class _GradeCard extends StatelessWidget {
     // Only the student's own grade has a bank on the device: the app downloads
     // one grade, the one the student plays. So counts appear for that card only.
     final counts = isMine ? _counts(pack, number) : null;
+    // عدد الأسئلة اللي على الجهاز هو رقم «محتوى البداية» قبل التحميل، فلو
+    // السيرفر قال الرقم الحقيقي بنعرضه هو بس — رقمين لصف واحد بيبوّظوا الثقة.
+    final hasServerCount = serverCount != null && serverCount! > 0;
+    final bankLine = hasServerCount ? Strings.gradeCount(serverCount!) : null;
+    final subjectsLine = isMine && hasServerCount ? _subjectCount(pack) : null;
 
     final background = isMine
         ? theme.colorScheme.secondaryContainer
@@ -125,9 +138,17 @@ class _GradeCard extends StatelessWidget {
                         color: foreground,
                       ),
                     ),
-                    if (counts != null)
+                    if (counts != null && !hasServerCount)
                       Text(
                         counts,
+                        style: theme.textTheme.bodySmall
+                            ?.copyWith(color: foreground),
+                      ),
+                    if (bankLine != null)
+                      Text(
+                        subjectsLine == null
+                            ? bankLine
+                            : '\$subjectsLine · \$bankLine',
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: foreground),
                       ),
@@ -157,6 +178,16 @@ class _GradeCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// «٧ مواد» — عدد المواد اللي فيها أسئلة لصف الطالب.
+  String? _subjectCount(ContentPack? pack) {
+    if (pack == null) return null;
+    final subjects = offeringsFor(pack, 0 + (pack.grade ?? 0))
+        .where((offering) => offering.questionCount > 0)
+        .length;
+    if (subjects == 0) return null;
+    return arabicCount(subjects, one: 'مادة واحدة', two: 'مادتين', few: 'مواد', many: 'مادة');
   }
 
   /// "٧ مواد · 6,232 سؤال" for the student's own grade, or null when the pack

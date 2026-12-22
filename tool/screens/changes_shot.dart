@@ -28,6 +28,7 @@ import 'package:exam_night/features/leaderboard/domain/leaderboard.dart';
 import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.dart';
 import 'package:exam_night/features/leaderboard/presentation/leaderboard_screen.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/features/content/presentation/grade_screen.dart';
 import 'package:exam_night/core/errors/app_failure.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
 import 'package:exam_night/features/content/presentation/content_status_card.dart';
@@ -560,6 +561,28 @@ void main() {
         ],
       );
       await _shoot(tester, '/downloads/changes_board_$mode.png');
+    });
+
+    testWidgets('grade $mode', (tester) async {
+      // شاشة الصفوف: عدد أسئلة كل صف من السيرفر جنب اسمه.
+      await pump(
+        tester,
+        theme,
+        const GradeScreen(),
+        extra: [
+          contentPackProvider.overrideWith((ref) async => pack),
+          schoolPackProvider.overrideWith((ref) async => pack),
+          gradeCountsProvider.overrideWith((ref) async => const {
+                1: 5076,
+                2: 4980,
+                3: 6000,
+                4: 8940,
+                5: 8874,
+                6: 7298,
+              }),
+        ],
+      );
+      await _shoot(tester, '/downloads/changes_grade_$mode.png');
     });
 
     testWidgets('characters $mode', (tester) async {

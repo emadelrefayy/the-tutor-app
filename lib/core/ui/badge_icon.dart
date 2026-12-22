@@ -14,12 +14,23 @@ import 'package:flutter/material.dart';
 enum BadgeGlyph { play, settings, teachers, me, leaderboard }
 
 class BadgeIcon extends StatelessWidget {
-  const BadgeIcon({super.key, required this.glyph, this.size = 30});
+  const BadgeIcon({
+    super.key,
+    required this.glyph,
+    this.size = 30,
+    this.tint = defaultTint,
+  });
+
+  /// لون البلاطة الافتراضي (الذهبي القديم).
+  static const Color defaultTint = Color(0xFFE9B646);
 
   final BadgeGlyph glyph;
 
   /// المقاس في القائمة ٢٨–٣٢، وفي الهيدر ٣٠.
   final double size;
+
+  /// لون البلاطة. العيلة واحدة، واللون بس هو اللي بيفرّق بين الصفحات.
+  final Color tint;
 
   @override
   Widget build(BuildContext context) {
@@ -27,16 +38,23 @@ class BadgeIcon extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(painter: _BadgePainter(glyph: glyph, isDark: isDark)),
+      child: CustomPaint(
+        painter: _BadgePainter(glyph: glyph, isDark: isDark, tint: tint),
+      ),
     );
   }
 }
 
 class _BadgePainter extends CustomPainter {
-  const _BadgePainter({required this.glyph, required this.isDark});
+  const _BadgePainter({
+    required this.glyph,
+    required this.isDark,
+    required this.tint,
+  });
 
   final BadgeGlyph glyph;
   final bool isDark;
+  final Color tint;
 
   static const Color _ink = Color(0xFFFFFBF0);
   static const Color _deepGold = Color(0xFF8A5A10);
@@ -67,15 +85,19 @@ class _BadgePainter extends CustomPainter {
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.035),
     );
 
-    // جسم البلاطة.
+    // جسم البلاطة: نفس التدرّج، واللون بيتغيّر مع الصفحة.
     canvas.drawRRect(
       plate,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFFFE7AE), Color(0xFFE9B646), Color(0xFFB4761A)],
-          stops: [0, 0.55, 1],
+          colors: [
+            Color.lerp(tint, Colors.white, 0.55)!,
+            tint,
+            Color.lerp(tint, Colors.black, 0.35)!,
+          ],
+          stops: const [0, 0.55, 1],
         ).createShader(rect),
     );
 
@@ -85,7 +107,7 @@ class _BadgePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 0.028
-        ..color = _deepGold.withValues(alpha: 0.55),
+        ..color = Color.lerp(tint, Colors.black, 0.55)!.withValues(alpha: 0.55),
     );
 
     // لمعة على النص العلوي.

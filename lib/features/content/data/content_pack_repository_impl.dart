@@ -32,16 +32,16 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
   ContentPack? _cached;
 
   @override
-  Future<ContentPack> current({int? grade}) async {
+  Future<ContentPack> current({int? grade, String? studentId}) async {
     final existing = _cached;
-    if (existing != null && (grade == null || existing.grade == grade)) {
+    if (existing != null && _belongsTo(existing, grade, studentId)) {
       return existing;
     }
 
     final downloaded = await local.read();
     if (downloaded != null &&
         downloaded.schemaVersion == AppConfig.contentSchemaVersion &&
-        (grade == null || downloaded.grade == grade)) {
+        _belongsTo(downloaded, grade, studentId)) {
       _cached = downloaded;
       return downloaded;
     }
@@ -53,25 +53,41 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
     return starter;
   }
 
+  /// البنك المحفوظ بيخص الطالب ده والصف ده؟
+  bool _belongsTo(ContentPack pack, int? grade, String? studentId) {
+    if (grade != null && pack.grade != grade) return false;
+    // بنك محفوظ من غير صاحب (نسخة قديمة) بيتبدّل أول ما نعرف الطالب.
+    if (studentId != null && pack.studentId != studentId) return false;
+    return true;
+  }
+
   @override
   Future<bool> refresh(
     String token, {
     int? grade,
+    String? studentId,
     void Function(int done, int total)? onProgress,
   }) async {
-    final currentPack = await current(grade: grade);
+    final currentPack = await current(grade: grade, studentId: studentId);
     // A cached pack for another grade is not a reason to skip the download: the
     // student needs their own grade, whatever version the other one was.
     final wrongGrade = grade != null && currentPack.grade != grade;
+    final wrongOwner =
+        studentId != null && currentPack.studentId != studentId;
     final target = grade ?? currentPack.grade ?? 1;
-    if (!wrongGrade) {
+    if (!wrongGrade && !wrongOwner) {
       final remoteVersion = await remote.version();
       if (remoteVersion <= currentPack.version) return false;
     }
 
     ContentPack? downloaded;
     try {
-      downloaded = await _downloadPaged(token, target, onProgress);
+      downloaded = await _downloadPaged(
+        token,
+        target,
+        studentId,
+        onProgress,
+      );
     } on AppFailure catch (failure) {
       // السيرفر لسه ما اتنفّذتش عليه دالة الصفحات؟ نرجّع للنداء القديم
       // بدل ما نقول للطالب إن المحتوى مش راضي ينزل.
@@ -92,6 +108,7 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
       questions: downloaded.questions,
       characters: downloaded.characters,
       grade: downloaded.grade ?? target,
+      studentId: studentId,
       downloaded: true,
     );
     return true;
@@ -106,6 +123,7 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
   Future<ContentPack?> _downloadPaged(
     String token,
     int grade,
+    String? studentId,
     void Function(int done, int total)? onProgress,
   ) async {
     final collected = <Question>[];
@@ -117,6 +135,7 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
     final partial = await local.readPartial();
     if (partial != null &&
         partial.grade == grade &&
+        (studentId == null || partial.studentId == studentId) &&
         partial.schemaVersion == AppConfig.contentSchemaVersion &&
         partial.questions.isNotEmpty) {
       collected.addAll(partial.questions);
@@ -142,6 +161,7 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
           questions: List<Question>.unmodifiable(collected),
           characters: header.characters,
           grade: grade,
+          studentId: studentId,
           downloaded: true,
         ));
       }
@@ -168,6 +188,7 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
       questions: List<Question>.unmodifiable(collected),
       characters: header.characters,
       grade: grade,
+      studentId: studentId,
       downloaded: true,
     );
   }

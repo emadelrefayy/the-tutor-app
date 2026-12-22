@@ -183,6 +183,7 @@ class ContentPack {
     required this.questions,
     required this.characters,
     this.grade,
+    this.studentId,
     this.downloaded = false,
   });
 
@@ -205,6 +206,10 @@ class ContentPack {
   /// shipped inside the app. The difference is shown to the student: the
   /// starter is a taste, not the bank.
   final bool downloaded;
+
+  /// صاحب البنك المحفوظ. البنك مربوط بـ(الطالب، الصف، نسخة البنك): لو التليفون
+  /// نفسه فتحه طالب تاني أو الصف اتغير، البنك القديم بيتشال ويتنزّل بنك صاحبه.
+  final String? studentId;
 
   /// The subjects a language school studies in English. Every other subject is
   /// in Arabic in both school types, so it is not filtered.
@@ -275,6 +280,7 @@ class ContentPack {
       questions: listOf('questions', Question.fromJson),
       characters: listOf('characters', Character.fromJson),
       grade: (json['grade'] as num?)?.toInt(),
+      studentId: json['student_id'] as String?,
       // الحالة لازم تتحفظ مع الملف: من غيرها كل تشغيل جديد كان بيفتكر إن
       // البنك ناقص ويرجّع الشريط الأحمر والزرار بعد ما التحميل خلص.
       downloaded: json['downloaded'] == true,
@@ -296,6 +302,7 @@ class ContentPack {
         'questions': questions.map((question) => question.toJson()).toList(),
         'characters': characters.map((character) => character.toJson()).toList(),
         'grade': grade,
+        'student_id': studentId,
         'downloaded': downloaded,
       };
 

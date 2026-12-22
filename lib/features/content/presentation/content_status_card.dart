@@ -92,11 +92,22 @@ class _DownloadPrompt extends ConsumerWidget {
           Row(
             children: [
               Text(
-                '${Strings.contentDownloadProgress(done, total)}'
-                ' · ${Strings.contentDownloadPercent(percent)}',
+                Strings.contentDownloadProgress(done, total),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurface,
                   fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(width: 8),
+              // النسبة بحروف لاتينية عشان علامة % تطلع في مكانها الصح.
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  Strings.contentDownloadPercent(percent),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               const Spacer(),
@@ -139,14 +150,16 @@ class _DownloadPrompt extends ConsumerWidget {
   }
 }
 
-class _Body extends StatelessWidget {
+class _Body extends ConsumerWidget {
   const _Body({required this.pack, required this.theme});
 
   final ContentPack pack;
   final ThemeData theme;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // عدد أسئلة الصف من السيرفر: «صفك الخامس · 8,874 سؤال».
+    final gradeCount = ref.watch(gradeCountsProvider).valueOrNull?[pack.grade];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -164,6 +177,16 @@ class _Body extends StatelessWidget {
               ),
           ],
         ),
+        if (gradeCount != null && gradeCount > 0) ...[
+          const SizedBox(height: 6),
+          Text(
+            Strings.contentGradeLine(Strings.gradeName(pack.grade ?? 0), gradeCount),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
         const SizedBox(height: 8),
         Text(
           '${arabicCount(pack.questions.length, one: 'سؤال', few: 'أسئلة', many: 'سؤال')}، '

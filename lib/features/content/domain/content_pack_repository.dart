@@ -48,7 +48,7 @@ abstract class ContentPackRepository {
   /// للباكدج اللي جوه التطبيق.
   ///
   /// باكدج محفوظ لصف تاني مش بيتستخدم: فيه أسئلة صف تاني.
-  Future<ContentPack> current({int? grade});
+  Future<ContentPack> current({int? grade, String? studentId});
 
   /// بينزّل باكدج أحدث للصف، صفحة صفحة. بيرجّع true لو الباكدج اتغير.
   ///
@@ -57,6 +57,7 @@ abstract class ContentPackRepository {
   Future<bool> refresh(
     String token, {
     int? grade,
+    String? studentId,
     void Function(int done, int total)? onProgress,
   });
 }
