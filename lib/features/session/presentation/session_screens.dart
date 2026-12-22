@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../../core/l10n/bidi_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'session_controller.dart';
@@ -267,7 +269,7 @@ class _SessionPlayViewState extends State<SessionPlayView> {
           children: [
             LinearProgressIndicator(value: (index + 1) / questions.length),
             const SizedBox(height: 20),
-            Text(question.prompt, style: const TextStyle(fontSize: 20)),
+            Text(isolateMath(question.prompt), style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 20),
             ...List.generate(question.options.length, (i) {
               final isChosen = _chosen == i;

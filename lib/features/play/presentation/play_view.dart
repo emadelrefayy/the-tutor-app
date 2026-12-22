@@ -15,6 +15,7 @@ import '../../content/presentation/content_pack_controller.dart';
 import '../domain/round_state.dart';
 import 'confetti.dart';
 import 'play_controller.dart';
+import '../../../core/l10n/bidi_text.dart';
 
 /// One practice round with the character reacting to each answer.
 class PlayView extends ConsumerWidget {
@@ -278,7 +279,7 @@ class _QuestionCard extends ConsumerWidget {
                 ),
               ),
             Text(
-              question.prompt,
+              isolateMath(question.prompt),
               style: theme.textTheme.titleMedium
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
@@ -369,7 +370,7 @@ class _QuestionCard extends ConsumerWidget {
                     Expanded(
                       child: _OptionButton(
                         minHeight: 84,
-                        label: question.options[option],
+                        label: isolateMath(question.options[option]),
                         state: _optionState(question, option, round),
                         onTap: round.isAnswered
                             ? null
@@ -387,7 +388,7 @@ class _QuestionCard extends ConsumerWidget {
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _OptionButton(
                     minHeight: 60,
-                    label: question.options[option],
+                    label: isolateMath(question.options[option]),
                     state: _optionState(question, option, round),
                     onTap:
                         round.isAnswered || round.fiftyHidden.contains(option)
@@ -411,7 +412,7 @@ class _QuestionCard extends ConsumerWidget {
               ),
               if (question.explanation.isNotEmpty) ...[
                 const SizedBox(height: 4),
-                Text(question.explanation, style: theme.textTheme.bodyMedium),
+                Text(isolateMath(question.explanation), style: theme.textTheme.bodyMedium),
               ],
               const SizedBox(height: 6),
               if (round.submitting)
@@ -850,7 +851,7 @@ class _FinishedCard extends ConsumerWidget {
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
-                                _promptOf(round, id)!,
+                                isolateMath(_promptOf(round, id)!),
                                 style: theme.textTheme.bodyMedium,
                               ),
                             ),

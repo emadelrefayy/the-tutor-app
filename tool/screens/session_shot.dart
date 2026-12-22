@@ -82,8 +82,8 @@ void main() {
         SessionQuestion(
           position: 1,
           id: 'q1',
-          prompt: 'ما ناتج ٧ × ٨ ؟',
-          options: ['54', '56', '63', '64'],
+          prompt: 'ما ناتج ١٢ − ٥ ؟',
+          options: ['٥', '٧', '١٢', '١٧'],
           kind: 'choice',
         ),
       ],
@@ -101,6 +101,29 @@ void main() {
     ],
   );
 
+  final divide = SessionUiState(
+    phase: SessionPhase.playing,
+    code: 'DEHAGB',
+    questionCount: 10,
+    state: const SessionState(
+      status: 'running',
+      secondsLeft: 96,
+      myScore: 30,
+      myCorrect: 3,
+      isHost: false,
+      answers: [],
+      questions: [
+        SessionQuestion(
+          position: 2,
+          id: 'q2',
+          prompt: '٢٠ ÷ ٤ = ؟',
+          options: ['٤', '٥', '٦', '٢٠'],
+          kind: 'choice',
+        ),
+      ],
+    ),
+  );
+
   for (final entry in {'light': AppTheme.light(), 'dark': AppTheme.dark()}.entries) {
     final mode = entry.key;
     testWidgets('lobby $mode', (tester) async {
@@ -112,6 +135,11 @@ void main() {
       await _pump(tester, entry.value,
           SessionPlayView(ui: play, onAnswer: (p, c) async {}),
           '/downloads/session_play_$mode.png');
+    });
+    testWidgets('divide $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionPlayView(ui: divide, onAnswer: (p, c) async {}),
+          '/downloads/session_divide_$mode.png');
     });
     testWidgets('result $mode', (tester) async {
       await _pump(tester, entry.value,
