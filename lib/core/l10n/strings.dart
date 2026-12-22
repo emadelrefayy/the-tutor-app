@@ -112,31 +112,6 @@ class Strings {
   static const String inviteMessage =
       'جرّب لعبة ليلة الامتحان — أسئلة من المنهج وجنيهات. نزّلها من هنا:';
   static const String characterKnowMore = 'اعرف أكتر';
-  static const String backupTitle = 'نسخة أرقام الموبايل';
-  static const String backupNote =
-      'رصيدك وسجلك وترتيبك على السيرفر — دول مش محتاجين نسخة. '
-      'النسخة دي للأرقام اللي على الموبايل بس: الإعدادات، الأخطاء المحفوظة، أرقام الجولات، تحدي اليوم، وأفضل حصالة.';
-  static const String backupWhatInside = 'اللي جوه النسخة';
-  static const String backupDeviceCode = 'كود الجهاز';
-  static const String backupDeviceNote =
-      'رقم بيتولد مرة واحدة وبيفضل مع الموبايل. قوله للمدرّس لو حصلت مشكلة.';
-  static const String backupExport = 'انسخ النسخة';
-  static const String backupExported =
-      'النسخة اتنسخت من غير ما تظهر. الصقها في أي مكان تحبه (ملاحظات، واتساب…).';
-  static const String backupExportShow = 'اعرضها على الشاشة';
-  static const String backupExportHide = 'اخفيها';
-  static const String backupImport = 'استعادة من نص';
-  static const String backupImportHint = 'الصق هنا النص اللي نسخته قبل كده.';
-  static const String backupImportButton = 'استعيد';
-  static const String backupImportPaste = 'الصق';
-  static const String backupImported = 'النسخة رجعت على الموبايل.';
-  static const String backupBadFile = 'النص ده مش نسخة احتياطية صحيحة.';
-  static const String backupImportAsk =
-      'الاستعادة هتستبدل الأرقام اللي على الموبايل دلوقتي بالأرقام اللي في النسخة. الرصيد على السيرفر مش هيتأثر.';
-  static const String backupEmpty =
-      'لسه مفيش أرقام على الموبايل — العب جولة الأول وبعدين اعمل نسخة.';
-  static const String backupMistakes = 'أخطاء محفوظة';
-  static const String backupRounds = 'جولات محفوظة';
   // ---- جدول المذاكرة: السطر اللي بيلفت نظر الطالب ----
   static const String studyPlanHint =
       'ضيف جدول مذاكرة — خلي اللعبة تفكّرك بأوقات المذاكرة.';
@@ -144,7 +119,6 @@ class Strings {
   // الجلسة بقت غير صالحة على السيرفر (مش مشكلة نت).
   static const String sessionExpired =
       'انتهت الجلسة — ادخل تاني بالاسم ورقمك والباسورد.';
-  static const String settingsBackup = 'النسخة الاحتياطية';
   static const String settingsTitle = 'الإعدادات';
   static const String settingsTheme = 'ألوان الشاشة';
   static const String settingsThemeNote =
