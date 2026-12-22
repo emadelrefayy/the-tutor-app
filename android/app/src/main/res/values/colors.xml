@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- خلفية الأيقونة التكيفية: نفس أزرق التطبيق (primary). -->
+    <color name="ic_launcher_background">#0C59A4</color>
+</resources>

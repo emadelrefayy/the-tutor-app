@@ -51,6 +51,7 @@ class Question {
     required this.prompt,
     required this.options,
     required this.correctIndex,
+    this.acceptedIndices = const [],
     this.kind = QuestionKind.choice,
     this.acceptedAnswers = const [],
     this.explanation = '',
@@ -74,6 +75,15 @@ class Question {
   final String prompt;
   final List<String> options;
   final int correctIndex;
+
+  /// خيارات تانية بتتحسب صح كمان، لأنها نفس القيمة مكتوبة بشكل مختلف (شكل
+  /// مختصر وشكل غير مختصر). الخيار الأساسي لسه `correctIndex`، والقايمة دي
+  /// بتيجي من السيرفر — مفيش حد بيخمّنها على الجهاز.
+  final List<int> acceptedIndices;
+
+  /// هل الخيار ده يعتبر صح؟ (الخيار الأساسي أو أي شكل متكافئ معتمد).
+  bool acceptsOption(int index) =>
+      index == correctIndex || acceptedIndices.contains(index);
 
   /// Choice or written. A written question has no options to show.
   final QuestionKind kind;
@@ -106,6 +116,11 @@ class Question {
       prompt: json['prompt'] as String? ?? '',
       options: options.map((option) => option?.toString() ?? '').toList(),
       correctIndex: (json['correct_index'] as num?)?.toInt() ?? 0,
+      acceptedIndices: ((json['accepted_indices'] as List?)?.cast<Object?>() ??
+              const [])
+          .map((index) => (index as num?)?.toInt())
+          .whereType<int>()
+          .toList(),
       kind: QuestionKind.fromKey(json['kind'] as String?),
       acceptedAnswers: ((json['accepted_answers'] as List?)
                   ?.cast<Object?>() ??
@@ -129,6 +144,7 @@ class Question {
         'prompt': prompt,
         'options': options,
         'correct_index': correctIndex,
+        'accepted_indices': acceptedIndices,
         'kind': kind.key,
         'accepted_answers': acceptedAnswers,
         'explanation': explanation,

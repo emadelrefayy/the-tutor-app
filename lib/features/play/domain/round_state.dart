@@ -107,7 +107,7 @@ class RoundState {
     if (question == null || !isAnswered) return false;
     // A written answer has no option to compare, so only the server can say.
     if (question.kind == QuestionKind.written) return outcome?.correct ?? false;
-    return selected == question.correctIndex;
+    return selected != null && question.acceptsOption(selected!);
   }
 
   RoundState copyWith({

@@ -370,8 +370,7 @@ class _QuestionCard extends ConsumerWidget {
                       child: _OptionButton(
                         minHeight: 84,
                         label: question.options[option],
-                        state: _optionState(
-                            question.correctIndex, option, round),
+                        state: _optionState(question, option, round),
                         onTap: round.isAnswered
                             ? null
                             : () => ref
@@ -389,7 +388,7 @@ class _QuestionCard extends ConsumerWidget {
                   child: _OptionButton(
                     minHeight: 60,
                     label: question.options[option],
-                    state: _optionState(question.correctIndex, option, round),
+                    state: _optionState(question, option, round),
                     onTap:
                         round.isAnswered || round.fiftyHidden.contains(option)
                             ? null
@@ -448,12 +447,12 @@ class _QuestionCard extends ConsumerWidget {
     );
   }
 
-  _OptionState _optionState(int correctIndex, int option, RoundState round) {
+  _OptionState _optionState(Question question, int option, RoundState round) {
     if (!round.isAnswered && round.fiftyHidden.contains(option)) {
       return _OptionState.eliminated;
     }
     if (!round.isAnswered) return _OptionState.idle;
-    if (option == correctIndex) return _OptionState.correct;
+    if (question.acceptsOption(option)) return _OptionState.correct;
     if (option == round.selected) return _OptionState.wrong;
     return _OptionState.idle;
   }

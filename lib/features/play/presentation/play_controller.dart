@@ -205,7 +205,7 @@ class PlayController extends StateNotifier<RoundState?> {
     final question = current.current;
     if (question == null || current.fiftyHidden.contains(option)) return;
 
-    final wasRight = option == question.correctIndex;
+    final wasRight = question.acceptsOption(option);
     state = current.copyWith(
       selected: option,
       correct: wasRight ? current.correct + 1 : current.correct,

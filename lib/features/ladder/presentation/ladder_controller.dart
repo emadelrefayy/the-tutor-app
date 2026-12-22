@@ -108,7 +108,7 @@ class LadderController extends StateNotifier<LadderState?> {
     final question = current.current;
     if (question == null) return;
 
-    final wasRight = option == question.correctIndex;
+    final wasRight = question.acceptsOption(option);
     if (!wasRight) {
       state = current.copyWith(selected: option, status: LadderStatus.failed);
       return;

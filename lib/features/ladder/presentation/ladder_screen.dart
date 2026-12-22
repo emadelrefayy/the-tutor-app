@@ -239,7 +239,7 @@ class _Run extends ConsumerWidget {
   _OptionState _stateFor(Question question, int option, LadderState run) {
     if (!run.isAnswered && option == run.eliminated) return _OptionState.out;
     if (!run.isAnswered) return _OptionState.idle;
-    if (option == question.correctIndex) return _OptionState.right;
+    if (question.acceptsOption(option)) return _OptionState.right;
     if (option == run.selected) return _OptionState.wrong;
     return _OptionState.idle;
   }
