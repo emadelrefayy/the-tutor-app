@@ -36,6 +36,9 @@ class ContentStatusCard extends ConsumerWidget {
 class _DownloadPrompt extends ConsumerWidget {
   const _DownloadPrompt();
 
+  /// كم دفعة في البنك، بحجم الدفعة اللي المستودع بيستخدمه.
+  static const int pageSize = 1000;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
@@ -44,6 +47,14 @@ class _DownloadPrompt extends ConsumerWidget {
     // تقدّم حقيقي: كام سؤال نزل من كام، وآخر دفعة وصلها لو وقف.
     final progress = ref.watch(contentDownloadProgressProvider);
     final stoppedAt = ref.watch(contentDownloadStoppedAtProvider);
+
+    final done = progress?.done ?? stoppedAt?.done ?? 0;
+    final total = progress?.total ?? stoppedAt?.total ?? 0;
+    final pages = total > 0 ? (total / pageSize).ceil() : 0;
+    final currentPage =
+        total > 0 ? ((done + pageSize - 1) ~/ pageSize).clamp(1, pages) : 0;
+    final percent = total > 0 ? (done * 100) ~/ total : 0;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -62,13 +73,49 @@ class _DownloadPrompt extends ConsumerWidget {
                 )
               : const Icon(Icons.cloud_download_rounded, size: 18),
           label: Text(
-            progress != null
-                ? Strings.contentDownloadProgress(progress.done, progress.total)
-                : refresh.isLoading
-                    ? Strings.contentDownloading
-                    : Strings.contentRefreshNow,
+            refresh.isLoading
+                ? Strings.contentDownloading
+                : Strings.contentRefreshNow,
           ),
         ),
+        // الأرقام تحت الزرار: نزل كام، فاضل كام، النسبة، والدفعة الكام.
+        if (progress != null && total > 0) ...[
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: LinearProgressIndicator(
+              value: done / total,
+              minHeight: 8,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Text(
+                '${Strings.contentDownloadProgress(done, total)}'
+                ' · ${Strings.contentDownloadPercent(percent)}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurface,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                Strings.contentDownloadPage(currentPage, pages),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            Strings.contentDownloadLeft(total - done),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
         if (stoppedAt != null) ...[
           const SizedBox(height: 6),
           Text(
@@ -134,6 +181,24 @@ class _Body extends StatelessWidget {
             color: theme.colorScheme.onSurfaceVariant,
           ),
         ),
+        // البنك مكتمل: سطر واحد بيقفل الموضوع، ومفيش زرار ولا شريط أحمر.
+        if (pack.downloaded) ...[
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Icon(Icons.check_circle_rounded,
+                  size: 18, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Text(
+                Strings.contentComplete(pack.questions.length),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ],
         // The starter pack is a taste, not the bank. Saying so out loud is the
         // difference between "the game is small" and "the game is broken".
         if (!pack.downloaded) ...[

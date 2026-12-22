@@ -57,6 +57,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     // Watching presence here keeps the channel open while the app is on screen.
     ref.watch(presenceProvider);
 
+    // المحتوى بينزل لوحده أول ما الطالب يفتح اللعبة: مش لازم يدوس زرار.
+    // النداء محفوظ في البروفايدر، فمش بيتكرر مع كل بناء للشاشة.
+    ref.watch(contentRefreshProvider);
+
     final pages = [
       const _PlayTab(),
       const LeaderboardScreen(),

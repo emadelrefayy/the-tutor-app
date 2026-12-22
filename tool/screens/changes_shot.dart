@@ -24,6 +24,9 @@ import 'package:exam_night/features/balance/presentation/purse_icon.dart';
 import 'package:exam_night/features/characters/domain/character.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/characters/presentation/characters_strip_card.dart';
+import 'package:exam_night/features/leaderboard/domain/leaderboard.dart';
+import 'package:exam_night/features/leaderboard/domain/leaderboard_repository.dart';
+import 'package:exam_night/features/leaderboard/presentation/leaderboard_screen.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/core/errors/app_failure.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
@@ -129,6 +132,43 @@ class _FakePresence implements PresenceRepository {
   Future<void> stop() async {}
 }
 
+class _FakeBoards implements LeaderboardRepository {
+  @override
+  Future<Leaderboard> fetch(String token) async {
+    LeaderboardEntry row(String id, String name, int grade, int points, int rank) =>
+        LeaderboardEntry(
+          studentId: id,
+          displayName: name,
+          grade: grade,
+          points: points,
+          rank: rank,
+        );
+    final grade4 = [
+      row('a', 'إيماد', 4, 480, 1),
+      row('b', 'يوسف', 4, 420, 2),
+      row('c', 'مريم', 4, 360, 3),
+      row('d', 'خالد', 4, 300, 4),
+    ];
+    return Leaderboard(
+      grades: [
+        for (final grade in Leaderboard.allGrades)
+          GradeBoard(
+            grade: grade,
+            entries: grade == 4
+                ? grade4
+                : [row('g$grade', 'طالب $grade', grade, 100, 1)],
+          ),
+      ],
+      overall: [
+        row('a', 'إيماد', 4, 480, 1),
+        row('b', 'يوسف', 4, 420, 2),
+        row('x', 'سلمى', 6, 400, 3),
+      ],
+      asOf: DateTime(2026, 12, 22, 21, 30),
+    );
+  }
+}
+
 Future<void> _shoot(WidgetTester tester, String path) async {
   final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
     find.byKey(const ValueKey('shot-root')),
@@ -143,11 +183,31 @@ Future<void> _shoot(WidgetTester tester, String path) async {
 void main() {
   late ContentPack pack;
 
+  /// بنك حقيقي كامل (٨٨٧٤ سؤال) للقطة «بعد التحميل الكامل». بيتقرأ من
+  /// PACK_FIXTURE لو موجود، عشان الصورة تقول الرقم الحقيقي مش رقم البداية.
+  ContentPack? fullPack;
+
   setUpAll(() async {
     pack = ContentPack.fromJson(
       jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
           as Map<String, dynamic>,
     );
+    final fixture = Platform.environment['PACK_FIXTURE'];
+    if (fixture != null && File(fixture).existsSync()) {
+      final live = ContentPack.fromJson(
+          jsonDecode(File(fixture).readAsStringSync()) as Map<String, dynamic>);
+      fullPack = ContentPack(
+        version: live.version,
+        label: live.label,
+        schemaVersion: live.schemaVersion,
+        publishedAt: live.publishedAt,
+        subjects: live.subjects,
+        questions: live.questions,
+        characters: pack.characters,
+        grade: live.grade,
+        downloaded: true,
+      );
+    }
     const families = {
       'ReadexPro': 'assets/fonts/ReadexPro-Regular.ttf',
       'Cairo': 'assets/fonts/Cairo-Regular.ttf',
@@ -459,17 +519,18 @@ void main() {
 
     testWidgets('content done $mode', (tester) async {
       // بعد ما كل الدفعات خلصت: مفيش شريط أحمر، والزرار رجع طبيعي.
-      final done = ContentPack(
-        version: pack.version,
-        label: pack.label,
-        schemaVersion: pack.schemaVersion,
-        publishedAt: pack.publishedAt,
-        subjects: pack.subjects,
-        questions: pack.questions,
-        characters: pack.characters,
-        grade: pack.grade,
-        downloaded: true,
-      );
+      final done = fullPack ??
+          ContentPack(
+            version: pack.version,
+            label: pack.label,
+            schemaVersion: pack.schemaVersion,
+            publishedAt: pack.publishedAt,
+            subjects: pack.subjects,
+            questions: pack.questions,
+            characters: pack.characters,
+            grade: pack.grade,
+            downloaded: true,
+          );
       await pump(
         tester,
         theme,
@@ -486,6 +547,19 @@ void main() {
         ],
       );
       await _shoot(tester, '/downloads/changes_content_done_$mode.png');
+    });
+
+    testWidgets('board $mode', (tester) async {
+      // شاشة الترتيب بالبيانات اللي هترجع من الدالة على السيرفر.
+      await pump(
+        tester,
+        theme,
+        const LeaderboardScreen(),
+        extra: [
+          leaderboardRepositoryProvider.overrideWithValue(_FakeBoards()),
+        ],
+      );
+      await _shoot(tester, '/downloads/changes_board_$mode.png');
     });
 
     testWidgets('characters $mode', (tester) async {

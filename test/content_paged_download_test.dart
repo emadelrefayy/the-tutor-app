@@ -221,6 +221,27 @@ void main() {
     expect(local.stored!.questions.length, 8874);
   });
 
+  test('حالة الاكتمال بتتحفظ مع الملف (مش بترجع بعد إعادة التشغيل)', () {
+    final pack = ContentPack.fromJson(_packJson(98, all.take(10).toList()));
+    final done = ContentPack(
+      version: pack.version,
+      label: pack.label,
+      schemaVersion: pack.schemaVersion,
+      publishedAt: pack.publishedAt,
+      subjects: pack.subjects,
+      questions: pack.questions,
+      characters: pack.characters,
+      grade: pack.grade,
+      downloaded: true,
+    );
+    final restored = ContentPack.fromJson(done.toJson());
+    expect(restored.downloaded, isTrue);
+    expect(restored.questions.length, 10);
+    // والبنك الناقص ما يتقراش كإنه كامل.
+    final partial = ContentPack.fromJson(_packJson(98, all.take(5).toList()));
+    expect(partial.downloaded, isFalse);
+  });
+
   test('بنك حقيقي (اختياري): التحميل المجزّأ يجمع نفس عدد الأسئلة', () async {
     final path = Platform.environment['PACK_FIXTURE'];
     if (path == null || !File(path).existsSync()) {

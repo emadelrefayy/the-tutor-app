@@ -195,6 +195,19 @@ class Strings {
   /// التحميل وقف في النص: نقول وقف عند أنهي دفعة، ونطمّن إن القديم شغال.
   static String contentDownloadStopped(int done, int total) =>
       'وقف عند $done من $total — المحتوى القديم لسه شغال';
+
+  /// الدفعة اللي بتتنزّل دلوقتي: «بينزّل الدفعة ٧ من ٩».
+  static String contentDownloadPage(int page, int pages) =>
+      'بينزّل الدفعة $page من $pages';
+
+  /// الفاضل: «فاضل ٣٣٤٧ سؤال».
+  static String contentDownloadLeft(int left) => 'فاضل $left سؤال';
+
+  /// بعد ما كل الدفعات تخلص: «المحتوى كامل ٨٨٧٤ سؤال».
+  static String contentComplete(int count) => 'المحتوى كامل $count سؤال';
+
+  /// النسبة في المية.
+  static String contentDownloadPercent(int percent) => '$percent%';
   static const String contentNeedsNet =
       'محتواك الكامل هينزل أول ما النت يشتغل.';
   static const String homeStatsTitle = 'إحصائياتك';

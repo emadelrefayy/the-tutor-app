@@ -24,6 +24,11 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
     Duration(seconds: 7),
   ];
 
+  /// مهلة الدفعة الواحدة. الدفعة ~٦٠٠ كيلو وبتاخد ثانية على السيرفر، فـ٤٥
+  /// ثانية معناها نت موبايل بطيء جدًا مش انقطاع. من غير المهلة دي الطلب
+  /// بيفضل معلّق للأبد والواجهة بتلف من غير ما تعرف تقول إيه.
+  static const Duration pageTimeout = Duration(seconds: 45);
+
   ContentPack? _cached;
 
   @override
@@ -177,12 +182,16 @@ class ContentPackRepositoryImpl implements ContentPackRepository {
     Object? last;
     for (var attempt = 0; attempt <= retryDelays.length; attempt++) {
       try {
-        final page = await remote.fetchPage(token, grade, offset: offset);
+        final page = await remote
+            .fetchPage(token, grade, offset: offset)
+            .timeout(pageTimeout);
         if (page == null) {
           throw const AppFailure(FailureCode.server, detail: 'empty page');
         }
         return page;
       } catch (error) {
+        // أي فشل بيتعاد عليه: انقطاع شبكة، مهلة، خطأ سيرفر، أو رد مش مفهوم.
+        // اللي مش هيتصلح بإعادة المحاولة بيرجع على طول.
         last = error;
         final fatal = error is AppFailure &&
             (ContentPackRemoteDataSource.isMissingPagedFunction(error) ||

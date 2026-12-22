@@ -275,6 +275,9 @@ class ContentPack {
       questions: listOf('questions', Question.fromJson),
       characters: listOf('characters', Character.fromJson),
       grade: (json['grade'] as num?)?.toInt(),
+      // الحالة لازم تتحفظ مع الملف: من غيرها كل تشغيل جديد كان بيفتكر إن
+      // البنك ناقص ويرجّع الشريط الأحمر والزرار بعد ما التحميل خلص.
+      downloaded: json['downloaded'] == true,
     );
   }
 
@@ -293,6 +296,7 @@ class ContentPack {
         'questions': questions.map((question) => question.toJson()).toList(),
         'characters': characters.map((character) => character.toJson()).toList(),
         'grade': grade,
+        'downloaded': downloaded,
       };
 
   /// The terms this pack actually holds questions for, in order.
