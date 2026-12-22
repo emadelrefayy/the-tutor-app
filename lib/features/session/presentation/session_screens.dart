@@ -190,10 +190,39 @@ class _PlayScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ui = ref.watch(sessionControllerProvider);
-    return SessionPlayView(
-      ui: ui,
-      onAnswer: (position, chosen) =>
-          ref.read(sessionControllerProvider.notifier).answer(position: position, chosen: chosen),
+    // زر الرجوع (الأندرويد أو سهم الشاشة) في نص اللعب ما بيخرجش صامت:
+    // بيسأل الأول، لأن الخروج معناه إنه مش هيكمّل الأسئلة الباقية.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final leave = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('تخرج من السيشن؟'),
+            content: const Text('لو خرجت دلوقتي مش هتكمّل الأسئلة الباقية.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                child: const Text('كمّل'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.of(context).pop(true),
+                child: const Text('اخرج'),
+              ),
+            ],
+          ),
+        );
+        if (leave == true) {
+          ref.read(sessionControllerProvider.notifier).leave();
+        }
+      },
+      child: SessionPlayView(
+        ui: ui,
+        onAnswer: (position, chosen) => ref
+            .read(sessionControllerProvider.notifier)
+            .answer(position: position, chosen: chosen),
+      ),
     );
   }
 }
