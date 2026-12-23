@@ -72,6 +72,27 @@ class _SubjectIconButtonState extends State<SubjectIconButton>
         duration: SubjectIconButton.releaseDuration, curve: Curves.elasticOut);
   }
 
+  /// اللي جوه الحلة: صورة المادة المعتمدة (v6)، ولو المادة مش في الكتالوج
+  /// بنرجع لرمز Material — نفس قاعدة [SubjectIcon].
+  Widget _content() {
+    final asset = subjectIconAsset(widget.subjectId);
+    if (asset != null) {
+      return Image.asset(
+        asset,
+        width: widget.size,
+        height: widget.size,
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.medium,
+        excludeFromSemantics: true,
+      );
+    }
+    return Icon(
+      subjectIcon(widget.subjectId),
+      size: widget.size * 0.58,
+      color: Colors.white,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(widget.size * 0.30);
@@ -107,12 +128,7 @@ class _SubjectIconButtonState extends State<SubjectIconButton>
                       width: widget.size,
                       height: widget.size,
                       color: subjectColor(widget.subjectId),
-                      child: widget.child ??
-                          Icon(
-                            subjectIcon(widget.subjectId),
-                            size: widget.size * 0.58,
-                            color: Colors.white,
-                          ),
+                      child: widget.child ?? _content(),
                     ),
                   ),
                   // غلاف اللمعة: بيلمع أكتر وبيتحرك مع اللمس.
