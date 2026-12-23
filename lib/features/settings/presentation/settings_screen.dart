@@ -6,6 +6,8 @@ import '../../../core/di/providers.dart';
 import '../../../core/l10n/strings.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/content_pack_controller.dart';
+import '../../update/presentation/update_card.dart';
+import '../../update/presentation/update_controller.dart';
 import 'about_screen.dart';
 import 'reconnect_screen.dart';
 import 'sound.dart';
@@ -24,6 +26,16 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   late bool _sound = ref.read(settingsStoreProvider).soundOn;
   late Set<String> _locked = ref.read(settingsStoreProvider).lockedSubjects;
+
+  @override
+  void initState() {
+    super.initState();
+    // بنعرض آخر نسخة محفوظة على طول (من غير شبكة)، والفحص الصامت شغال من
+    // الرئيسية. لو الطالب دخل الإعدادات وهو مستعجل، بيلاقي رقمه قدامه.
+    Future<void>.microtask(
+      () => ref.read(updateControllerProvider.notifier).loadCache(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -164,6 +176,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               MaterialPageRoute<void>(builder: (_) => const ReconnectScreen()),
             ),
           ),
+          const Divider(),
+          const UpdateCard(),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.info_outline),

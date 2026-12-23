@@ -22,6 +22,8 @@ import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/image_demo_button.dart';
 import '../../play/presentation/quick_round_button.dart';
 import '../../announcement/presentation/announcement_card.dart';
+import '../../update/presentation/update_banner.dart';
+import '../../update/presentation/update_controller.dart';
 import '../../characters/presentation/characters_strip_card.dart';
 import 'invite_card.dart';
 import '../../daily/presentation/daily_challenge_card.dart';
@@ -60,6 +62,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     // المحتوى بينزل لوحده أول ما الطالب يفتح اللعبة: مش لازم يدوس زرار.
     // النداء محفوظ في البروفايدر، فمش بيتكرر مع كل بناء للشاشة.
     ref.watch(contentRefreshProvider);
+
+    // فحص صامت للتحديث: مرة كل ٢٤ ساعة. لو مفيش نت بيسكت خالص، ولو فيه نسخة
+    // جديدة بيظهر شريط في الرئيسية.
+    ref.watch(silentUpdateCheckProvider);
 
     final pages = [
       const _PlayTab(),
@@ -252,6 +258,8 @@ class _PlayTab extends ConsumerWidget {
           const _GradePill(),
           const SizedBox(height: 12),
           const AnnouncementCard(),
+          const UpdateBanner(),
+          const SizedBox(height: 12),
           const DailyGoalCard(),
           const SizedBox(height: 12),
           const StudyPlanCard(),

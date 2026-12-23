@@ -1,8 +1,25 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- The app reads its questions and writes its attempts over HTTPS, so the
          release build needs this. Flutter only puts it in the debug and profile
          manifests, which is why a release APK without this line has no network. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- التحديث من جوه التطبيق: الأندرويد بيمنع أي تطبيق ينصّب ملف APK من غير
+         الإذن ده. الإذن لوحده مش كفاية — الأندرويد بيسأل الطالب مرة واحدة
+         «تسمح للتطبيق ينصّب تطبيقات؟» وبيتحفظ قراره بعد كده. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+
+    <!-- مكتبة open_filex (اللي بتفتح شاشة التنصيب عن طريق FileProvider) بتضيف
+         أذونات قراءة الصور والفيديو والصوت مع نفسها، واللعبة مش بتقرا حاجة من
+         دول. بنشيلهم هنا عشان الـAPK ما يطلبش صلاحيات مش محتاجها. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"
+        tools:node="remove"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"
+        tools:node="remove"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"
+        tools:node="remove"/>
+
     <application
         android:label="ذا تيوتور"
         android:name="${applicationName}"

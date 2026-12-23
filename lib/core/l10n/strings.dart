@@ -195,6 +195,56 @@ class Strings {
   static const String contentRefreshNow = 'نزّل المحتوى الكامل دلوقتي';
   static const String contentDownloading = 'بينزّل المحتوى…';
 
+  // ---- تحديث اللعبة من جوه التطبيق ----
+  static const String updateTitle = 'تحديث اللعبة';
+  static const String updateNote =
+      'بيشوف آخر نسخة منشورة، وينزّلها وينصّبها من غير ما تفتح المتصفح. '
+      'حسابك وجنيهاتك وأخطاؤك مش هيتأثروا.';
+  static const String updateCurrentLabel = 'النسخة اللي عندك';
+  static const String updateLatestLabel = 'آخر نسخة';
+  static const String updateChecking = 'بيشوف فيه نسخة جديدة…';
+  static const String updateUpToDate = 'إنت على آخر نسخة.';
+  static const String updateCheckNow = 'افحص دلوقتي';
+  static const String updateDownload = 'نزّل التحديث';
+  static const String updateDownloading = 'بينزّل التحديث…';
+  static const String updateInstall = 'تنصيب';
+  static const String updateSizeLabel = 'الحجم';
+
+  /// الكلام المهم قبل أي تنصيب: أندرويد بيسأل مرة واحدة، والبيانات بتفضل.
+  /// ده بيظهر للطالب في شاشة التحديث نفسها قبل ما يدوس، مش بعد ما يتلخبط.
+  static const String updatePermissionNote =
+      'أول مرة أندرويد هيسألك: «تسمح للتطبيق إنه ينصّب تطبيقات؟» — دوس «سماح». '
+      'بعد كده التنصيب بيمشي لوحده. النسخة الجديدة بتتثبت فوق القديمة، '
+      'فحسابك وجنيهاتك وأخطاؤك بتفضل زي ما هي.';
+  static const String updateConfirmTitle = 'تنزيل التحديث';
+  static const String updateCheckFailed =
+      'معرفتش أشوف التحديث. اتأكد من النت وجرّب تاني.';
+  static const String updateDownloadFailed =
+      'التنزيل مش كمل. جرّب تاني، والملف الناقص مش هيتنصّب.';
+  static const String updateOpenBrowserFailed =
+      'مش قادر أفتح شاشة التنصيب ولا المتصفح. جرّب من الإعدادات تاني.';
+  static const String updateBannerTitle = 'فيه نسخة جديدة من اللعبة';
+  static const String updateBannerBody = 'نزّلها من الإعدادات — مش هتمسح حسابك.';
+  static const String updateBannerOpen = 'افتح الإعدادات';
+  static const String updateCancel = 'مش دلوقتي';
+
+  static String updateAvailableNamed(String name) => 'فيه نسخة جديدة ($name)';
+
+  static const String updateConfirmLead = 'هننزّل النسخة الجديدة:';
+
+  /// باقي كلام التنزيل، من غير اسم النسخة (بيتعرض لوحده LTR).
+  static const String updateConfirmTail =
+      'بعد التنزيل أندرويد هيسألك مرة واحدة تسمح بالتنصيب — دوس «سماح». '
+      'البيانات مش هتتمسح.';
+
+  /// «١٨.٥ ميجا» — الحجم اللي الطالب بيفهمه، مش بايتات.
+  static String megabytes(int bytes) {
+    if (bytes <= 0) return '—';
+    final mb = bytes / (1024 * 1024);
+    final text = mb.toStringAsFixed(mb >= 10 ? 0 : 1);
+    return '$text ميجا';
+  }
+
   /// رقم مقروء: ٨٨٧٤ → «8,874». الأرقام اللاتينية أوضح في العربي مع الفاصلة.
   static String number(int value) {
     final digits = value.abs().toString();
