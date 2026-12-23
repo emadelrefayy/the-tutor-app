@@ -268,12 +268,27 @@ Future<void> _shoot(WidgetTester tester, String path) async {
 
 void main() {
   late ContentPack pack;
+
+  /// نفس الباقة بس معلّمة إنها نزلت كاملة — اللي الطالب بيشوفه لما النت شغال
+  /// والبيانات موجودة: سطر أخضر، مفيش شريط أحمر.
+  late ContentPack fullPack;
   late List<Mistake> mistakes;
 
   setUpAll(() async {
     pack = ContentPack.fromJson(
       jsonDecode(File('assets/content/content_pack.json').readAsStringSync())
           as Map<String, dynamic>,
+    );
+    fullPack = ContentPack(
+      version: pack.version,
+      label: 'كل الأسئلة على الموبايل',
+      schemaVersion: pack.schemaVersion,
+      publishedAt: pack.publishedAt,
+      subjects: pack.subjects,
+      questions: pack.questions,
+      characters: pack.characters,
+      grade: pack.grade,
+      downloaded: true,
     );
     mistakes = _mistakes(pack);
     for (final entry in {
@@ -299,6 +314,7 @@ void main() {
     List<Override> extra = const [],
     String out = '',
     bool settle = true,
+    double width = 390,
   }) async {
     SharedPreferences.setMockInitialValues({});
     final kv = await KeyValueStore.open();
@@ -317,7 +333,7 @@ void main() {
     for (var i = 0; i < 6; i++) {
       await stats.afterRound(answered: 8, correct: 5, purse: 40 + i * 50);
     }
-    tester.view.physicalSize = const Size(1170, 2400);
+    tester.view.physicalSize = Size(width * 3, 2400);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
 
@@ -576,23 +592,66 @@ void main() {
     await _shoot(tester, '/downloads/update_dialog_dark.png');
   });
 
-  testWidgets('update downloading dark', (tester) async {
-    final (controller, downloader) = await updateController(downloading: true);
+  for (final width in [390.0, 360.0]) {
+    testWidgets('update downloading dark @$width', (tester) async {
+      final (controller, downloader) =
+          await updateController(downloading: true);
+      addTearDown(downloader.release);
+      await pump(
+        tester,
+        AppTheme.dark(),
+        const SettingsScreen(),
+        extra: [updateControllerProvider.overrideWith((ref) => controller)],
+        width: width,
+      );
+      await tester.scrollUntilVisible(
+        find.text(Strings.updateTitle),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await _shoot(
+        tester,
+        width == 390.0
+            ? '/downloads/update_downloading_dark.png'
+            : '/downloads/update_downloading_360.png',
+      );
+    });
+  }
+
+  // الرئيسية بالباقة الكاملة + تحديث متاح: شريط التحديث فوق، وسطر «محتواك
+  // كامل» تحت، ومفيش شريط أحمر.
+  testWidgets('home content card dark', (tester) async {
+    final (controller, _) = await updateController();
     await pump(
       tester,
       AppTheme.dark(),
-      const SettingsScreen(),
-      extra: [updateControllerProvider.overrideWith((ref) => controller)],
-      settle: false,
+      const HomeScreen(),
+      extra: [
+        updateControllerProvider.overrideWith((ref) => controller),
+        contentPackProvider.overrideWith((ref) async => fullPack),
+      ],
     );
     await tester.scrollUntilVisible(
-      find.text(Strings.updateTitle),
+      find.text(Strings.contentTitle),
       300,
       scrollable: find.byType(Scrollable).first,
     );
-    await tester.pump(const Duration(milliseconds: 200));
-    await _shoot(tester, '/downloads/update_downloading_dark.png');
-    downloader.release();
     await tester.pumpAndSettle();
+    await _shoot(tester, '/downloads/update_home_content_dark.png');
+  });
+
+  testWidgets('home full content dark', (tester) async {
+    final (controller, _) = await updateController();
+    await pump(
+      tester,
+      AppTheme.dark(),
+      const HomeScreen(),
+      extra: [
+        updateControllerProvider.overrideWith((ref) => controller),
+        contentPackProvider.overrideWith((ref) async => fullPack),
+      ],
+      out: '/downloads/update_home_full_dark.png',
+    );
   });
 }

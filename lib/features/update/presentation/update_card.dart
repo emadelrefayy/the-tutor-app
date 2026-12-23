@@ -95,13 +95,41 @@ class UpdateCard extends ConsumerWidget {
                 ),
               ),
             ],
+            // حالة التنزيل: شريط + نص + نسبة، كلهم في نفس العمود جوه الكارت.
+            // مفيش ارتفاع ثابت ولا Stack، فالكارت بياخد ارتفاعه الطبيعي والنص
+            // بيلف على سطرين لو الشاشة ضيقة بدل ما يتقص.
             if (state.downloading) ...[
               const SizedBox(height: 12),
-              LinearProgressIndicator(value: state.progress),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: LinearProgressIndicator(
+                  value: state.progress,
+                  minHeight: 8,
+                ),
+              ),
               const SizedBox(height: 6),
-              Text(
-                Strings.updateDownloading,
-                style: theme.textTheme.bodySmall,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      Strings.updateDownloading,
+                      style: theme.textTheme.bodySmall,
+                      softWrap: true,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(
+                      Strings.updatePercent(
+                        ((state.progress ?? 0) * 100).round(),
+                      ),
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
               ),
             ],
             if (state.message != null) ...[

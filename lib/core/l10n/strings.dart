@@ -207,6 +207,9 @@ class Strings {
   static const String updateCheckNow = 'افحص دلوقتي';
   static const String updateDownload = 'نزّل التحديث';
   static const String updateDownloading = 'بينزّل التحديث…';
+
+  /// النسبة جنب الشريط: «٣٨٪». علامة النسبة بتترسم LTR عشان مكانها ما يتقلبش.
+  static String updatePercent(int percent) => '$percent%';
   static const String updateInstall = 'تنصيب';
   static const String updateSizeLabel = 'الحجم';
 
@@ -301,7 +304,7 @@ class Strings {
   static const String reportSavedMistakes = 'أخطاء محفوظة على الموبايل';
   static const String reportOverall = 'الإجمالي';
   static const String reportAnswered = 'اتجاوب';
-  static const String reportPoints = 'الجنيه';
+  static const String reportPoints = 'جنيه';
   static const String reportDays = 'أيام';
   static const String reportHintsFree = 'تلميحات مجانية';
   static const String reportHintsPaid = 'تلميحات مدفوعة';

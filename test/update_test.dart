@@ -5,6 +5,8 @@
 //  ٢. الفحص الصامت يزعّج الطالب برسالة خطأ لما النت يقطع.
 //  ٣. الكلام عن سماح الأندرويد يظهر بعد ما الطالب يدوس، مش قبله.
 //  ٤. ملف نزل ناقص يتحاول يتنصّب.
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:exam_night/core/l10n/strings.dart';
@@ -60,6 +62,21 @@ class FakeDownloader implements UpdateDownloader {
   }
 }
 
+/// تنزيل بيفضل شغال (مش بيخلص) عشان حالة «بينزّل» تتشاف.
+class HangingDownloader implements UpdateDownloader {
+  final Completer<void> done = Completer<void>();
+
+  @override
+  Future<void> download(
+    Uri url,
+    File target, {
+    void Function(int received, int total)? onProgress,
+  }) async {
+    onProgress?.call(40, 100);
+    await done.future;
+  }
+}
+
 class FakeVersionReader implements AppVersionReader {
   FakeVersionReader(this.code);
   final int code;
@@ -107,7 +124,7 @@ void main() {
 
   Future<UpdateController> controller({
     FakeRemote? remote,
-    FakeDownloader? downloader,
+    UpdateDownloader? downloader,
     FakeInstaller? installer,
     int currentCode = 9,
     DateTime Function()? now,
@@ -190,6 +207,28 @@ void main() {
       expect(AppRelease.parse(null), isNull);
       expect(AppRelease.parse('مش خريطة'), isNull);
       expect(AppRelease.parse({'tag_name': 'v0.3.7-10'}), isNull);
+    });
+
+    // رد GitHub الحقيقي اللي على الريبو دلوقتي (متسجل في
+    // test/fixtures/latest_release.json). النسخة اللي في الرد هي نفس نسخة
+    // التطبيق، فالتطبيق لازم يقول «إنت على آخر نسخة» وميعرضش زرار تنزيل.
+    test('الرد الحقيقي المنشور = نفس النسخة، يعني مفيش تحديث', () async {
+      final raw = File('test/fixtures/latest_release.json').readAsStringSync();
+      final parsed = AppRelease.parse(jsonDecode(raw));
+
+      expect(parsed, isNotNull, reason: 'الرد الحقيقي مش مفهوم');
+      expect(parsed!.versionCode, 9);
+      expect(parsed.downloadUrl, endsWith('.apk'));
+      expect(parsed.sizeBytes, greaterThan(1000000));
+      expect(parsed.isNewerThan(9), isFalse);
+
+      final c = await controller(
+        remote: FakeRemote(release: parsed),
+        currentCode: 9,
+      );
+      await c.checkNow();
+      expect(c.state.available, isFalse);
+      expect(c.state.message, isNull);
     });
 
     test('لينك الـAPI هو نفسه ريبو التحميل', () {
@@ -442,6 +481,67 @@ void main() {
       await pump(tester, c, const UpdateBanner());
 
       expect(find.text(Strings.updateBannerTitle), findsNothing);
+    });
+
+    // حالة التنزيل: الشريط والنص والنسبة لازم يكونوا **جوه** الكارت.
+    // العيب اللي التست ده بيمنعه: الشريط والنص طلعوا بره حدود الكارت ومقصوصين
+    // في صورة الشاشة، فمفيش حد شاف إن التنزيل شغال.
+    Future<UpdateController> downloadingController() async {
+      final hanging = HangingDownloader();
+      addTearDown(() {
+        if (!hanging.done.isCompleted) hanging.done.complete();
+      });
+      final c = await controller(
+        remote: FakeRemote(release: release(10)),
+        downloader: hanging,
+      );
+      await c.checkNow();
+      // بنسيب التنزيل معلّق عند ٤٠٪ عشان الحالة تفضل معروضة.
+      unawaited(c.download());
+      return c;
+    }
+
+    void expectInsideCard(WidgetTester tester, Finder finder) {
+      final card = tester.getRect(find.byType(Card));
+      final rect = tester.getRect(finder);
+      expect(card.contains(rect.topLeft) && card.contains(rect.bottomRight),
+          isTrue,
+          reason: 'عنصر بره حدود الكارت: $rect خارج $card');
+    }
+
+    testWidgets('حالة التنزيل جوه الكارت: شريط + نص + نسبة', (tester) async {
+      final c = await downloadingController();
+      await pump(tester, c, const UpdateCard());
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.text(Strings.updateDownloading), findsOneWidget);
+      expect(find.text(Strings.updatePercent(40)), findsOneWidget);
+
+      expectInsideCard(tester, find.byType(LinearProgressIndicator));
+      expectInsideCard(tester, find.text(Strings.updateDownloading));
+      expectInsideCard(tester, find.text(Strings.updatePercent(40)));
+
+      // مفيش overflow ولا استثناء أثناء الرسم.
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('حالة التنزيل على عرض ٣٦٠dp: النص بيلف ومش بيتقص',
+        (tester) async {
+      tester.view.physicalSize = const Size(360, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final c = await downloadingController();
+      await pump(tester, c, const UpdateCard());
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(tester.takeException(), isNull);
+      expectInsideCard(tester, find.byType(LinearProgressIndicator));
+      expectInsideCard(tester, find.text(Strings.updateDownloading));
+      expectInsideCard(tester, find.text(Strings.updatePercent(40)));
+      // النص كامل، مش مقطوع: نفس السطر اللي في Strings.
+      expect(find.text(Strings.updateDownloading), findsOneWidget);
     });
 
     testWidgets('شريط الرئيسية بيظهر لما فيه تحديث', (tester) async {
