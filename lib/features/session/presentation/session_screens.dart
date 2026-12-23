@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n/bidi_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../auth/presentation/auth_controller.dart';
+import '../../content/domain/curriculum.dart';
+import '../../content/presentation/content_pack_controller.dart';
 import 'session_controller.dart';
 
 /// الشاشة الأم للسيشن: بتعرض المرحلة الحالية.
@@ -50,6 +53,13 @@ class _JoinOrCreateScreenState extends ConsumerState<_JoinOrCreateScreen> {
   @override
   Widget build(BuildContext context) {
     final ui = ref.watch(sessionControllerProvider);
+    // مواد الصف من المنهج، وأسماؤها من البنك (نفس مصدر شاشة المواد).
+    final grade = ref.watch(currentSessionProvider)?.grade ?? 1;
+    final pack = ref.watch(schoolPackProvider).valueOrNull;
+    final subjects = curriculumSubjects[grade] ?? const <String>[];
+    final subjectNames = <String, String>{
+      for (final subject in pack?.subjects ?? const []) subject.id: subject.name,
+    };
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -73,14 +83,21 @@ class _JoinOrCreateScreenState extends ConsumerState<_JoinOrCreateScreen> {
               onChanged: (v) => setState(() => _count = v ?? 10),
             ),
             const SizedBox(height: 12),
+            // المواد بتيجي من منهج الصف (curriculumSubjects) ومن البنك، مش
+            // من قائمة مكتوبة هنا. القائمة القديمة كانت ٣ مواد بس، فطالب
+            // صف خامس مكانش يشوف إنجليزي ولا دين ولا اجتماعيات ولا حاسب.
             DropdownButtonFormField<String?>(
-              initialValue: _subject,
+              key: ValueKey('session-subject-$grade'),
+              initialValue: subjects.contains(_subject) ? _subject : null,
               decoration: const InputDecoration(labelText: 'المادة'),
-              items: const [
-                DropdownMenuItem<String?>(value: null, child: Text('كل المواد')),
-                DropdownMenuItem<String?>(value: 'math', child: Text('رياضيات')),
-                DropdownMenuItem<String?>(value: 'arabic', child: Text('عربي')),
-                DropdownMenuItem<String?>(value: 'science', child: Text('علوم')),
+              items: [
+                const DropdownMenuItem<String?>(
+                    value: null, child: Text('كل المواد')),
+                for (final id in subjects)
+                  DropdownMenuItem<String?>(
+                    value: id,
+                    child: Text(subjectNames[id] ?? id),
+                  ),
               ],
               onChanged: (v) => setState(() => _subject = v),
             ),
