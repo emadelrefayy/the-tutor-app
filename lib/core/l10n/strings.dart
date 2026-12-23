@@ -195,6 +195,18 @@ class Strings {
   static const String contentRefreshNow = 'نزّل المحتوى الكامل دلوقتي';
   static const String contentDownloading = 'بينزّل المحتوى…';
 
+  // ---- التكريم ----
+  static const String honourTitle = 'تكريم الأسبوع';
+  static const String honourYouAreIt = 'إنت مكرَّم الأسبوع';
+  static const String honourClassmates = 'مكرَّمين في صفك:';
+  static const String honourPhotoPending =
+      'صورتك مع المدرّس لحد ما يوافق عليها.';
+  static String honourUntil(String date) => 'التكريم لحد $date';
+
+  /// زرار «جدول المذاكرة» اللي حلّ مكان زرار السنة الدراسية.
+  static const String studyPlanButton = 'جدول المذاكرة';
+  static const String studyPlanButtonNote = 'وصف الجدول وضبط الفيتشر';
+
   // ---- تحديث اللعبة من جوه التطبيق ----
   static const String updateTitle = 'تحديث اللعبة';
   static const String updateNote =

@@ -24,7 +24,12 @@ import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/balance/presentation/balance_card.dart';
 import 'package:exam_night/features/balance/presentation/balance_controller.dart';
 import 'package:exam_night/features/characters/domain/character.dart';
+import 'package:exam_night/features/announcement/domain/announcement.dart';
+import 'package:exam_night/features/announcement/presentation/announcement_controller.dart';
 import 'package:exam_night/features/characters/presentation/character_intro.dart';
+import 'package:exam_night/features/honour/domain/honour_entry.dart';
+import 'package:exam_night/features/honour/presentation/honour_controller.dart';
+import 'package:exam_night/features/presence/presentation/presence_controller.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
@@ -298,11 +303,21 @@ void main() {
       'Roboto': 'assets/fonts/ReadexPro-Regular.ttf',
       'MaterialIcons':
           '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+      // الإيموجي: في اللقطة بس، عشان 👋 و🎄 ما يطلعوش مربعات. على الموبايل
+      // خط الإيموجي بتاع النظام بيشتغل من نفسه.
+      'NotoColorEmoji': '/usr/lib/firefox-esr/fonts/TwemojiMozilla.ttf',
     }.entries) {
       final file = File(entry.value);
       if (!file.existsSync()) continue;
       final loader = FontLoader(entry.key)
         ..addFont(Future.value(ByteData.view(file.readAsBytesSync().buffer)));
+      // الإيموجي كمان جوه نفس العيلة: أي حرف مش في الخط الأساسي بيتاخد من
+      // هنا، بدل ما يطلع مربع.
+      final emoji = File('/usr/lib/firefox-esr/fonts/TwemojiMozilla.ttf');
+      if (emoji.existsSync() && entry.key != 'MaterialIcons') {
+        loader.addFont(
+            Future.value(ByteData.view(emoji.readAsBytesSync().buffer)));
+      }
       await loader.load();
     }
   });
@@ -352,6 +367,39 @@ void main() {
         contentRefreshProvider.overrideWith((ref) async => false),
         charactersProvider.overrideWith((ref) async => pack.characters),
         studentReportProvider.overrideWith((ref) async => _report),
+        // إعلان زي اللي عماد كتبه في الداشبورد بالحرف.
+        announcementProvider.overrideWith((ref) async => const Announcement(
+              title: 'مرحبا 👋',
+              body: 'Hero_Smart 🎄',
+            )),
+        // تكريم الطالب التجريبي نفسه (زي اللي المدرّس بيديه من الداشبورد).
+        honourForCardProvider.overrideWith((ref) async => HonourForCard(
+              mine: HonourEntry(
+                entryId: 'shot-honour',
+                studentId: 'cc3d497b',
+                displayName: 'طالب تجربة',
+                grade: 5,
+                achievement: 'أتقن الكسور في تحدي الأسبوع',
+                kind: 'achievement',
+                earnedAt: DateTime.utc(2026, 12, 23, 19, 44),
+                expiresAt: DateTime.utc(2026, 12, 30, 19, 44),
+                photoStatus: 'none',
+              ),
+              classmates: const [],
+            )),
+        // أونلاين من صفوف مختلفة — ده اللي كان مستحيل يظهر قبل التعديل.
+        presenceProvider.overrideWith((ref) => Stream<PresenceSnapshot>.value(
+              PresenceSnapshot(
+                online: const [
+                  OnlineStudent(studentId: 'a', displayName: 'يوسف', grade: 5),
+                  OnlineStudent(studentId: 'b', displayName: 'مريم', grade: 2),
+                  OnlineStudent(studentId: 'c', displayName: 'خالد', grade: 6),
+                  OnlineStudent(studentId: 'd', displayName: 'سلمى', grade: 1),
+                ],
+                source: PresenceSource.heartbeat,
+                updatedAt: DateTime(2026, 12, 23, 22),
+              ),
+            )),
         dailyGoalProvider.overrideWith((ref) async => DailyGoal.fromJson(const {
               'day': '2026-12-23',
               'points': 45,
@@ -570,6 +618,47 @@ void main() {
       );
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/update_banner_$mode.png');
+    });
+  }
+
+  for (final entry in {
+    'light': AppTheme.light(),
+    'dark': AppTheme.dark(),
+  }.entries) {
+    final mode = entry.key;
+    final theme = entry.value;
+
+    testWidgets('home new top $mode', (tester) async {
+      await pump(
+        tester,
+        theme,
+        const HomeScreen(),
+        out: '/downloads/home_new_top_$mode.png',
+      );
+    });
+
+    testWidgets('home new order $mode', (tester) async {
+      await pump(tester, theme, const HomeScreen());
+      await tester.scrollUntilVisible(
+        find.text(Strings.studyPlanButton),
+        -300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -900));
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/home_new_mid_$mode.png');
+    });
+
+    testWidgets('home new bottom $mode', (tester) async {
+      await pump(tester, theme, const HomeScreen());
+      await tester.scrollUntilVisible(
+        find.text(Strings.playNow),
+        400,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await _shoot(tester, '/downloads/home_new_bottom_$mode.png');
     });
   }
 

@@ -14,7 +14,8 @@ import '../../content/domain/content_pack.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../content/presentation/content_status_card.dart';
 import '../../goal/presentation/daily_goal_card.dart';
-import '../../plan/presentation/study_plan_card.dart';
+import '../../honour/presentation/honour_card.dart';
+import '../../plan/presentation/study_plan_screen.dart';
 import '../../ladder/presentation/ladder_screen.dart';
 import '../../content/presentation/grade_screen.dart';
 import '../../content/presentation/play_now_button.dart';
@@ -22,6 +23,8 @@ import '../../content/presentation/subject_picker_card.dart';
 import '../../play/presentation/image_demo_button.dart';
 import '../../play/presentation/quick_round_button.dart';
 import '../../announcement/presentation/announcement_card.dart';
+import '../../announcement/presentation/announcement_controller.dart';
+import '../../honour/presentation/honour_controller.dart';
 import '../../update/presentation/update_banner.dart';
 import '../../update/presentation/update_controller.dart';
 import '../../characters/presentation/characters_strip_card.dart';
@@ -51,8 +54,32 @@ class HomeScreen extends ConsumerStatefulWidget {
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends ConsumerState<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen>
+    with WidgetsBindingObserver {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// التطبيق رجع من الخلفية: الإعلان والتكريم ومين أونلاين بيتغيّروا على
+  /// السيرفر في أي وقت، فبنقراهم من جديد بدل ما الطالب يقفل اللعبة ويفتحها
+  /// عشان يشوف إعلان المدرّس.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    ref.invalidate(announcementProvider);
+    ref.invalidate(honourBoardProvider);
+    ref.invalidate(myHonourProvider);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -252,40 +279,58 @@ class _PlayTab extends ConsumerWidget {
         automaticallyImplyLeading: false,
         title: const _AccountHeader(),
       ),
-      body: ListView(
+      // سحب لتحت = قراءة الإعلان والتكريم ومين أونلاين من جديد. أسرع من إن
+      // الطالب يقفل اللعبة ويفتحها عشان يشوف إعلان جديد.
+      body: RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(announcementProvider);
+          ref.invalidate(honourBoardProvider);
+          ref.invalidate(myHonourProvider);
+          ref.invalidate(presenceProvider);
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+        },
+        child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        // الترتيب اللي عماد طلبه (٢٣ ديسمبر ٢٠٢٦)، من فوق لتحت:
+        //   الهيدر (فوق في الـAppBar) ← جدول المذاكرة ← الإعلان ← التكريم ←
+        //   مين معاك ← هدف النهارده ← الحصالة ← مدرسين اللعبة ← رابط التحميل ←
+        //   السيشن ← تحدي اليوم ← السلم ← الجولة السريعة ← ديمو الصور ←
+        //   يلا نلعب.
+        //
+        // شريط التحديث فوقهم كلهم لأنه إشعار نظام نادر، وكارت المحتوى
+        // والإحصائيات وقائمة المواد بعدهم في الآخر — دول تفاصيل مش قرارات.
         children: [
-          const _GradePill(),
+          const UpdateBanner(),
+          const _StudyPlanButton(),
           const SizedBox(height: 12),
           const AnnouncementCard(),
-          const UpdateBanner(),
+          const HonourCard(),
+          const PresenceCard(),
           const SizedBox(height: 12),
           const DailyGoalCard(),
           const SizedBox(height: 12),
-          const StudyPlanCard(),
-          const SizedBox(height: 12),
           const BalanceCard(),
           const SizedBox(height: 12),
-          const HomeStatsCard(),
-          const SizedBox(height: 16),
-          const ContentStatusCard(),
-          const SizedBox(height: 16),
-          const QuickRoundButton(),
+          const CharactersStripCard(),
           const SizedBox(height: 12),
-          const _LadderButton(),
+          const InviteCard(downloadUrl: Strings.downloadUrl),
           const SizedBox(height: 12),
           const _SessionButton(),
           const SizedBox(height: 12),
           const DailyChallengeCard(),
           const SizedBox(height: 12),
-          const CharactersStripCard(),
-          const PresenceCard(),
+          const _LadderButton(),
+          const SizedBox(height: 12),
+          const QuickRoundButton(),
           const ImageDemoButton(),
           const SizedBox(height: 16),
           const PlayNowButton(),
+          const SizedBox(height: 16),
+          const HomeStatsCard(),
+          const SizedBox(height: 16),
+          const ContentStatusCard(),
           const SubjectPickerCard(),
-          const SizedBox(height: 12),
-          const InviteCard(downloadUrl: Strings.downloadUrl),
           const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -297,6 +342,7 @@ class _PlayTab extends ConsumerWidget {
             ),
           ),
         ],
+        ),
       ),
     );
   }
@@ -414,18 +460,17 @@ class _LadderButton extends StatelessWidget {
 
 /// The student's school year, at the top of the play page.
 ///
-/// It sits here because the grade decides which questions are on the phone: a
-/// student who sees the wrong grade should be able to find out why in one tap.
-/// It is a row of its own rather than an app-bar action so a long name never
-/// pushes the title off the bar.
-class _GradePill extends ConsumerWidget {
-  const _GradePill();
+/// زرار «جدول المذاكرة» — حلّ مكان زرار السنة الدراسية في أول الرئيسية.
+///
+/// صغير زي الزرار القديم بالظبط، لكنه بيفتح جدول المذاكرة: الوصف، وضبط
+/// الفيتشر (أوقات المذاكرة، والتنبيه، والمسح). السنة الدراسية نفسها بقت في
+/// الهيدر جنب الاسم، فمش محتاجة زرار تاني في وش الصفحة.
+class _StudyPlanButton extends StatelessWidget {
+  const _StudyPlanButton();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final grade = ref.watch(currentSessionProvider)?.grade;
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    if (grade == null) return const SizedBox.shrink();
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Material(
@@ -434,18 +479,18 @@ class _GradePill extends ConsumerWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(999),
           onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const GradeScreen()),
+            MaterialPageRoute<void>(builder: (_) => const StudyPlanScreen()),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.menu_book_rounded,
+                Icon(Icons.event_note_rounded,
                     size: 18, color: theme.colorScheme.onSecondaryContainer),
                 const SizedBox(width: 8),
                 Text(
-                  '${Strings.gradeTitle}: ${Strings.gradeName(grade)}',
+                  Strings.studyPlanButton,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: theme.colorScheme.onSecondaryContainer,
                     fontWeight: FontWeight.w700,

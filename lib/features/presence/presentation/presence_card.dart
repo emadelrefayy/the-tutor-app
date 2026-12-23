@@ -22,13 +22,26 @@ class PresenceCard extends ConsumerWidget {
         snapshot.source == PresenceSource.unknown ||
         async.hasError;
 
-    final sameGrade = snapshot == null || session == null
+    // كل اللي أونلاين، مش صفّك بس.
+    //
+    // قبل كده الكارت كان بيفلتر على صف الطالب، فطالب صف أول ما كانش بيشوف
+    // أصحابه في صف تاني خالص، والكارت كان بيقول «مفيش حد» وهو فيه ٦ طلبة
+    // أونلاين. دلوقتي بنعرض الكل، وبنبدأ بصفّك، والصف مكتوب جنب الاسم في
+    // «شوف الكل».
+    final online = snapshot?.online ?? const <OnlineStudent>[];
+    final sameGrade = session == null
         ? const <OnlineStudent>[]
-        : snapshot.online.where((s) => s.grade == session.grade).toList();
-    final count = sameGrade.length;
+        : online.where((s) => s.grade == session.grade).toList();
+    final others = online.where((s) => s.grade != session?.grade).toList();
+    final ordered = [...sameGrade, ...others];
+    final count = online.length;
     final myIndex =
         sameGrade.indexWhere((s) => s.studentId == session?.studentId);
-    final names = sameGrade.take(3).map((s) => s.displayName).toList();
+    final names = ordered
+        .where((s) => s.studentId != session?.studentId)
+        .take(4)
+        .map((s) => s.displayName)
+        .toList();
 
     return Card(
       child: Padding(
@@ -84,7 +97,7 @@ class PresenceCard extends ConsumerWidget {
                   if (myIndex >= 0)
                     Expanded(
                       child: Text(
-                        'انت رقم ${myIndex + 1} من $count',
+                        'انت رقم ${myIndex + 1} من ${sameGrade.length} في صفك',
                         style: theme.textTheme.labelMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),
@@ -95,7 +108,7 @@ class PresenceCard extends ConsumerWidget {
                   // زر مضغوط زي كارت السلم: من غير المساحة الزايدة بتاعة
                   // الـTextButton الافتراضي.
                   TextButton(
-                    onPressed: () => _showAll(context, sameGrade),
+                    onPressed: () => _showAll(context, ordered, session?.grade),
                     style: TextButton.styleFrom(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       minimumSize: const Size(0, 32),
@@ -113,8 +126,12 @@ class PresenceCard extends ConsumerWidget {
     );
   }
 
-  /// كل اللي معاك في صفك، بالاسم.
-  void _showAll(BuildContext context, List<OnlineStudent> students) {
+  /// كل اللي أونلاين دلوقتي، بالاسم والصف — صفّك الأول.
+  void _showAll(
+    BuildContext context,
+    List<OnlineStudent> students,
+    int? myGrade,
+  ) {
     showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
@@ -130,7 +147,10 @@ class PresenceCard extends ConsumerWidget {
                 itemBuilder: (context, index) => ListTile(
                   leading: CircleAvatar(child: Text('${index + 1}')),
                   title: Text(students[index].displayName),
-                  subtitle: Text('الصف ${students[index].grade}'),
+                  subtitle: Text(
+                    'الصف ${students[index].grade}'
+                    '${students[index].grade == myGrade ? ' · معاك' : ''}',
+                  ),
                 ),
               ),
       ),
