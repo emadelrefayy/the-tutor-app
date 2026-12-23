@@ -99,8 +99,11 @@ def font(size):
     return ImageFont.load_default()
 
 
-def raised_text(canvas, text, fill, outline, y_shift=0, size=250):
-    """الرمز نفسه بارز: ظل غامق تحته + حد فاتح + اللون في النص."""
+def raised_text(canvas, text, fill, outline, y_shift=0, size=250, flat=False):
+    """الرمز نفسه بارز: ظل غامق تحته + حد فاتح + اللون في النص.
+
+    flat=True بيرسم الرمز عريان: من غير ظل ومن غير حد حواليه.
+    """
     w = canvas.size[0]
     layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
@@ -108,6 +111,11 @@ def raised_text(canvas, text, fill, outline, y_shift=0, size=250):
     box = d.textbbox((0, 0), text, font=f)
     x = (w - (box[2] - box[0])) / 2 - box[0]
     y = (w - (box[3] - box[1])) / 2 - box[1] + y_shift * SS
+
+    if flat:
+        # عريان: النص لوحده على الخلفية، مفيش حد ولا ظل حواليه.
+        d.text((x, y), text, font=f, fill=fill)
+        return Image.alpha_composite(canvas, layer)
 
     shadow = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     ImageDraw.Draw(shadow).text((x, y + 10 * SS), text, font=f, fill=(0, 0, 0, 90))

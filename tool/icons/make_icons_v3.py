@@ -33,6 +33,12 @@ LABELS = {
     "session": ("سيشن", "Session"),
 }
 
+def icon_math_flat():
+    """الموجب والسالب عريانين: الرمزين في نص الأيقونة من غير أي حد أو ظل حواليهم."""
+    c = M.tile((47, 123, 224), (22, 74, 160))
+    return M.raised_text(c, "+−", WHITE, None, size=175, flat=True)
+
+
 WHITE = (255, 255, 255, 255)
 INK = (26, 32, 44, 235)
 
@@ -72,10 +78,16 @@ def compose(fn, mode, sym_w=0.88, sym_h=0.56, sym_top=6):
     inner = (S - 2 * 26) * SS
     canvas = tile_img.copy()
     piece = fit(sym, inner * sym_w, inner * sym_h)
-    canvas.alpha_composite(piece, ((w - piece.size[0]) // 2, (26 + sym_top) * SS))
+    key = [k for k, val in M.ICONS.items() if val is fn][0]
+    y_off = (26 + sym_top) * SS
+    if mode == "plain":
+        # نسخة «رمز بس» المعتمدة (قرار عماد ٢٣/١٢): مفيش نص، فالرمز بيتوسّط
+        # في الأيقونة بالظبط — أفقي ورأسي.
+        y_off = (canvas.size[0] - piece.size[1]) // 2
+    canvas.alpha_composite(piece, ((w - piece.size[0]) // 2, y_off))
 
     if mode != "plain":
-        ar_text, en_text = LABELS[[k for k, v in M.ICONS.items() if v is fn][0]]
+        ar_text, en_text = LABELS[key]
         d = ImageDraw.Draw(canvas)
     if mode == "ar":
         size = 170 * SS
@@ -88,19 +100,21 @@ def compose(fn, mode, sym_w=0.88, sym_h=0.56, sym_top=6):
                direction="rtl", language="ar", stroke_width=int(6 * SS), stroke_fill=INK)
     if mode == "labeled":
         # العربي: أكبر مقاس يدخل في العرض
-        size = 92 * SS
+        # هامش آمن: أطول كلمة (رياضيات) لازم تفضل بعيدة عن حافة الأيقونة،
+        # ومسار الحد الغامق بيتحسب معاها.
+        size = 84 * SS
         while size > 24 * SS:
             f = ar(size)
-            if d.textlength(ar_text, font=f, direction="rtl", language="ar") <= inner * 0.94:
+            if d.textlength(ar_text, font=f, direction="rtl", language="ar") <= inner * 0.70:
                 break
             size -= 2 * SS
         d.text((w // 2, 372 * SS), ar_text, font=ar(size), fill=WHITE, anchor="mm",
                direction="rtl", language="ar", stroke_width=int(4.5 * SS), stroke_fill=INK)
         # الإنجليزي أصغر، ونفس الحد الغامق عشان يبان على أي لون
-        size = 46 * SS
+        size = 44 * SS
         while size > 18 * SS:
             f = en(size)
-            if d.textlength(en_text, font=f) <= inner * 0.86:
+            if d.textlength(en_text, font=f) <= inner * 0.78:
                 break
             size -= 2 * SS
         d.text((w // 2, 448 * SS), en_text, font=en(size), fill=(255, 255, 255, 240),
@@ -159,6 +173,8 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "/downloads/icons_v3"
     os.makedirs(os.path.join(out, "plain"), exist_ok=True)
     os.makedirs(os.path.join(out, "cards"), exist_ok=True)
+    # الرياضيات: الموجب والسالب عريانين بدل الرمز البارز بالحد الغامق.
+    M.ICONS["subject_math"] = icon_math_flat
     for key, fn in M.ICONS.items():
         ar_text, en_text = LABELS[key]
         lab = compose(fn, "labeled").resize((S, S), Image.LANCZOS)

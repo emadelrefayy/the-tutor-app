@@ -20,6 +20,7 @@ import 'package:exam_night/features/balance/domain/balance_repository.dart';
 import 'package:exam_night/features/balance/presentation/balance_controller.dart';
 import 'package:exam_night/features/balance/domain/student_balance.dart';
 import 'package:exam_night/features/content/domain/content_pack.dart';
+import 'package:exam_night/features/content/domain/subject_catalog.dart';
 import 'package:exam_night/features/content/presentation/content_pack_controller.dart';
 import 'package:exam_night/features/characters/presentation/avatar_controller.dart';
 import 'package:exam_night/features/characters/presentation/characters_controller.dart';
@@ -114,6 +115,19 @@ class _FakeSubmitter implements AttemptSubmitter {
         duplicate: false,
         capped: false,
       );
+}
+
+Future<void> _precacheSubjectIcons(WidgetTester tester, Finder root) async {
+  // أيقونات المواد بقت صور (رمز بس في حلة مدورة)، ولازم تتحمّل قبل
+  // الصورة وإلا بتطلع فاضية.
+  await tester.runAsync(() async {
+    for (final id in subjectCatalog.keys) {
+      final asset = subjectIconAsset(id);
+      if (asset == null) continue;
+      await precacheImage(AssetImage(asset), tester.element(root));
+    }
+  });
+  await tester.pumpAndSettle();
 }
 
 Future<void> _shoot(WidgetTester tester, String path) async {
@@ -222,6 +236,7 @@ void main() {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, 140));
       await tester.pumpAndSettle();
     }
+    await _precacheSubjectIcons(tester, find.byType(MaterialApp).first);
     await _shoot(tester, out);
   }
 
@@ -263,6 +278,7 @@ void main() {
     // نفتح قائمة «المادة» عشان الأسماء تبان كلها في صورة واحدة.
     await tester.tap(find.text('كل المواد'));
     await tester.pumpAndSettle();
+    await _precacheSubjectIcons(tester, find.byType(MaterialApp).first);
     await _shoot(tester, out);
   }
 

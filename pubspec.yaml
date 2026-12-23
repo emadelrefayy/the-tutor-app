@@ -61,6 +61,8 @@ flutter:
 
   assets:
     - assets/icon/
+    # أيقونات المواد المعتمدة (رمز بس، متوسّط في حلة مدورة).
+    - assets/subjects/
     - assets/content/
     - assets/questions/
     - assets/characters/

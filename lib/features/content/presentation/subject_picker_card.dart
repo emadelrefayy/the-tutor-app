@@ -14,6 +14,7 @@ import '../../school/presentation/school_type_controller.dart';
 import '../domain/content_pack.dart';
 import '../domain/curriculum.dart';
 import 'content_pack_controller.dart';
+import 'subject_icon.dart';
 
 /// What the device knows about the server's pack when the card is drawn.
 enum OfferingSync {
@@ -343,12 +344,9 @@ class _SubjectRow extends StatelessWidget {
 
     return Row(
       children: [
-        Icon(
-          subjectIcon(offering.subjectId),
-          size: 20,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-        const SizedBox(width: 8),
+        // أيقونة المادة المعتمدة: رمز في حلة مدورة، والاسم في الكارت جنبها.
+        SubjectIcon(offering.subjectId, size: 40),
+        const SizedBox(width: 10),
         // اسم طويل («تكنولوجيا المعلومات») بيلف بدل ما يزق الزرار برة الكارت.
         Expanded(
           child: Column(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'kid_palette.dart';
+
 /// ألوان التطبيق وشكله، في فرعين: لايت ودارك.
 ///
 /// كل لون في التطبيق لازم ييجي من هنا (أو من `Theme.of(context)`)، مفيش لون
@@ -49,21 +51,23 @@ class AppTheme {
   /// لايت «إيدج». الهيكسات منقولة حرفيًا من جدول العميل.
   static const ColorScheme lightScheme = ColorScheme(
     brightness: Brightness.light,
-    // أزرق أساسي: للنصوص والأيقونات والعناوين.
-    primary: Color(0xFF0C59A4),
+    // أزرق اللعب الزاهي (٢٣/١٢/٢٠٢٦): بالِت الأطفال، مش الأزرق المكتبي
+    // القديم. النص عليه أبيض بتباين ٥٫٦٧:١.
+    primary: KidPalette.playBlue,
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFE1F1FC),
-    onPrimaryContainer: Color(0xFF0B4C8A),
-    // سماوي: التفاصيل والتقدّم والرسوم.
-    secondary: Color(0xFF1B9DE2),
-    onSecondary: Color(0xFF04283C),
-    secondaryContainer: Color(0xFFDDF2FB),
-    onSecondaryContainer: Color(0xFF0B5A85),
-    // أخضر: المكافآت والنقاط.
-    tertiary: Color(0xFF2E9E43),
-    onTertiary: Color(0xFFFFFFFF),
-    tertiaryContainer: Color(0xFFE6F7E6),
-    onTertiaryContainer: Color(0xFF22713A),
+    primaryContainer: KidPalette.blueTint,
+    onPrimaryContainer: KidPalette.blueTintText,
+    // أزرق البحر: الدرجة اللي جنبه على العجلة — التفاصيل والتقدّم.
+    secondary: KidPalette.seaBlue,
+    onSecondary: Color(0xFFFFFFFF),
+    secondaryContainer: KidPalette.seaTint,
+    onSecondaryContainer: KidPalette.seaTintText,
+    // أخضر الورق: المكافآت والنقاط. النص عليه غامق، مش أبيض.
+    tertiary: KidPalette.leafGreen,
+    // النص على الأخضر الغامق (٦٫٢٥:١) — الأخضر الفاتح مع الأبيض مش مقروء.
+    onTertiary: KidPalette.ink,
+    tertiaryContainer: KidPalette.greenTint,
+    onTertiaryContainer: KidPalette.greenTintText,
     // خلفية الشاشة.
     surface: Color(0xFFF3F8FE),
     onSurface: Color(0xFF0B2A4A),
@@ -106,11 +110,11 @@ class AppTheme {
     onPrimary: Color(0xFF101B24),
     primaryContainer: Color(0xFF2B3A46),
     onPrimaryContainer: Color(0xFFCFE6F7),
-    secondary: Color(0xFF6FB3DC),
+    secondary: KidPalette.turquoiseDark,
     onSecondary: Color(0xFF101D26),
     secondaryContainer: Color(0xFF2C3944),
     onSecondaryContainer: Color(0xFFA8D6F0),
-    tertiary: Color(0xFF9BE3A8),
+    tertiary: KidPalette.leafGreenDark,
     onTertiary: Color(0xFF12261A),
     tertiaryContainer: Color(0xFF2A3A2F),
     onTertiaryContainer: Color(0xFFA9E7B4),
@@ -211,6 +215,51 @@ class AppTheme {
           ),
         ),
       ),
+      // باقي أنواع الأزرار: نفس عيلة الأزرق، عشان الشاشة الواحدة درجاتها
+      // متقاربة. الحد والنص أزرق اللعب (٥٫٦٧:١ على الكارت الأبيض).
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: scheme.primary,
+          side: BorderSide(color: scheme.primary, width: 1.6),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: _fallback,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: scheme.primary,
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: _fallback,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: scheme.surfaceContainerLowest,
+          foregroundColor: scheme.primary,
+          elevation: 3,
+          shadowColor: scheme.primary.withValues(alpha: 0.35),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          textStyle: TextStyle(
+            fontFamily: fontFamily,
+            fontFamilyFallback: _fallback,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: scheme.surfaceContainer,
@@ -307,20 +356,20 @@ class EdgeColors extends ThemeExtension<EdgeColors> {
   final Color chipActive;
   final Color onChipActive;
 
-  /// لايت: الزر الممتلئ = الأزرق الأساسي، ونصه أبيض (تباين 7:1 في جدول العميل).
+  /// لايت: الزر الممتلئ = أزرق اللعب الزاهي، ونصه أبيض (٥٫٦٧:١).
   static const EdgeColors light = EdgeColors(
-    filledButton: Color(0xFF0C59A4),
+    filledButton: KidPalette.playBlue,
     onFilledButton: Color(0xFFFFFFFF),
-    chipActive: Color(0xFF0C59A4),
+    chipActive: KidPalette.playBlue,
     onChipActive: Color(0xFFFFFFFF),
   );
 
-  /// دارك: الزر الممتلئ #1A5E9E ونصه #F4FBFF (8.8:1)، مش #7CC4F2.
+  /// دارك: نفس أزرق اللعب بس أفتح شوية عشان يبان على الغامق (٤٫٨٢:١).
   static const EdgeColors dark = EdgeColors(
-    filledButton: Color(0xFF1A5E9E),
-    onFilledButton: Color(0xFFF4FBFF),
-    chipActive: Color(0xFF1A5E9E),
-    onChipActive: Color(0xFFF4FBFF),
+    filledButton: KidPalette.playBlueDark,
+    onFilledButton: Color(0xFFFFFFFF),
+    chipActive: KidPalette.playBlueDark,
+    onChipActive: Color(0xFFFFFFFF),
   );
 
   /// الألوان دي للقراءة من أي ويدجت: `EdgeColors.of(context).onFilledButton`.

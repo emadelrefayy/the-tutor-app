@@ -10,6 +10,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:exam_night/core/di/providers.dart';
+import 'package:exam_night/core/l10n/strings.dart';
 import 'package:exam_night/core/storage/file_store.dart';
 import 'package:exam_night/core/storage/key_value_store.dart';
 import 'package:exam_night/core/theme/app_theme.dart';
@@ -87,6 +88,13 @@ class _ShotAuth implements AuthRepository {
   }) async {}
   @override
   Future<void> signOut() async {}
+  @override
+  Future<StudentSession> updateName({
+    required StudentSession session,
+    required String name,
+  }) async =>
+      session;
+
 }
 
 class _FakeSubmitter implements AttemptSubmitter {
@@ -198,7 +206,9 @@ void main() {
     await container.read(avatarProvider.notifier).choose('salim');
     await tester.pumpAndSettle();
     if (openMeTab) {
-      await tester.tap(find.text('أنا').last);
+      // اسم التاب من `Strings` نفسه مش مكتوب هنا، عشان لو الاسم اتغيّر
+      // الاختبار يفضل ماشي مع التطبيق.
+      await tester.tap(find.text(Strings.tabMe).last);
       await tester.pumpAndSettle();
     }
     if (scrollToTerms) {
