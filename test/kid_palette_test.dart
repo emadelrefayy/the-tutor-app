@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:exam_night/core/theme/app_theme.dart';
 import 'package:exam_night/core/theme/kid_palette.dart';
+import 'package:exam_night/features/content/domain/subject_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -97,6 +98,23 @@ void main() {
         final ratio = contrastRatio(colors[0], colors[1]);
         expect(ratio, greaterThanOrEqualTo(4.5),
             reason: '$name = ${ratio.toStringAsFixed(2)}:1');
+      });
+    });
+  });
+
+
+  group('ألوان المواد (الأيقونة المؤقتة)', () {
+    test('كل لون مادة مقروء مع رمز أبيض (٣:١ على الأقل)', () {
+      subjectAccent.forEach((id, color) {
+        final ratio = contrastRatio(Colors.white, color);
+        expect(ratio, greaterThanOrEqualTo(3.0),
+            reason: '$id = ${ratio.toStringAsFixed(2)}:1');
+      });
+    });
+
+    test('كل مادة في الكتالوج عندها صورة أيقونة', () {
+      subjectCatalog.forEach((id, entry) {
+        expect(entry.asset, isNotNull, reason: '$id مالوش صورة');
       });
     });
   });

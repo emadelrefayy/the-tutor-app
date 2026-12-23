@@ -4,13 +4,11 @@ import '../domain/subject_catalog.dart';
 
 /// أيقونة المادة اللي الطالب بيشوفها.
 ///
-/// **الرمز المصوّر موقوف مؤقتًا** (٢٣/١٢/٢٠٢٦): عماد رفض طقم الصور كله
-/// («مش حلوه الأيقونات دي... هات أشكال عدلة»)، فالشاشات مش بتعرضه لحد ما
-/// الطقم الجديد يتعتمد. السلوك الآمن دلوقتي: دايرة بلون المادة وجوّاها رمز
-/// Material أبيض — واضح على ٤٠ و٦٤ بكسل ومش محتاج صور.
+/// الصورة المعتمدة (v6): رمز أبيض في حلة مدورة مبهجة، بإضاءة من فوق شمال
+/// وطبقة جلوس — قرار عماد ٢٣/١٢/٢٠٢٦ («استخدم أول صورة دي مع الحركة»).
 ///
-/// لما الطقم الجديد يتعتمد: نرجّع الصورة من [subjectIconAsset] هنا وبس،
-/// من غير ما نلمس أي شاشة.
+/// لو مادة مش في الكتالوج (مادة جديدة من السيرفر) بنرجع للدايرة والرمز
+/// المؤقت، عشان الشاشة متبقاش فاضية.
 class SubjectIcon extends StatelessWidget {
   const SubjectIcon(this.subjectId, {super.key, this.size = 40});
 
@@ -19,6 +17,17 @@ class SubjectIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final asset = subjectIconAsset(subjectId);
+    if (asset != null) {
+      // الحلة والحواف المدورة جوّه الصورة نفسها، فمفيش قص هنا.
+      return Image.asset(
+        asset,
+        width: size,
+        height: size,
+        filterQuality: FilterQuality.medium,
+        excludeFromSemantics: true,
+      );
+    }
     return Container(
       width: size,
       height: size,

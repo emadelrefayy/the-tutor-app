@@ -72,11 +72,11 @@ const Map<String, Color> subjectAccent = {
   'islamic_religion': Color(0xFF1F9D55),
   'math': Color(0xFF2F6FE0),
   'english': Color(0xFF0B8FD6),
-  'science': Color(0xFFD98324),
+  'science': Color(0xFFC46F12),
   'social_studies': Color(0xFFB5793F),
   'ict': Color(0xFF4A5B78),
   'art': Color(0xFFE4576E),
-  'ladder': Color(0xFFD9A21B),
+  'ladder': Color(0xFFB5850F),
   'session': Color(0xFF2FA36B),
 };
 
