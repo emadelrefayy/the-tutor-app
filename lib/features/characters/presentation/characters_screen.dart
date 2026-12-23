@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../content/domain/subject_catalog.dart';
+import '../../school/presentation/school_type_controller.dart';
+
 import '../../../core/errors/server_error_log.dart';
 
 import '../../../core/l10n/strings.dart';
@@ -167,8 +170,9 @@ class CharactersScreen extends ConsumerWidget {
                                         if (character.subject.isNotEmpty) ...[
                                           const SizedBox(height: 6),
                                           _SubjectChip(
-                                            label: _subjectLabel(
+                                            label: subjectName(
                                               character.subject,
+                                              ref.watch(schoolTypeProvider),
                                             ),
                                           ),
                                         ],
@@ -226,30 +230,6 @@ class CharactersScreen extends ConsumerWidget {
       case CharacterMood.celebrating:
         return 'بيحتفل';
     }
-  }
-}
-
-/// اسم المادة بالعربي جوه معرض الشخصيات.
-String _subjectLabel(String key) {
-  switch (key) {
-    case 'arabic':
-      return 'عربي';
-    case 'islamic_religion':
-      return 'تربية دينية';
-    case 'math':
-      return 'رياضيات';
-    case 'english':
-      return 'إنجليزي';
-    case 'science':
-      return 'علوم';
-    case 'social_studies':
-      return 'دراسات';
-    case 'ict':
-      return 'تكنولوجيا المعلومات';
-    case 'art':
-      return 'رسم';
-    default:
-      return '';
   }
 }
 

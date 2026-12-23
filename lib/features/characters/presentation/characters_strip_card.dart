@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../content/domain/subject_catalog.dart';
+import '../../school/presentation/school_type_controller.dart';
+
 import '../../../core/l10n/strings.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../domain/character.dart';
@@ -39,11 +42,17 @@ class _CharactersStripCardState extends ConsumerState<CharactersStripCard> {
     // أسماء المواد بالعربي من البنك. «general» مش اسم مادة، فمابنعرضهاش.
     final subjects =
         ref.watch(schoolPackProvider).valueOrNull?.subjects ?? const [];
-    String subjectName(String id) {
+    // الاسم من الكتالوج (وهو بيتبع نوع المدرسة)، والسيرفر بديل للمواد الجديدة.
+    // «general» مش مادة، فبيرجع فاضي والشيب مش بيتعرض.
+    String nameOf(String id) {
+      String? fromServer;
       for (final subject in subjects) {
-        if (subject.id == id) return subject.name;
+        if (subject.id == id) fromServer = subject.name;
       }
-      return '';
+      if (!subjectCatalog.containsKey(id) && (fromServer ?? '').isEmpty) {
+        return '';
+      }
+      return subjectName(id, ref.watch(schoolTypeProvider), fallback: fromServer);
     }
 
     if (characters.isEmpty) return const SizedBox.shrink();
@@ -104,7 +113,7 @@ class _CharactersStripCardState extends ConsumerState<CharactersStripCard> {
                     Expanded(
                       child: _Slot(
                         character: character,
-                        subjectName: subjectName(character.subject),
+                        subjectName: nameOf(character.subject),
                         size: figureSize,
                         // السهم على أول خانة بس (سليم)، وبيظهر لما يكون فيه
                         // لبس تاني مش واقف في الصف أصلًا.

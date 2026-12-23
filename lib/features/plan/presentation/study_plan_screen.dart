@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../school/domain/school_type.dart';
+import '../../school/presentation/school_type_controller.dart';
+
 import '../domain/study_plan.dart';
 import 'study_plan_controller.dart';
 
@@ -198,7 +201,7 @@ class _SessionRow extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      session.subject.label,
+                      session.subject.labelFor(ref.watch(schoolTypeProvider)),
                       style: theme.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.w800,
                       ),
@@ -236,7 +239,7 @@ void _openSessionSheet(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${session.subject.label} · ${studyDayNames[session.day]} · ${studyTimeText(session.startMinutes)}',
+            '${session.subject.labelFor(ref.watch(schoolTypeProvider))} · ${studyDayNames[session.day]} · ${studyTimeText(session.startMinutes)}',
             textAlign: TextAlign.center,
             style: Theme.of(sheetContext)
                 .textTheme
@@ -316,6 +319,7 @@ class _AddStudySessionScreenState extends ConsumerState<AddStudySessionScreen> {
             Expanded(
               child: switch (_step) {
                 0 => _SubjectStep(
+                    school: ref.watch(schoolTypeProvider),
                     onPick: (subject) => setState(() {
                       _subject = subject;
                       _step = 1;
@@ -351,7 +355,9 @@ class _AddStudySessionScreenState extends ConsumerState<AddStudySessionScreen> {
 }
 
 class _SubjectStep extends StatelessWidget {
-  const _SubjectStep({required this.onPick});
+  const _SubjectStep({required this.school, required this.onPick});
+
+  final SchoolType? school;
 
   final ValueChanged<StudySubject> onPick;
 
@@ -368,7 +374,7 @@ class _SubjectStep extends StatelessWidget {
           _BigTile(
             color: Color(subject.color),
             icon: subject.icon,
-            label: subject.label,
+            label: subject.labelFor(school),
             onTap: () => onPick(subject),
           ),
       ],

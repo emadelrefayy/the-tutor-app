@@ -16,6 +16,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 SIZE = 512
 SS = 4  # supersampling للرسم الناعم
 
+# لو NO_TILE، القاعدة بترجع شفافة عشان نطلع الرمز لوحده.
+NO_TILE = False
+LAST_TILE = None
+
 
 def lerp(a, b, t):
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
@@ -39,7 +43,10 @@ def rounded_mask(size, radius):
 
 def tile(top, bottom, pad=26, corner=0.22):
     """القاعدة: مربع مدوّر بتدرّج، لمعة من فوق، وظل ناعم تحته."""
+    global LAST_TILE
     w = SIZE * SS
+    if NO_TILE:
+        return Image.new("RGBA", (w, w), (0, 0, 0, 0))
     canvas = Image.new("RGBA", (w, w), (0, 0, 0, 0))
     inner = w - pad * 2
     r = int(inner * corner)
@@ -77,6 +84,7 @@ def tile(top, bottom, pad=26, corner=0.22):
         body, Image.composite(edge, Image.new("RGBA", (inner, inner), (0, 0, 0, 0)), mask))
 
     canvas.paste(body, (pad, pad), body)
+    LAST_TILE = canvas
     return canvas
 
 

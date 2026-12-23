@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../school/presentation/school_type_controller.dart';
+
 import '../../../core/l10n/strings.dart';
 import '../domain/study_plan.dart';
 import 'study_plan_controller.dart';
@@ -64,9 +66,10 @@ class StudyPlanCard extends ConsumerWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      next.subject.label == ''
+                      next.subject.labelFor(ref.watch(schoolTypeProvider)) ==
+                              ''
                           ? ''
-                          : 'النهاردة: ${next.subject.label} · ${studyTimeText(next.startMinutes)}',
+                          : 'النهاردة: ${next.subject.labelFor(ref.watch(schoolTypeProvider))} · ${studyTimeText(next.startMinutes)}',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),

@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n/bidi_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../content/domain/subject_catalog.dart';
+import '../../school/presentation/school_type_controller.dart';
+
 import '../../auth/presentation/auth_controller.dart';
 import '../../content/domain/curriculum.dart';
 import '../../content/presentation/content_pack_controller.dart';
@@ -96,7 +99,8 @@ class _JoinOrCreateScreenState extends ConsumerState<_JoinOrCreateScreen> {
                 for (final id in subjects)
                   DropdownMenuItem<String?>(
                     value: id,
-                    child: Text(subjectNames[id] ?? id),
+                    child: Text(subjectName(id, ref.watch(schoolTypeProvider),
+                        fallback: subjectNames[id])),
                   ),
               ],
               onChanged: (v) => setState(() => _subject = v),

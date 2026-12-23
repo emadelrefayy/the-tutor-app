@@ -6,6 +6,9 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../content/domain/subject_catalog.dart';
+import '../../school/domain/school_type.dart';
+
 /// مواد المدرسة اللي الطالب بيلاقيها في الجدول.
 ///
 /// الاسم اللي بيتعرض، والأيقونة، واللون — كلهم ثابتين عشان الطفل من أولى
@@ -13,16 +16,20 @@ import 'package:flutter/material.dart';
 enum StudySubject {
   // رياضيات الأول: هو أول مادة بيدور عليها الطفل، وبيطلع أول مربع في الشاشة
   // (فوق يمين في RTL).
-  math('رياضيات', Icons.calculate, 0xFF43A047),
-  arabic('عربي', Icons.menu_book, 0xFF1E88E5),
-  science('علوم', Icons.science, 0xFFF4511E),
-  english('إنجليزي', Icons.translate, 0xFF00897B),
-  studies('دراسات', Icons.public, 0xFF6D4C41),
-  religion('دين', Icons.mosque, 0xFF3949AB);
+  math('math', Icons.calculate, 0xFF43A047),
+  arabic('arabic', Icons.menu_book, 0xFF1E88E5),
+  science('science', Icons.science, 0xFFF4511E),
+  english('english', Icons.translate, 0xFF00897B),
+  studies('social_studies', Icons.public, 0xFF6D4C41),
+  religion('islamic_religion', Icons.mosque, 0xFF3949AB);
 
-  const StudySubject(this.label, this.icon, this.color);
+  const StudySubject(this.subjectId, this.icon, this.color);
 
-  final String label;
+  /// معرّف المادة في المنهج والبنك. منه بييجي الاسم، من مكان واحد.
+  final String subjectId;
+
+  /// الاسم اللي الطالب بيشوفه: عربي في الحكومة وإنجليزي في اللغات.
+  String labelFor(SchoolType? school) => subjectName(subjectId, school);
 
   /// أيقونة المادة: الطفل بيعرفها من الشكل قبل ما يقرا الاسم.
   final IconData icon;

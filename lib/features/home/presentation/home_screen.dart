@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../content/domain/subject_catalog.dart';
+
 import '../../../core/di/providers.dart';
 import '../../balance/presentation/balance_card.dart';
 import '../../balance/presentation/balance_controller.dart';
@@ -526,11 +528,15 @@ class _MyPictureCard extends ConsumerWidget {
     // تحت الاسم عشان الطالب يفرّق بينهم.
     final subjects = ref.watch(contentPackProvider).valueOrNull?.subjects ??
         const <Subject>[];
-    String subjectName(String id) {
+    String nameOf(String id) {
+      String? fromServer;
       for (final s in subjects) {
-        if (s.id == id) return s.name;
+        if (s.id == id) fromServer = s.name;
       }
-      return '';
+      if (!subjectCatalog.containsKey(id) && (fromServer ?? '').isEmpty) {
+        return '';
+      }
+      return subjectName(id, ref.watch(schoolTypeProvider), fallback: fromServer);
     }
 
     final nameCount = <String, int>{};
@@ -571,7 +577,7 @@ class _MyPictureCard extends ConsumerWidget {
                     character: c,
                     selected: c.id == current,
                     subtitle: (nameCount[c.name] ?? 0) > 1
-                        ? subjectName(c.subject)
+                        ? nameOf(c.subject)
                         : null,
                     onTap: () => ref.read(avatarProvider.notifier).choose(c.id),
                   ),

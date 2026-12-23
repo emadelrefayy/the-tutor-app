@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/subject_catalog.dart';
+
 import '../../../core/errors/app_failure.dart';
 import '../../../core/l10n/strings.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -224,6 +226,11 @@ class _BodyState extends ConsumerState<_Body> {
               padding: const EdgeInsets.only(bottom: 8),
               child: _SubjectRow(
                 offering: offering,
+                name: subjectName(
+                  offering.subjectId,
+                  ref.watch(schoolTypeProvider),
+                  fallback: offering.subjectName,
+                ),
                 sync: widget.sync,
                 languageStandIn: widget.languageSchool &&
                     widget.pack.isArabicStandIn(
@@ -310,12 +317,16 @@ class _TermSwitch extends StatelessWidget {
 class _SubjectRow extends StatelessWidget {
   const _SubjectRow({
     required this.offering,
+    required this.name,
     required this.sync,
     required this.languageStandIn,
     required this.onTap,
   });
 
   final SubjectOffering offering;
+
+  /// الاسم اللي بيتعرض: من الكتالوج حسب نوع المدرسة.
+  final String name;
   final OfferingSync sync;
   final bool languageStandIn;
   final VoidCallback? onTap;
@@ -343,7 +354,7 @@ class _SubjectRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(offering.subjectName, style: theme.textTheme.bodyLarge),
+              Text(name, style: theme.textTheme.bodyLarge),
               if (languageStandIn)
                 Text(
                   Strings.offeringsLanguageStandIn,
@@ -395,14 +406,4 @@ class _SubjectRow extends StatelessWidget {
 ///
 /// Icons, never emoji or letters: the app's font has no emoji, so a character
 /// that is missing from it paints as an empty box on a phone.
-IconData subjectIcon(String subjectId) => switch (subjectId) {
-      'arabic' => Icons.menu_book_rounded,
-      'islamic_religion' => Icons.auto_stories_rounded,
-      'math' => Icons.calculate_rounded,
-      'english' => Icons.translate_rounded,
-      'science' => Icons.science_rounded,
-      'social_studies' => Icons.public_rounded,
-      'ict' => Icons.computer_rounded,
-      'art' => Icons.palette_rounded,
-      _ => Icons.book_rounded,
-    };
+
