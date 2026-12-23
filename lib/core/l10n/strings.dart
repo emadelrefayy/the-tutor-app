@@ -106,9 +106,16 @@ class Strings {
   static const String inviteNote = 'ابعتلهم رابط التحميل، واللي يجمع أكتر جنيه يكسب.';
   static const String inviteSend = 'ابعت رابط التحميل';
 
-  /// رابط التحميل اللي بيتشارك. بيتغير لما الريبو يتحول private.
+  /// رابط التحميل الوحيد في التطبيق كله.
+  ///
+  /// ده المصدر الواحد لأي لينك تحميل: كارت الدعوة في الرئيسية وكارت
+  /// «شارك اللعبة» في الإعدادات بيقروا منه الاتنين. قبل كده كانوا لينكين
+  /// مختلفين، وواحد منهم كان بيقدّم نسخة قديمة (0.1.0) والناس بتنزّلها.
+  ///
+  /// `releases/latest` بيفتح على آخر إصدار منشور في ريبو التحميلات، فمش
+  /// محتاجين نغيّر الرابط مع كل نسخة — وممنوع نكتب tag ثابت هنا.
   static const String downloadUrl =
-      'https://github.com/emadelrefayy/the-tutor-app/releases/download/apk-build-20261221b/app-release-arm64.apk';
+      'https://github.com/emadelrefayy/the-tutor-downloads/releases/latest';
   static const String inviteMessage =
       'جرّب لعبة ليلة الامتحان — أسئلة من المنهج وجنيهات. نزّلها من هنا:';
   static const String characterKnowMore = 'اعرف أكتر';
@@ -213,7 +220,7 @@ class Strings {
   /// نص المشاركة: جملة قصيرة + لينك التحميل.
   static const String shareGameText =
       'العب «ذا تيوتور» — أسئلة من كتب الوزارة المصرية. نزّلها من هنا: '
-      'https://github.com/emadelrefayy/the-tutor-downloads/releases/latest';
+      '$downloadUrl';
 
   /// تقدّم التحميل المجزّأ: «نزّل ٣٠٠٠ من ٨٨٧٤».
   static String contentDownloadProgress(int done, int total) =>
