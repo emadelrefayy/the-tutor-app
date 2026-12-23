@@ -253,14 +253,14 @@ def icon_science():
 
 
 def icon_social():
-    c = tile((201, 138, 62), (142, 90, 31))
+    c = tile((226, 152, 92), (176, 102, 50))
 
     def globe(d):
         d.ellipse((118 * SS, 118 * SS, 394 * SS, 394 * SS), fill=(255, 255, 255, 255))
 
     c = shape(c, globe)
     d = ImageDraw.Draw(c)
-    ink = (142, 90, 31, 255)
+    ink = (150, 84, 38, 255)
     d.ellipse((118 * SS, 118 * SS, 394 * SS, 394 * SS), outline=ink, width=6 * SS)
     d.ellipse((196 * SS, 118 * SS, 316 * SS, 394 * SS), outline=ink, width=6 * SS)
     d.line((118 * SS, 256 * SS, 394 * SS, 256 * SS), fill=ink, width=6 * SS)
@@ -292,20 +292,22 @@ def icon_art():
     c = tile((239, 90, 90), (185, 58, 58))
 
     def palette(d):
-        d.ellipse((110 * SS, 140 * SS, 400 * SS, 400 * SS), fill=(255, 255, 255, 255))
-        d.ellipse((250 * SS, 250 * SS, 330 * SS, 330 * SS), fill=(185, 58, 58, 255))
+        d.ellipse((96 * SS, 118 * SS, 386 * SS, 388 * SS), fill=(255, 255, 255, 255))
+        d.ellipse((222 * SS, 232 * SS, 286 * SS, 296 * SS), fill=(185, 58, 58, 255))
 
     c = shape(c, palette)
     d = ImageDraw.Draw(c)
-    for (cx, cy, col) in ((180, 210, (245, 158, 11)), (250, 186, (47, 123, 224)),
-                          (330, 210, (31, 169, 91)), (196, 300, (23, 169, 224))):
+    for (cx, cy, col) in ((170, 196, (245, 158, 11)), (246, 172, (47, 123, 224)),
+                          (326, 200, (31, 169, 91)), (176, 296, (23, 169, 224))):
         d.ellipse(((cx - 26) * SS, (cy - 26) * SS, (cx + 26) * SS, (cy + 26) * SS),
                   fill=col + (255,))
-    # فرشاة
-    d.line((330 * SS, 340 * SS, 420 * SS, 430 * SS), fill=(255, 255, 255, 255),
-           width=26 * SS)
-    d.polygon([(420 * SS, 430 * SS), (386 * SS, 402 * SS), (410 * SS, 380 * SS)],
-              fill=(255, 255, 255, 255))
+
+    # فرشاة رسم: يد خشب + حلقة معدنية + شعرية مدبّبة على الباليتة
+    d.line((452 * SS, 474 * SS, 378 * SS, 400 * SS), fill=(216, 160, 88, 255), width=34 * SS)
+    d.ellipse((424 * SS, 446 * SS, 482 * SS, 504 * SS), fill=(216, 160, 88, 255))
+    d.line((378 * SS, 400 * SS, 344 * SS, 366 * SS), fill=(206, 214, 226, 255), width=42 * SS)
+    d.polygon([(359 * SS, 351 * SS), (282 * SS, 288 * SS), (268 * SS, 302 * SS),
+               (329 * SS, 381 * SS)], fill=(56, 56, 70, 255))
     return c
 
 
