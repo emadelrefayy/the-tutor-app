@@ -148,6 +148,9 @@ void main() {
     test('رقم البناء بيتقرا من tag بـ- ومن tag بـ+', () {
       expect(AppRelease.versionCodeFromTag('v0.3.6-9'), 9);
       expect(AppRelease.versionCodeFromTag('v0.3.6+9'), 9);
+      // الشكل الرسمي بقى بالشرطة، والـ+ لسه بيتقرا للنسخ القديمة.
+      expect(AppRelease.versionCodeFromTag('v0.3.7-11'), 11);
+      expect(AppRelease.versionCodeFromTag('v0.3.7+11'), 11);
       expect(AppRelease.versionCodeFromTag('0.3.6+9'), 9);
       expect(AppRelease.versionCodeFromTag('v1.2.3-12'), 12);
       // اللي مش فيه رقم بناء مش إصدار نقدر نقارنه.

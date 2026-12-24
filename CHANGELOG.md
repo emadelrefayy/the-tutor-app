@@ -9,6 +9,10 @@
 - **تست جديد** `test/version_match_test.dart`: بيتأكد إن `AppConfig.appVersion` = الرقم اللي في `pubspec.yaml` (كانوا مكانين منفصلين وبيختلفوا بصمت).
 - **`docs/db-quality-plan.md`**: خطة جودة بنك الأسئلة (موثّقة، مش منفّذة).
 
+**شكل الأسماء:** اسم الملف والتاج بقوا بالشرطة `-` (`v0.3.7-11` · `the-tutor-0.3.7-11.apk`)،
+والعلامة `+` بقت جوه التطبيق بس (`versionName+versionCode`) ومش بتظهر في أي لينك.
+الـparser بيقرا الشكلين، وفي تست بيغطيهم الاتنين.
+
 **البناء:** GitHub Actions (run 51647594390، sha `141fedd`) — 72,231,801 بايت،
 sha256 `b6fac1b7dd33ddefa421991689e0e26ba2b89b8a5c0d10d731e23acff7949d12`،
 `libapp.so` للتلات معماريات + أصول المواد، versionCode 11 / versionName 0.3.7.
