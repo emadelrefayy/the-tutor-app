@@ -44,11 +44,45 @@ jobs:
       #   SUPABASE_URL, SUPABASE_ANON_KEY
       # Without them the build still succeeds and the app shows the "not
       # configured" screen.
+      # مفتاح التوقيع الثابت: من غيره كل بناء بيطلع بمفتاح مختلف، والأندرويد
+      # بيرفض التحديث فوق نسخة موقّعة بمفتاح تاني.
+      - name: Write the release keystore
+        run: |
+          if [ -z "${{ secrets.KEYSTORE_BASE64 }}" ]; then
+            echo "::error::KEYSTORE_BASE64 مش موجود — البناء هيطلع موقّع بالديبج ومش هيعمل أبديت"
+            exit 1
+          fi
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/upload-keystore.jks
+          ls -l android/app/upload-keystore.jks
+
       - name: Build the release APK
+        env:
+          KEYSTORE_PATH: upload-keystore.jks
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           flutter build apk --release \
             --dart-define=SUPABASE_URL="${{ secrets.SUPABASE_URL }}" \
             --dart-define=SUPABASE_ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}"
+
+      - name: Check the APK is signed with the release key
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | head -1)
+          "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/certs.txt
+          if grep -q "CN=Android Debug" /tmp/certs.txt; then
+            echo "::error::الـAPK موقّع بمفتاح الديبج — التحديث مش هيشتغل"
+            exit 1
+          fi
+          # بصمة المفتاح الثابت اللي المفروض كل نسخة تطلع بيها
+          WANT=e4fc7204f4fe9c1c9f0d1c15989e7c73a4a2dfd7fbebd4653c3408f8c90a6439
+          GOT=$(grep -i "certificate SHA-256 digest" /tmp/certs.txt | head -1 | awk '{print tolower($NF)}')
+          echo "بصمة التوقيع: $GOT"
+          if [ "$GOT" != "$WANT" ]; then
+            echo "::error::بصمة التوقيع مش مطابقة للمفتاح الثابت"
+            exit 1
+          fi
 
       - name: Upload the APK
         uses: actions/upload-artifact@v4

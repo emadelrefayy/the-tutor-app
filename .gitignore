@@ -61,3 +61,8 @@ __pycache__/
 # Live integration scripts: they write to the real database and are run locally
 # by hand, never from the repo or CI.
 test_live/
+
+# مفتاح توقيع الريليز — ممنوع يدخل الريبو
+android/app/upload-keystore.jks
+*.jks
+*.keystore

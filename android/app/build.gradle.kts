@@ -37,11 +37,40 @@ android {
         versionName = flutter.versionName
     }
 
+    // مفتاح التوقيع الثابت للريليز.
+    //
+    // قبل كده كنا بنوقّع بمفتاح الديبج، ومفتاح الديبج بيتولّد جديد على كل
+    // ماكينة وكل رنر من رنرات GitHub — يعني كل نسخة كانت بمفتاح مختلف،
+    // والأندرويد بيرفض ينصّب نسخة فوق تطبيق موقّع بمفتاح تاني
+    // (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`)، فالتحديث من جوه اللعبة كان
+    // بيقول «اتعمل» والتطبيق بيفضل زي ما هو.
+    //
+    // الملف بييجي من secret في الوركفلو (`KEYSTORE_BASE64` بيتفك هنا)،
+    // والباسوردات من متغيرات البيئة. لو الملف مش موجود (بناء محلي من غير
+    // المفتاح) بنرجع للديبج عشان `flutter run --release` يفضل شغال.
+    val keystorePath = System.getenv("KEYSTORE_PATH") ?: "upload-keystore.jks"
+    val keystoreFile = file(keystorePath)
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            create("release") {
+                storeFile = keystoreFile
+                storePassword = System.getenv("STORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (keystoreFile.exists()) {
+                signingConfigs.getByName("release")
+            } else {
+                // تحذير واضح بدل ما يعدي بصمت: نسخة موقّعة بالديبج مش هتحدّث
+                // نسخة موقّعة بمفتاح الريليز.
+                logger.warn("KEYSTORE: مفيش keystore ريليز — البناء هيطلع موقّع بالديبج ومش هيعمل أبديت.")
+                signingConfigs.getByName("debug")
+            }
             // R8 needs more memory than this build machine has, so the release
             // APK is built without shrinking. Turn both back on for a store
             // build on a normal machine.
