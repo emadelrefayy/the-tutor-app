@@ -167,5 +167,5 @@ calling the student functions.
 مسح ← رجوع `null`.
 
 ### النسخة الحالية
-`0.3.7+11` — التحميل من ريبو
+`0.3.7+12` — التحميل من ريبو
 [`the-tutor-downloads`](https://github.com/emadelrefayy/the-tutor-downloads/releases/latest).
