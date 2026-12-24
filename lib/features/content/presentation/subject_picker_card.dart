@@ -14,7 +14,6 @@ import '../../school/presentation/school_type_controller.dart';
 import '../domain/content_pack.dart';
 import '../domain/curriculum.dart';
 import 'content_pack_controller.dart';
-import 'subject_icon.dart';
 import 'subject_icon_button.dart';
 
 /// What the device knows about the server's pack when the card is drawn.
