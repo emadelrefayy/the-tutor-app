@@ -8,7 +8,6 @@ import '../../../core/errors/server_error_log.dart';
 
 import '../../../core/l10n/strings.dart';
 import '../domain/character.dart';
-import 'character_portrait.dart';
 import 'avatar_controller.dart';
 import 'characters_controller.dart';
 
@@ -94,119 +93,25 @@ class CharactersScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            // كارت واحد بعرض الشاشة وطولها، والتنقل بين المدرسين بالسحب
+            // يمين وشمال (طلب عماد ٢٤/١٢/٢٠٢٦). القائمة الرأسية القديمة كانت
+            // بتعرض جزء من كارت وتخلي الصورة صغيرة.
             Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.all(16),
+              child: PageView.builder(
                 itemCount: list.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
                 itemBuilder: (context, index) {
                   final character = list[index];
                   final chosen = ref.watch(avatarProvider) == character.id;
-                  return Card(
-                    clipBehavior: Clip.antiAlias,
-                    shape: chosen
-                        ? RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(22),
-                            side: BorderSide(
-                              color: theme.colorScheme.primary,
-                              width: 2,
-                            ),
-                          )
-                        : null,
-                    child: InkWell(
-                      onTap: () => ref
-                          .read(avatarProvider.notifier)
-                          .choose(character.id),
-                      // الستاك مش الصف: الصورة بتاخد طول الكارت كله من فوق
-                      // لتحت، والطول بييجي من النص، والستاك هو اللي بيوصّل
-                      // الطول ده للصورة.
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 156),
-                        child: LayoutBuilder(
-                          builder: (context, box) {
-                            final portraitWidth =
-                                box.maxWidth * CharacterPortrait.widthFraction;
-                            return Stack(
-                              children: [
-                                Padding(
-                                  // الصورة واخدة اليمين، والنص على الشمال،
-                                  // فبنحجز مساحة الصورة من ناحية البداية
-                                  // (start = اليمين في العربي).
-                                  padding: EdgeInsetsDirectional.only(
-                                    start: portraitWidth,
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                        14, 14, 12, 14),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                character.name,
-                                                style: theme
-                                                    .textTheme.titleSmall
-                                                    ?.copyWith(
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                            ),
-                                            if (chosen)
-                                              Text(
-                                                'صورتك',
-                                                style: theme
-                                                    .textTheme.labelSmall
-                                                    ?.copyWith(
-                                                  color:
-                                                      theme.colorScheme.primary,
-                                                  fontWeight: FontWeight.w700,
-                                                ),
-                                              ),
-                                          ],
-                                        ),
-                                        if (character.subject.isNotEmpty) ...[
-                                          const SizedBox(height: 6),
-                                          _SubjectChip(
-                                            label: subjectName(
-                                              character.subject,
-                                              ref.watch(schoolTypeProvider),
-                                            ),
-                                          ),
-                                        ],
-                                        const SizedBox(height: 8),
-                                        Text(
-                                          character.personality,
-                                          style: theme.textTheme.bodySmall
-                                              ?.copyWith(
-                                            color: theme
-                                                .colorScheme.onSurfaceVariant,
-                                            height: 1.6,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                                PositionedDirectional(
-                                  top: 0,
-                                  bottom: 0,
-                                  start: 0,
-                                  width: portraitWidth,
-                                  child: CharacterPortrait(
-                                    character: character,
-                                    mood: mood,
-                                    width: portraitWidth,
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                      ),
-                    ),
+                  return _TeacherCard(
+                    character: character,
+                    mood: mood,
+                    chosen: chosen,
+                    subjectLabel: character.subject.isEmpty
+                        ? ''
+                        : subjectName(character.subject,
+                            ref.watch(schoolTypeProvider)),
+                    onTap: () =>
+                        ref.read(avatarProvider.notifier).choose(character.id),
                   );
                 },
               ),
@@ -252,6 +157,118 @@ class _SubjectChip extends StatelessWidget {
         label,
         style: theme.textTheme.labelSmall?.copyWith(
           color: theme.colorScheme.onSecondaryContainer,
+        ),
+      ),
+    );
+  }
+}
+
+
+/// كارت مدرّس واحد في شاشة «مدرسين اللعبة»: الشخصية كبيرة في النص على خلفية
+/// بيضا، وتحت منها الاسم والمادة والوصف.
+///
+/// **ليه مش CharacterPortrait؟** الپانل الجانبي بيقص نص الجسم عشان الكارت
+/// الأفقي القديم. في شاشة كاملة كارت بطول الشاشة، القص بيخلي الشخصية صغيرة
+/// ومقطوعة، والمطلوب إنها تبان كاملة وكبيرة (طلب عماد ٢٤/١٢/٢٠٢٦).
+class _TeacherCard extends StatelessWidget {
+  const _TeacherCard({
+    required this.character,
+    required this.mood,
+    required this.chosen,
+    required this.subjectLabel,
+    required this.onTap,
+  });
+
+  final Character character;
+  final CharacterMood mood;
+  final bool chosen;
+  final String subjectLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      shape: chosen
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(22),
+              side: BorderSide(color: theme.colorScheme.primary, width: 2),
+            )
+          : null,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          children: [
+            // خلفية الصورة بيضا في الوضعين، والصورة في النص وواخدة أكبر حجم
+            // ممكن من غير قص.
+            Expanded(
+              flex: 5,
+              child: Container(
+                width: double.infinity,
+                color: Colors.white,
+                // Image.asset مباشرة مش CharacterView: الكارت هنا بيعرض
+                // صورة ثابتة (زي الپانل في الكارت الأفقي)، وImage.asset
+                // بيرسم أول لحظة بدل ما يستنى استعلام الأصول.
+                child: Image.asset(
+                  character.artFor(mood),
+                  fit: BoxFit.contain,
+                  errorBuilder: (context, error, stack) => Center(
+                    child: Text(
+                      character.name.characters.first,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            // النص تحت الصورة: لو طال بيتزحلق بدل ما يتقطع من حرف الكارت.
+            Flexible(
+              flex: 3,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+                child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          character.name,
+                          style: theme.textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      if (chosen)
+                        Text(
+                          'صورتك',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                    ],
+                  ),
+                  if (subjectLabel.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    _SubjectChip(label: subjectLabel),
+                  ],
+                  const SizedBox(height: 8),
+                  Text(
+                    character.personality,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      height: 1.6,
+                    ),
+                  ),
+                ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -17,6 +17,7 @@ import 'package:exam_night/core/storage/file_store.dart';
 import 'package:exam_night/core/storage/key_value_store.dart';
 import 'package:exam_night/core/errors/app_failure.dart';
 import 'package:exam_night/features/auth/domain/auth_repository.dart';
+import 'package:exam_night/features/auth/domain/student_account.dart';
 import 'package:exam_night/features/auth/domain/student_session.dart';
 import 'package:exam_night/features/balance/domain/balance_repository.dart';
 import 'package:exam_night/features/balance/domain/student_balance.dart';
@@ -66,11 +67,39 @@ class _FakeAuth implements AuthRepository {
   @override
   Future<StudentSession?> restoreSession() async => _session;
   @override
-  Future<StudentSession> login(
-          {required String name,
-          required String number,
-          required String pin}) async =>
+  Future<StudentSession> signUp({
+    required String name,
+    required String password,
+    required int grade,
+    required String schoolType,
+  }) async =>
       _session;
+  @override
+  Future<StudentSession> signIn({
+    required String name,
+    required String loginNo,
+    required String password,
+  }) async =>
+      _session;
+  @override
+  Future<StudentAccount> myAccount(String token) async => StudentAccount(
+        name: _session.displayName,
+        grade: _session.grade,
+        schoolType: 'government',
+        loginNo: '4001',
+      );
+  @override
+  Future<void> changePassword({
+    required String token,
+    required String oldPassword,
+    required String newPassword,
+  }) async {}
+  @override
+  Future<StudentSession> updateName({
+    required StudentSession session,
+    required String name,
+  }) async =>
+      session;
   @override
   Future<void> signOut() async {}
 }
@@ -1025,10 +1054,34 @@ class _RejectingAuth implements AuthRepository {
   @override
   Future<StudentSession?> restoreSession() async => null;
   @override
-  Future<StudentSession> login({
+  Future<StudentSession> signUp({
     required String name,
-    required String number,
-    required String pin,
+    required String password,
+    required int grade,
+    required String schoolType,
+  }) async =>
+      throw const AppFailure(FailureCode.invalidCredentials);
+  @override
+  Future<StudentSession> signIn({
+    required String name,
+    required String loginNo,
+    required String password,
+  }) async =>
+      throw const AppFailure(FailureCode.invalidCredentials);
+  @override
+  Future<StudentAccount> myAccount(String token) async =>
+      throw const AppFailure(FailureCode.invalidCredentials);
+  @override
+  Future<void> changePassword({
+    required String token,
+    required String oldPassword,
+    required String newPassword,
+  }) async =>
+      throw const AppFailure(FailureCode.invalidCredentials);
+  @override
+  Future<StudentSession> updateName({
+    required StudentSession session,
+    required String name,
   }) async =>
       throw const AppFailure(FailureCode.invalidCredentials);
   @override

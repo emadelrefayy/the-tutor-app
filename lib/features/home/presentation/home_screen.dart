@@ -99,7 +99,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final pages = [
       const _PlayTab(),
       const LeaderboardScreen(),
-      const CharactersScreen(),
+      // مكان التاب القديم بقى «سيشن»: نفس المكان، وبيفتح فلوس إنشاء/دخول
+      // سيشن بكود. شاشة المدرسين بقت بتتفتح من كارت الرئيسية بس.
+      const SessionScreen(),
       const _MeTab(),
     ];
 
@@ -127,10 +129,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
           ),
           NavigationDestination(
             icon: BadgeIcon(
-                glyph: BadgeGlyph.teachers, size: 26, tint: _teachersTint),
+                glyph: BadgeGlyph.session, size: 26, tint: _sessionTint),
             selectedIcon: BadgeIcon(
-                glyph: BadgeGlyph.teachers, size: 30, tint: _teachersTint),
-            label: Strings.tabCharacters,
+                glyph: BadgeGlyph.session, size: 30, tint: _sessionTint),
+            label: Strings.tabSession,
           ),
           NavigationDestination(
             icon:
@@ -148,7 +150,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 // ألوان أيقونات الشريط السفلي — من بالِت اللعبة، وكلها واضحة فاتح وغامق.
 const Color _playTint = Color(0xFF2E7DF6);
 const Color _boardTint = Color(0xFFE9A227);
-const Color _teachersTint = Color(0xFF17A398);
+// لون زرار السيشن في الشريط — أخضر مزرق، مقروء فاتح وغامق.
+const Color _sessionTint = Color(0xFF17A398);
 const Color _meTint = Color(0xFFE4572E);
 
 /// هيدر الرئيسية: وش الطالب، واسمه، وسنه الدراسي وترمه، ونقطه، وحالة الاتصال.

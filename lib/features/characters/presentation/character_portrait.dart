@@ -35,20 +35,27 @@ class CharacterPortrait extends StatelessWidget {
   /// نسبة عرض الصورة من عرض الكارت. الباقي للنص.
   static const double widthFraction = 0.35;
 
-  /// إعدادات القص الافتراضية لأي شخصية جديدة.
-  static const _Crop _default = _Crop(zoom: 2.5, topGap: 10);
-
-  /// قص كل شخصية على حدة.
+  /// عرض جسم الشخصية كنسبة من عرض ملفها.
   ///
-  /// قِسنا في كل صورة أعلى نقطة في الشعر ونص الوش، وحسبنا التكبير اللي بيعرض
-  /// أول ٤٠٪ من طول الصورة (راس وكتفين)، والمسافة فوق اللي بتنزّل الراس لنسبة
-  /// ١١٪ من الكارت عشان ما تبقاش لازقة في الحرف.
-  static const Map<String, _Crop> _crops = {
-    'roma': _Crop(zoom: 2.5, topGap: 10),
-    'mouka': _Crop(zoom: 3.2, topGap: 6),
-    'salim': _Crop(zoom: 2.5, topGap: 16),
-    'yahya': _Crop(zoom: 3.0, topGap: 10),
+  /// مقيس من قناة الشفافية في `idle.png` (أول بكسل مش شفاف لآخر بكسل) — مش
+  /// تقدير. الملفات فيها فراغ شفاف كبير على الجانبين، وده اللي بيخلي الصورة
+  /// «مش في النص» أو التيشيرت بيتقطع لو التكبير اتظبط بالعين.
+  static const Map<String, double> _bodyWidthFraction = {
+    'salim': 209 / 459,
+    'salim_azhar': 238 / 523,
+    'yahya': 185 / 544,
+    'roma': 193 / 451,
+    'mouka': 209 / 577,
   };
+
+  /// لأي شخصية جديدة لسه مش مقيسة.
+  static const double _defaultBodyWidthFraction = 0.40;
+
+  /// قد إيه الپانل أعرض من الجسم: ١٫١٥ = هامش ١٥٪ على كل جنب.
+  static const double _panelMargin = 1.15;
+
+  /// مسافة فاضية فوق الصورة بتنزّل الراس تحت شوية.
+  static const double _topGap = 8;
 
   /// خلفية پانل الصورة في الوضع الفاتح. في الدارك بتاخد لون من الثيم
   /// (surfaceContainerHighest) عشان ما تبقاش مستطيل أبيض ساطع جوه كارت غامق.
@@ -60,7 +67,10 @@ class CharacterPortrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final crop = _crops[character.id] ?? _default;
+    final bodyWidth =
+        _bodyWidthFraction[character.id] ?? _defaultBodyWidthFraction;
+    // التكبير اللي بيخلي عرض الجسم + الهامش هو عرض الپانل بالظبط.
+    final zoom = 1 / (bodyWidth * _panelMargin);
     final corners = this.corners ?? _innerCorners;
     final path = character.artFor(mood);
 
@@ -73,9 +83,9 @@ class CharacterPortrait extends StatelessWidget {
     // ده اللون الوحيد في التطبيق اللي مش جاي من الثيم، وده عن قصد.
     // أبيض في الوضعين، بالطلب: الرسومات نفسها فيها بقايا هالة فاتحة، وعلى
     // خلفية غامقة كانت بتبان كعيب في الكارت. على أبيض الرسم بيركب طبيعي.
-    final panel = Theme.of(context).brightness == Brightness.dark
-        ? Theme.of(context).colorScheme.surfaceContainerHighest
-        : _lightBackdrop;
+    // أبيض في الوضعين، بالطلب: الرسومات نفسها فيها بقايا هالة فاتحة، وعلى
+    // خلفية غامقة كانت بتبان كعيب في الكارت. على أبيض الرسم بيركب طبيعي.
+    const panel = _lightBackdrop;
 
     return DecoratedBox(
       decoration: BoxDecoration(color: panel, borderRadius: corners),
@@ -92,9 +102,9 @@ class CharacterPortrait extends StatelessWidget {
           minHeight: 0,
           maxHeight: double.infinity,
           child: Padding(
-            padding: EdgeInsets.only(top: crop.topGap),
+            padding: const EdgeInsets.only(top: _topGap),
             child: SizedBox(
-              width: width * crop.zoom,
+              width: width * zoom,
               child: Image.asset(
                 path,
                 fit: BoxFit.fitWidth,
@@ -108,18 +118,6 @@ class CharacterPortrait extends StatelessWidget {
       ),
     );
   }
-}
-
-/// تكبير الصورة والمسافة اللي فوقها.
-class _Crop {
-  const _Crop({required this.zoom, required this.topGap});
-
-  /// قد إيه الصورة مكبّرة عن عرض العمود. كل ما زاد، كل ما شفنا جزء أقل
-  /// من الجسم (راس وكتفين بس).
-  final double zoom;
-
-  /// مسافة فاضية فوق الصورة بتنزّل الراس تحت شوية.
-  final double topGap;
 }
 
 /// لو ملف الرسم ناقص: دايرة بحرف الاسم بدل ما الكارت يطلع فاضي.

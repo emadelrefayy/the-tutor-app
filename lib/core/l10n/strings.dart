@@ -90,6 +90,7 @@ class Strings {
   static const String tabPlay = 'العب';
   static const String tabBoard = 'الترتيب';
   static const String tabCharacters = 'مدرسين اللعبة';
+  static const String tabSession = 'سيشن';
   static const String tabMe = 'أنت';
   static const String cancel = 'إلغاء';
 

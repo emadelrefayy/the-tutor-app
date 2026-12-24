@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 ///
 /// الرسم بالكود (vector) مش صور: بيطلع نضيف على ٢٨px في القائمة، وبيتحجّم من
 /// غير بكسلة، وبيتبدّل مع الفاتح والغامق.
-enum BadgeGlyph { play, settings, teachers, me, leaderboard }
+enum BadgeGlyph { play, settings, teachers, me, leaderboard, session }
 
 class BadgeIcon extends StatelessWidget {
   const BadgeIcon({
@@ -142,6 +142,8 @@ class _BadgePainter extends CustomPainter {
         _person(canvas);
       case BadgeGlyph.leaderboard:
         _podium(canvas);
+      case BadgeGlyph.session:
+        _phones(canvas);
     }
   }
 
@@ -150,6 +152,43 @@ class _BadgePainter extends CustomPainter {
   Paint get _softShadow => Paint()
     ..color = _deepGold.withValues(alpha: 0.45)
     ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.014);
+
+
+
+
+
+
+  /// سيشن: موبايلين بينهم إشارة (اختيار عماد ٢٤/١٢/٢٠٢٦).
+  ///
+  /// الإشارة قوسين مش نقطة: على ٤٨ بكسل النقطة بتختفي، والقوسين بيفضلوا
+  /// مقروئين. الموبايلين عريضين شوية عن الحقيقي عشان يبانوا على الصغير.
+  void _phones(Canvas canvas) {
+    final stroke = Paint()
+      ..color = _ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.052
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    for (final left in <double>[0.07, 0.71]) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(left, 0.27, 0.22, 0.46),
+          const Radius.circular(0.06),
+        ),
+        stroke,
+      );
+    }
+    // الإشارة بينهم: قوسين متوسّطين على نص الشكل.
+    for (final radius in <double>[0.105, 0.185]) {
+      canvas.drawArc(
+        Rect.fromCircle(center: const Offset(0.50, 0.50), radius: radius),
+        -1.05,
+        2.10,
+        false,
+        stroke,
+      );
+    }
+  }
 
   /// مثلث التشغيل، مائل شوية عشان يبان حركة مش شكل مسطّح.
   void _play(Canvas canvas) {

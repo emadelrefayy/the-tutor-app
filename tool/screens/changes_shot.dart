@@ -589,7 +589,9 @@ void main() {
 
     testWidgets('characters $mode', (tester) async {
       await pump(tester, theme, const HomeScreen());
-      await tester.tap(find.text(Strings.tabCharacters).last);
+      // تاب «مدرسين اللعبة» اتشال من الشريط (بقى «سيشن»)، والشاشة بتتفتح من
+      // كارت الرئيسية — فبنفتحها هنا من الكارت مش من تاب.
+      await tester.tap(find.text(Strings.charactersTitle).first);
       await tester.pumpAndSettle();
       await _shoot(tester, '/downloads/changes_characters_$mode.png');
     });
