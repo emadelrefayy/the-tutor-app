@@ -3,6 +3,7 @@
   "lang": "ar",
   "type": "عدّ",
   "concept": "الفصل الأول: الأعداد حتى ١٠",
+  "difficulty": "سهل",
   "stem": "كم كرة زرقاء في الصورة؟",
   "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><circle cx=\"53.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"157.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"261.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"365.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"469.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"53.0\" cy=\"157.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"157.0\" cy=\"157.0\" r=\"43.0\" fill=\"#2563EB\"/></svg>",
   "options": [
@@ -11,7 +12,7 @@
    "٨"
   ],
   "answer": "٧",
-  "rule": "عدد الأشكال المرسومة في الـSVG = 7 (الرسم هو مصدر الإجابة)",
+  "rule": "عدد الأشكال المرسومة في الـSVG = 7",
   "provenance": {
    "generated_from": "concept",
    "source_question_used": "none",
@@ -25,8 +26,34 @@
  },
  {
   "lang": "ar",
+  "type": "أشكال هندسية",
+  "concept": "الفصل الأول: الأعداد حتى ١٠",
+  "difficulty": "متوسط",
+  "stem": "كم مثلثًا أحمر في الصورة؟",
+  "visual": "<svg width=\"480\" height=\"192\" viewBox=\"0 0 480 192\"><polygon points=\"48.0,10 86,86 10,86\" fill=\"#EF4444\"/><polygon points=\"144.0,10 182,86 106,86\" fill=\"#EF4444\"/><polygon points=\"240.0,10 278,86 202,86\" fill=\"#EF4444\"/><polygon points=\"336.0,10 374,86 298,86\" fill=\"#EF4444\"/><rect x=\"394\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"10\" y=\"106\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"106\" y=\"106\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/></svg>",
+  "options": [
+   "٣",
+   "٤",
+   "٥"
+  ],
+  "answer": "٤",
+  "rule": "عدد المثلثات المرسومة = 4 (المربعات مش محسوبة)",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-02",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
   "type": "جمع",
   "concept": "الفصل الثالث: الجمع",
+  "difficulty": "سهل",
   "stem": "في السلة ٦ تفاحات، وأضافت ليلى ٣ تفاحات. كم تفاحة في السلة الآن؟",
   "visual": "",
   "options": [
@@ -41,7 +68,7 @@
    "source_question_used": "none",
    "book_questions_opened_while_writing": 0
   },
-  "id": "S-G1-M-T1-02",
+  "id": "S-G1-M-T1-03",
   "grade": 1,
   "term": 1,
   "subject": "math",
@@ -51,7 +78,8 @@
   "lang": "ar",
   "type": "طرح",
   "concept": "الفصل الرابع: الطرح",
-  "stem": "كان مع يوسف ٩ أقلام، استخدم ٤ منها. كم قلمًا بقي مع يوسف؟",
+  "difficulty": "سهل",
+  "stem": "كان مع يوسف ٩ أقلام، أعطى صديقه ٤ منها. كم قلمًا بقي معه؟",
   "visual": "",
   "options": [
    "٥",
@@ -65,29 +93,6 @@
    "source_question_used": "none",
    "book_questions_opened_while_writing": 0
   },
-  "id": "S-G1-M-T1-03",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "ar",
-  "type": "مقارنة",
-  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
-  "stem": "أي العددين أكبر: ١٢ أم ١٥؟",
-  "visual": "",
-  "options": [
-   "١٢",
-   "١٥"
-  ],
-  "answer": "١٥",
-  "rule": "max(12, 15) = 15",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
   "id": "S-G1-M-T1-04",
   "grade": 1,
   "term": 1,
@@ -96,17 +101,18 @@
  },
  {
   "lang": "ar",
-  "type": "قيمة مكانية",
-  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
-  "stem": "كم آحادًا في العدد ١٨؟",
+  "type": "عدد ناقص",
+  "concept": "الفصل الثالث: الجمع",
+  "difficulty": "صعب",
+  "stem": "مع مريم ٧ أزرار، وتريد أن يصبح معها ١٠ زرًّا. كم زرًّا تحتاج؟",
   "visual": "",
   "options": [
-   "٨",
-   "١",
-   "١٠"
+   "٣",
+   "٢",
+   "٥"
   ],
-  "answer": "٨",
-  "rule": "18 mod 10 = 8",
+  "answer": "٣",
+  "rule": "10 − 7 = 3",
   "provenance": {
    "generated_from": "concept",
    "source_question_used": "none",
@@ -120,8 +126,84 @@
  },
  {
   "lang": "ar",
+  "type": "مقارنة",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "difficulty": "متوسط",
+  "stem": "أي الأعداد أكبر: ١٢ أم ١٥ أم ١١؟",
+  "visual": "",
+  "options": [
+   "١٢",
+   "١٥",
+   "١١"
+  ],
+  "answer": "١٥",
+  "rule": "max(12, 15, 11) = 15",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-06",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "قيمة مكانية",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "difficulty": "متوسط",
+  "stem": "ما عدد الآحاد في العدد ١٨؟",
+  "visual": "",
+  "options": [
+   "٨",
+   "١",
+   "١٠"
+  ],
+  "answer": "٨",
+  "rule": "18 mod 10 = 8",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-07",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "وقت",
+  "concept": "الفصل الثامن: قراءة الساعة",
+  "difficulty": "سهل",
+  "stem": "انظر إلى الساعة في الصورة. كم ستكون الساعة بعد ساعة واحدة؟",
+  "visual": "<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\"><circle cx=\"100.0\" cy=\"100.0\" r=\"94.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"6\"/><line x1=\"139.0\" y1=\"32.5\" x2=\"133.0\" y2=\"42.8\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"122.0\" y=\"68.9\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">1</text><line x1=\"167.5\" y1=\"61.0\" x2=\"157.2\" y2=\"67.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"138.1\" y=\"85.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">2</text><line x1=\"178.0\" y1=\"100.0\" x2=\"166.0\" y2=\"100.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"144.0\" y=\"107.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">3</text><line x1=\"167.5\" y1=\"139.0\" x2=\"157.2\" y2=\"133.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"138.1\" y=\"129.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">4</text><line x1=\"139.0\" y1=\"167.5\" x2=\"133.0\" y2=\"157.2\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"122.0\" y=\"145.1\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">5</text><line x1=\"100.0\" y1=\"178.0\" x2=\"100.0\" y2=\"166.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"100.0\" y=\"151.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">6</text><line x1=\"61.0\" y1=\"167.5\" x2=\"67.0\" y2=\"157.2\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"78.0\" y=\"145.1\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">7</text><line x1=\"32.5\" y1=\"139.0\" x2=\"42.8\" y2=\"133.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"61.9\" y=\"129.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">8</text><line x1=\"22.0\" y1=\"100.0\" x2=\"34.0\" y2=\"100.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"56.0\" y=\"107.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">9</text><line x1=\"32.5\" y1=\"61.0\" x2=\"42.8\" y2=\"67.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"61.9\" y=\"85.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">10</text><line x1=\"61.0\" y1=\"32.5\" x2=\"67.0\" y2=\"42.8\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"78.0\" y=\"68.9\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">11</text><line x1=\"100.0\" y1=\"22.0\" x2=\"100.0\" y2=\"34.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"100.0\" y=\"63.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">12</text><line x1=\"100.0\" y1=\"100.0\" x2=\"126.0\" y2=\"115.0\" stroke=\"#1E293B\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"100.0\" y2=\"30.0\" stroke=\"#EF4444\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"100.0\" cy=\"100.0\" r=\"8\" fill=\"#1E293B\"/></svg>",
+  "options": [
+   "الساعة ٥",
+   "الساعة ٦",
+   "الساعة ٤"
+  ],
+  "answer": "الساعة ٥",
+  "rule": "(4 + 1) = 5",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-08",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
   "type": "مسألة كلامية",
   "concept": "الفصل التاسع: العمليات التي تتضمن ٢ أعداد",
+  "difficulty": "متوسط",
   "stem": "في الحافلة ٨ ركاب، نزل منهم ٥ في المحطة. كم راكبًا بقي في الحافلة؟",
   "visual": "",
   "options": [
@@ -136,78 +218,6 @@
    "source_question_used": "none",
    "book_questions_opened_while_writing": 0
   },
-  "id": "S-G1-M-T1-06",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "ar",
-  "type": "وقت",
-  "concept": "الفصل الثامن: قراءة الساعة",
-  "stem": "تشير عقارب الساعة إلى الرابعة تمامًا. كم ستكون الساعة بعد ساعة واحدة؟",
-  "visual": "",
-  "options": [
-   "٥",
-   "٦",
-   "٤"
-  ],
-  "answer": "٥",
-  "rule": "(4 + 1) = 5",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
-  "id": "S-G1-M-T1-07",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "ar",
-  "type": "عدّ",
-  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
-  "stem": "كم نجمة صفراء في الصورة؟",
-  "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><polygon points=\"53.0,10.0 63.1,39.1 93.9,39.7 69.4,58.3 78.3,87.8 53.0,70.2 27.7,87.8 36.6,58.3 12.1,39.7 42.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,10.0 167.1,39.1 197.9,39.7 173.4,58.3 182.3,87.8 157.0,70.2 131.7,87.8 140.6,58.3 116.1,39.7 146.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,10.0 271.1,39.1 301.9,39.7 277.4,58.3 286.3,87.8 261.0,70.2 235.7,87.8 244.6,58.3 220.1,39.7 250.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"365.0,10.0 375.1,39.1 405.9,39.7 381.4,58.3 390.3,87.8 365.0,70.2 339.7,87.8 348.6,58.3 324.1,39.7 354.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"469.0,10.0 479.1,39.1 509.9,39.7 485.4,58.3 494.3,87.8 469.0,70.2 443.7,87.8 452.6,58.3 428.1,39.7 458.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"53.0,114.0 63.1,143.1 93.9,143.7 69.4,162.3 78.3,191.8 53.0,174.2 27.7,191.8 36.6,162.3 12.1,143.7 42.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,114.0 167.1,143.1 197.9,143.7 173.4,162.3 182.3,191.8 157.0,174.2 131.7,191.8 140.6,162.3 116.1,143.7 146.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,114.0 271.1,143.1 301.9,143.7 277.4,162.3 286.3,191.8 261.0,174.2 235.7,191.8 244.6,162.3 220.1,143.7 250.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"365.0,114.0 375.1,143.1 405.9,143.7 381.4,162.3 390.3,191.8 365.0,174.2 339.7,191.8 348.6,162.3 324.1,143.7 354.9,143.1\" fill=\"#F59E0B\"/></svg>",
-  "options": [
-   "٩",
-   "١٠",
-   "٧"
-  ],
-  "answer": "٩",
-  "rule": "عدد النجوم المرسومة = 9",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
-  "id": "S-G1-M-T1-08",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "ar",
-  "type": "جمع",
-  "concept": "الفصل الثالث: الجمع",
-  "stem": "عند مريم ٧ أزرار، وتريد أن يصبح معها ١٠ أزرار. كم زرارًا تحتاج مريم؟",
-  "visual": "",
-  "options": [
-   "٣",
-   "٢",
-   "٥"
-  ],
-  "answer": "٣",
-  "rule": "10 − 7 = 3",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
   "id": "S-G1-M-T1-09",
   "grade": 1,
   "term": 1,
@@ -216,16 +226,18 @@
  },
  {
   "lang": "ar",
-  "type": "مقارنة",
-  "concept": "الفصل الخامس: مقارنة الأطوال",
-  "stem": "طول مسطرة كريم ٦ سنتيمترات، وطول مسطرة سلمى ٩ سنتيمترات. أي المسطرتين أطول؟",
+  "type": "أنماط",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "difficulty": "متوسط",
+  "stem": "أكمل النمط: ٢، ٤، ٦، ٨، ___",
   "visual": "",
   "options": [
-   "مسطرة كريم",
-   "مسطرة سلمى"
+   "١٠",
+   "٩",
+   "١١"
   ],
-  "answer": "مسطرة سلمى",
-  "rule": "max(6, 9) = 9 → مسطرة سلمى",
+  "answer": "١٠",
+  "rule": "الخطوة ثابتة +2: 8 + 2 = 10",
   "provenance": {
    "generated_from": "concept",
    "source_question_used": "none",
@@ -241,7 +253,8 @@
   "lang": "en",
   "type": "Counting",
   "concept": "الفصل الأول: الأعداد حتى ١٠",
-  "stem": "How many blue balls can you see?",
+  "difficulty": "easy",
+  "stem": "How many blue balls are there?",
   "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><circle cx=\"53.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"157.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"261.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"365.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"469.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"53.0\" cy=\"157.0\" r=\"43.0\" fill=\"#2563EB\"/></svg>",
   "options": [
    "5",
@@ -249,7 +262,7 @@
    "7"
   ],
   "answer": "6",
-  "rule": "count of shapes drawn in SVG = 6 (the drawing is the answer source)",
+  "rule": "count of shapes drawn in SVG = 6",
   "provenance": {
    "generated_from": "concept",
    "source_question_used": "none",
@@ -263,8 +276,34 @@
  },
  {
   "lang": "en",
+  "type": "Shapes",
+  "concept": "الفصل الأول: الأعداد حتى ١٠",
+  "difficulty": "medium",
+  "stem": "How many red triangles are there?",
+  "visual": "<svg width=\"480\" height=\"192\" viewBox=\"0 0 480 192\"><polygon points=\"48.0,10 86,86 10,86\" fill=\"#EF4444\"/><polygon points=\"144.0,10 182,86 106,86\" fill=\"#EF4444\"/><polygon points=\"240.0,10 278,86 202,86\" fill=\"#EF4444\"/><polygon points=\"336.0,10 374,86 298,86\" fill=\"#EF4444\"/><rect x=\"394\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"10\" y=\"106\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"106\" y=\"106\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/></svg>",
+  "options": [
+   "3",
+   "4",
+   "5"
+  ],
+  "answer": "4",
+  "rule": "triangles drawn = 4 (squares are not counted)",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-12",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
   "type": "Adding",
   "concept": "الفصل الثالث: الجمع",
+  "difficulty": "easy",
   "stem": "Layla has 7 stickers and buys 6 more. How many stickers does she have now?",
   "visual": "",
   "options": [
@@ -279,7 +318,7 @@
    "source_question_used": "none",
    "book_questions_opened_while_writing": 0
   },
-  "id": "S-G1-M-T1-12",
+  "id": "S-G1-M-T1-13",
   "grade": 1,
   "term": 1,
   "subject": "math",
@@ -289,6 +328,7 @@
   "lang": "en",
   "type": "Subtracting",
   "concept": "الفصل الرابع: الطرح",
+  "difficulty": "easy",
   "stem": "A shop had 14 balloons and sold 5. How many balloons are left?",
   "visual": "",
   "options": [
@@ -303,29 +343,6 @@
    "source_question_used": "none",
    "book_questions_opened_while_writing": 0
   },
-  "id": "S-G1-M-T1-13",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "en",
-  "type": "Comparing",
-  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
-  "stem": "Which number is smaller: 11 or 16?",
-  "visual": "",
-  "options": [
-   "11",
-   "16"
-  ],
-  "answer": "11",
-  "rule": "min(11, 16) = 11",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
   "id": "S-G1-M-T1-14",
   "grade": 1,
   "term": 1,
@@ -334,17 +351,18 @@
  },
  {
   "lang": "en",
-  "type": "Place value",
-  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
-  "stem": "In the number 23, how many tens are there?",
+  "type": "Missing number",
+  "concept": "الفصل الثالث: الجمع",
+  "difficulty": "hard",
+  "stem": "Sami has 4 stamps and wants 9. How many more stamps does he need?",
   "visual": "",
   "options": [
-   "2",
-   "3",
-   "4"
+   "5",
+   "4",
+   "7"
   ],
-  "answer": "2",
-  "rule": "23 // 10 = 2",
+  "answer": "5",
+  "rule": "9 − 4 = 5",
   "provenance": {
    "generated_from": "concept",
    "source_question_used": "none",
@@ -358,8 +376,84 @@
  },
  {
   "lang": "en",
+  "type": "Comparing",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "difficulty": "medium",
+  "stem": "Which number is the greatest: 11, 16 or 9?",
+  "visual": "",
+  "options": [
+   "11",
+   "16",
+   "9"
+  ],
+  "answer": "16",
+  "rule": "max(11, 16, 9) = 16",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-16",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Place value",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "difficulty": "medium",
+  "stem": "How many tens are there in 23?",
+  "visual": "",
+  "options": [
+   "2",
+   "3",
+   "4"
+  ],
+  "answer": "2",
+  "rule": "23 // 10 = 2",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-17",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Time",
+  "concept": "الفصل الثامن: قراءة الساعة",
+  "difficulty": "easy",
+  "stem": "Look at the clock. What time will it be in one hour?",
+  "visual": "<svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\"><circle cx=\"100.0\" cy=\"100.0\" r=\"94.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"6\"/><line x1=\"139.0\" y1=\"32.5\" x2=\"133.0\" y2=\"42.8\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"122.0\" y=\"68.9\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">1</text><line x1=\"167.5\" y1=\"61.0\" x2=\"157.2\" y2=\"67.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"138.1\" y=\"85.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">2</text><line x1=\"178.0\" y1=\"100.0\" x2=\"166.0\" y2=\"100.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"144.0\" y=\"107.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">3</text><line x1=\"167.5\" y1=\"139.0\" x2=\"157.2\" y2=\"133.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"138.1\" y=\"129.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">4</text><line x1=\"139.0\" y1=\"167.5\" x2=\"133.0\" y2=\"157.2\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"122.0\" y=\"145.1\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">5</text><line x1=\"100.0\" y1=\"178.0\" x2=\"100.0\" y2=\"166.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"100.0\" y=\"151.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">6</text><line x1=\"61.0\" y1=\"167.5\" x2=\"67.0\" y2=\"157.2\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"78.0\" y=\"145.1\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">7</text><line x1=\"32.5\" y1=\"139.0\" x2=\"42.8\" y2=\"133.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"61.9\" y=\"129.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">8</text><line x1=\"22.0\" y1=\"100.0\" x2=\"34.0\" y2=\"100.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"56.0\" y=\"107.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">9</text><line x1=\"32.5\" y1=\"61.0\" x2=\"42.8\" y2=\"67.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"61.9\" y=\"85.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">10</text><line x1=\"61.0\" y1=\"32.5\" x2=\"67.0\" y2=\"42.8\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"78.0\" y=\"68.9\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">11</text><line x1=\"100.0\" y1=\"22.0\" x2=\"100.0\" y2=\"34.0\" stroke=\"#64748B\" stroke-width=\"3\"/><text x=\"100.0\" y=\"63.0\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">12</text><line x1=\"100.0\" y1=\"100.0\" x2=\"85.0\" y2=\"126.0\" stroke=\"#1E293B\" stroke-width=\"9\" stroke-linecap=\"round\"/><line x1=\"100.0\" y1=\"100.0\" x2=\"100.0\" y2=\"30.0\" stroke=\"#EF4444\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"100.0\" cy=\"100.0\" r=\"8\" fill=\"#1E293B\"/></svg>",
+  "options": [
+   "8 o'clock",
+   "9 o'clock",
+   "7 o'clock"
+  ],
+  "answer": "8 o'clock",
+  "rule": "(7 + 1) = 8",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-18",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
   "type": "Word problem",
   "concept": "الفصل التاسع: العمليات التي تتضمن ٢ أعداد",
+  "difficulty": "medium",
   "stem": "There are 13 children on the bus. 6 get off. How many are left?",
   "visual": "",
   "options": [
@@ -374,78 +468,6 @@
    "source_question_used": "none",
    "book_questions_opened_while_writing": 0
   },
-  "id": "S-G1-M-T1-16",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "en",
-  "type": "Time",
-  "concept": "الفصل الثامن: قراءة الساعة",
-  "stem": "The clock shows 7 o'clock. What time will it be after one hour?",
-  "visual": "",
-  "options": [
-   "8",
-   "9",
-   "7"
-  ],
-  "answer": "8",
-  "rule": "(7 + 1) = 8",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
-  "id": "S-G1-M-T1-17",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "en",
-  "type": "Counting",
-  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
-  "stem": "How many yellow stars are there?",
-  "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><polygon points=\"53.0,10.0 63.1,39.1 93.9,39.7 69.4,58.3 78.3,87.8 53.0,70.2 27.7,87.8 36.6,58.3 12.1,39.7 42.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,10.0 167.1,39.1 197.9,39.7 173.4,58.3 182.3,87.8 157.0,70.2 131.7,87.8 140.6,58.3 116.1,39.7 146.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,10.0 271.1,39.1 301.9,39.7 277.4,58.3 286.3,87.8 261.0,70.2 235.7,87.8 244.6,58.3 220.1,39.7 250.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"365.0,10.0 375.1,39.1 405.9,39.7 381.4,58.3 390.3,87.8 365.0,70.2 339.7,87.8 348.6,58.3 324.1,39.7 354.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"469.0,10.0 479.1,39.1 509.9,39.7 485.4,58.3 494.3,87.8 469.0,70.2 443.7,87.8 452.6,58.3 428.1,39.7 458.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"53.0,114.0 63.1,143.1 93.9,143.7 69.4,162.3 78.3,191.8 53.0,174.2 27.7,191.8 36.6,162.3 12.1,143.7 42.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,114.0 167.1,143.1 197.9,143.7 173.4,162.3 182.3,191.8 157.0,174.2 131.7,191.8 140.6,162.3 116.1,143.7 146.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,114.0 271.1,143.1 301.9,143.7 277.4,162.3 286.3,191.8 261.0,174.2 235.7,191.8 244.6,162.3 220.1,143.7 250.9,143.1\" fill=\"#F59E0B\"/></svg>",
-  "options": [
-   "8",
-   "7",
-   "10"
-  ],
-  "answer": "8",
-  "rule": "count of stars drawn in SVG = 8",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
-  "id": "S-G1-M-T1-18",
-  "grade": 1,
-  "term": 1,
-  "subject": "math",
-  "origin": "authored"
- },
- {
-  "lang": "en",
-  "type": "Adding",
-  "concept": "الفصل الثالث: الجمع",
-  "stem": "Sami read 4 pages on Saturday and 9 on Sunday. How many pages in total?",
-  "visual": "",
-  "options": [
-   "13",
-   "12",
-   "15"
-  ],
-  "answer": "13",
-  "rule": "4 + 9 = 13",
-  "provenance": {
-   "generated_from": "concept",
-   "source_question_used": "none",
-   "book_questions_opened_while_writing": 0
-  },
   "id": "S-G1-M-T1-19",
   "grade": 1,
   "term": 1,
@@ -454,16 +476,18 @@
  },
  {
   "lang": "en",
-  "type": "Comparing",
-  "concept": "الفصل الخامس: مقارنة الأطوال",
-  "stem": "A blue ribbon is 5 cm long and a red one is 12 cm. Which is longer?",
+  "type": "Patterns",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "difficulty": "medium",
+  "stem": "Complete the pattern: 5, 10, 15, 20, ___",
   "visual": "",
   "options": [
-   "the blue ribbon",
-   "the red ribbon"
+   "25",
+   "21",
+   "30"
   ],
-  "answer": "the red ribbon",
-  "rule": "max(5, 12) = 12 → the red ribbon",
+  "answer": "25",
+  "rule": "step +5: 20 + 5 = 25",
   "provenance": {
    "generated_from": "concept",
    "source_question_used": "none",

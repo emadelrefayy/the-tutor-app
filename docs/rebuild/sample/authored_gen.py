@@ -51,110 +51,166 @@ def shapes_svg(count, kind="circle", color="#3B82F6", size=86):
     return "".join(parts)
 
 
+
+
+def clock_svg(hour, size=200):
+    """ساعة مرسومة: الطفل يقراها من الصورة مش من نص."""
+    import math
+    c = size / 2
+    parts = [f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}">',
+             f'<circle cx="{c}" cy="{c}" r="{c-6}" fill="#fff" stroke="#1E293B" stroke-width="6"/>']
+    for k in range(1, 13):
+        ang = math.radians(k * 30 - 90)
+        x1, y1 = c + (c - 22) * math.cos(ang), c + (c - 22) * math.sin(ang)
+        x2, y2 = c + (c - 34) * math.cos(ang), c + (c - 34) * math.sin(ang)
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#64748B" stroke-width="3"/>')
+        tx, ty = c + (c - 56) * math.cos(ang), c + (c - 56) * math.sin(ang)
+        parts.append(f'<text x="{tx:.1f}" y="{ty+7:.1f}" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A" font-family="DejaVu Sans">{k}</text>')
+    ah = math.radians(hour * 30 - 90)
+    parts.append(f'<line x1="{c}" y1="{c}" x2="{c + (c-70)*math.cos(ah):.1f}" y2="{c + (c-70)*math.sin(ah):.1f}" stroke="#1E293B" stroke-width="9" stroke-linecap="round"/>')
+    parts.append(f'<line x1="{c}" y1="{c}" x2="{c}" y2="{c - (c-30)}" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>')
+    parts.append(f'<circle cx="{c}" cy="{c}" r="8" fill="#1E293B"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def mixed_shapes_svg(tri, sq, size=76):
+    """أشكال هندسية مختلفة — السؤال عن نوع واحد بس."""
+    import math
+    items = [("tri", "#EF4444")] * tri + [("sq", "#2563EB")] * sq
+    cols = 5
+    rows = (len(items) + cols - 1) // cols
+    w, h = cols * (size + 20), rows * (size + 20)
+    parts = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">']
+    for i, (kind, color) in enumerate(items):
+        r, c = divmod(i, cols)
+        x, y = c * (size + 20) + 10, r * (size + 20) + 10
+        if kind == "tri":
+            parts.append(f'<polygon points="{x+size/2},{y} {x+size},{y+size} {x},{y+size}" fill="{color}"/>')
+        else:
+            parts.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="8" fill="{color}"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
 def build():
-    """الأسئلة بتتولّد من المفهوم (اسم الفصل من فهرس المنهج) — مش من أي سؤال في الكتاب."""
+    """الأسئلة من المفهوم — ثابت (قاعدة) + متغيّر (سياق وأرقام) مولّد بكود."""
     items = []
 
     def add(**kw):
-        kw.setdefault("provenance", {
-            "generated_from": "concept",
-            "source_question_used": "none",
-            "book_questions_opened_while_writing": 0,
-        })
+        kw.setdefault("provenance", {"generated_from": "concept",
+                                     "source_question_used": "none",
+                                     "book_questions_opened_while_writing": 0})
         items.append(kw)
 
     C1 = "الفصل الأول: الأعداد حتى ١٠"
-    C2 = "الفصل الثاني: ما هو الموقع؟"
     C3 = "الفصل الثالث: الجمع"
     C4 = "الفصل الرابع: الطرح"
     C5 = "الفصل الخامس: مقارنة الأطوال"
-    C6 = "الفصل السادس: تمثيل البيانات"
     C7 = "الفصل السابع: الأعداد الأكبر من ١٠"
     C8 = "الفصل الثامن: قراءة الساعة"
     C9 = "الفصل التاسع: العمليات التي تتضمن ٢ أعداد"
 
     # ---------- عربي ----------
     n = 7
-    add(lang="ar", type="عدّ", concept=C1, stem="كم كرة زرقاء في الصورة؟",
-        visual=shapes_svg(n, "circle", "#2563EB"), options=[ar(n - 1), ar(n), ar(n + 1)],
-        answer=ar(n), rule=f"عدد الأشكال المرسومة في الـSVG = {n} (الرسم هو مصدر الإجابة)")
+    add(lang="ar", type="عدّ", concept=C1, difficulty="سهل", stem="كم كرة زرقاء في الصورة؟",
+        visual=shapes_svg(n, "circle", "#2563EB"),
+        options=[ar(n - 1), ar(n), ar(n + 1)], answer=ar(n),
+        rule=f"عدد الأشكال المرسومة في الـSVG = {n}")
+    add(lang="ar", type="أشكال هندسية", concept=C1, difficulty="متوسط",
+        stem="كم مثلثًا أحمر في الصورة؟", visual=mixed_shapes_svg(4, 3),
+        options=[ar(3), ar(4), ar(5)], answer=ar(4),
+        rule="عدد المثلثات المرسومة = 4 (المربعات مش محسوبة)")
     a1, b1 = 6, 3
-    add(lang="ar", type="جمع", concept=C3, stem=f"في السلة {ar(a1)} تفاحات، وأضافت ليلى {ar(b1)} تفاحات. كم تفاحة في السلة الآن؟",
+    add(lang="ar", type="جمع", concept=C3, difficulty="سهل",
+        stem=f"في السلة {ar(a1)} تفاحات، وأضافت ليلى {ar(b1)} تفاحات. كم تفاحة في السلة الآن؟",
         visual="", options=[ar(a1 + b1), ar(a1 + b1 + 1), ar(a1 + b1 - 1)],
         answer=ar(a1 + b1), rule=f"{a1} + {b1} = {a1 + b1}")
     a2, b2 = 9, 4
-    add(lang="ar", type="طرح", concept=C4, stem=f"كان مع يوسف {ar(a2)} أقلام، استخدم {ar(b2)} منها. كم قلمًا بقي مع يوسف؟",
+    add(lang="ar", type="طرح", concept=C4, difficulty="سهل",
+        stem=f"كان مع يوسف {ar(a2)} أقلام، أعطى صديقه {ar(b2)} منها. كم قلمًا بقي معه؟",
         visual="", options=[ar(a2 - b2), ar(a2 - b2 + 2), ar(a2 - b2 - 1)],
         answer=ar(a2 - b2), rule=f"{a2} − {b2} = {a2 - b2}")
-    x1, x2 = 12, 15
-    add(lang="ar", type="مقارنة", concept=C7, stem=f"أي العددين أكبر: {ar(x1)} أم {ar(x2)}؟",
-        visual="", options=[ar(x1), ar(x2)], answer=ar(x2), rule=f"max({x1}, {x2}) = {x2}")
-    num = 18
-    add(lang="ar", type="قيمة مكانية", concept=C7, stem=f"كم آحادًا في العدد {ar(num)}؟",
-        visual="", options=[ar(num % 10), ar(num // 10), ar(num % 10 + 2)],
-        answer=ar(num % 10), rule=f"{num} mod 10 = {num % 10}")
-    s1, s2 = 8, 5
-    add(lang="ar", type="مسألة كلامية", concept=C9, stem=f"في الحافلة {ar(s1)} ركاب، نزل منهم {ar(s2)} في المحطة. كم راكبًا بقي في الحافلة؟",
-        visual="", options=[ar(s1 - s2), ar(s1 - s2 + 1), ar(s1 + s2)],
-        answer=ar(s1 - s2), rule=f"{s1} − {s2} = {s1 - s2}")
-    h0 = 4
-    add(lang="ar", type="وقت", concept=C8, stem="تشير عقارب الساعة إلى الرابعة تمامًا. كم ستكون الساعة بعد ساعة واحدة؟",
-        visual="", options=[ar(h0 + 1), ar(h0 + 2), ar(h0)], answer=ar(h0 + 1),
-        rule=f"({h0} + 1) = {h0 + 1}")
-    n2 = 9
-    add(lang="ar", type="عدّ", concept=C7, stem="كم نجمة صفراء في الصورة؟",
-        visual=shapes_svg(n2, "star", "#F59E0B"), options=[ar(n2), ar(n2 + 1), ar(n2 - 2)],
-        answer=ar(n2), rule=f"عدد النجوم المرسومة = {n2}")
     g3, t3 = 7, 10
-    add(lang="ar", type="جمع", concept=C3, stem=f"عند مريم {ar(g3)} أزرار، وتريد أن يصبح معها {ar(t3)} أزرار. كم زرارًا تحتاج مريم؟",
+    add(lang="ar", type="عدد ناقص", concept=C3, difficulty="صعب",
+        stem=f"مع مريم {ar(g3)} أزرار، وتريد أن يصبح معها {ar(t3)} زرًّا. كم زرًّا تحتاج؟",
         visual="", options=[ar(t3 - g3), ar(t3 - g3 - 1), ar(t3 - g3 + 2)],
         answer=ar(t3 - g3), rule=f"{t3} − {g3} = {t3 - g3}")
-    L1, L2 = 6, 9
-    add(lang="ar", type="مقارنة", concept=C5, stem=f"طول مسطرة كريم {ar(L1)} سنتيمترات، وطول مسطرة سلمى {ar(L2)} سنتيمترات. أي المسطرتين أطول؟",
-        visual="", options=["مسطرة كريم", "مسطرة سلمى"], answer="مسطرة سلمى",
-        rule=f"max({L1}, {L2}) = {L2} → مسطرة سلمى")
+    x1, x2, x3 = 12, 15, 11
+    add(lang="ar", type="مقارنة", concept=C7, difficulty="متوسط",
+        stem=f"أي الأعداد أكبر: {ar(x1)} أم {ar(x2)} أم {ar(x3)}؟",
+        visual="", options=[ar(x1), ar(x2), ar(x3)], answer=ar(x2),
+        rule=f"max({x1}, {x2}, {x3}) = {x2}")
+    num = 18
+    add(lang="ar", type="قيمة مكانية", concept=C7, difficulty="متوسط",
+        stem=f"ما عدد الآحاد في العدد {ar(num)}؟",
+        visual="", options=[ar(num % 10), ar(num // 10), ar(num % 10 + 2)],
+        answer=ar(num % 10), rule=f"{num} mod 10 = {num % 10}")
+    h0 = 4
+    add(lang="ar", type="وقت", concept=C8, difficulty="سهل",
+        stem="انظر إلى الساعة في الصورة. كم ستكون الساعة بعد ساعة واحدة؟",
+        visual=clock_svg(h0), options=[f"الساعة {ar(h0 + 1)}", f"الساعة {ar(h0 + 2)}", f"الساعة {ar(h0)}"],
+        answer=f"الساعة {ar(h0 + 1)}", rule=f"({h0} + 1) = {h0 + 1}")
+    s1, s2 = 8, 5
+    add(lang="ar", type="مسألة كلامية", concept=C9, difficulty="متوسط",
+        stem=f"في الحافلة {ar(s1)} ركاب، نزل منهم {ar(s2)} في المحطة. كم راكبًا بقي في الحافلة؟",
+        visual="", options=[ar(s1 - s2), ar(s1 - s2 + 1), ar(s1 + s2)],
+        answer=ar(s1 - s2), rule=f"{s1} − {s2} = {s1 - s2}")
+    seq = [2, 4, 6, 8]
+    add(lang="ar", type="أنماط", concept=C7, difficulty="متوسط",
+        stem="أكمل النمط: " + "، ".join(ar(x) for x in seq) + "، ___",
+        visual="", options=[ar(seq[-1] + 2), ar(seq[-1] + 1), ar(seq[-1] + 3)],
+        answer=ar(seq[-1] + 2), rule=f"الخطوة ثابتة +2: {seq[-1]} + 2 = {seq[-1] + 2}")
 
     # ---------- إنجليزي ----------
     m = 6
-    add(lang="en", type="Counting", concept=C1, stem="How many blue balls can you see?",
-        visual=shapes_svg(m, "circle", "#2563EB"), options=[str(m - 1), str(m), str(m + 1)],
-        answer=str(m), rule=f"count of shapes drawn in SVG = {m} (the drawing is the answer source)")
+    add(lang="en", type="Counting", concept=C1, difficulty="easy",
+        stem="How many blue balls are there?", visual=shapes_svg(m, "circle", "#2563EB"),
+        options=[str(m - 1), str(m), str(m + 1)], answer=str(m),
+        rule=f"count of shapes drawn in SVG = {m}")
+    add(lang="en", type="Shapes", concept=C1, difficulty="medium",
+        stem="How many red triangles are there?", visual=mixed_shapes_svg(4, 3),
+        options=["3", "4", "5"], answer="4",
+        rule="triangles drawn = 4 (squares are not counted)")
     e1, e2 = 7, 6
-    add(lang="en", type="Adding", concept=C3, stem=f"Layla has {e1} stickers and buys {e2} more. How many stickers does she have now?",
+    add(lang="en", type="Adding", concept=C3, difficulty="easy",
+        stem=f"Layla has {e1} stickers and buys {e2} more. How many stickers does she have now?",
         visual="", options=[str(e1 + e2), str(e1 + e2 + 1), str(e1 + e2 - 2)],
         answer=str(e1 + e2), rule=f"{e1} + {e2} = {e1 + e2}")
     e3, e4 = 14, 5
-    add(lang="en", type="Subtracting", concept=C4, stem=f"A shop had {e3} balloons and sold {e4}. How many balloons are left?",
+    add(lang="en", type="Subtracting", concept=C4, difficulty="easy",
+        stem=f"A shop had {e3} balloons and sold {e4}. How many balloons are left?",
         visual="", options=[str(e3 - e4), str(e3 - e4 + 1), str(e3 + e4)],
         answer=str(e3 - e4), rule=f"{e3} − {e4} = {e3 - e4}")
-    p1, p2 = 11, 16
-    add(lang="en", type="Comparing", concept=C7, stem=f"Which number is smaller: {p1} or {p2}?",
-        visual="", options=[str(p1), str(p2)], answer=str(min(p1, p2)),
-        rule=f"min({p1}, {p2}) = {min(p1, p2)}")
+    b3, t4 = 4, 9
+    add(lang="en", type="Missing number", concept=C3, difficulty="hard",
+        stem=f"Sami has {b3} stamps and wants {t4}. How many more stamps does he need?",
+        visual="", options=[str(t4 - b3), str(t4 - b3 - 1), str(t4 - b3 + 2)],
+        answer=str(t4 - b3), rule=f"{t4} − {b3} = {t4 - b3}")
+    p1, p2, p3 = 11, 16, 9
+    add(lang="en", type="Comparing", concept=C7, difficulty="medium",
+        stem=f"Which number is the greatest: {p1}, {p2} or {p3}?",
+        visual="", options=[str(p1), str(p2), str(p3)], answer=str(p2),
+        rule=f"max({p1}, {p2}, {p3}) = {p2}")
     num2 = 23
-    add(lang="en", type="Place value", concept=C7, stem=f"In the number {num2}, how many tens are there?",
-        visual="", options=[str(num2 // 10), str(num2 % 10), str(num2 // 10 + 1)],
+    add(lang="en", type="Place value", concept=C7, difficulty="medium",
+        stem=f"How many tens are there in {num2}?", visual="",
+        options=[str(num2 // 10), str(num2 % 10), str(num2 // 10 + 2)],
         answer=str(num2 // 10), rule=f"{num2} // 10 = {num2 // 10}")
+    hh = 7
+    add(lang="en", type="Time", concept=C8, difficulty="easy",
+        stem="Look at the clock. What time will it be in one hour?",
+        visual=clock_svg(hh), options=[f"{hh + 1} o'clock", f"{hh + 2} o'clock", f"{hh} o'clock"],
+        answer=f"{hh + 1} o'clock", rule=f"({hh} + 1) = {hh + 1}")
     q1, q2 = 13, 6
-    add(lang="en", type="Word problem", concept=C9, stem=f"There are {q1} children on the bus. {q2} of them get off. How many children are still on the bus?",
+    add(lang="en", type="Word problem", concept=C9, difficulty="medium",
+        stem=f"There are {q1} children on the bus. {q2} get off. How many are left?",
         visual="", options=[str(q1 - q2), str(q1 - q2 + 2), str(q1 + q2)],
         answer=str(q1 - q2), rule=f"{q1} − {q2} = {q1 - q2}")
-    hh = 7
-    add(lang="en", type="Time", concept=C8, stem=f"The clock shows {hh} o'clock. What time will it be after one hour?",
-        visual="", options=[str(hh + 1), str(hh + 2), str(hh)], answer=str(hh + 1),
-        rule=f"({hh} + 1) = {hh + 1}")
-    n5 = 8
-    add(lang="en", type="Counting", concept=C7, stem="How many yellow stars are there?",
-        visual=shapes_svg(n5, "star", "#F59E0B"), options=[str(n5), str(n5 - 1), str(n5 + 2)],
-        answer=str(n5), rule=f"count of stars drawn in SVG = {n5}")
-    f1, f2 = 4, 9
-    add(lang="en", type="Adding", concept=C3, stem=f"Sami read {f1} pages on Saturday and {f2} pages on Sunday. How many pages did he read in total?",
-        visual="", options=[str(f1 + f2), str(f1 + f2 - 1), str(f1 + f2 + 2)],
-        answer=str(f1 + f2), rule=f"{f1} + {f2} = {f1 + f2}")
-    r1, r2 = 5, 12
-    add(lang="en", type="Comparing", concept=C5, stem=f"A blue ribbon is {r1} cm long and a red ribbon is {r2} cm long. Which ribbon is longer?",
-        visual="", options=["the blue ribbon", "the red ribbon"], answer="the red ribbon",
-        rule=f"max({r1}, {r2}) = {r2} → the red ribbon")
+    seq2 = [5, 10, 15, 20]
+    add(lang="en", type="Patterns", concept=C7, difficulty="medium",
+        stem="Complete the pattern: " + ", ".join(map(str, seq2)) + ", ___", visual="",
+        options=[str(seq2[-1] + 5), str(seq2[-1] + 1), str(seq2[-1] + 10)],
+        answer=str(seq2[-1] + 5), rule=f"step +5: {seq2[-1]} + 5 = {seq2[-1] + 5}")
 
     for i, it in enumerate(items, 1):
         it["id"] = f"S-G1-M-T1-{i:02d}"

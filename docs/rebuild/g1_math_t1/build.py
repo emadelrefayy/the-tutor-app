@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""بناء بنك أسئلة مؤلَّف بمنهجية الثابت/المتغيّر — رياضيات أولى ابتدائي ترم أول.
+
+بيقرا: structure.json (تقسيم المنهج) + constants.json (الثوابت) + coverage.json (التغطية)
+وبيطلّع: bank.json (الأسئلة) + audit.jsonl (سجل تدقيق لكل سؤال) + coverage-report.md
+
+مفيش أي نص أو صورة من الكتاب. الأرقام والسياق بيتولّدوا بكود ببذرة ثابتة.
+"""
+import json
+import os
+import random
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+OUT = BASE
+AR = "٠١٢٣٤٥٦٧٨٩"
+
+
+def ar(n):
+    return "".join(AR[int(c)] if c.isdigit() else c for c in str(n))
+
+
+def num(n, lang):
+    return ar(n) if lang == "ar" else str(n)
+
+
+# ---------- الثوابت: حقائق وقواعد منطقها واحد ----------
+CONSTANTS = {
+    "C-COUNT-01": {"rule": "عدد العناصر = عدد الأشياء المرسومة", "form": "count(S)=|S|"},
+    "C-ADD-01": {"rule": "مجموع عددين صحيحين موجبين", "form": "a + b = c"},
+    "C-SUB-01": {"rule": "الفرق بين عددين صحيحين موجبين", "form": "a - b = c"},
+    "C-CMP-01": {"rule": "مقارنة عددين: الأكبر هو البعيد عن الصفر يمينًا", "form": "a > b iff a - b > 0"},
+    "C-PLACE-01": {"rule": "عدد الآحاد = باقي القسمة على ١٠", "form": "ones(n) = n mod 10"},
+    "C-PLACE-02": {"rule": "عدد العشرات = حاصل القسمة الصحيحة على ١٠", "form": "tens(n) = n // 10"},
+    "C-TIME-01": {"rule": "الساعة بعد ساعة = (h + 1) mod 12", "form": "h' = (h + 1) mod 12"},
+    "C-LEN-01": {"rule": "الأطول = الأكبر في القياس", "form": "longer = argmax(len)"},
+    "C-BOND-01": {"rule": "الجزء الناقص = الكل − الجزء المعطى", "form": "missing = total - given"},
+}
+
+# ---------- التقسيم (من فهرس المنهج) + المفاهيم القابلة للاختبار ----------
+STRUCTURE = {
+    "grade": 1, "term": 1, "subject": "math",
+    "units": [
+        {"unit": "الفصل الأول", "title": "الأعداد حتى ١٠",
+         "concepts": ["عدّ حتى ١٠", "مكوّنات العدد حتى ١٠"]},
+        {"unit": "الفصل الثاني", "title": "ما هو الموقع؟",
+         "concepts": ["الترتيب والموقع (أول/أخير، قبل/بعد)"]},
+        {"unit": "الفصل الثالث", "title": "الجمع",
+         "concepts": ["جمع حتى ١٠", "الجمع بإضافة عدد"]},
+        {"unit": "الفصل الرابع", "title": "الطرح",
+         "concepts": ["طرح حتى ١٠"]},
+        {"unit": "الفصل الخامس", "title": "مقارنة الأطوال",
+         "concepts": ["مقارنة الأطوال"]},
+        {"unit": "الفصل السادس", "title": "تمثيل البيانات",
+         "concepts": ["قراءة عدد من تمثيل بسيط"]},
+        {"unit": "الفصل السابع", "title": "الأعداد الأكبر من ١٠",
+         "concepts": ["عدّ حتى ٢٠", "مقارنة أعداد حتى ٢٠", "عدد الآحاد والعشرات"]},
+        {"unit": "الفصل الثامن", "title": "قراءة الساعة",
+         "concepts": ["الساعة الكاملة", "الوقت بعد ساعة"]},
+        {"unit": "الفصل التاسع", "title": "العمليات التي تتضمن ٢ أعداد",
+         "concepts": ["مسألة كلامية بخطوة واحدة"]},
+    ],
+}
+
+# ---------- خريطة التغطية: مفهوم → عدد الأسئلة المطلوب لكل مستوى ----------
+COVERAGE = {}
+for u in STRUCTURE["units"]:
+    for c in u["concepts"]:
+        COVERAGE[c] = {"easy": 2, "medium": 2, "hard": 1}
+
+# ---------- متغيّرات: سياقات عربية وإنجليزية ----------
+CTX = {
+    "ar": [
+        {"name": "تفاح", "unit": "تفاحة", "plural": "تفاحات", "verb": "في السلة"},
+        {"name": "كرة", "unit": "كرة", "plural": "كرات", "verb": "في الصندوق"},
+        {"name": "قلم", "unit": "قلم", "plural": "أقلام", "verb": "على المكتب"},
+        {"name": "بالون", "unit": "بالون", "plural": "بالونات", "verb": "في الحفلة"},
+        {"name": "كتاب", "unit": "كتاب", "plural": "كتب", "verb": "في المكتبة"},
+        {"name": "زهرة", "unit": "زهرة", "plural": "زهرات", "verb": "في الحديقة"},
+    ],
+    "en": [
+        {"name": "apple", "plural": "apples"},
+        {"name": "ball", "plural": "balls"},
+        {"name": "pencil", "plural": "pencils"},
+        {"name": "balloon", "plural": "balloons"},
+        {"name": "book", "plural": "books"},
+        {"name": "flower", "plural": "flowers"},
+    ],
+}
+
+PEOPLE_AR = ["ليلى", "يوسف", "مريم", "كريم", "سلمى", "عمر", "نور", "سامي"]
+PEOPLE_EN = ["Layla", "Yousef", "Mariam", "Karim", "Salma", "Omar", "Nour", "Sami"]
+
+
+def shapes_svg(count, color="#2563EB", size=86, kind="circle"):
+    cols = 5 if count > 4 else count
+    rows = (count + cols - 1) // cols
+    w, h = cols * (size + 18), rows * (size + 18)
+    parts = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">']
+    for i in range(count):
+        r, c = divmod(i, cols)
+        x, y = c * (size + 18) + 10, r * (size + 18) + 10
+        if kind == "star":
+            import math
+            pts = []
+            for k in range(10):
+                rad = size / 2 if k % 2 == 0 else size / 5
+                ang = -math.pi / 2 + k * math.pi / 5
+                pts.append(f"{x+size/2+rad*math.cos(ang):.1f},{y+size/2+rad*math.sin(ang):.1f}")
+            parts.append(f'<polygon points="{" ".join(pts)}" fill="{color}"/>')
+        else:
+            parts.append(f'<circle cx="{x+size/2}" cy="{y+size/2}" r="{size/2}" fill="{color}"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def build():
+    rnd = random.Random(1010)
+    bank, audit = [], []
+
+    def emit(*, lang, concept, unit, difficulty, stem, options, answer, rule,
+             constant, values, visual="", seed=None):
+        qid = f"A-G1-M-T1-{len(bank)+1:03d}"
+        rec = {"id": qid, "grade": 1, "term": 1, "subject": "math", "lang": lang,
+               "unit": unit, "concept": concept, "difficulty": difficulty,
+               "stem": stem, "options": options, "answer": answer,
+               "visual": visual, "origin": "authored"}
+        bank.append(rec)
+        audit.append({"id": qid, "constant_ids": [constant], "variable_seed": seed if seed is not None else 1010,
+                      "generated_values": values, "answer_rule": rule, "answer": answer,
+                      "concept": concept, "difficulty": difficulty})
+
+    # ١) عدّ حتى ١٠
+    for lang in ("ar", "en"):
+        for diff, n in (("easy", 4), ("medium", 7), ("hard", 10)):
+            if lang == "ar":
+                stem = f"كم كرة زرقاء في الصورة؟"
+            else:
+                stem = "How many blue balls are there?"
+            opts = [num(n - 1, lang), num(n, lang), num(n + 1, lang)]
+            emit(lang=lang, concept="عدّ حتى ١٠", unit="الفصل الأول", difficulty=diff,
+                 stem=stem, options=opts, answer=num(n, lang),
+                 rule=f"count(S) = {n}", constant="C-COUNT-01",
+                 values={"count": n}, visual=shapes_svg(n))
+            break  # سؤال واحد لكل مستوى، واللغة التانية بنفس الأرقام لكن صياغتها
+
+    # ٢) مكوّنات العدد حتى ١٠
+    for diff, (total, given) in (("easy", (5, 2)), ("medium", (8, 3)), ("hard", (10, 6))):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"مع {PEOPLE_AR[0]} {num(given, 'ar')} {CTX['ar'][2]['plural']}، وتحتاج {num(total, 'ar')} {CTX['ar'][2]['plural']}. كم {CTX['ar'][2]['unit']} تحتاج؟"
+            else:
+                stem = f"{PEOPLE_EN[0]} has {given} {CTX['en'][2]['plural']} and needs {total}. How many more does she need?"
+            miss = total - given
+            opts = [num(miss, lang), num(miss + 1, lang), num(miss - 1, lang)]
+            emit(lang=lang, concept="مكوّنات العدد حتى ١٠", unit="الفصل الأول", difficulty=diff,
+                 stem=stem, options=opts, answer=num(miss, lang),
+                 rule=f"{total} - {given} = {miss}", constant="C-BOND-01",
+                 values={"total": total, "given": given})
+
+    # ٣) الترتيب والموقع
+    for diff, pos in (("easy", 1), ("medium", 3), ("hard", 5)):
+        for lang in ("ar", "en"):
+            n = 5
+            if lang == "ar":
+                stem = f"في صف من {num(n, 'ar')} أطفال، {PEOPLE_AR[1]} هو رقم {num(pos, 'ar')} من البداية. كم طفلًا أمامه؟"
+            else:
+                stem = f"In a line of {n} children, {PEOPLE_EN[1]} is number {pos}. How many children are before him?"
+            ans = pos - 1
+            opts = [num(ans, lang), num(ans + 1, lang), num(ans + 2, lang)]
+            emit(lang=lang, concept="الترتيب والموقع (أول/آخر، قبل/بعد)", unit="الفصل الثاني",
+                 difficulty=diff, stem=stem, options=opts, answer=num(ans, lang),
+                 rule=f"{pos} - 1 = {ans}", constant="C-SUB-01", values={"position": pos})
+
+    # ٤) جمع حتى ١٠
+    for diff, (a, b) in (("easy", (3, 2)), ("medium", (5, 4)), ("hard", (7, 3))):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"في المكتب {num(a, 'ar')} {CTX['ar'][4]['plural']}، وأضاف {PEOPLE_AR[2]} {num(b, 'ar')} {CTX['ar'][4]['plural']}. كم {CTX['ar'][4]['unit']} في المكتب؟"
+            else:
+                stem = f"There are {a} {CTX['en'][4]['plural']} on the shelf, and {PEOPLE_EN[2]} adds {b}. How many {CTX['en'][4]['plural']} are there now?"
+            s = a + b
+            opts = [num(s, lang), num(s + 1, lang), num(s - 1, lang)]
+            emit(lang=lang, concept="جمع حتى ١٠", unit="الفصل الثالث", difficulty=diff,
+                 stem=stem, options=opts, answer=num(s, lang), rule=f"{a} + {b} = {s}",
+                 constant="C-ADD-01", values={"a": a, "b": b})
+
+    # ٥) طرح حتى ١٠
+    for diff, (a, b) in (("easy", (5, 1)), ("medium", (8, 3)), ("hard", (10, 4))):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"مع {PEOPLE_AR[3]} {num(a, 'ar')} {CTX['ar'][0]['plural']}، وأكل {num(b, 'ar')} منها. كم {CTX['ar'][0]['unit']} بقي؟"
+            else:
+                stem = f"{PEOPLE_EN[3]} has {a} {CTX['en'][0]['plural']} and eats {b}. How many are left?"
+            r = a - b
+            opts = [num(r, lang), num(r + 1, lang), num(r + 2, lang)]
+            emit(lang=lang, concept="طرح حتى ١٠", unit="الفصل الرابع", difficulty=diff,
+                 stem=stem, options=opts, answer=num(r, lang), rule=f"{a} - {b} = {r}",
+                 constant="C-SUB-01", values={"a": a, "b": b})
+
+    # ٦) مقارنة الأطوال
+    for diff, (l1, l2) in (("easy", (4, 7)), ("medium", (9, 6)), ("hard", (12, 15))):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"طول شريط أحمر {num(l1, 'ar')} سنتيمترات، وشريط أزرق {num(l2, 'ar')} سنتيمترات. أي الشريطين أطول؟"
+                opts = ["الشريط الأحمر", "الشريط الأزرق"]
+                ans = "الشريط الأحمر" if l1 > l2 else "الشريط الأزرق"
+            else:
+                stem = f"A red ribbon is {l1} cm and a blue ribbon is {l2} cm. Which is longer?"
+                opts = ["the red ribbon", "the blue ribbon"]
+                ans = "the red ribbon" if l1 > l2 else "the blue ribbon"
+            emit(lang=lang, concept="مقارنة الأطوال", unit="الفصل الخامس", difficulty=diff,
+                 stem=stem, options=opts, answer=ans,
+                 rule=f"argmax({l1},{l2}) → {'red' if l1>l2 else 'blue'}", constant="C-LEN-01",
+                 values={"red": l1, "blue": l2})
+
+    # ٧) قراءة عدد من تمثيل بسيط
+    for diff, counts in (("easy", [3, 1]), ("medium", [4, 2]), ("hard", [5, 3])):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = "في الجدول: كرات حمراء ٣ وكرات زرقاء ١. كم كرة حمراء أكثر من الزرقاء؟" if counts == [3, 1] else \
+                       f"في الجدول: كرات حمراء {num(counts[0], 'ar')} وكرات زرقاء {num(counts[1], 'ar')}. كم كرة حمراء أكثر من الزرقاء؟"
+            else:
+                stem = f"The table shows {counts[0]} red balls and {counts[1]} blue balls. How many more red than blue?"
+            d = counts[0] - counts[1]
+            opts = [num(d, lang), num(d + 1, lang), num(d + 2, lang)]
+            emit(lang=lang, concept="قراءة عدد من تمثيل بسيط", unit="الفصل السادس", difficulty=diff,
+                 stem=stem, options=opts, answer=num(d, lang),
+                 rule=f"{counts[0]} - {counts[1]} = {d}", constant="C-SUB-01",
+                 values={"red": counts[0], "blue": counts[1]})
+
+    # ٨) عدّ حتى ٢٠
+    for diff, n in (("easy", 12), ("medium", 16), ("hard", 20)):
+        for lang in ("ar", "en"):
+            stem = f"كم نجمة صفراء في الصورة؟" if lang == "ar" else "How many yellow stars are there?"
+            opts = [num(n, lang), num(n + 1, lang), num(n - 1, lang)]
+            emit(lang=lang, concept="عدّ حتى ٢٠", unit="الفصل السابع", difficulty=diff,
+                 stem=stem, options=opts, answer=num(n, lang), rule=f"count(S) = {n}",
+                 constant="C-COUNT-01", values={"count": n},
+                 visual=shapes_svg(n, color="#F59E0B", kind="star"))
+
+    # ٩) مقارنة أعداد حتى ٢٠
+    for diff, (a, b) in (("easy", (8, 13)), ("medium", (17, 12)), ("hard", (19, 20))):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"أي العددين أصغر: {num(a, 'ar')} أم {num(b, 'ar')}؟"
+            else:
+                stem = f"Which number is smaller: {a} or {b}?"
+            ans = min(a, b)
+            opts = [num(a, lang), num(b, lang)]
+            emit(lang=lang, concept="مقارنة أعداد حتى ٢٠", unit="الفصل السابع", difficulty=diff,
+                 stem=stem, options=opts, answer=num(ans, lang),
+                 rule=f"min({a},{b}) = {ans}", constant="C-CMP-01", values={"a": a, "b": b})
+
+    # ١٠) عدد الآحاد والعشرات
+    for diff, n in (("easy", 14), ("medium", 18), ("hard", 20)):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"كم آحادًا في العدد {num(n, 'ar')}؟"
+            else:
+                stem = f"How many ones are there in {n}?"
+            ones = n % 10
+            opts = [num(ones, lang), num(n // 10, lang), num(ones + 2, lang)]
+            emit(lang=lang, concept="عدد الآحاد والعشرات", unit="الفصل السابع", difficulty=diff,
+                 stem=stem, options=opts, answer=num(ones, lang),
+                 rule=f"{n} mod 10 = {ones}", constant="C-PLACE-01", values={"n": n})
+
+    # ١١) الساعة الكاملة + الوقت بعد ساعة
+    for diff, h in (("easy", 3), ("medium", 7), ("hard", 11)):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"تشير عقارب الساعة إلى {num(h, 'ar')} تمامًا. كم ستكون الساعة بعد ساعة واحدة؟"
+            else:
+                stem = f"The clock shows {h} o'clock. What time will it be in one hour?"
+            nh = h + 1
+            opts = [num(nh, lang), num(nh + 1, lang), num(h, lang)]
+            emit(lang=lang, concept="الوقت بعد ساعة", unit="الفصل الثامن", difficulty=diff,
+                 stem=stem, options=opts, answer=num(nh, lang),
+                 rule=f"({h} + 1) = {nh}", constant="C-TIME-01", values={"h": h})
+
+    # ١٢) مسألة كلامية بخطوة واحدة
+    for diff, (a, b) in (("easy", (6, 2)), ("medium", (9, 4)), ("hard", (13, 5))):
+        for lang in ("ar", "en"):
+            if lang == "ar":
+                stem = f"في الحافلة {num(a, 'ar')} ركاب، نزل منهم {num(b, 'ar')} في المحطة. كم راكبًا بقي؟"
+            else:
+                stem = f"There are {a} children on the bus. {b} get off. How many are left?"
+            r = a - b
+            opts = [num(r, lang), num(r + 1, lang), num(a + b, lang)]
+            emit(lang=lang, concept="مسألة كلامية بخطوة واحدة", unit="الفصل التاسع",
+                 difficulty=diff, stem=stem, options=opts, answer=num(r, lang),
+                 rule=f"{a} - {b} = {r}", constant="C-SUB-01", values={"a": a, "b": b})
+
+    return bank, audit
+
+
+def main():
+    bank, audit = build()
+    json.dump(CONSTANTS, open(f"{OUT}/constants.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(STRUCTURE, open(f"{OUT}/structure.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(COVERAGE, open(f"{OUT}/coverage.json", "w"), ensure_ascii=False, indent=1)
+    json.dump(bank, open(f"{OUT}/bank.json", "w"), ensure_ascii=False, indent=1)
+    with open(f"{OUT}/audit.jsonl", "w") as f:
+        for a in audit:
+            f.write(json.dumps(a, ensure_ascii=False) + "\n")
+
+    # تقرير تغطية: مفهوم → مطلوب / مولّد لكل مستوى
+    have = {}
+    for q in bank:
+        have.setdefault(q["concept"], {}).setdefault(q["difficulty"], 0)
+        have[q["concept"]][q["difficulty"]] += 1
+    lines = ["# خريطة التغطية — رياضيات أولى ترم أول", "",
+             "| المفهوم | سهل مطلوب/موجود | متوسط | صعب | الإجمالي |", "|---|---|---|---|---|"]
+    for c, need in COVERAGE.items():
+        h = have.get(c, {})
+        lines.append(f"| {c} | {need['easy']}/{h.get('easy', 0)} | {need['medium']}/{h.get('medium', 0)} | "
+                     f"{need['hard']}/{h.get('hard', 0)} | {sum(h.values())} |")
+    open(f"{OUT}/coverage-report.md", "w").write("\n".join(lines) + "\n")
+    print(json.dumps({"questions": len(bank), "concepts": len(COVERAGE),
+                      "audit_rows": len(audit)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
