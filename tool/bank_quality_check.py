@@ -14,6 +14,7 @@ import csv
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -105,21 +106,55 @@ def _subject_slug(*candidates):
     return None
 
 
+def load_assessment_registry():
+    """سجل كتب التقييمات اللي عندنا فعلًا: (صف، ترم) → أسابيع، وكتب كاملة بعدد صفحاتها."""
+    weeks = defaultdict(set)
+    full_books = {}
+    root = "/downloads/assess_islamic"
+    if os.path.isdir(root):
+        for name in os.listdir(root):
+            m = re.match(r"Islamic_AR_Prim(\d)_TR(\d)_W(\d+)\.pdf$", name)
+            if m:
+                weeks[(int(m.group(1)), int(m.group(2)))].add(int(m.group(3)))
+    root2 = "/downloads/assess"
+    if os.path.isdir(root2):
+        for name in os.listdir(root2):
+            if not name.endswith(".pdf"):
+                continue
+            m = re.match(r"(\w+)_g(\d)_t(\d)_Assmt\.pdf$", name)
+            if m:
+                full_books[(int(m.group(2)), int(m.group(3)), m.group(1).lower())] = \
+                    os.path.join(root2, name)
+    return weeks, full_books
+
+
+def pdf_pages(path):
+    try:
+        out = subprocess.run(["pdfinfo", path], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            if line.startswith("Pages:"):
+                return int(line.split()[1])
+    except Exception:
+        pass
+    return None
+
+
 def load_index():
     """{(grade, term, subject): {"titles": set, "has_lessons": bool}} + merged {(grade,term)}."""
     books = {}
     merged = defaultdict(set)
     root = "/downloads"
 
-    def add_book(grade, term, subject, titles, has_lessons):
+    def add_book(grade, term, subject, titles, has_lessons, spans):
         if grade is None or not titles:
             return
         merged[(grade, term)] |= titles
         if subject:
             key = (grade, term, subject)
-            slot = books.setdefault(key, {"titles": set(), "has_lessons": False})
+            slot = books.setdefault(key, {"titles": set(), "has_lessons": False, "spans": []})
             slot["titles"] |= titles
             slot["has_lessons"] = slot["has_lessons"] or has_lessons
+            slot["spans"].extend(spans or [])
 
     # الترم الأول
     t1 = os.path.join(root, "term1_index")
@@ -142,8 +177,8 @@ def load_index():
                 grade = int(m.group(1)) if m else None
             subject = _subject_slug(info.get("subject_key"), info.get("subject_ar"),
                                     meta.get("subject"))
-            titles, has_lessons = _titles_in(data)
-            add_book(grade, 1, subject, titles, has_lessons)
+            titles, has_lessons, spans = _titles_in(data)
+            add_book(grade, 1, subject, titles, has_lessons, spans)
 
     # الترم الثاني
     t2 = os.path.join(root, "term2_index")
@@ -157,8 +192,8 @@ def load_index():
                 m = re.match(r"g(\d+)_", name)
                 grade = int(m.group(1)) if m else None
             subject = _subject_slug(data.get("subject"))
-            titles, has_lessons = _titles_in(data)
-            add_book(grade, 2, subject, titles, has_lessons)
+            titles, has_lessons, spans = _titles_in(data)
+            add_book(grade, 2, subject, titles, has_lessons, spans)
 
     return books, merged
 
@@ -199,7 +234,34 @@ def _titles_in(book):
     # هل الفهرس ده فيه مستوي الدروس جوه الوحدات؟ لو فصول بس، الدرس مش قابل للتحقق.
     has_lessons = any((unit.get("items") or unit.get("lessons"))
                       for unit in (book.get("units") or []))
-    return {t for t in out if t}, has_lessons
+
+    # مدى صفحات كل فصل/وحدة — عشان نتحقق من الدرس بمكانه لو الفهرس بلا دروس.
+    spans = []
+    chapters = book.get("chapters") or []
+    for i, ch in enumerate(chapters):
+        start = ch.get("page")
+        if start is None:
+            continue
+        end = None
+        for nxt in chapters[i + 1:]:
+            if nxt.get("page"):
+                end = nxt["page"]
+                break
+        names = [ch.get("chapter"), ch.get("title")]
+        spans.append(([n for n in names if n], start, end if end else start + 40))
+    for i, un in enumerate(book.get("units") or []):
+        start = un.get("page")
+        if start is None:
+            continue
+        end = None
+        for nxt in (book.get("units") or [])[i + 1:]:
+            if nxt.get("page"):
+                end = nxt["page"]
+                break
+        names = [un.get("unit"), un.get("unit_title"), un.get("heading"), un.get("title")]
+        spans.append(([n for n in names if n], start, end if end else start + 40))
+
+    return {t for t in out if t}, has_lessons, spans
 
 
 def in_index(title, pool):
@@ -263,6 +325,19 @@ def best_overlap(title, pool):
     return best, best_title
 
 
+def chapter_span(unit_title, book):
+    """مدى صفحات الفصل/الوحدة اللي اسمها بيطابق الوحدة: (أول صفحة، أول صفحة اللي بعده)."""
+    if not unit_title:
+        return None
+    target = norm(unit_title)
+    for names, start, end in book.get("spans", []):
+        normed = [norm(n) for n in names if n]
+        if any(n and (n == target or (len(n) > 3 and (n in target or target in n)))
+               for n in normed):
+            return (start, end)
+    return None
+
+
 def classify_rule2(q, books, merged):
     """يرجّع (التصنيف، التفصيل) لسؤال فاشل في القاعدة ٢.
 
@@ -286,7 +361,7 @@ def classify_rule2(q, books, merged):
     return "real", "مفيش فصل/درس بالمحتوى ده في الكتاب"
 
 
-def check(questions, books, merged):
+def check(questions, books, merged, assess_weeks, assess_books, book_pages):
     defects = []            # (id, grade, term, subject, rule, reason)
     unverifiable = Counter()
     rule2_classes = Counter()
@@ -315,8 +390,26 @@ def check(questions, books, merged):
         book = books.get((grade, term, subject))
         pool_all = merged.get((grade, term), set())
         if kind == "assessment":
-            # كتب التقييمات مالهاش فهرس مستخرج، فالتحقق منها مش ممكن دلوقتي.
-            unverifiable["rule2_assessment_no_index"] += 1
+            # ١) التقييمات الأسبوعية: الملف موجود بالسفرة والصف والترم والأسبوع؟
+            m = re.search(r"الأسبوع\s*(\d+)", lesson or "", re.UNICODE)
+            weeks = assess_weeks.get((grade, term), set())
+            if m and weeks:
+                week = int(m.group(1))
+                if week not in weeks:
+                    rules.append((2, f"الأسبوع {week} مش موجود في تقييمات الصف {grade} الترم {term}"))
+                # لو الأسبوع موجود، ده تحقق كامل: الكتاب والوحدة والأسبوع.
+            else:
+                # ٢) كتب تقييمات كاملة: بنتحقق من وجود الكتاب ورقم الصفحة جواه.
+                book_key = None
+                for (g, t, subj), path in assess_books.items():
+                    if g == grade and t == term and subj[:4] == (subject or "")[:4]:
+                        book_key = path
+                        break
+                pages = book_pages.get(book_key) if book_key else None
+                if pages is None:
+                    unverifiable["rule2_assessment_book_missing"] += 1
+                elif q.get("source_page") is None or not (1 <= q["source_page"] <= pages):
+                    rules.append((2, f"صفحة المصدر بره كتاب التقييمات ({q.get('source_page')} من {pages})"))
         elif book is None and not pool_all:
             unverifiable["rule2_no_book_index"] += 1
         else:
@@ -329,8 +422,16 @@ def check(questions, books, merged):
             if not lesson:
                 missing.append("درس فاضي")
             elif book is not None and not book["has_lessons"]:
-                # فهرس الكتاب ده فصول بس (زي رياضيات أولى)، فمفيش دروس تتحقق.
-                unverifiable["rule2_lesson_index_missing"] += 1
+                # فهرس الكتاب فصول بس: بنتحقق من الدرس بمكانه — رقم الصفحة لازم
+                # يقع جوه الفصل اللي اتطابق اسمه.
+                span = chapter_span(unit, book)
+                page = q.get("source_page")
+                if span and page:
+                    start, end = span
+                    if not (start <= page < end):
+                        rules.append((2, f"صفحة السؤال {page} بره الفصل ({start}–{end - 1})"))
+                else:
+                    unverifiable["rule2_lesson_index_missing"] += 1
             elif not (in_index(lesson, pool) or lesson in unit or unit in lesson):
                 # لو اسم الدرس هو نفس اسم الوحدة (زي «Division» جوه
                 # «Chapter 3: Division») يبقى مش عيب.
@@ -432,9 +533,12 @@ def main():
     questions = data["questions"]
     pack = data["pack"]
     books, merged = load_index()
+    assess_weeks, assess_books = load_assessment_registry()
+    book_pages = {path: pdf_pages(path) for path in assess_books.values()}
 
     (defects, per_rule, unverifiable, passed, failed,
-     rule2_classes, rule2_examples) = check(questions, books, merged)
+     rule2_classes, rule2_examples) = check(questions, books, merged,
+                                            assess_weeks, assess_books, book_pages)
 
     by_grade = Counter()
     by_subject = Counter()
@@ -453,6 +557,7 @@ def main():
         "pass_rate": round(100.0 * passed / total, 2) if total else 0,
         "per_rule": {str(k): v for k, v in sorted(per_rule.items())},
         "unverifiable": dict(unverifiable),
+        "assessment_registry": {"weeks_books": len(assess_weeks), "full_books": len(assess_books)},
         "rule2_classes": dict(rule2_classes),
         "rule2_examples": {k: v[:5] for k, v in rule2_examples.items()},
         "defects_by_grade": {str(k): v for k, v in sorted(by_grade.items(), key=lambda x: (x[0] is None, x[0]))},

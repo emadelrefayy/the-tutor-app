@@ -5,19 +5,23 @@
     "label": "بنك الأسئلة الكامل — بنك الدين من تقييمات الوزارة (v99)"
   },
   "total_questions": 37296,
-  "passed": 7813,
-  "failed": 29483,
-  "pass_rate": 20.95,
+  "passed": 7629,
+  "failed": 29667,
+  "pass_rate": 20.46,
   "per_rule": {
     "1": 13017,
-    "2": 14509,
+    "2": 14928,
     "3": 19,
     "4": 12532,
     "5": 880
   },
   "unverifiable": {
-    "rule2_assessment_no_index": 3689,
-    "rule2_lesson_index_missing": 11335
+    "rule2_assessment_book_missing": 2841,
+    "rule2_lesson_index_missing": 9882
+  },
+  "assessment_registry": {
+    "weeks_books": 6,
+    "full_books": 4
   },
   "rule2_classes": {
     "real": 2674,
@@ -138,18 +142,18 @@
     ]
   },
   "defects_by_grade": {
-    "1": 3273,
-    "2": 3033,
+    "1": 3322,
+    "2": 3151,
     "3": 4812,
-    "4": 6469,
+    "4": 6486,
     "5": 6783,
     "6": 5113
   },
   "defects_by_subject": {
-    "math": 13605,
+    "math": 13772,
     "english": 4714,
     "arabic": 4343,
-    "science": 2944,
+    "science": 2961,
     "social_studies": 2351,
     "ict": 1432,
     "islamic_religion": 94
@@ -158,11 +162,11 @@
     "1|arabic": 493,
     "1|english": 620,
     "1|islamic_religion": 16,
-    "1|math": 2144,
+    "1|math": 2193,
     "2|arabic": 674,
     "2|english": 299,
     "2|islamic_religion": 13,
-    "2|math": 2047,
+    "2|math": 2165,
     "3|arabic": 1180,
     "3|english": 1180,
     "3|islamic_religion": 15,
@@ -172,7 +176,7 @@
     "4|ict": 431,
     "4|islamic_religion": 16,
     "4|math": 2702,
-    "4|science": 1218,
+    "4|science": 1235,
     "4|social_studies": 634,
     "5|arabic": 642,
     "5|english": 1274,
