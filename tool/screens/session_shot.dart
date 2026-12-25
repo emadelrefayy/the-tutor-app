@@ -74,6 +74,10 @@ void main() {
     state: const SessionState(
       status: 'running',
       secondsLeft: 118,
+      currentPosition: 1,
+      perQuestionSeconds: 18,
+      secondsLeftInQuestion: 14,
+      questionCount: 10,
       myScore: 20,
       myCorrect: 2,
       isHost: false,
@@ -108,6 +112,10 @@ void main() {
     state: const SessionState(
       status: 'running',
       secondsLeft: 96,
+      currentPosition: 2,
+      perQuestionSeconds: 18,
+      secondsLeftInQuestion: 14,
+      questionCount: 10,
       myScore: 30,
       myCorrect: 3,
       isHost: false,
@@ -131,6 +139,10 @@ void main() {
     state: const SessionState(
       status: 'running',
       secondsLeft: 84,
+      currentPosition: 3,
+      perQuestionSeconds: 18,
+      secondsLeftInQuestion: 14,
+      questionCount: 10,
       myScore: 40,
       myCorrect: 4,
       isHost: false,
@@ -147,6 +159,61 @@ void main() {
     ),
   );
 
+  final countdown = SessionUiState(
+    phase: SessionPhase.playing,
+    code: 'DEHAGB',
+    questionCount: 10,
+    state: const SessionState(
+      status: 'running',
+      secondsLeft: 183,
+      myScore: 0,
+      myCorrect: 0,
+      isHost: false,
+      answers: [],
+      countdownSeconds: 3,
+      perQuestionSeconds: 18,
+      questionCount: 10,
+      questions: [
+        SessionQuestion(
+          position: 1,
+          id: 'q1',
+          prompt: 'ما ناتج ١٢ − ٥ ؟',
+          options: ['٥', '٧', '١٢', '١٧'],
+          kind: 'choice',
+        ),
+      ],
+    ),
+  );
+
+  final answered = SessionUiState(
+    phase: SessionPhase.playing,
+    code: 'DEHAGB',
+    questionCount: 10,
+    state: const SessionState(
+      status: 'running',
+      secondsLeft: 110,
+      myScore: 15,
+      myCorrect: 1,
+      isHost: false,
+      currentPosition: 1,
+      perQuestionSeconds: 18,
+      secondsLeftInQuestion: 11,
+      questionCount: 10,
+      answers: [
+        SessionAnswer(position: 1, chosen: 1, correct: true, points: 15),
+      ],
+      questions: [
+        SessionQuestion(
+          position: 1,
+          id: 'q1',
+          prompt: 'ما ناتج ١٢ − ٥ ؟',
+          options: ['٥', '٧', '١٢', '١٧'],
+          kind: 'choice',
+        ),
+      ],
+    ),
+  );
+
   final mixed = SessionUiState(
     phase: SessionPhase.playing,
     code: 'DEHAGB',
@@ -154,6 +221,10 @@ void main() {
     state: const SessionState(
       status: 'running',
       secondsLeft: 72,
+      currentPosition: 4,
+      perQuestionSeconds: 18,
+      secondsLeftInQuestion: 14,
+      questionCount: 10,
       myScore: 50,
       myCorrect: 5,
       isHost: false,
@@ -196,6 +267,16 @@ void main() {
       await _pump(tester, entry.value,
           SessionPlayView(ui: mixed, onAnswer: (p, c) async {}),
           '/downloads/session_mixed_$mode.png');
+    });
+    testWidgets('countdown $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionPlayView(ui: countdown, onAnswer: (p, c) async {}),
+          '/downloads/session_countdown_$mode.png');
+    });
+    testWidgets('answered $mode', (tester) async {
+      await _pump(tester, entry.value,
+          SessionPlayView(ui: answered, onAnswer: (p, c) async {}),
+          '/downloads/session_answered_$mode.png');
     });
     testWidgets('result $mode', (tester) async {
       await _pump(tester, entry.value,

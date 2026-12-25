@@ -67,19 +67,69 @@ void main() {
       },
     )));
 
-    final first = state.questions.first;
-    // السؤال بقى بيتقسم: العربي في TextSpan والتعبير في WidgetSpan بـLTR.
-    expect(find.textContaining('سؤال'), findsWidgets);
-    expect(find.text('3-1'), findsOneWidget);
-    expect(find.text('${state.secondsLeft} ث'), findsOneWidget);
+    // السؤال اللي بيتعرض هو السؤال الحالي من السيرفر (مش أول سؤال في القايمة).
+    final first = state.currentQuestion!;
+    expect(find.text('سؤال ${first.position} من ${state.questions.length}'),
+        findsOneWidget);
+    // التايمر المعروض بقى نافذة السؤال، مش تايمر السيشن كله.
+    expect(find.text('${state.secondsLeftInQuestion} ث'), findsOneWidget);
 
-    await tester.tap(find.text(first.options.first));
+    // أول زرار في الشاشة = أول اختيار في السؤال الحالي.
+    await tester.tap(find.byType(OutlinedButton).first);
     await tester.pump();
 
     expect(sentPosition, first.position);
     expect(sentChosen, 0);
 
     // نقفل المؤقت المحلي عشان الاختبار ما يسبش timers شغالة.
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('عدّاد البداية بيظهر للكل بنفس الرقم', (tester) async {
+    final state = SessionState.fromJson(
+      Map<String, dynamic>.from(p['state_countdown'] as Map),
+    );
+    expect(state.isCountingDown, isTrue);
+
+    await tester.pumpWidget(wrap(SessionPlayView(
+      ui: SessionUiState(
+        phase: SessionPhase.playing,
+        state: state,
+        syncedAt: DateTime.now(),
+      ),
+      onAnswer: (_, __) async {},
+    )));
+
+    expect(find.text('استعد'), findsOneWidget);
+    expect(find.text('${state.countdownSeconds}'), findsOneWidget);
+    expect(find.text('الأسئلة هتبدأ عند الكل في نفس اللحظة'), findsOneWidget);
+    // مفيش سؤال معروض قبل ما العدّاد يخلص.
+    expect(find.text('3-1'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('السؤال اللي بيتعرض هو رقم السؤال اللي السيرفر قال عليه', (tester) async {
+    final state = SessionState.fromJson(
+      Map<String, dynamic>.from(p['state_next_question'] as Map),
+    );
+    expect(state.currentPosition, 2);
+
+    await tester.pumpWidget(wrap(SessionPlayView(
+      ui: SessionUiState(
+        phase: SessionPhase.playing,
+        state: state,
+        syncedAt: DateTime.now(),
+      ),
+      onAnswer: (_, __) async {},
+    )));
+
+    // التاني هو اللي معروض، مش الأول.
+    final second = state.questions.firstWhere((q) => q.position == 2);
+    expect(second.position, 2);
+    expect(find.text('سؤال 2 من ${state.questions.length}'), findsOneWidget);
+    expect(find.text('سؤال 1 من ${state.questions.length}'), findsNothing);
+
     await tester.pumpWidget(const SizedBox());
   });
 

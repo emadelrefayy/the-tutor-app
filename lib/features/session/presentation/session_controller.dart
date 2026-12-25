@@ -32,6 +32,7 @@ class SessionUiState {
     this.wallet,
     this.error,
     this.busy = false,
+    this.syncedAt,
   });
 
   final SessionPhase phase;
@@ -47,6 +48,10 @@ class SessionUiState {
   final String? error;
   final bool busy;
 
+  /// آخر لحظة اتقرأت فيها الحالة من السيرفر. الشاشة بتعدّ محليًا من
+  /// اللحظة دي لحد الـ poll الجاي، فالتايمر بيتحرك كل ثانية من غير نت.
+  final DateTime? syncedAt;
+
   SessionUiState copyWith({
     SessionPhase? phase,
     String? code,
@@ -60,6 +65,7 @@ class SessionUiState {
     SessionWallet? wallet,
     String? error,
     bool? busy,
+    DateTime? syncedAt,
     bool clearError = false,
   }) {
     return SessionUiState(
@@ -75,6 +81,7 @@ class SessionUiState {
       wallet: wallet ?? this.wallet,
       error: clearError ? null : (error ?? this.error),
       busy: busy ?? this.busy,
+      syncedAt: syncedAt ?? this.syncedAt,
     );
   }
 }
@@ -88,6 +95,10 @@ class SessionController extends StateNotifier<SessionUiState> {
 
   final Ref _ref;
   Timer? _poll;
+
+  /// مؤقت بيضرب في آخر نافذة السؤال الحالي بالظبط، عشان السؤال الجاي
+  /// يظهر في نفس الثانية عند الكل من غير ما نفضل نسأل كل ثانية.
+  Timer? _window;
 
   String? get _token => _ref.read(currentSessionProvider)?.token;
 
@@ -192,6 +203,7 @@ class SessionController extends StateNotifier<SessionUiState> {
       } catch (_) {
         if (attempt == 2) {
           state = state.copyWith(error: 'الإجابة ما وصلتش — بنحاول تاني');
+          await refresh();
           return;
         }
         await Future<void>.delayed(Duration(seconds: attempt + 1));
@@ -224,7 +236,17 @@ class SessionController extends StateNotifier<SessionUiState> {
     }
 
     if (snapshot.isRunning) {
-      state = state.copyWith(phase: SessionPhase.playing, state: snapshot);
+      state = state.copyWith(
+        phase: SessionPhase.playing,
+        state: snapshot,
+        syncedAt: DateTime.now(),
+      );
+      // نضرب تاني بالظبط لما نافذة السؤال تخلص (أو العدّاد يخلص).
+      _scheduleWindow(
+        snapshot.isCountingDown
+            ? snapshot.countdownSeconds
+            : snapshot.secondsLeftInQuestion,
+      );
       return;
     }
 
@@ -277,18 +299,29 @@ class SessionController extends StateNotifier<SessionUiState> {
 
   void _startPolling() {
     _poll?.cancel();
-    // كل ٣ ثواني كفاية: الوقت الباقي بيتحسب من ends_at مش من العدّاد ده.
-    _poll = Timer.periodic(const Duration(seconds: 3), (_) => refresh());
+    // شبكة أمان كل ٥ ثواني: الوقت الحقيقي من السيرفر، والضربة الدقيقة
+    // بتيجي من _scheduleWindow.
+    _poll = Timer.periodic(const Duration(seconds: 5), (_) => refresh());
+  }
+
+  void _scheduleWindow(int seconds) {
+    _window?.cancel();
+    if (seconds <= 0) return;
+    // +٣٠٠ مللي: عشان السيرفر يكون عدّى لحظة التغيير فعلًا.
+    _window = Timer(Duration(seconds: seconds, milliseconds: 300), refresh);
   }
 
   void _stopPolling() {
     _poll?.cancel();
     _poll = null;
+    _window?.cancel();
+    _window = null;
   }
 
   @override
   void dispose() {
     _stopPolling();
+    _window?.cancel();
     super.dispose();
   }
 }

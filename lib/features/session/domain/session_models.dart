@@ -78,11 +78,15 @@ class SessionLobby {
     required this.players,
     required this.questionCount,
     required this.durationSeconds,
+    this.countdownSeconds = 0,
   });
 
   final String code;
   final String status;
   final bool isHost;
+
+  /// الباقي من عدّاد البداية (٣ ثواني) لو السيشن بدأت.
+  final int countdownSeconds;
   final List<SessionPlayer> players;
   final int questionCount;
   final int durationSeconds;
@@ -99,6 +103,7 @@ class SessionLobby {
           .toList(),
       questionCount: (json['question_count'] as num?)?.toInt() ?? 0,
       durationSeconds: (json['duration_seconds'] as num?)?.toInt() ?? 0,
+      countdownSeconds: (json['countdown_seconds'] as num?)?.toInt() ?? 0,
     );
   }
 }
@@ -137,17 +142,22 @@ class SessionAnswer {
     required this.position,
     required this.chosen,
     required this.correct,
+    this.points = 0,
   });
 
   final int position;
   final int? chosen;
   final bool correct;
 
+  /// نقاط الإجابة دي: ١٠ لو صح + لحد ٥ على السرعة، وصفر لو غلط.
+  final int points;
+
   factory SessionAnswer.fromJson(Map<String, dynamic> json) {
     return SessionAnswer(
       position: (json['position'] as num?)?.toInt() ?? 0,
       chosen: (json['chosen'] as num?)?.toInt(),
       correct: json['correct'] == true,
+      points: (json['points'] as num?)?.toInt() ?? 0,
     );
   }
 }
@@ -162,6 +172,11 @@ class SessionState {
     required this.myScore,
     required this.myCorrect,
     required this.isHost,
+    this.currentPosition = 0,
+    this.secondsLeftInQuestion = 0,
+    this.perQuestionSeconds = 0,
+    this.countdownSeconds = 0,
+    this.questionCount = 0,
   });
 
   final String status;
@@ -172,8 +187,40 @@ class SessionState {
   final int myCorrect;
   final bool isHost;
 
+  /// رقم السؤال اللي الكل واقف عليه دلوقتي: ٠ وقت العدّاد، وبعد كده
+  /// ١..عدد الأسئلة. الرقم ده من السيرفر، فكل الطلبة شايفين نفس السؤال.
+  final int currentPosition;
+
+  /// الباقي من نافذة السؤال الحالي بالثواني.
+  final int secondsLeftInQuestion;
+
+  /// مدة السؤال الواحد.
+  final int perQuestionSeconds;
+
+  /// الباقي من عدّاد البداية (٣-٢-١).
+  final int countdownSeconds;
+
+  /// عدد أسئلة السيشن زي ما السيرفر قاله (مش طول القايمة، عشان يبقى
+  /// الرقم صح حتى لو سؤال اتشال).
+  final int questionCount;
+
+  /// العدد اللي بيتعرض للطالب: من السيرفر، ولو مش موجود نحسبه من القايمة.
+  int get totalQuestions =>
+      questionCount > 0 ? questionCount : questions.length;
+
   bool get isRunning => status == 'running';
   bool get isFinished => status == 'finished';
+
+  /// السيشن بدأت ولسه في عدّاد البداية (٣-٢-١).
+  bool get isCountingDown => isRunning && currentPosition <= 0;
+
+  /// السؤال اللي الكل عليه دلوقتي، أو null لو لسه في العدّاد.
+  SessionQuestion? get currentQuestion {
+    for (final q in questions) {
+      if (q.position == currentPosition) return q;
+    }
+    return null;
+  }
 
   factory SessionState.fromJson(Map<String, dynamic> json) {
     final questions = (json['questions'] as List?) ?? const [];
@@ -192,6 +239,12 @@ class SessionState {
       myScore: (json['my_score'] as num?)?.toInt() ?? 0,
       myCorrect: (json['my_correct'] as num?)?.toInt() ?? 0,
       isHost: json['is_host'] == true,
+      currentPosition: (json['current_position'] as num?)?.toInt() ?? 0,
+      secondsLeftInQuestion:
+          (json['seconds_left_in_question'] as num?)?.toInt() ?? 0,
+      perQuestionSeconds: (json['per_question_seconds'] as num?)?.toInt() ?? 0,
+      countdownSeconds: (json['countdown_seconds'] as num?)?.toInt() ?? 0,
+      questionCount: (json['question_count'] as num?)?.toInt() ?? 0,
     );
   }
 }

@@ -184,7 +184,14 @@ class SessionLobbyView extends StatelessWidget {
             const Center(child: Text('قول الكود لأصحابك')),
             const SizedBox(height: 8),
             Center(
-              child: Text('${ui.questionCount} سؤال · ${ui.durationSeconds} ثانية للسؤال'),
+              child: Text('${ui.questionCount} سؤال · '
+                  '${(ui.durationSeconds / (ui.questionCount == 0 ? 1 : ui.questionCount)).round()} '
+                  'ثانية للسؤال'),
+            ),
+            const SizedBox(height: 4),
+            const Center(
+              child: Text('لما صاحب السيشن يدوس ابدأ، عدّاد ٣ ثواني يمشي عند الكل '
+                  'وبعدها نفس السؤال في نفس اللحظة للجميع'),
             ),
             const Divider(height: 32),
             ...ui.players.map(
@@ -265,14 +272,15 @@ class SessionPlayView extends StatefulWidget {
 
 class _SessionPlayViewState extends State<SessionPlayView> {
   Timer? _ticker;
-  int _position = 0;
-  int? _chosen;
+
+  /// السؤال اللي الطالب اختار فيه إجابة. بنقفل اختياراته على طول من غير
+  /// ما نستنى الرد، عشان مايدوسش مرتين وهو مستني.
+  int? _chosenAt;
 
   @override
   void initState() {
     super.initState();
-    // عدّاد محلي بيتحرك كل ثانية عشان الشاشة تبقى حية،
-    // والحقيقة بتيجي من السيرفر مع كل poll.
+    // عدّاد محلي بيتحرك كل ثانية عشان الشاشة تبقى حية بين الـ polls.
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -284,6 +292,17 @@ class _SessionPlayViewState extends State<SessionPlayView> {
     super.dispose();
   }
 
+  /// الثواني الباقية: آخر رقم جاي من السيرفر ناقص اللي عدّى بعده.
+  ///
+  /// الحسبة الأساسية على السيرفر، ودي بس عشان الرقم ينقص قدام الطالب
+  /// كل ثانية بدل ما ينطّ كل ٥ ثواني.
+  int _left(int fromServer) {
+    final syncedAt = widget.ui.syncedAt;
+    final elapsed =
+        syncedAt == null ? 0 : DateTime.now().difference(syncedAt).inSeconds;
+    return (fromServer - elapsed).clamp(0, 3600);
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = widget.ui.state;
@@ -291,56 +310,82 @@ class _SessionPlayViewState extends State<SessionPlayView> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
-    final questions = state.questions;
-    if (questions.isEmpty) {
-      return const Directionality(
+    // ===== ١) عدّاد البداية: نفس الرقم للكل في نفس اللحظة =====
+    if (state.isCountingDown) {
+      final left = _left(state.countdownSeconds);
+      return Directionality(
         textDirection: TextDirection.rtl,
-        child: Scaffold(body: Center(child: Text('مفيش أسئلة في السيشن دي'))),
+        child: Scaffold(
+          body: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Text('استعد', style: TextStyle(fontSize: 24)),
+                const SizedBox(height: 16),
+                Text(
+                  left <= 0 ? 'يلا!' : '$left',
+                  style: const TextStyle(fontSize: 96, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 24),
+                const Text('الأسئلة هتبدأ عند الكل في نفس اللحظة'),
+                const SizedBox(height: 8),
+                Text('${state.totalQuestions} سؤال · '
+                    '${state.perQuestionSeconds} ثانية للسؤال'),
+              ],
+            ),
+          ),
+        ),
       );
     }
 
-    final index = _position.clamp(0, questions.length - 1);
-    final question = questions[index];
+    final question = state.currentQuestion;
+    if (question == null) {
+      // بين سؤالين، أو السيشن خلصت والسيرفر لسه بيقول جاري.
+      return const Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(body: Center(child: Text('استنى السؤال الجاي…'))),
+      );
+    }
+
+    final total = state.totalQuestions;
     final answered = state.answers.any((a) => a.position == question.position);
+    final locked = answered || _chosenAt == question.position;
+    final questionLeft = _left(state.secondsLeftInQuestion);
 
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(
-          title: Text('سؤال ${index + 1} من ${questions.length}'),
+          title: Text('سؤال ${question.position} من $total'),
           actions: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Center(child: Text('${state.secondsLeft} ث')),
+              child: Center(
+                child: Text('$questionLeft ث',
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
+              ),
             ),
           ],
         ),
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            LinearProgressIndicator(value: (index + 1) / questions.length),
+            LinearProgressIndicator(value: question.position / total),
             const SizedBox(height: 20),
             mathText(question.prompt, style: const TextStyle(fontSize: 20)),
             const SizedBox(height: 20),
             ...List.generate(question.options.length, (i) {
-              final isChosen = _chosen == i;
               return Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    backgroundColor: isChosen ? Colors.amber.withValues(alpha: 0.25) : null,
                     padding: const EdgeInsets.all(16),
                   ),
-                  onPressed: answered
+                  onPressed: locked
                       ? null
                       : () async {
-                          setState(() => _chosen = i);
+                          setState(() => _chosenAt = question.position);
                           await widget.onAnswer(question.position, i);
-                          if (!mounted) return;
-                          setState(() {
-                            _chosen = null;
-                            if (_position < questions.length - 1) _position++;
-                          });
                         },
                   child: Align(
                     alignment: Alignment.centerRight,
@@ -350,6 +395,22 @@ class _SessionPlayViewState extends State<SessionPlayView> {
               );
             }),
             const SizedBox(height: 16),
+            if (answered)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.check_circle, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text('جاوبت — السؤال الجاي في $questionLeft ثانية'),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            const SizedBox(height: 8),
             Text('نقطك: ${state.myScore} · صح: ${state.myCorrect}'),
           ],
         ),

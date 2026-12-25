@@ -92,6 +92,51 @@ void main() {
     );
   });
 
+  test('السيشن متزامن: عدّاد بداية والسؤال الحالي من السيرفر', () {
+    final countdown = SessionState.fromJson(
+      Map<String, dynamic>.from(p['state_countdown'] as Map),
+    );
+    // قبل ما العدّاد يخلص: صفر سؤال معروض، والعدّاد لسه شغال.
+    expect(countdown.currentPosition, 0);
+    expect(countdown.isCountingDown, isTrue);
+    expect(countdown.countdownSeconds, inInclusiveRange(1, 3));
+    expect(countdown.currentQuestion, isNull);
+
+    final running = SessionState.fromJson(
+      Map<String, dynamic>.from(p['state_running'] as Map),
+    );
+    expect(running.currentPosition, 1);
+    expect(running.isCountingDown, isFalse);
+    expect(running.currentQuestion!.position, 1);
+    expect(running.perQuestionSeconds, greaterThan(0));
+    expect(running.secondsLeftInQuestion, inInclusiveRange(1, running.perQuestionSeconds));
+
+    final next = SessionState.fromJson(
+      Map<String, dynamic>.from(p['state_next_question'] as Map),
+    );
+    expect(next.currentPosition, 2);
+    expect(next.currentQuestion!.position, 2);
+  });
+
+  test('ممنوع تجاوب سؤال مش السؤال الحالي', () {
+    final blocked = Map<String, dynamic>.from(p['answer_not_current'] as Map);
+    expect(blocked['error'], 'not_current');
+    expect(blocked['current_position'], 1);
+  });
+
+  test('النقاط على السرعة: الصح بياخد أكتر من ١٠', () {
+    final answer = Map<String, dynamic>.from(p['answer_0'] as Map);
+    expect(answer['correct'], isTrue);
+    expect(answer['points'], greaterThan(10));
+    expect(answer['speed_bonus'], inInclusiveRange(1, 5));
+
+    final state = SessionState.fromJson(
+      Map<String, dynamic>.from(p['state_after'] as Map),
+    );
+    // كل إجابة مسجّلة معاها نقاطها.
+    expect(state.answers.every((a) => a.points >= 10), isTrue);
+  });
+
   test('رصيد نقاط السيشن منفصل وبيتقري', () {
     final points = Map<String, dynamic>.from(p['points'] as Map);
     expect(points['points'], isA<num>());
