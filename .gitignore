@@ -66,3 +66,5 @@ test_live/
 android/app/upload-keystore.jks
 *.jks
 *.keystore
+__pycache__/
+*.pyc
