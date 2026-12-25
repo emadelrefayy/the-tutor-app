@@ -1,0 +1,577 @@
+{
+ "summary": {
+  "عدّى": 20
+ },
+ "rows": [
+  {
+   "id": "S-G1-M-T1-01",
+   "type": "عدّ",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-02",
+   "type": "جمع",
+   "lang": "ar",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-03",
+   "type": "طرح",
+   "lang": "ar",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "استخدم"
+   ],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: استخدم"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-04",
+   "type": "مقارنة",
+   "lang": "ar",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    3.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "العددين"
+   ],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: العددين"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-05",
+   "type": "قيمة مكانية",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    2.0,
+    7.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "آحادًا"
+   ],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: آحادًا"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-06",
+   "type": "مسألة كلامية",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    10.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "الحافلة",
+    "المحطة"
+   ],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: الحافلة · المحطة"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-07",
+   "type": "وقت",
+   "lang": "ar",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 4.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "تمامًا",
+    "عقارب"
+   ],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: تمامًا · عقارب"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-08",
+   "type": "عدّ",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-09",
+   "type": "جمع",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "تحتاج",
+    "يصبح"
+   ],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: تحتاج · يصبح"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-10",
+   "type": "مقارنة",
+   "lang": "ar",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 4.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [
+    "المسطرتين",
+    "سنتيمترات"
+   ],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: المسطرتين · سنتيمترات"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-11",
+   "type": "Counting",
+   "lang": "en",
+   "word_count": 7,
+   "sentences": 1,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-12",
+   "type": "Adding",
+   "lang": "en",
+   "word_count": 15,
+   "sentences": 2,
+   "avg_word_len": 3.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-13",
+   "type": "Subtracting",
+   "lang": "en",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    10.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-14",
+   "type": "Comparing",
+   "lang": "en",
+   "word_count": 7,
+   "sentences": 1,
+   "avg_word_len": 3.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    5.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-15",
+   "type": "Place value",
+   "lang": "en",
+   "word_count": 9,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-16",
+   "type": "Word problem",
+   "lang": "en",
+   "word_count": 14,
+   "sentences": 3,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    2.0,
+    12.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-17",
+   "type": "Time",
+   "lang": "en",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-18",
+   "type": "Counting",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-19",
+   "type": "Adding",
+   "lang": "en",
+   "word_count": 15,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "S-G1-M-T1-20",
+   "type": "Comparing",
+   "lang": "en",
+   "word_count": 17,
+   "sentences": 2,
+   "avg_word_len": 2.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": true,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  }
+ ]
+}

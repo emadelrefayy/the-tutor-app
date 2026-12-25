@@ -341,7 +341,7 @@
   "options": [
    "2",
    "3",
-   "3"
+   "4"
   ],
   "answer": "2",
   "rule": "23 // 10 = 2",
@@ -360,7 +360,7 @@
   "lang": "en",
   "type": "Word problem",
   "concept": "الفصل التاسع: العمليات التي تتضمن ٢ أعداد",
-  "stem": "There are 13 children on the bus. 6 of them get off. How many children are still on the bus?",
+  "stem": "There are 13 children on the bus. 6 get off. How many are left?",
   "visual": "",
   "options": [
    "7",
@@ -432,7 +432,7 @@
   "lang": "en",
   "type": "Adding",
   "concept": "الفصل الثالث: الجمع",
-  "stem": "Sami read 4 pages on Saturday and 9 pages on Sunday. How many pages did he read in total?",
+  "stem": "Sami read 4 pages on Saturday and 9 on Sunday. How many pages in total?",
   "visual": "",
   "options": [
    "13",
@@ -456,7 +456,7 @@
   "lang": "en",
   "type": "Comparing",
   "concept": "الفصل الخامس: مقارنة الأطوال",
-  "stem": "A blue ribbon is 5 cm long and a red ribbon is 12 cm long. Which ribbon is longer?",
+  "stem": "A blue ribbon is 5 cm long and a red one is 12 cm. Which is longer?",
   "visual": "",
   "options": [
    "the blue ribbon",
