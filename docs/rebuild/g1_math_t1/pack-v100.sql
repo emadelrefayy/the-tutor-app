@@ -22,6 +22,7 @@ update v2.content_packs set is_active = false where version = 100;
 update v2.questions q
    set pack_id = (select id from v2.content_packs where version = 99)
  where q.pack_id = (select id from v2.content_packs where version = 100)
-   and q.id not like 'A-G1-M-T1-%';
+   and q.id not like 'A-G1-M-T1-%'
+   and q.id not like 'B-G1-M-T2-%';
 -- ٣) v99 ترجع نشطة
 update v2.content_packs set is_active = true where version = 99;

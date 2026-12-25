@@ -18,5 +18,5 @@ def call(method, path, body=None):
 
 if __name__=='__main__':
     print('1 deactivate v100 ->', call('PATCH', f'/content_packs?id=eq.{V100}', {'is_active': False}))
-    print('2 move rows back  ->', call('PATCH', f'/questions?pack_id=eq.{V100}&id=not.like.A-G1-M-T1-*', {'pack_id': V99}))
+    print('2 move rows back  ->', call('PATCH', f'/questions?pack_id=eq.{V100}&id=not.like.A-G1-M-T1-*&id=not.like.B-G1-M-T2-*', {'pack_id': V99}))
     print('3 activate v99    ->', call('PATCH', '/content_packs?version=eq.99', {'is_active': True}))
