@@ -81,6 +81,9 @@ def apply_changes(changes):
 
 def main():
     dry = "--apply" not in sys.argv
+    global MAP
+    if "--map" in sys.argv:
+        MAP = sys.argv[sys.argv.index("--map") + 1]
     changes = list(csv.DictReader(open(MAP)))
     print(f"تغييرات في الخريطة: {len(changes)}")
 

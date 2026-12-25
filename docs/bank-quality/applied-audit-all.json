@@ -1,0 +1,13 @@
+{
+  "sampled": 6498,
+  "of_total": 6498,
+  "verdicts": {
+    "wrong_page_outside_span": 425,
+    "ok_title_no_page_span": 4442,
+    "ok_title_no_page": 1321,
+    "ok": 295,
+    "wrong_new_not_in_book": 15
+  },
+  "server_missing_new": 0,
+  "seed": 20261225
+}

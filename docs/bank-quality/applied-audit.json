@@ -1,0 +1,12 @@
+{
+  "sampled": 200,
+  "of_total": 6498,
+  "verdicts": {
+    "ok_title_no_page": 56,
+    "ok_title_no_page_span": 125,
+    "wrong_page_outside_span": 12,
+    "ok": 7
+  },
+  "server_missing_new": 0,
+  "seed": 20261225
+}
