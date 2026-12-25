@@ -1,0 +1,15 @@
+{
+  "note": "كتب البنك بيستشهد بيها وفي أي سنة نشر موجودة فعلًا. الفهرس اللي في /downloads/term1_index مبني على كتب 2026/2027.",
+  "probed": "2026-12-25",
+  "books": {
+    "Math_AR_Prim1_T1.pdf": {"year": "2025/2026", "probe": "2026=200, 2026_2027=404"},
+    "Math_AR_Prim2_TR1.pdf": {"year": "2025/2026", "probe": "2026=200, 2026_2027=404"},
+    "Math_AR_prim3_TR1.pdf": {"year": "2025/2026", "probe": "2026=200, 2026_2027=404"},
+    "Math_Ar_prim3_TR1.pdf": {"year": "2025/2026", "probe": "same file, other spelling"},
+    "Math_Ar_prim4_TR1.pdf": {"year": "2025/2026", "probe": "2026=200, 2026_2027=404"},
+    "Math_AR_prim5_TR1.pdf": {"year": "2025/2026", "probe": "2026=200, 2026_2027=404"},
+    "Science_AR_prim6_TR1.pdf": {"year": "2025/2026", "probe": "2026=200, 2026_2027=404", "pages": 137},
+    "Science_AR_prim5_TR1.pdf": {"year": "both", "probe": "2026=200, 2026_2027=200"},
+    "ICT_ARABIC_Prim6_TR1.pdf": {"year": "2026/2027", "probe": "2026_2027=200, 2026=404"}
+  }
+}

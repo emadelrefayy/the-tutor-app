@@ -24,6 +24,14 @@ URL = "https://igsypezujfzumipfncmy.supabase.co"
 SK = os.environ.get("SUPABASE_SERVICE_ROLE") or open(
     "/home/sandbox/.vault/supabase-service-role-the-tutor-f66c7e/password").read().strip()
 
+EDITION_MISMATCH_BOOKS = set()
+_ed_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "docs", "bank-quality", "book-editions.json")
+if os.path.exists(_ed_path):
+    _ed = json.load(open(_ed_path))["books"]
+    EDITION_MISMATCH_BOOKS = {name for name, info in _ed.items()
+                              if info.get("year") == "2025/2026"}
+
 COLS = ("id,grade,term,subject_id,unit,lesson,kind,prompt,options,correct_index,"
         "accepted_indices,source_kind,source_book,source_page,explanation,lang")
 
@@ -113,6 +121,7 @@ def load_assessment_registry():
     """سجل كتب التقييمات اللي عندنا فعلًا: (صف، ترم) → أسابيع، وكتب كاملة بعدد صفحاتها."""
     weeks = defaultdict(set)
     full_books = {}
+    student_books = {}
     root = "/downloads/assess_islamic"
     if os.path.isdir(root):
         for name in os.listdir(root):
@@ -133,7 +142,14 @@ def load_assessment_registry():
             if m:
                 full_books[(int(m.group(2)), int(m.group(3)), m.group(1).lower())] = \
                     os.path.join(root2, name)
-    return weeks, full_books
+                continue
+            # كتب التلميذ اللي البنك بيستشهد بيها — نتحقق منها ككتاب تلميذ
+            # مش ككتاب تقييمات (زي Science_AR_prim6_TR1.pdf).
+            m = re.match(r"(\w+)_[Aa][Rr]_prim(\d)_TR(\d)\.pdf$", name)
+            if m:
+                student_books[name] = (int(m.group(2)), int(m.group(3)),
+                                       m.group(1).lower(), os.path.join(root2, name))
+    return weeks, full_books, student_books
 
 
 def pdf_pages(path):
@@ -369,9 +385,11 @@ def classify_rule2(q, books, merged):
     return "real", "مفيش فصل/درس بالمحتوى ده في الكتاب"
 
 
-def check(questions, books, merged, assess_weeks, assess_books, book_pages):
+def check(questions, books, merged, assess_weeks, assess_books, book_pages,
+          student_books=None):
     defects = []            # (id, grade, term, subject, rule, reason)
     unverifiable = Counter()
+    student_books = student_books or {}
     rule2_classes = Counter()
     rule2_examples = {}
     per_rule = Counter()
@@ -415,9 +433,26 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages):
                         break
                 pages = book_pages.get(book_key) if book_key else None
                 if pages is None:
-                    unverifiable["rule2_assessment_book_missing"] += 1
+                    sb = student_books.get((q.get("source_book") or "").strip())
+                    if sb and sb[0] == grade and sb[1] == term and sb[2][:4] == (subject or "")[:4]:
+                        # السؤال مكتوب عليه «تقييمات» لكن مصدره كتاب التلميذ نفسه:
+                        # بنتحقق منه كسؤال كتاب تلميذ بدل ما نعدّه «كتاب تقييمات ناقص».
+                        unverifiable["kind_assessment_but_student_book"] += 1
+                        sb_pages = book_pages.get(sb[3])
+                        sp = q.get("source_page")
+                        if sb_pages is None:
+                            unverifiable["rule2_student_book_pages_unknown"] += 1
+                        elif sp is None or not (1 <= sp <= sb_pages):
+                            rules.append((2, f"صفحة المصدر بره كتاب التلميذ ({sp} من {sb_pages})"))
+                        # درس/وحدة: مش بنقارن بفهرس ٢٠٢٦/٢٠٢٧ لأنه كتاب تاني خالص.
+                    else:
+                        unverifiable["rule2_assessment_book_missing"] += 1
                 elif q.get("source_page") is None or not (1 <= q["source_page"] <= pages):
                     rules.append((2, f"صفحة المصدر بره كتاب التقييمات ({q.get('source_page')} من {pages})"))
+        elif q.get("source_book") in EDITION_MISMATCH_BOOKS:
+            # الكتاب اللي السؤال بيستشهد بيه من طبعة ٢٠٢٥/٢٠٢٦، والفهرس عندنا
+            # مبني على كتب ٢٠٢٦/٢٠٢٧: مقارنة الدرس/الوحدة مش على نفس الكتاب.
+            unverifiable["rule2_edition_mismatch_index"] += 1
         elif book is None and not pool_all:
             unverifiable["rule2_no_book_index"] += 1
         else:
@@ -542,12 +577,14 @@ def main():
     questions = data["questions"]
     pack = data["pack"]
     books, merged = load_index()
-    assess_weeks, assess_books = load_assessment_registry()
+    assess_weeks, assess_books, student_books = load_assessment_registry()
     book_pages = {path: pdf_pages(path) for path in assess_books.values()}
+    book_pages.update({sb[3]: pdf_pages(sb[3]) for sb in student_books.values()})
 
     (defects, per_rule, unverifiable, passed, failed,
      rule2_classes, rule2_examples) = check(questions, books, merged,
-                                            assess_weeks, assess_books, book_pages)
+                                            assess_weeks, assess_books, book_pages,
+                                            student_books)
 
     by_grade = Counter()
     by_subject = Counter()
@@ -566,7 +603,8 @@ def main():
         "pass_rate": round(100.0 * passed / total, 2) if total else 0,
         "per_rule": {str(k): v for k, v in sorted(per_rule.items())},
         "unverifiable": dict(unverifiable),
-        "assessment_registry": {"weeks_books": len(assess_weeks), "full_books": len(assess_books)},
+        "assessment_registry": {"weeks_books": len(assess_weeks), "full_books": len(assess_books),
+                                "student_books": {k: list(v[:3]) for k, v in student_books.items()}},
         "rule2_classes": dict(rule2_classes),
         "rule2_examples": {k: v[:5] for k, v in rule2_examples.items()},
         "defects_by_grade": {str(k): v for k, v in sorted(by_grade.items(), key=lambda x: (x[0] is None, x[0]))},
