@@ -113,6 +113,55 @@ def shapes_svg(count, color="#2563EB", size=86, kind="circle"):
     return "".join(parts)
 
 
+def clock_svg(hour, size=280, arabic_digits=True):
+    """ساعة مرسومة — الطفل يقراها من الصورة، والعقربين جوه حلقة الأرقام."""
+    import math
+    c = size / 2
+    r_out = c - 4
+    parts = [f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}">',
+             f'<circle cx="{c}" cy="{c}" r="{r_out}" fill="#fff" stroke="#1E293B" stroke-width="5"/>']
+    for k in range(1, 13):
+        ang = math.radians(k * 30 - 90)
+        x1, y1 = c + (r_out - 9) * math.cos(ang), c + (r_out - 9) * math.sin(ang)
+        x2, y2 = c + (r_out - 19) * math.cos(ang), c + (r_out - 19) * math.sin(ang)
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#94A3B8" stroke-width="3"/>')
+        tx, ty = c + (r_out - 36) * math.cos(ang), c + (r_out - 36) * math.sin(ang)
+        parts.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" dominant-baseline="central" '
+                     f'font-size="21" font-weight="700" fill="#0F172A" font-family="DejaVu Sans">{(ar(k) if arabic_digits else str(k))}</text>')
+    parts.append(f'<line x1="{c}" y1="{c}" x2="{c}" y2="{c - (r_out - 72)}" stroke="#475569" stroke-width="5" stroke-linecap="round"/>')
+    ah = math.radians(hour * 30 - 90)
+    parts.append(f'<line x1="{c}" y1="{c}" x2="{c + (r_out-92)*math.cos(ah):.1f}" y2="{c + (r_out-92)*math.sin(ah):.1f}" '
+                 f'stroke="#0F172A" stroke-width="13" stroke-linecap="round"/>')
+    parts.append(f'<circle cx="{c}" cy="{c}" r="8" fill="#0F172A"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def numberline_svg(start, jump, lo=0, hi=10, w=660, h=150, arabic_labels=True):
+    """خط أعداد مرسوم: نقطة البداية + قفزة واحدة لكل عدد مضاف. الرسم هو شرح المفهوم."""
+    pad = 50
+    step = (w - 2 * pad) / (hi - lo)
+    y = h - 45
+    p = [f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
+         f'<line x1="{pad}" y1="{y}" x2="{w-pad}" y2="{y}" stroke="#334155" stroke-width="4"/>']
+    for v in range(lo, hi + 1):
+        x = pad + (v - lo) * step
+        p.append(f'<line x1="{x:.1f}" y1="{y-8}" x2="{x:.1f}" y2="{y+8}" stroke="#334155" stroke-width="3"/>')
+        p.append(f'<text x="{x:.1f}" y="{y+32}" text-anchor="middle" font-size="19" font-weight="700" '
+                 f'fill="#0F172A" font-family="DejaVu Sans">{(ar(v) if arabic_labels else str(v))}</text>')
+    x0 = pad + (start - lo) * step
+    p.append(f'<circle cx="{x0:.1f}" cy="{y}" r="9" fill="#2563EB"/>')
+    for j in range(jump):
+        xa = pad + (start + j - lo) * step
+        xb = pad + (start + j + 1 - lo) * step
+        my = y - 34 - j * 12
+        p.append(f'<path d="M {xa:.1f} {y-12} Q {(xa+xb)/2:.1f} {my:.1f} {xb:.1f} {y-12}" fill="none" '
+                 f'stroke="#EF4444" stroke-width="3"/>')
+        p.append(f'<polygon points="{xb:.1f},{y-12} {xb-5:.1f},{y-21} {xb+5:.1f},{y-21}" fill="#EF4444"/>')
+    p.append("</svg>")
+    return "".join(p)
+
+
 def build():
     rnd = random.Random(1010)
     bank, audit = [], []
@@ -120,6 +169,9 @@ def build():
     def emit(*, lang, concept, unit, difficulty, stem, options, answer, rule,
              constant, values, visual="", seed=None):
         qid = f"A-G1-M-T1-{len(bank)+1:03d}"
+        # ترتيب الاختيارات يتغيّر بشكل ثابت لكل سؤال — عشان الإجابة متبقاش دايمًا في نفس المكان
+        k = int(qid[-3:]) % len(options)
+        options = list(options[k:]) + list(options[:k])
         rec = {"id": qid, "grade": 1, "term": 1, "subject": "math", "lang": lang,
                "unit": unit, "concept": concept, "difficulty": difficulty,
                "stem": stem, "options": options, "answer": answer,
@@ -198,16 +250,19 @@ def build():
                  constant="C-SUB-01", values={"a": a, "b": b})
 
     # ٦) مقارنة الأطوال
-    for diff, (l1, l2) in (("easy", (4, 7)), ("medium", (9, 6)), ("hard", (12, 15))):
+    for diff, (l1, l2, l3) in (("easy", (4, 7, 5)), ("medium", (9, 6, 11)), ("hard", (12, 15, 14))):
         for lang in ("ar", "en"):
             if lang == "ar":
-                stem = f"طول شريط أحمر {num(l1, 'ar')} سنتيمترات، وشريط أزرق {num(l2, 'ar')} سنتيمترات. أي الشريطين أطول؟"
-                opts = ["الشريط الأحمر", "الشريط الأزرق"]
-                ans = "الشريط الأحمر" if l1 > l2 else "الشريط الأزرق"
+                stem = (f"طول شريط أحمر {num(l1, 'ar')} سنتيمترات، وشريط أزرق {num(l2, 'ar')} سنتيمترات، "
+                        f"وشريط أخضر {num(l3, 'ar')} سنتيمترات. أي الشرائط أطول؟")
+                opts = ["الشريط الأحمر", "الشريط الأزرق", "الشريط الأخضر"]
+                longest = max((l1, "الشريط الأحمر"), (l2, "الشريط الأزرق"), (l3, "الشريط الأخضر"))[1]
+                ans = longest
             else:
-                stem = f"A red ribbon is {l1} cm and a blue ribbon is {l2} cm. Which is longer?"
-                opts = ["the red ribbon", "the blue ribbon"]
-                ans = "the red ribbon" if l1 > l2 else "the blue ribbon"
+                stem = (f"Red ribbon {l1} cm, blue ribbon {l2} cm, green ribbon {l3} cm. "
+                        f"Which ribbon is the longest?")
+                opts = ["the red ribbon", "the blue ribbon", "the green ribbon"]
+                ans = max((l1, "the red ribbon"), (l2, "the blue ribbon"), (l3, "the green ribbon"))[1]
             emit(lang=lang, concept="مقارنة الأطوال", unit="الفصل الخامس", difficulty=diff,
                  stem=stem, options=opts, answer=ans,
                  rule=f"argmax({l1},{l2}) → {'red' if l1>l2 else 'blue'}", constant="C-LEN-01",
@@ -239,14 +294,16 @@ def build():
                  visual=shapes_svg(n, color="#F59E0B", kind="star"))
 
     # ٩) مقارنة أعداد حتى ٢٠
-    for diff, (a, b) in (("easy", (8, 13)), ("medium", (17, 12)), ("hard", (19, 20))):
+    for diff, (a, b, cc) in (("easy", (8, 13, 11)), ("medium", (17, 12, 15)), ("hard", (19, 20, 18))):
         for lang in ("ar", "en"):
             if lang == "ar":
-                stem = f"أي العددين أصغر: {num(a, 'ar')} أم {num(b, 'ar')}؟"
+                stem = f"أي الأعداد أصغر: {num(a, 'ar')} أم {num(b, 'ar')} أم {num(cc, 'ar')}؟"
+                ans = min(a, b, cc)
+                opts = [num(a, 'ar'), num(b, 'ar'), num(cc, 'ar')]
             else:
-                stem = f"Which number is smaller: {a} or {b}?"
-            ans = min(a, b)
-            opts = [num(a, lang), num(b, lang)]
+                stem = f"Which number is the smallest: {a}, {b} or {cc}?"
+                ans = min(a, b, cc)
+                opts = [num(a, lang), num(b, lang), num(cc, lang)]
             emit(lang=lang, concept="مقارنة أعداد حتى ٢٠", unit="الفصل السابع", difficulty=diff,
                  stem=stem, options=opts, answer=num(ans, lang),
                  rule=f"min({a},{b}) = {ans}", constant="C-CMP-01", values={"a": a, "b": b})
@@ -255,11 +312,18 @@ def build():
     for diff, n in (("easy", 14), ("medium", 18), ("hard", 20)):
         for lang in ("ar", "en"):
             if lang == "ar":
-                stem = f"كم آحادًا في العدد {num(n, 'ar')}؟"
+                stem = f"ما عدد الآحاد في العدد {num(n, 'ar')}؟"
             else:
                 stem = f"How many ones are there in {n}?"
             ones = n % 10
-            opts = [num(ones, lang), num(n // 10, lang), num(ones + 2, lang)]
+            cands = [ones, n // 10, ones + 1, ones + 2, ones + 3]
+            picked = []
+            for c in cands:
+                if c not in picked and c >= 0:
+                    picked.append(c)
+                if len(picked) == 3:
+                    break
+            opts = [num(c, lang) for c in picked]
             emit(lang=lang, concept="عدد الآحاد والعشرات", unit="الفصل السابع", difficulty=diff,
                  stem=stem, options=opts, answer=num(ones, lang),
                  rule=f"{n} mod 10 = {ones}", constant="C-PLACE-01", values={"n": n})
@@ -268,14 +332,15 @@ def build():
     for diff, h in (("easy", 3), ("medium", 7), ("hard", 11)):
         for lang in ("ar", "en"):
             if lang == "ar":
-                stem = f"تشير عقارب الساعة إلى {num(h, 'ar')} تمامًا. كم ستكون الساعة بعد ساعة واحدة؟"
+                stem = "انظر إلى الساعة في الصورة. كم ستكون الساعة بعد ساعة واحدة؟"
             else:
-                stem = f"The clock shows {h} o'clock. What time will it be in one hour?"
+                stem = "Look at the clock. What time will it be in one hour?"
             nh = h + 1
             opts = [num(nh, lang), num(nh + 1, lang), num(h, lang)]
             emit(lang=lang, concept="الوقت بعد ساعة", unit="الفصل الثامن", difficulty=diff,
                  stem=stem, options=opts, answer=num(nh, lang),
-                 rule=f"({h} + 1) = {nh}", constant="C-TIME-01", values={"h": h})
+                 rule=f"({h} + 1) = {nh}", constant="C-TIME-01", values={"h": h},
+                 visual=clock_svg(h))
 
     # ١٢) مسألة كلامية بخطوة واحدة
     for diff, (a, b) in (("easy", (6, 2)), ("medium", (9, 4)), ("hard", (13, 5))):
@@ -283,12 +348,105 @@ def build():
             if lang == "ar":
                 stem = f"في الحافلة {num(a, 'ar')} ركاب، نزل منهم {num(b, 'ar')} في المحطة. كم راكبًا بقي؟"
             else:
-                stem = f"There are {a} children on the bus. {b} get off. How many are left?"
+                stem = f"There are {a} children on the bus and {b} get off. How many are left?"
             r = a - b
             opts = [num(r, lang), num(r + 1, lang), num(a + b, lang)]
             emit(lang=lang, concept="مسألة كلامية بخطوة واحدة", unit="الفصل التاسع",
                  difficulty=diff, stem=stem, options=opts, answer=num(r, lang),
                  rule=f"{a} - {b} = {r}", constant="C-SUB-01", values={"a": a, "b": b})
+
+    # ١٣) عدّ حتى ١٠ — إكمال المستويات الناقصة (عربي)
+    for diff, n, color, kind, word in (
+            ("easy", 2, "#2563EB", "circle", "كرة زرقاء"),
+            ("medium", 6, "#F59E0B", "star", "نجمة صفراء"),
+            ("medium", 8, "#16A34A", "circle", "كرة خضراء"),
+            ("hard", 10, "#2563EB", "circle", "كرة زرقاء")):
+        stem = f"كم {word} في الصورة؟"
+        opts = [num(n - 1, "ar"), num(n, "ar"), num(n + 1, "ar")]
+        emit(lang="ar", concept="عدّ حتى ١٠", unit="الفصل الأول", difficulty=diff,
+             stem=stem, options=opts, answer=num(n, "ar"), rule=f"count(S) = {n}",
+             constant="C-COUNT-01", values={"count": n},
+             visual=shapes_svg(n, color=color, kind=kind))
+
+    # ١٤) الجمع بإضافة عدد — نبدأ من عدد ونعدّ بعده (عربي)
+    for diff, start, jump, use_line in (
+            ("easy", 4, 2, True),
+            ("easy", 5, 1, False),
+            ("medium", 6, 3, True),
+            ("medium", 7, 2, False),
+            ("hard", 7, 3, True)):
+        total = start + jump
+        if use_line:
+            stem = f"على خط الأعداد نبدأ من {num(start, 'ar')} ونقفز {num(jump, 'ar')} قفزات. على أي عدد نقف؟"
+            vis = numberline_svg(start, jump)
+        else:
+            stem = f"بدأ العدّ من {num(start, 'ar')} وعدّ {num(jump, 'ar')} آخر. على أي عدد وقف؟"
+            vis = ""
+        opts = [num(total - 1, "ar"), num(total, "ar"), num(total + 1, "ar")]
+        emit(lang="ar", concept="الجمع بإضافة عدد", unit="الفصل الثالث", difficulty=diff,
+             stem=stem, options=opts, answer=num(total, "ar"),
+             rule=f"{start} + {jump} = {total}", constant="C-ADD-01",
+             values={"start": start, "jump": jump}, visual=vis)
+
+    # ١٥) الساعة الكاملة — نقرا الساعة من الصورة (عربي)
+    for diff, h, order in (
+            ("easy", 3, [3, 4, 2]),
+            ("easy", 8, [9, 8, 7]),
+            ("medium", 6, [6, 5, 7]),
+            ("medium", 10, [9, 10, 11]),
+            ("hard", 11, [11, 10, 12])):
+        stem = "انظر إلى الساعة في الصورة. كم الساعة؟"
+        opts = [f"الساعة {num(v, 'ar')}" for v in order]
+        emit(lang="ar", concept="الساعة الكاملة", unit="الفصل الثامن", difficulty=diff,
+             stem=stem, options=opts, answer=f"الساعة {num(h, 'ar')}",
+             rule=f"عقرب الساعة على {h} وعقرب الدقايق على ١٢ ⇒ الساعة {h}", constant="C-TIME-01",
+             values={"hour": h}, visual=clock_svg(h))
+
+    # ١٦) النسخة الإنجليزية — عدّ حتى ١٠ (إكمال)
+    for diff, n, color, kind, word in (
+            ("easy", 3, "#2563EB", "circle", "blue balls"),
+            ("medium", 6, "#F59E0B", "star", "yellow stars"),
+            ("medium", 8, "#16A34A", "circle", "green balls"),
+            ("hard", 10, "#2563EB", "circle", "blue balls")):
+        stem = f"How many {word} are there?"
+        opts = [str(n - 1), str(n), str(n + 1)]
+        emit(lang="en", concept="عدّ حتى ١٠", unit="الفصل الأول", difficulty=diff,
+             stem=stem, options=opts, answer=str(n), rule=f"count(S) = {n}",
+             constant="C-COUNT-01", values={"count": n},
+             visual=shapes_svg(n, color=color, kind=kind))
+
+    # ١٧) النسخة الإنجليزية — الجمع بإضافة عدد
+    for diff, start, jump, use_line in (
+            ("easy", 4, 2, True),
+            ("easy", 5, 1, False),
+            ("medium", 6, 3, True),
+            ("medium", 7, 2, False),
+            ("hard", 7, 3, True)):
+        total = start + jump
+        if use_line:
+            stem = f"Start at {start} and count on {jump}. Where do you stop?"
+            vis = numberline_svg(start, jump, arabic_labels=False)
+        else:
+            stem = f"Start at {start} and count on {jump} more. Where do you stop?"
+            vis = ""
+        opts = [str(total - 1), str(total), str(total + 1)]
+        emit(lang="en", concept="الجمع بإضافة عدد", unit="الفصل الثالث", difficulty=diff,
+             stem=stem, options=opts, answer=str(total), rule=f"{start} + {jump} = {total}",
+             constant="C-ADD-01", values={"start": start, "jump": jump}, visual=vis)
+
+    # ١٨) النسخة الإنجليزية — الساعة الكاملة
+    for diff, h, order in (
+            ("easy", 3, [3, 4, 2]),
+            ("easy", 8, [9, 8, 7]),
+            ("medium", 6, [6, 5, 7]),
+            ("medium", 10, [9, 10, 11]),
+            ("hard", 11, [11, 10, 12])):
+        stem = "Look at the clock. What time is it?"
+        opts = [f"{v} o'clock" for v in order]
+        emit(lang="en", concept="الساعة الكاملة", unit="الفصل الثامن", difficulty=diff,
+             stem=stem, options=opts, answer=f"{h} o'clock",
+             rule=f"hour hand on {h}, minute hand on 12 => {h} o'clock", constant="C-TIME-01",
+             values={"hour": h}, visual=clock_svg(h, arabic_digits=False))
 
     return bank, audit
 
@@ -308,12 +466,21 @@ def main():
     for q in bank:
         have.setdefault(q["concept"], {}).setdefault(q["difficulty"], 0)
         have[q["concept"]][q["difficulty"]] += 1
-    lines = ["# خريطة التغطية — رياضيات أولى ترم أول", "",
-             "| المفهوم | سهل مطلوب/موجود | متوسط | صعب | الإجمالي |", "|---|---|---|---|---|"]
-    for c, need in COVERAGE.items():
-        h = have.get(c, {})
-        lines.append(f"| {c} | {need['easy']}/{h.get('easy', 0)} | {need['medium']}/{h.get('medium', 0)} | "
-                     f"{need['hard']}/{h.get('hard', 0)} | {sum(h.values())} |")
+    per_lang = {}
+    for q in bank:
+        per_lang.setdefault(q["lang"], {}).setdefault(q["concept"], {}).setdefault(q["difficulty"], 0)
+        per_lang[q["lang"]][q["concept"]][q["difficulty"]] += 1
+    lines = ["# خريطة التغطية — رياضيات أولى ترم أول", ""]
+    for lang, label in (("ar", "العربي"), ("en", "الإنجليزي")):
+        lines += [f"## النسخة {label}", "",
+                  "| المفهوم | سهل مطلوب/موجود | متوسط | صعب | الإجمالي |", "|---|---|---|---|---|"]
+        tot = 0
+        for c, need in COVERAGE.items():
+            h = per_lang.get(lang, {}).get(c, {})
+            tot += sum(h.values())
+            lines.append(f"| {c} | {need['easy']}/{h.get('easy', 0)} | {need['medium']}/{h.get('medium', 0)} | "
+                         f"{need['hard']}/{h.get('hard', 0)} | {sum(h.values())} |")
+        lines += ["", f"إجمالي {label}: **{tot}** سؤال.", ""]
     open(f"{OUT}/coverage-report.md", "w").write("\n".join(lines) + "\n")
     print(json.dumps({"questions": len(bank), "concepts": len(COVERAGE),
                       "audit_rows": len(audit)}, ensure_ascii=False))

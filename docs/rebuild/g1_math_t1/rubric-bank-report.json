@@ -1,0 +1,2956 @@
+{
+ "summary": {
+  "عدّى": 96
+ },
+ "rows": [
+  {
+   "id": "A-G1-M-T1-001",
+   "type": "عدّ حتى ١٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-002",
+   "type": "عدّ حتى ١٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-003",
+   "type": "مكوّنات العدد حتى ١٠",
+   "lang": "ar",
+   "word_count": 10,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "تحتاج"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: تحتاج"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-004",
+   "type": "مكوّنات العدد حتى ١٠",
+   "lang": "en",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-005",
+   "type": "مكوّنات العدد حتى ١٠",
+   "lang": "ar",
+   "word_count": 10,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "تحتاج"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: تحتاج"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-006",
+   "type": "مكوّنات العدد حتى ١٠",
+   "lang": "en",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-007",
+   "type": "مكوّنات العدد حتى ١٠",
+   "lang": "ar",
+   "word_count": 10,
+   "sentences": 2,
+   "avg_word_len": 3.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "تحتاج"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: تحتاج"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-008",
+   "type": "مكوّنات العدد حتى ١٠",
+   "lang": "en",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-009",
+   "type": "الترتيب والموقع (أول/أخير، قبل/بعد)",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-010",
+   "type": "الترتيب والموقع (أول/أخير، قبل/بعد)",
+   "lang": "en",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 3.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-011",
+   "type": "الترتيب والموقع (أول/أخير، قبل/بعد)",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-012",
+   "type": "الترتيب والموقع (أول/أخير، قبل/بعد)",
+   "lang": "en",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 3.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-013",
+   "type": "الترتيب والموقع (أول/أخير، قبل/بعد)",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-014",
+   "type": "الترتيب والموقع (أول/أخير، قبل/بعد)",
+   "lang": "en",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 3.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-015",
+   "type": "جمع حتى ١٠",
+   "lang": "ar",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-016",
+   "type": "جمع حتى ١٠",
+   "lang": "en",
+   "word_count": 17,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-017",
+   "type": "جمع حتى ١٠",
+   "lang": "ar",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-018",
+   "type": "جمع حتى ١٠",
+   "lang": "en",
+   "word_count": 17,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-019",
+   "type": "جمع حتى ١٠",
+   "lang": "ar",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-020",
+   "type": "جمع حتى ١٠",
+   "lang": "en",
+   "word_count": 17,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-021",
+   "type": "طرح حتى ١٠",
+   "lang": "ar",
+   "word_count": 10,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-022",
+   "type": "طرح حتى ١٠",
+   "lang": "en",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 3.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-023",
+   "type": "طرح حتى ١٠",
+   "lang": "ar",
+   "word_count": 10,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-024",
+   "type": "طرح حتى ١٠",
+   "lang": "en",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 3.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-025",
+   "type": "طرح حتى ١٠",
+   "lang": "ar",
+   "word_count": 10,
+   "sentences": 2,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-026",
+   "type": "طرح حتى ١٠",
+   "lang": "en",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 3.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-027",
+   "type": "مقارنة الأطوال",
+   "lang": "ar",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 4.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [
+    "سنتيمترات"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: سنتيمترات"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-028",
+   "type": "مقارنة الأطوال",
+   "lang": "en",
+   "word_count": 17,
+   "sentences": 2,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-029",
+   "type": "مقارنة الأطوال",
+   "lang": "ar",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 4.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [
+    "سنتيمترات"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: سنتيمترات"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-030",
+   "type": "مقارنة الأطوال",
+   "lang": "en",
+   "word_count": 17,
+   "sentences": 2,
+   "avg_word_len": 3.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-031",
+   "type": "مقارنة الأطوال",
+   "lang": "ar",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 4.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [
+    "سنتيمترات"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: سنتيمترات"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-032",
+   "type": "مقارنة الأطوال",
+   "lang": "en",
+   "word_count": 17,
+   "sentences": 2,
+   "avg_word_len": 4.0,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-033",
+   "type": "قراءة عدد من تمثيل بسيط",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-034",
+   "type": "قراءة عدد من تمثيل بسيط",
+   "lang": "en",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-035",
+   "type": "قراءة عدد من تمثيل بسيط",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-036",
+   "type": "قراءة عدد من تمثيل بسيط",
+   "lang": "en",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-037",
+   "type": "قراءة عدد من تمثيل بسيط",
+   "lang": "ar",
+   "word_count": 14,
+   "sentences": 2,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-038",
+   "type": "قراءة عدد من تمثيل بسيط",
+   "lang": "en",
+   "word_count": 16,
+   "sentences": 2,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-039",
+   "type": "عدّ حتى ٢٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-040",
+   "type": "عدّ حتى ٢٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-041",
+   "type": "عدّ حتى ٢٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-042",
+   "type": "عدّ حتى ٢٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-043",
+   "type": "عدّ حتى ٢٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-044",
+   "type": "عدّ حتى ٢٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-045",
+   "type": "مقارنة أعداد حتى ٢٠",
+   "lang": "ar",
+   "word_count": 8,
+   "sentences": 1,
+   "avg_word_len": 2.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    3.0,
+    5.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-046",
+   "type": "مقارنة أعداد حتى ٢٠",
+   "lang": "en",
+   "word_count": 9,
+   "sentences": 1,
+   "avg_word_len": 3.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    3.0,
+    5.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-047",
+   "type": "مقارنة أعداد حتى ٢٠",
+   "lang": "ar",
+   "word_count": 8,
+   "sentences": 1,
+   "avg_word_len": 2.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    3.0,
+    5.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-048",
+   "type": "مقارنة أعداد حتى ٢٠",
+   "lang": "en",
+   "word_count": 9,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    3.0,
+    5.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-049",
+   "type": "مقارنة أعداد حتى ٢٠",
+   "lang": "ar",
+   "word_count": 8,
+   "sentences": 1,
+   "avg_word_len": 2.9,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-050",
+   "type": "مقارنة أعداد حتى ٢٠",
+   "lang": "en",
+   "word_count": 9,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-051",
+   "type": "عدد الآحاد والعشرات",
+   "lang": "ar",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    3.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-052",
+   "type": "عدد الآحاد والعشرات",
+   "lang": "en",
+   "word_count": 7,
+   "sentences": 1,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    3.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-053",
+   "type": "عدد الآحاد والعشرات",
+   "lang": "ar",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    7.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-054",
+   "type": "عدد الآحاد والعشرات",
+   "lang": "en",
+   "word_count": 7,
+   "sentences": 1,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    7.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-055",
+   "type": "عدد الآحاد والعشرات",
+   "lang": "ar",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-056",
+   "type": "عدد الآحاد والعشرات",
+   "lang": "en",
+   "word_count": 7,
+   "sentences": 1,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    2.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-057",
+   "type": "الوقت بعد ساعة",
+   "lang": "ar",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 4.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-058",
+   "type": "الوقت بعد ساعة",
+   "lang": "en",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-059",
+   "type": "الوقت بعد ساعة",
+   "lang": "ar",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 4.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-060",
+   "type": "الوقت بعد ساعة",
+   "lang": "en",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-061",
+   "type": "الوقت بعد ساعة",
+   "lang": "ar",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 4.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-062",
+   "type": "الوقت بعد ساعة",
+   "lang": "en",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-063",
+   "type": "مسألة كلامية بخطوة واحدة",
+   "lang": "ar",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    4.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "الحافلة",
+    "المحطة"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: الحافلة · المحطة"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-064",
+   "type": "مسألة كلامية بخطوة واحدة",
+   "lang": "en",
+   "word_count": 15,
+   "sentences": 2,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    4.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-065",
+   "type": "مسألة كلامية بخطوة واحدة",
+   "lang": "ar",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    8.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "الحافلة",
+    "المحطة"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: الحافلة · المحطة"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-066",
+   "type": "مسألة كلامية بخطوة واحدة",
+   "lang": "en",
+   "word_count": 15,
+   "sentences": 2,
+   "avg_word_len": 3.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    8.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-067",
+   "type": "مسألة كلامية بخطوة واحدة",
+   "lang": "ar",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    10.0
+   ],
+   "hard_words": [],
+   "review_words": [
+    "الحافلة",
+    "المحطة"
+   ],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كلمات للمراجعة: الحافلة · المحطة"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-068",
+   "type": "مسألة كلامية بخطوة واحدة",
+   "lang": "en",
+   "word_count": 15,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    10.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-069",
+   "type": "عدّ حتى ١٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-070",
+   "type": "عدّ حتى ١٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.8,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-071",
+   "type": "عدّ حتى ١٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-072",
+   "type": "عدّ حتى ١٠",
+   "lang": "ar",
+   "word_count": 5,
+   "sentences": 1,
+   "avg_word_len": 3.6,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-073",
+   "type": "الجمع بإضافة عدد",
+   "lang": "ar",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-074",
+   "type": "الجمع بإضافة عدد",
+   "lang": "ar",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 2.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-075",
+   "type": "الجمع بإضافة عدد",
+   "lang": "ar",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-076",
+   "type": "الجمع بإضافة عدد",
+   "lang": "ar",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 2.7,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-077",
+   "type": "الجمع بإضافة عدد",
+   "lang": "ar",
+   "word_count": 13,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-078",
+   "type": "الساعة الكاملة",
+   "lang": "ar",
+   "word_count": 7,
+   "sentences": 2,
+   "avg_word_len": 4.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-079",
+   "type": "الساعة الكاملة",
+   "lang": "ar",
+   "word_count": 7,
+   "sentences": 2,
+   "avg_word_len": 4.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-080",
+   "type": "الساعة الكاملة",
+   "lang": "ar",
+   "word_count": 7,
+   "sentences": 2,
+   "avg_word_len": 4.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-081",
+   "type": "الساعة الكاملة",
+   "lang": "ar",
+   "word_count": 7,
+   "sentences": 2,
+   "avg_word_len": 4.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-082",
+   "type": "الساعة الكاملة",
+   "lang": "ar",
+   "word_count": 7,
+   "sentences": 2,
+   "avg_word_len": 4.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-083",
+   "type": "عدّ حتى ١٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-084",
+   "type": "عدّ حتى ١٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.5,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-085",
+   "type": "عدّ حتى ١٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.3,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-086",
+   "type": "عدّ حتى ١٠",
+   "lang": "en",
+   "word_count": 6,
+   "sentences": 1,
+   "avg_word_len": 4.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-087",
+   "type": "الجمع بإضافة عدد",
+   "lang": "en",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 3.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-088",
+   "type": "الجمع بإضافة عدد",
+   "lang": "en",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-089",
+   "type": "الجمع بإضافة عدد",
+   "lang": "en",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 3.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-090",
+   "type": "الجمع بإضافة عدد",
+   "lang": "en",
+   "word_count": 12,
+   "sentences": 2,
+   "avg_word_len": 3.2,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-091",
+   "type": "الجمع بإضافة عدد",
+   "lang": "en",
+   "word_count": 11,
+   "sentences": 2,
+   "avg_word_len": 3.1,
+   "n_correct_options": 1,
+   "distractor_gaps": [
+    1.0,
+    1.0
+   ],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-092",
+   "type": "الساعة الكاملة",
+   "lang": "en",
+   "word_count": 8,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-093",
+   "type": "الساعة الكاملة",
+   "lang": "en",
+   "word_count": 8,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-094",
+   "type": "الساعة الكاملة",
+   "lang": "en",
+   "word_count": 8,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-095",
+   "type": "الساعة الكاملة",
+   "lang": "en",
+   "word_count": 8,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  },
+  {
+   "id": "A-G1-M-T1-096",
+   "type": "الساعة الكاملة",
+   "lang": "en",
+   "word_count": 8,
+   "sentences": 2,
+   "avg_word_len": 3.4,
+   "n_correct_options": 1,
+   "distractor_gaps": [],
+   "hard_words": [],
+   "review_words": [],
+   "checks": {
+    "1_concept_in_index": false,
+    "2_difficulty_grade1": true,
+    "3_reading_level": true,
+    "4_single_correct": true,
+    "5_distractors_close": true,
+    "6_no_ambiguity": true,
+    "7_language": true,
+    "8_three_options": true,
+    "9_image_is_question": true,
+    "10_en_reading_level": true
+   },
+   "verdict": "عدّى",
+   "reasons": [
+    "كل البنود عدّت"
+   ]
+  }
+ ]
+}
