@@ -19,12 +19,14 @@ import re
 
 import sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else "/downloads/authored-sample/questions.json"
-OUT = "/downloads/authored-sample"
+OUT = os.environ.get("RUBRIC_OUT") or os.path.dirname(os.path.abspath(SRC))
 
 # فهرس المفاهيم: لازم يتحمّل، وإلا البند ١ مش بيتحقق (بنوقف بدل ما نرجّع false)
 def load_index(src):
-    for cand in (os.path.join(os.path.dirname(os.path.abspath(src)), "structure.json"),
-                 "/downloads/exam_night/docs/rebuild/g1_math_t1/structure.json"):
+    cands = [os.environ.get("RUBRIC_STRUCTURE") or "",
+             os.path.join(os.path.dirname(os.path.abspath(src)), "structure.json"),
+             "/downloads/exam_night/docs/rebuild/g1_math_t1/structure.json"]
+    for cand in [c for c in cands if c]:
         if os.path.exists(cand):
             st = json.load(open(cand))
             concepts, chapters = set(), set()
@@ -43,11 +45,50 @@ IMAGE_TYPES = {"عدّ", "عدّ الأشكال", "وقت", "Counting", "Countin
 # مفاهيم إجابتها في الصورة نفسها: لازم visual
 IMAGE_CONCEPTS = {"عدّ حتى ١٠", "عدّ حتى ٢٠", "الساعة الكاملة", "الوقت بعد ساعة"}
 # مفردات الإنجليزي المسموحة (بند ١٠)
-VOCAB_PATH = "/downloads/exam_night/docs/rebuild/g1_math_t1/en_vocab.txt"
+VOCAB_PATH = os.environ.get("RUBRIC_VOCAB") or "/downloads/exam_night/docs/rebuild/g1_math_t1/en_vocab.txt"
 try:
     EN_VOCAB = {w.strip().lower() for w in open(VOCAB_PATH) if w.strip() and not w.startswith("#")}
 except FileNotFoundError:
     EN_VOCAB = set()
+AR_VOCAB_PATH = os.environ.get("RUBRIC_AR_VOCAB") or "/downloads/exam_night/docs/rebuild/g1_math_t1/ar_vocab.txt"
+
+
+def norm_ar(w):
+    w = re.sub(r"[\u064B-\u0652\u0670\u0640]", "", w)
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ة", "ه")):
+        w = w.replace(a, b)
+    return w
+
+
+PREFIXES = ("وال", "بال", "كال", "فال", "ال", "و", "ف", "ب", "ك", "ل")
+SUFFIXES = ("هما", "هم", "ها", "هن", "كم", "كن", "نا", "ه", "ك", "ي", "ا")
+
+
+def ar_stem(w):
+    """تطبيع + شيل السوابق واللواحق الشائعة (ال، و، ب، ك، ل / ه، ها، هم، ي، ك)."""
+    w = norm_ar(w)
+    if not any("\u0621" <= ch <= "\u064A" for ch in w):
+        return ""
+    for _ in range(2):
+        for pre in PREFIXES:
+            if w.startswith(pre) and len(w) - len(pre) >= 3:
+                w = w[len(pre):]
+                break
+        for suf in SUFFIXES:
+            if w.endswith(suf) and len(w) - len(suf) >= 3:
+                w = w[:-len(suf)]
+                break
+    return w
+
+
+try:
+    _RAW_AR = [w for w in open(AR_VOCAB_PATH).read().split() if not w.startswith("#")]
+    AR_VOCAB = {ar_stem(w) for w in _RAW_AR} - {""}
+except FileNotFoundError:
+    AR_VOCAB = set()
+# كلمات مرفوضة تلقائيًا: عامية مصرية أو صيغ عدد غلط (القاعدة: فصحى مبسطة، مش لهجة)
+AR_BAD = {"كام", "ايه", "ازاي", "عشان", "بتاع", "بتاعت", "ده", "دي", "دول", "مش",
+          "حاجه", "كده", "اللي", "يلا", "خالص", "احادا", "عشراتا", "احادًا"}
 REVIEW_WORDS_AR = {"استخدم", "أضافت", "الحافلة", "المحطة", "العددين", "عقارب",
                    "المسطرتين", "سنتيمترات", "يصبح", "تحتاج", "آحادًا", "تمامًا"}
 HARD_WORDS_AR = set()
@@ -107,7 +148,9 @@ def check(it):
     far = [g for g in gaps if g > 5]
     b["5_distractors_close"] = len(far) <= 1
     b["6_no_ambiguity"] = not dup_opts and n_correct == 1
-    b["7_language"] = not hard
+    bad_ar = sorted({w for w in ws if ar_stem(w) in AR_BAD or norm_ar(w) in AR_BAD})
+    outside = sorted({w for w in ws if ar_stem(w) and ar_stem(w) not in AR_VOCAB}) if (it["lang"] == "ar" and AR_VOCAB) else []
+    b["7_language"] = not hard and not bad_ar and not outside
     # ٨. ٣ اختيارات على الأقل
     b["8_three_options"] = len(it["options"]) >= 3
     # ٩. السؤال اللي إجابته في الصورة: الصورة موجودة وجزء من السؤال نفسه
@@ -143,7 +186,14 @@ def check(it):
     if review:
         reasons.append("كلمات للمراجعة: " + " · ".join(review))
     if not b["7_language"]:
-        reasons.append("كلمات فوق مستوى الصف: " + " · ".join(hard))
+        bits = []
+        if bad_ar:
+            bits.append("عامية/صيغة غلط: " + " · ".join(bad_ar))
+        if outside:
+            bits.append("كلمات بره قايمة مفردات الصف: " + " · ".join(outside[:8]))
+        if hard:
+            bits.append("كلمات فوق مستوى الصف: " + " · ".join(hard))
+        reasons.append("اللغة: " + " / ".join(bits))
         if verdict == "عدّى":
             verdict = "محتاج تعديل"
     if not b["2_difficulty_grade1"]:
@@ -162,6 +212,7 @@ def check(it):
             "word_count": word_count, "sentences": sentences, "avg_word_len": avg_len,
             "n_correct_options": n_correct, "distractor_gaps": gaps,
             "hard_words": hard, "review_words": review,
+            "bad_ar": bad_ar, "outside_vocab": outside,
             "checks": b, "verdict": verdict, "reasons": reasons or ["كل البنود عدّت"]}
 
 
