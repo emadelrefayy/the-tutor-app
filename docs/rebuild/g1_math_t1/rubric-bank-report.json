@@ -18,7 +18,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -49,7 +49,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -82,7 +82,7 @@
     "تحتاج"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -113,7 +113,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -146,7 +146,7 @@
     "تحتاج"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -177,7 +177,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -210,7 +210,7 @@
     "تحتاج"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -241,7 +241,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -272,7 +272,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -303,7 +303,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -334,7 +334,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -365,7 +365,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -396,7 +396,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -427,7 +427,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -458,7 +458,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -489,7 +489,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -520,7 +520,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -551,7 +551,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -582,7 +582,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -613,7 +613,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -644,7 +644,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -675,7 +675,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -706,7 +706,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -737,7 +737,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -768,7 +768,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -799,7 +799,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -829,7 +829,7 @@
     "سنتيمترات"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -857,7 +857,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -887,7 +887,7 @@
     "سنتيمترات"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -915,7 +915,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -945,7 +945,7 @@
     "سنتيمترات"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -973,7 +973,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1004,7 +1004,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1035,7 +1035,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1066,7 +1066,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1097,7 +1097,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1128,7 +1128,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1159,7 +1159,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1190,7 +1190,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1221,7 +1221,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1252,7 +1252,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1283,7 +1283,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1314,7 +1314,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1345,7 +1345,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1376,7 +1376,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1407,7 +1407,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1438,7 +1438,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1469,7 +1469,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1500,7 +1500,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1531,7 +1531,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1562,7 +1562,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1593,7 +1593,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1624,7 +1624,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1655,7 +1655,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1686,7 +1686,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1717,7 +1717,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1748,7 +1748,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1779,7 +1779,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1810,7 +1810,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1841,7 +1841,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1872,7 +1872,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1903,7 +1903,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1937,7 +1937,7 @@
     "المحطة"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -1968,7 +1968,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2002,7 +2002,7 @@
     "المحطة"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2033,7 +2033,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2067,7 +2067,7 @@
     "المحطة"
    ],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2098,7 +2098,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2129,7 +2129,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2160,7 +2160,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2191,7 +2191,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2222,7 +2222,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2253,7 +2253,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2284,7 +2284,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2315,7 +2315,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2346,7 +2346,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2377,7 +2377,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2405,7 +2405,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2433,7 +2433,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2461,7 +2461,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2489,7 +2489,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2517,7 +2517,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2548,7 +2548,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2579,7 +2579,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2610,7 +2610,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2641,7 +2641,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2672,7 +2672,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2703,7 +2703,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2734,7 +2734,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2765,7 +2765,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2796,7 +2796,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2824,7 +2824,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2852,7 +2852,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2880,7 +2880,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2908,7 +2908,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,
@@ -2936,7 +2936,7 @@
    "hard_words": [],
    "review_words": [],
    "checks": {
-    "1_concept_in_index": false,
+    "1_concept_in_index": true,
     "2_difficulty_grade1": true,
     "3_reading_level": true,
     "4_single_correct": true,

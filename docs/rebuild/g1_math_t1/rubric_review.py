@@ -14,11 +14,28 @@
 بيطلع: review-rubric-report.json + review-rubric-report.md
 """
 import json
+import os
 import re
 
 import sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else "/downloads/authored-sample/questions.json"
 OUT = "/downloads/authored-sample"
+
+# فهرس المفاهيم: لازم يتحمّل، وإلا البند ١ مش بيتحقق (بنوقف بدل ما نرجّع false)
+def load_index(src):
+    for cand in (os.path.join(os.path.dirname(os.path.abspath(src)), "structure.json"),
+                 "/downloads/exam_night/docs/rebuild/g1_math_t1/structure.json"):
+        if os.path.exists(cand):
+            st = json.load(open(cand))
+            concepts, chapters = set(), set()
+            for u in st.get("units", []):
+                chapters.add(u.get("unit", ""))
+                for c in u.get("concepts", []):
+                    concepts.add(c)
+            return concepts, chapters
+    raise SystemExit("مفيش structure.json جنب ملف الأسئلة ولا في مسار المشروع — البند ١ (المفهوم من الفهرس) مينفعش يتحقق")
+
+INDEX_CONCEPTS, INDEX_CHAPTERS = load_index(SRC)
 
 # مفردات فوق مستوى الصف الأول (لازم تتشال أو تتبسّط)
 # كلمات محتاجة نظرة (مش رفض تلقائي): مصطلحات أو صيغ أعلى شوية من كلام الصف الأول
@@ -72,7 +89,14 @@ def check(it):
     review = sorted({w for w in ws if w in REVIEW_WORDS_AR})
 
     b = {}
-    b["1_concept_in_index"] = bool(it.get("concept")) and it["concept"].startswith("الفصل")
+    concept = (it.get("concept") or "").strip()
+    if concept in INDEX_CONCEPTS:
+        in_index = True
+    elif concept.startswith("الفصل"):
+        in_index = concept.split(":")[0].strip() in INDEX_CHAPTERS
+    else:
+        in_index = False
+    b["1_concept_in_index"] = in_index
     qtype0 = it.get("type") or it.get("concept", "")
     max_sent = 3 if qtype0 in ("مسألة كلامية", "Word problem", "مسألة كلامية بخطوة واحدة") else 2
     b["2_difficulty_grade1"] = word_count <= 18 and sentences <= max_sent
@@ -100,6 +124,9 @@ def check(it):
         b["10_en_reading_level"] = True
     verdict = "عدّى"
     reasons = []
+    if not b["1_concept_in_index"]:
+        verdict = "مرفوض"
+        reasons.append(f"المفهوم مش في فهرس المنهج: {it.get('concept')}")
     if not b["8_three_options"]:
         verdict = "مرفوض"
         reasons.append(f"عدد الاختيارات {len(it['options'])} (الحد الأدنى ٣)")
