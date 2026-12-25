@@ -333,7 +333,11 @@ def check(questions, books, merged):
                 defects.append((q["id"], q.get("grade"), q.get("term"),
                                 q.get("subject_id") or "", [(5, "مكرر بالمعنى في نفس الصف والمادة")]))
 
+    # السؤال اللي عدّى القواعد ١–٤ وممكن يكون اتكشف مكرر في التمريرة التانية
+    # بيتحسب فاشل بس، مش في الاتنين. عشان كده passed بيتحسب من الآخر:
+    # عدد الأسئلة اللي ملهاش أي عيب = الإجمالي − الفاشل.
     failed = len(defects)
+    passed = len({q["id"] for q in questions}) - failed
     return defects, per_rule, unverifiable, passed, failed
 
 
@@ -384,6 +388,10 @@ def main():
         for qid, grade, term, subject, rules in sorted(defects, key=lambda d: str(d[0])):
             for rule_no, reason in rules:
                 w.writerow([qid, grade, term, subject, rule_no, reason])
+
+    # تحقق داخلي: لازم مجموع العدّادين يساوي عدد الأسئلة بالحرف.
+    if passed + failed != total:
+        raise SystemExit(f"تعارض في العدّ: {passed} + {failed} != {total}")
 
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
