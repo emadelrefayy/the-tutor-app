@@ -21,6 +21,7 @@ OUT = "/downloads/authored-sample"
 
 # مفردات فوق مستوى الصف الأول (لازم تتشال أو تتبسّط)
 # كلمات محتاجة نظرة (مش رفض تلقائي): مصطلحات أو صيغ أعلى شوية من كلام الصف الأول
+IMAGE_TYPES = {"عدّ", "عدّ الأشكال", "وقت", "Counting", "Counting shapes", "Time"}
 REVIEW_WORDS_AR = {"استخدم", "أضافت", "الحافلة", "المحطة", "العددين", "عقارب",
                    "المسطرتين", "سنتيمترات", "يصبح", "تحتاج", "آحادًا", "تمامًا"}
 HARD_WORDS_AR = set()
@@ -73,8 +74,18 @@ def check(it):
     b["5_distractors_close"] = len(far) <= 1
     b["6_no_ambiguity"] = not dup_opts and n_correct == 1
     b["7_language"] = not hard
+    # ٨. ٣ اختيارات على الأقل
+    b["8_three_options"] = len(it["options"]) >= 3
+    # ٩. السؤال اللي إجابته في الصورة: الصورة موجودة وجزء من السؤال نفسه
+    b["9_image_is_question"] = (it["type"] not in IMAGE_TYPES) or bool(str(it.get("visual", "")).strip())
     verdict = "عدّى"
     reasons = []
+    if not b["8_three_options"]:
+        verdict = "مرفوض"
+        reasons.append(f"عدد الاختيارات {len(it['options'])} (الحد الأدنى ٣)")
+    if not b["9_image_is_question"]:
+        verdict = "مرفوض"
+        reasons.append("السؤال محتاج صورة ومفيش صورة")
     if not b["4_single_correct"]:
         verdict = "مرفوض"
         reasons.append(f"عدد الاختيارات الصح = {n_correct} (لازم واحد)")

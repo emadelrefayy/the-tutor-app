@@ -53,23 +53,32 @@ def shapes_svg(count, kind="circle", color="#3B82F6", size=86):
 
 
 
-def clock_svg(hour, size=200):
-    """ساعة مرسومة: الطفل يقراها من الصورة مش من نص."""
+def clock_svg(hour, size=280, arabic_digits=True):
+    """ساعة مرسومة: الطفل يقراها من الصورة مش من نص.
+
+    الأرقام على دايرة واسعة (مفيش تداخل)، والعقربين جوه حلقة الأرقام فمفيش تقاطع معاها،
+    وعقرب الساعة أتخن وأغمق من عقرب الدقايق عشان الطفل يفرّق بينهم.
+    """
     import math
     c = size / 2
+    r_out = c - 4
     parts = [f'<svg width="{size}" height="{size}" viewBox="0 0 {size} {size}">',
-             f'<circle cx="{c}" cy="{c}" r="{c-6}" fill="#fff" stroke="#1E293B" stroke-width="6"/>']
+             f'<circle cx="{c}" cy="{c}" r="{r_out}" fill="#fff" stroke="#1E293B" stroke-width="5"/>']
     for k in range(1, 13):
         ang = math.radians(k * 30 - 90)
-        x1, y1 = c + (c - 22) * math.cos(ang), c + (c - 22) * math.sin(ang)
-        x2, y2 = c + (c - 34) * math.cos(ang), c + (c - 34) * math.sin(ang)
-        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#64748B" stroke-width="3"/>')
-        tx, ty = c + (c - 56) * math.cos(ang), c + (c - 56) * math.sin(ang)
-        parts.append(f'<text x="{tx:.1f}" y="{ty+7:.1f}" text-anchor="middle" font-size="22" font-weight="700" fill="#0F172A" font-family="DejaVu Sans">{k}</text>')
+        # شرطة صغيرة عند حرف الساعة، بره الأرقام
+        x1, y1 = c + (r_out - 9) * math.cos(ang), c + (r_out - 9) * math.sin(ang)
+        x2, y2 = c + (r_out - 19) * math.cos(ang), c + (r_out - 19) * math.sin(ang)
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#94A3B8" stroke-width="3"/>')
+        # الرقم على دايرة نصف قطرها r_out-46 (الأرقام بينها ٣٣ بكسل قوس)
+        tx, ty = c + (r_out - 36) * math.cos(ang), c + (r_out - 36) * math.sin(ang)
+        parts.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" dominant-baseline="central" font-size="21" font-weight="700" fill="#0F172A" font-family="DejaVu Sans">{(ar(k) if arabic_digits else str(k))}</text>')
+    # عقرب الدقايق: رفيع وطويل، على ١٢ (الساعة بالظبط)
+    parts.append(f'<line x1="{c}" y1="{c}" x2="{c}" y2="{c - (r_out - 72)}" stroke="#475569" stroke-width="5" stroke-linecap="round"/>')
+    # عقرب الساعة: أتخن وأغمق وأقصر
     ah = math.radians(hour * 30 - 90)
-    parts.append(f'<line x1="{c}" y1="{c}" x2="{c + (c-70)*math.cos(ah):.1f}" y2="{c + (c-70)*math.sin(ah):.1f}" stroke="#1E293B" stroke-width="9" stroke-linecap="round"/>')
-    parts.append(f'<line x1="{c}" y1="{c}" x2="{c}" y2="{c - (c-30)}" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>')
-    parts.append(f'<circle cx="{c}" cy="{c}" r="8" fill="#1E293B"/>')
+    parts.append(f'<line x1="{c}" y1="{c}" x2="{c + (r_out-92)*math.cos(ah):.1f}" y2="{c + (r_out-92)*math.sin(ah):.1f}" stroke="#0F172A" stroke-width="13" stroke-linecap="round"/>')
+    parts.append(f'<circle cx="{c}" cy="{c}" r="8" fill="#0F172A"/>')
     parts.append("</svg>")
     return "".join(parts)
 
@@ -108,6 +117,7 @@ def build():
     C5 = "الفصل الخامس: مقارنة الأطوال"
     C7 = "الفصل السابع: الأعداد الأكبر من ١٠"
     C8 = "الفصل الثامن: قراءة الساعة"
+    C6 = "الفصل السادس: تمثيل البيانات"
     C9 = "الفصل التاسع: العمليات التي تتضمن ٢ أعداد"
 
     # ---------- عربي ----------
@@ -116,7 +126,8 @@ def build():
         visual=shapes_svg(n, "circle", "#2563EB"),
         options=[ar(n - 1), ar(n), ar(n + 1)], answer=ar(n),
         rule=f"عدد الأشكال المرسومة في الـSVG = {n}")
-    add(lang="ar", type="أشكال هندسية", concept=C1, difficulty="متوسط",
+    add(lang="ar", type="عدّ الأشكال", concept=C6, difficulty="متوسط",
+        source_ref="ص ٦٠ مطبوعة: «عد كل نوع من الأشكال» + «كم عدد المثلثات؟»",
         stem="كم مثلثًا أحمر في الصورة؟", visual=mixed_shapes_svg(4, 3),
         options=[ar(3), ar(4), ar(5)], answer=ar(4),
         rule="عدد المثلثات المرسومة = 4 (المربعات مش محسوبة)")
@@ -155,11 +166,6 @@ def build():
         stem=f"في الحافلة {ar(s1)} ركاب، نزل منهم {ar(s2)} في المحطة. كم راكبًا بقي في الحافلة؟",
         visual="", options=[ar(s1 - s2), ar(s1 - s2 + 1), ar(s1 + s2)],
         answer=ar(s1 - s2), rule=f"{s1} − {s2} = {s1 - s2}")
-    seq = [2, 4, 6, 8]
-    add(lang="ar", type="أنماط", concept=C7, difficulty="متوسط",
-        stem="أكمل النمط: " + "، ".join(ar(x) for x in seq) + "، ___",
-        visual="", options=[ar(seq[-1] + 2), ar(seq[-1] + 1), ar(seq[-1] + 3)],
-        answer=ar(seq[-1] + 2), rule=f"الخطوة ثابتة +2: {seq[-1]} + 2 = {seq[-1] + 2}")
 
     # ---------- إنجليزي ----------
     m = 6
@@ -167,7 +173,8 @@ def build():
         stem="How many blue balls are there?", visual=shapes_svg(m, "circle", "#2563EB"),
         options=[str(m - 1), str(m), str(m + 1)], answer=str(m),
         rule=f"count of shapes drawn in SVG = {m}")
-    add(lang="en", type="Shapes", concept=C1, difficulty="medium",
+    add(lang="en", type="Counting shapes", concept=C6, difficulty="medium",
+        source_ref="p.60 printed: 'count each kind of shape' + 'how many triangles?'",
         stem="How many red triangles are there?", visual=mixed_shapes_svg(4, 3),
         options=["3", "4", "5"], answer="4",
         rule="triangles drawn = 4 (squares are not counted)")
@@ -199,18 +206,13 @@ def build():
     hh = 7
     add(lang="en", type="Time", concept=C8, difficulty="easy",
         stem="Look at the clock. What time will it be in one hour?",
-        visual=clock_svg(hh), options=[f"{hh + 1} o'clock", f"{hh + 2} o'clock", f"{hh} o'clock"],
+        visual=clock_svg(hh, arabic_digits=False), options=[f"{hh + 1} o'clock", f"{hh + 2} o'clock", f"{hh} o'clock"],
         answer=f"{hh + 1} o'clock", rule=f"({hh} + 1) = {hh + 1}")
     q1, q2 = 13, 6
     add(lang="en", type="Word problem", concept=C9, difficulty="medium",
         stem=f"There are {q1} children on the bus. {q2} get off. How many are left?",
         visual="", options=[str(q1 - q2), str(q1 - q2 + 2), str(q1 + q2)],
         answer=str(q1 - q2), rule=f"{q1} − {q2} = {q1 - q2}")
-    seq2 = [5, 10, 15, 20]
-    add(lang="en", type="Patterns", concept=C7, difficulty="medium",
-        stem="Complete the pattern: " + ", ".join(map(str, seq2)) + ", ___", visual="",
-        options=[str(seq2[-1] + 5), str(seq2[-1] + 1), str(seq2[-1] + 10)],
-        answer=str(seq2[-1] + 5), rule=f"step +5: {seq2[-1]} + 5 = {seq2[-1] + 5}")
 
     for i, it in enumerate(items, 1):
         it["id"] = f"S-G1-M-T1-{i:02d}"
