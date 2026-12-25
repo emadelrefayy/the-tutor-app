@@ -1,0 +1,478 @@
+[
+ {
+  "lang": "ar",
+  "type": "عدّ",
+  "concept": "الفصل الأول: الأعداد حتى ١٠",
+  "stem": "كام كورة زرقا في الصورة؟",
+  "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><circle cx=\"53.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"157.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"261.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"365.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"469.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"53.0\" cy=\"157.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"157.0\" cy=\"157.0\" r=\"43.0\" fill=\"#2563EB\"/></svg>",
+  "options": [
+   "٦",
+   "٧",
+   "٨"
+  ],
+  "answer": "٧",
+  "rule": "عدد الأشكال المرسومة في الـSVG = 7 (الرسم هو مصدر الإجابة)",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-01",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "جمع",
+  "concept": "الفصل الثالث: الجمع",
+  "stem": "في السلة ٦ تفاحات، وحدّاد حط فيها ٣ كمان. كام تفاحة بقت في السلة؟",
+  "visual": "",
+  "options": [
+   "٩",
+   "١٠",
+   "٨"
+  ],
+  "answer": "٩",
+  "rule": "6 + 3 = 9",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-02",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "طرح",
+  "concept": "الفصل الرابع: الطرح",
+  "stem": "كان مع يوسف ٩ قلم، استخدم ٤ منهم. كام قلم فضل معه؟",
+  "visual": "",
+  "options": [
+   "٥",
+   "٧",
+   "٤"
+  ],
+  "answer": "٥",
+  "rule": "9 − 4 = 5",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-03",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "مقارنة",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "stem": "مين أكبر: ١٢ ولا ١٥؟",
+  "visual": "",
+  "options": [
+   "١٢",
+   "١٥"
+  ],
+  "answer": "١٥",
+  "rule": "max(12, 15) = 15",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-04",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "قيمة مكانية",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "stem": "في العدد ١٨، كام آحاد؟",
+  "visual": "",
+  "options": [
+   "٨",
+   "١",
+   "١٠"
+  ],
+  "answer": "٨",
+  "rule": "18 mod 10 = 8",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-05",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "مسألة كلامية",
+  "concept": "الفصل التاسع: العمليات التي تتضمن ٢ أعداد",
+  "stem": "في الأتوبيس ٨ راكب، نزل منهم ٥ في المحطة. كام راكب فضل؟",
+  "visual": "",
+  "options": [
+   "٣",
+   "٤",
+   "١٣"
+  ],
+  "answer": "٣",
+  "rule": "8 − 5 = 3",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-06",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "وقت",
+  "concept": "الفصل الثامن: قراءة الساعة",
+  "stem": "عقارب الساعة بتقول ٤ بالظبط. بعد ساعة واحدة هتبقى كام؟",
+  "visual": "",
+  "options": [
+   "٥",
+   "٦",
+   "٤"
+  ],
+  "answer": "٥",
+  "rule": "(4 + 1) = 5",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-07",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "عدّ",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "stem": "كام نجمة صفرا في الصورة؟",
+  "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><polygon points=\"53.0,10.0 63.1,39.1 93.9,39.7 69.4,58.3 78.3,87.8 53.0,70.2 27.7,87.8 36.6,58.3 12.1,39.7 42.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,10.0 167.1,39.1 197.9,39.7 173.4,58.3 182.3,87.8 157.0,70.2 131.7,87.8 140.6,58.3 116.1,39.7 146.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,10.0 271.1,39.1 301.9,39.7 277.4,58.3 286.3,87.8 261.0,70.2 235.7,87.8 244.6,58.3 220.1,39.7 250.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"365.0,10.0 375.1,39.1 405.9,39.7 381.4,58.3 390.3,87.8 365.0,70.2 339.7,87.8 348.6,58.3 324.1,39.7 354.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"469.0,10.0 479.1,39.1 509.9,39.7 485.4,58.3 494.3,87.8 469.0,70.2 443.7,87.8 452.6,58.3 428.1,39.7 458.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"53.0,114.0 63.1,143.1 93.9,143.7 69.4,162.3 78.3,191.8 53.0,174.2 27.7,191.8 36.6,162.3 12.1,143.7 42.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,114.0 167.1,143.1 197.9,143.7 173.4,162.3 182.3,191.8 157.0,174.2 131.7,191.8 140.6,162.3 116.1,143.7 146.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,114.0 271.1,143.1 301.9,143.7 277.4,162.3 286.3,191.8 261.0,174.2 235.7,191.8 244.6,162.3 220.1,143.7 250.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"365.0,114.0 375.1,143.1 405.9,143.7 381.4,162.3 390.3,191.8 365.0,174.2 339.7,191.8 348.6,162.3 324.1,143.7 354.9,143.1\" fill=\"#F59E0B\"/></svg>",
+  "options": [
+   "٩",
+   "١٠",
+   "٧"
+  ],
+  "answer": "٩",
+  "rule": "عدد النجوم المرسومة = 9",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-08",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "جمع",
+  "concept": "الفصل الثالث: الجمع",
+  "stem": "عند مريم ٧ أزرار، وعندها كمان ___ عشان يبقى معاها ١٠ زرار. كام زرار ناقص؟",
+  "visual": "",
+  "options": [
+   "٣",
+   "٢",
+   "٥"
+  ],
+  "answer": "٣",
+  "rule": "10 − 7 = 3",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-09",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "ar",
+  "type": "مقارنة",
+  "concept": "الفصل الخامس: مقارنة الأطوال",
+  "stem": "مسطرة كريم طولها ٦ سنتيمتر، ومسطرة سلمى ٩ سنتيمتر. مين المسطرة الأطول؟",
+  "visual": "",
+  "options": [
+   "مسطرة كريم",
+   "مسطرة سلمى"
+  ],
+  "answer": "مسطرة سلمى",
+  "rule": "max(6, 9) = 9 → مسطرة سلمى",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-10",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Counting",
+  "concept": "الفصل الأول: الأعداد حتى ١٠",
+  "stem": "How many blue balls can you see?",
+  "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><circle cx=\"53.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"157.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"261.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"365.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"469.0\" cy=\"53.0\" r=\"43.0\" fill=\"#2563EB\"/><circle cx=\"53.0\" cy=\"157.0\" r=\"43.0\" fill=\"#2563EB\"/></svg>",
+  "options": [
+   "5",
+   "6",
+   "7"
+  ],
+  "answer": "6",
+  "rule": "count of shapes drawn in SVG = 6 (the drawing is the answer source)",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-11",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Adding",
+  "concept": "الفصل الثالث: الجمع",
+  "stem": "Layla has 7 stickers and buys 6 more. How many stickers does she have now?",
+  "visual": "",
+  "options": [
+   "13",
+   "14",
+   "11"
+  ],
+  "answer": "13",
+  "rule": "7 + 6 = 13",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-12",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Subtracting",
+  "concept": "الفصل الرابع: الطرح",
+  "stem": "A shop had 14 balloons and sold 5. How many balloons are left?",
+  "visual": "",
+  "options": [
+   "9",
+   "10",
+   "19"
+  ],
+  "answer": "9",
+  "rule": "14 − 5 = 9",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-13",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Comparing",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "stem": "Which number is smaller: 11 or 16?",
+  "visual": "",
+  "options": [
+   "11",
+   "16"
+  ],
+  "answer": "11",
+  "rule": "min(11, 16) = 11",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-14",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Place value",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "stem": "In the number 23, how many tens are there?",
+  "visual": "",
+  "options": [
+   "2",
+   "3",
+   "3"
+  ],
+  "answer": "2",
+  "rule": "23 // 10 = 2",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-15",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Word problem",
+  "concept": "الفصل التاسع: العمليات التي تتضمن ٢ أعداد",
+  "stem": "There are 13 children on the bus. 6 of them get off. How many children are still on the bus?",
+  "visual": "",
+  "options": [
+   "7",
+   "9",
+   "19"
+  ],
+  "answer": "7",
+  "rule": "13 − 6 = 7",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-16",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Time",
+  "concept": "الفصل الثامن: قراءة الساعة",
+  "stem": "The clock shows 7 o'clock. What time will it be after one hour?",
+  "visual": "",
+  "options": [
+   "8",
+   "9",
+   "7"
+  ],
+  "answer": "8",
+  "rule": "(7 + 1) = 8",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-17",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Counting",
+  "concept": "الفصل السابع: الأعداد الأكبر من ١٠",
+  "stem": "How many yellow stars are there?",
+  "visual": "<svg width=\"520\" height=\"208\" viewBox=\"0 0 520 208\"><polygon points=\"53.0,10.0 63.1,39.1 93.9,39.7 69.4,58.3 78.3,87.8 53.0,70.2 27.7,87.8 36.6,58.3 12.1,39.7 42.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,10.0 167.1,39.1 197.9,39.7 173.4,58.3 182.3,87.8 157.0,70.2 131.7,87.8 140.6,58.3 116.1,39.7 146.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,10.0 271.1,39.1 301.9,39.7 277.4,58.3 286.3,87.8 261.0,70.2 235.7,87.8 244.6,58.3 220.1,39.7 250.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"365.0,10.0 375.1,39.1 405.9,39.7 381.4,58.3 390.3,87.8 365.0,70.2 339.7,87.8 348.6,58.3 324.1,39.7 354.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"469.0,10.0 479.1,39.1 509.9,39.7 485.4,58.3 494.3,87.8 469.0,70.2 443.7,87.8 452.6,58.3 428.1,39.7 458.9,39.1\" fill=\"#F59E0B\"/><polygon points=\"53.0,114.0 63.1,143.1 93.9,143.7 69.4,162.3 78.3,191.8 53.0,174.2 27.7,191.8 36.6,162.3 12.1,143.7 42.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"157.0,114.0 167.1,143.1 197.9,143.7 173.4,162.3 182.3,191.8 157.0,174.2 131.7,191.8 140.6,162.3 116.1,143.7 146.9,143.1\" fill=\"#F59E0B\"/><polygon points=\"261.0,114.0 271.1,143.1 301.9,143.7 277.4,162.3 286.3,191.8 261.0,174.2 235.7,191.8 244.6,162.3 220.1,143.7 250.9,143.1\" fill=\"#F59E0B\"/></svg>",
+  "options": [
+   "8",
+   "7",
+   "10"
+  ],
+  "answer": "8",
+  "rule": "count of stars drawn in SVG = 8",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-18",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Adding",
+  "concept": "الفصل الثالث: الجمع",
+  "stem": "Sami read 4 pages on Saturday and 9 pages on Sunday. How many pages did he read in total?",
+  "visual": "",
+  "options": [
+   "13",
+   "12",
+   "15"
+  ],
+  "answer": "13",
+  "rule": "4 + 9 = 13",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-19",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ },
+ {
+  "lang": "en",
+  "type": "Comparing",
+  "concept": "الفصل الخامس: مقارنة الأطوال",
+  "stem": "A blue ribbon is 5 cm long and a red ribbon is 12 cm long. Which ribbon is longer?",
+  "visual": "",
+  "options": [
+   "the blue ribbon",
+   "the red ribbon"
+  ],
+  "answer": "the red ribbon",
+  "rule": "max(5, 12) = 12 → the red ribbon",
+  "provenance": {
+   "generated_from": "concept",
+   "source_question_used": "none",
+   "book_questions_opened_while_writing": 0
+  },
+  "id": "S-G1-M-T1-20",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "origin": "authored"
+ }
+]
