@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""فاحص جودة بنك الأسئلة — تنفيذ docs/db-quality-plan.md على الباقة النشطة.
+
+قراءة بس: مفيش أي كتابة على السيرفر. بيقرا الأسئلة من الباقة النشطة،
+وبيطبّق القواعد الخمسة اللي في الخطة، وبيطلع تقرير + قائمة عيوب.
+
+    python3 tool/bank_quality_check.py [--cache /tmp/pack_v99.json]
+
+اللي مش قابل للتحقق (زي الجملة المصدر لو مش متخزنة، أو فهرس كتاب مش موجود)
+بيتعدّ لوحده في التقرير، مش بيتعدّى بصمت ومش بيتحسب عيب.
+"""
+import argparse
+import csv
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from collections import Counter, defaultdict
+
+URL = "https://igsypezujfzumipfncmy.supabase.co"
+SK = os.environ.get("SUPABASE_SERVICE_ROLE") or open(
+    "/home/sandbox/.vault/supabase-service-role-the-tutor-f66c7e/password").read().strip()
+
+COLS = ("id,grade,term,subject_id,unit,lesson,kind,prompt,options,correct_index,"
+        "accepted_indices,source_kind,source_book,source_page,explanation,lang")
+
+
+def get(path):
+    req = urllib.request.Request(URL + path, method="GET")
+    req.add_header("apikey", SK)
+    req.add_header("Authorization", "Bearer " + SK)
+    req.add_header("Accept-Profile", "v2")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode())
+
+
+def fetch_pack(cache):
+    if cache and os.path.exists(cache):
+        return json.load(open(cache))
+    pack = get("/rest/v1/content_packs?select=id,version,label&is_active=is.true")[0]
+    rows, offset, page = [], 0, 1000
+    while True:
+        chunk = get(f"/rest/v1/questions?select={COLS}&pack_id=eq.{pack['id']}"
+                    f"&order=id&limit={page}&offset={offset}")
+        rows.extend(chunk)
+        if len(chunk) < page:
+            break
+        offset += page
+    out = {"pack": pack, "questions": rows}
+    if cache:
+        json.dump(out, open(cache, "w"), ensure_ascii=False)
+    return out
+
+
+# ---------- تطبيع النص العربي ----------
+DIACRITICS = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
+NON_WORD = re.compile(r"[^\w\u0600-\u06FF]+")
+
+
+def norm(text):
+    s = text if isinstance(text, str) else ("" if text is None else str(text))
+    s = DIACRITICS.sub("", s)
+    s = s.replace("\u0640", "")          # تطويل
+    s = re.sub(r"[إأآٱا]", "ا", s)
+    s = s.replace("ى", "ي").replace("ة", "ه")
+    s = NON_WORD.sub(" ", s)
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+# ---------- فهارس الكتب (القاعدة ٢) ----------
+def _subject_slug(*candidates):
+    """اسم المادة زي ما البنك بيسجله: math / arabic / islamic_religion / english ..."""
+    for c in candidates:
+        if not c:
+            continue
+        t = str(c).strip().lower()
+        t = t.replace(" ", "_")
+        for suf in ("_ar", "_en", "_arabic", "_english"):
+            if t.endswith(suf):
+                t = t[: -len(suf)]
+        if t in ("english", "arabic", "math", "science", "islamic_religion",
+                 "christian", "social_studies", "ict", "career_skills", "german",
+                 "french", "italian", "spanish"):
+            return t
+    return None
+
+
+def load_index():
+    """{(grade, term, subject): {"titles": set, "has_lessons": bool}} + merged {(grade,term)}."""
+    books = {}
+    merged = defaultdict(set)
+    root = "/downloads"
+
+    def add_book(grade, term, subject, titles, has_lessons):
+        if grade is None or not titles:
+            return
+        merged[(grade, term)] |= titles
+        if subject:
+            key = (grade, term, subject)
+            slot = books.setdefault(key, {"titles": set(), "has_lessons": False})
+            slot["titles"] |= titles
+            slot["has_lessons"] = slot["has_lessons"] or has_lessons
+
+    # الترم الأول
+    t1 = os.path.join(root, "term1_index")
+    manifest = {}
+    mpath = os.path.join(t1, "_manifest.json")
+    if os.path.exists(mpath):
+        for b in json.load(open(mpath)):
+            manifest[b["file"].replace(".pdf", ".json")] = b
+    books_dir = os.path.join(t1, "books")
+    if os.path.isdir(books_dir):
+        for name in os.listdir(books_dir):
+            if not name.endswith(".json"):
+                continue
+            data = json.load(open(os.path.join(books_dir, name)))
+            meta = manifest.get(name, {})
+            info = data.get("book", {}) if isinstance(data.get("book"), dict) else {}
+            grade = info.get("grade") or meta.get("grade")
+            if grade is None:
+                m = re.match(r"g(\d+)_", name)
+                grade = int(m.group(1)) if m else None
+            subject = _subject_slug(info.get("subject_key"), info.get("subject_ar"),
+                                    meta.get("subject"))
+            titles, has_lessons = _titles_in(data)
+            add_book(grade, 1, subject, titles, has_lessons)
+
+    # الترم الثاني
+    t2 = os.path.join(root, "term2_index")
+    if os.path.isdir(t2):
+        for name in os.listdir(t2):
+            if not name.endswith(".json") or "_manifest" in name or name == "STATUS.md":
+                continue
+            data = json.load(open(os.path.join(t2, name)))
+            grade = data.get("grade")
+            if grade is None:
+                m = re.match(r"g(\d+)_", name)
+                grade = int(m.group(1)) if m else None
+            subject = _subject_slug(data.get("subject"))
+            titles, has_lessons = _titles_in(data)
+            add_book(grade, 2, subject, titles, has_lessons)
+
+    return books, merged
+
+
+def _titles_in(book):
+    """كل عنوان في فهرس الكتاب: أسماء الوحدات/الفصول وعناوينها، والشكل المدمج.
+
+    الكتب بتكتب الوحدة ساعات «الوحدة الأولى» وعنوانها في خانة تانية، والبنك
+    بيسجلهم مدمجين «الوحدة الأولى: الله ربي» — فبنضيف الشكلين.
+    """
+    out = set()
+
+    def add(*parts):
+        for p in parts:
+            if p:
+                n = norm(p)
+                if n:
+                    out.add(n)
+        if len(parts) == 2 and all(parts):
+            n = norm(f"{parts[0]}: {parts[1]}")
+            if n:
+                out.add(n)
+
+    for unit in book.get("units", []) or []:
+        head = (unit.get("unit") or unit.get("heading") or unit.get("name")
+                or unit.get("unit_title"))
+        title = unit.get("title") or unit.get("unit_title")
+        add(head, title)
+        for item in unit.get("items", []) or []:
+            add(item.get("title"), item.get("concept"))
+        for lesson in unit.get("lessons", []) or []:
+            add(lesson.get("lesson"), lesson.get("title"))
+            add(lesson.get("title"), lesson.get("name"))
+    for chapter in book.get("chapters", []) or []:
+        add(chapter.get("chapter"), chapter.get("title"))
+        add(chapter.get("title"), chapter.get("name"))
+
+    # هل الفهرس ده فيه مستوي الدروس جوه الوحدات؟ لو فصول بس، الدرس مش قابل للتحقق.
+    has_lessons = any((unit.get("items") or unit.get("lessons"))
+                      for unit in (book.get("units") or []))
+    return {t for t in out if t}, has_lessons
+
+
+def in_index(title, pool):
+    """العنوان موجود في الفهرس؟ مطابقة كاملة، أو واحد جوه التاني (بحد أدنى للحروف)."""
+    if not title:
+        return False
+    if title in pool:
+        return True
+    if len(title) < 4:
+        return False
+    for candidate in pool:
+        if len(candidate) >= 4 and (title in candidate or candidate in title):
+            return True
+    return False
+
+
+# ---------- القواعد ----------
+BOOK_QUESTION_PATTERNS = [
+    (r"عدد\s+(الوحدات|الدروس|الصفحات|الفصول)", "عدد وحدات/دروس/صفحات"),
+    (r"(في|فى)\s*أي\s+وحدة", "في أي وحدة يقع"),
+    (r"(في|فى)\s*أي\s+صفحة", "في أي صفحة"),
+    (r"ترتيب\s+(الدرس|الوحدة|الفصل)", "ترتيب درس/وحدة"),
+    (r"(اسم|مين)\s+مؤلف", "اسم المؤلف"),
+    (r"مؤلف\s+(النص|الكتاب|القصة|الشاعر)", "مؤلف النص"),
+    (r"اسم\s+(الكتاب|الوحدة|الدرس)\s+", "اسم الكتاب/الوحدة"),
+    (r"رقم\s+الصفحة", "رقم الصفحة"),
+]
+AMBIGUOUS_OPTIONS = ["كل ما سبق", "جميع ما سبق", "كل ما ذكر", "جميع ما ذكر",
+                     "كل ما ورد", "جميع ما ورد"]
+
+
+def check(questions, books, merged):
+    defects = []            # (id, grade, term, subject, rule, reason)
+    unverifiable = Counter()
+    per_rule = Counter()
+    passed = 0
+    for q in questions:
+        qid = q["id"]
+        grade = q.get("grade")
+        term = q.get("term")
+        subject = q.get("subject_id") or ""
+        rules = []
+
+        # ---- القاعدة ١: مصدر (كتاب + صفحة + الجملة) ----
+        if not (q.get("source_book") or "").strip():
+            rules.append((1, "مفيش اسم كتاب في المصدر"))
+        elif q.get("source_page") is None:
+            rules.append((1, "مفيش رقم صفحة"))
+        elif not (q.get("explanation") or "").strip():
+            # الخطة بتطلب الجملة اللي اتجاب منها السؤال؛ مكانها في البنك هو explanation.
+            rules.append((1, "مفيش الجملة المصدر (explanation فاضي)"))
+
+        # ---- القاعدة ٢: الدرس/الوحدة من المنهج ----
+        kind = (q.get("source_kind") or "").strip()
+        unit, lesson = norm(q.get("unit")), norm(q.get("lesson"))
+        book = books.get((grade, term, subject))
+        pool_all = merged.get((grade, term), set())
+        if kind == "assessment":
+            # كتب التقييمات مالهاش فهرس مستخرج، فالتحقق منها مش ممكن دلوقتي.
+            unverifiable["rule2_assessment_no_index"] += 1
+        elif book is None and not pool_all:
+            unverifiable["rule2_no_book_index"] += 1
+        else:
+            pool = book["titles"] if book else pool_all
+            missing = []
+            if not unit:
+                missing.append("وحدة فاضية")
+            elif not (in_index(unit, pool) or in_index(unit, pool_all)):
+                missing.append("الوحدة مش في فهرس الكتاب")
+            if not lesson:
+                missing.append("درس فاضي")
+            elif book is not None and not book["has_lessons"]:
+                # فهرس الكتاب ده فصول بس (زي رياضيات أولى)، فمفيش دروس تتحقق.
+                unverifiable["rule2_lesson_index_missing"] += 1
+            elif not in_index(lesson, pool):
+                missing.append("الدرس مش في فهرس الكتاب")
+            if missing:
+                rules.append((2, " · ".join(missing)))
+
+        # ---- القاعدة ٣: مش سؤال عن الكتاب ----
+        prompt = q.get("prompt") or ""
+        for pattern, label in BOOK_QUESTION_PATTERNS:
+            if re.search(pattern, prompt):
+                rules.append((3, f"سؤال عن الكتاب: {label}"))
+                break
+
+        # ---- القاعدة ٤: إجابة واحدة ----
+        options = q.get("options") or []
+        if isinstance(options, str):
+            try:
+                options = json.loads(options)
+            except Exception:
+                options = []
+        qkind = q.get("kind")
+        if qkind == "written":
+            # السؤال المكتوب مالهاش اختيارات بطبيعتها: القاعدة هنا إن ليها
+            # إجابة نموذجية، مش إن فيها خيارات.
+            answers = q.get("accepted_answers") or []
+            if isinstance(answers, str):
+                try:
+                    answers = json.loads(answers)
+                except Exception:
+                    answers = [answers]
+            if not [a for a in answers if str(a).strip()]:
+                rules.append((4, "سؤال مكتوب من غير إجابة نموذجية"))
+        else:
+            idx = q.get("correct_index")
+            if len(options) < 2:
+                rules.append((4, f"اختيارات أقل من ٢ ({len(options)})"))
+            if idx is None or not (0 <= idx < len(options)):
+                rules.append((4, f"correct_index بره المدى ({idx})"))
+            normed = [norm(o) for o in options if isinstance(o, str)]
+            if len(set(normed)) != len(normed):
+                rules.append((4, "اختيارين بنفس النص"))
+            for o in options:
+                if isinstance(o, str) and any(a in norm(o) for a in (norm(x) for x in AMBIGUOUS_OPTIONS)):
+                    rules.append((4, "اختيار مبهم (كل ما سبق)"))
+                    break
+            accepted = q.get("accepted_indices") or []
+            if isinstance(accepted, list) and len([a for a in accepted if a is not None]) > 1:
+                rules.append((4, "أكتر من إجابة صحيحة (accepted_indices)"))
+
+        if rules:
+            for rule_no, _ in rules:
+                per_rule[rule_no] += 1
+            defects.append((qid, grade, term, subject, rules))
+        else:
+            passed += 1
+
+    # ---- القاعدة ٥: التكرار بالمعنى في نفس الصف والمادة ----
+    seen = {}
+    dup_ids = set()
+    for q in questions:
+        key = (q.get("grade"), q.get("subject_id"), norm(q.get("prompt")))
+        if not key[2]:
+            continue
+        if key in seen:
+            dup_ids.add(q["id"])
+        else:
+            seen[key] = q["id"]
+    for q in questions:
+        if q["id"] in dup_ids:
+            per_rule[5] += 1
+            # لو السؤال كان عدّى قبل كده، بقى فاشل بسبب التكرار
+            existing = next((d for d in defects if d[0] == q["id"]), None)
+            if existing:
+                existing[4].append((5, "مكرر بالمعنى في نفس الصف والمادة"))
+            else:
+                defects.append((q["id"], q.get("grade"), q.get("term"),
+                                q.get("subject_id") or "", [(5, "مكرر بالمعنى في نفس الصف والمادة")]))
+
+    failed = len(defects)
+    return defects, per_rule, unverifiable, passed, failed
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", default="/tmp/pack_v99.json")
+    ap.add_argument("--out", default="docs/bank-quality")
+    args = ap.parse_args()
+
+    data = fetch_pack(args.cache)
+    questions = data["questions"]
+    pack = data["pack"]
+    books, merged = load_index()
+
+    defects, per_rule, unverifiable, passed, failed = check(questions, books, merged)
+
+    by_grade = Counter()
+    by_subject = Counter()
+    by_grade_subject = Counter()
+    for qid, grade, term, subject, rules in defects:
+        by_grade[grade] += 1
+        by_subject[subject] += 1
+        by_grade_subject[(grade, subject)] += 1
+
+    total = len(questions)
+    report = {
+        "pack": pack,
+        "total_questions": total,
+        "passed": passed,
+        "failed": failed,
+        "pass_rate": round(100.0 * passed / total, 2) if total else 0,
+        "per_rule": {str(k): v for k, v in sorted(per_rule.items())},
+        "unverifiable": dict(unverifiable),
+        "defects_by_grade": {str(k): v for k, v in sorted(by_grade.items(), key=lambda x: (x[0] is None, x[0]))},
+        "defects_by_subject": dict(sorted(by_subject.items(), key=lambda x: -x[1])),
+        "defects_by_grade_subject": {f"{g}|{s}": v for (g, s), v in sorted(by_grade_subject.items())},
+        "index_coverage": {f"{g}|{t}": len(v) for (g, t), v in sorted(merged.items())},
+        "index_books": {f"{g}|{t}|{s}": len(v["titles"]) for (g, t, s), v in sorted(books.items())},
+    }
+
+    os.makedirs(args.out, exist_ok=True)
+    json.dump(report, open(os.path.join(args.out, "report.json"), "w"),
+              ensure_ascii=False, indent=2)
+
+    with open(os.path.join(args.out, "defects.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["question_id", "grade", "term", "subject", "rule", "reason"])
+        for qid, grade, term, subject, rules in sorted(defects, key=lambda d: str(d[0])):
+            for rule_no, reason in rules:
+                w.writerow([qid, grade, term, subject, rule_no, reason])
+
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    sys.exit(main())
