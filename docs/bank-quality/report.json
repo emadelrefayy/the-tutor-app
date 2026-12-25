@@ -5,12 +5,12 @@
     "label": "بنك الأسئلة الكامل — بنك الدين من تقييمات الوزارة (v99)"
   },
   "total_questions": 37296,
-  "passed": 7791,
-  "failed": 29505,
-  "pass_rate": 20.89,
+  "passed": 7813,
+  "failed": 29483,
+  "pass_rate": 20.95,
   "per_rule": {
     "1": 13017,
-    "2": 14560,
+    "2": 14509,
     "3": 19,
     "4": 12532,
     "5": 880
@@ -19,16 +19,134 @@
     "rule2_assessment_no_index": 3689,
     "rule2_lesson_index_missing": 11335
   },
+  "rule2_classes": {
+    "real": 2674,
+    "naming": 7272,
+    "no_link": 4563
+  },
+  "rule2_examples": {
+    "real": [
+      [
+        "g1-en-u1-q006",
+        1,
+        "english",
+        "unit 1 my week",
+        "مفيش فصل/درس بالمحتوى ده في الكتاب"
+      ],
+      [
+        "g1-en-u1-q007",
+        1,
+        "english",
+        "unit 1 my week",
+        "مفيش فصل/درس بالمحتوى ده في الكتاب"
+      ],
+      [
+        "g1-en-u1-q008",
+        1,
+        "english",
+        "unit 1 my week",
+        "مفيش فصل/درس بالمحتوى ده في الكتاب"
+      ],
+      [
+        "g1-en-u1-q009",
+        1,
+        "english",
+        "unit 1 my week",
+        "مفيش فصل/درس بالمحتوى ده في الكتاب"
+      ],
+      [
+        "g1-en-u1-q010",
+        1,
+        "english",
+        "unit 1 my week",
+        "مفيش فصل/درس بالمحتوى ده في الكتاب"
+      ]
+    ],
+    "naming": [
+      [
+        "g1-en-u2-q054",
+        1,
+        "english",
+        "unit 2 feelings",
+        "المحتوى موجود باسم تاني: «feelings»"
+      ],
+      [
+        "g1-en-u2-q055",
+        1,
+        "english",
+        "unit 2 feelings",
+        "المحتوى موجود باسم تاني: «feelings»"
+      ],
+      [
+        "g1-en-u2-q056",
+        1,
+        "english",
+        "unit 2 feelings",
+        "المحتوى موجود باسم تاني: «feelings»"
+      ],
+      [
+        "g1-en-u2-q057",
+        1,
+        "english",
+        "unit 2 feelings",
+        "المحتوى موجود باسم تاني: «feelings»"
+      ],
+      [
+        "g1-en-u2-q058",
+        1,
+        "english",
+        "unit 2 feelings",
+        "المحتوى موجود باسم تاني: «feelings»"
+      ]
+    ],
+    "no_link": [
+      [
+        "G1T1-MA-LIVE-001",
+        1,
+        "math",
+        "بنك اللعبه القديمه",
+        "مفيش ربط بكتاب (بنك اللعبة القديمة)"
+      ],
+      [
+        "G1T1-MA-LIVE-002",
+        1,
+        "math",
+        "بنك اللعبه القديمه",
+        "مفيش ربط بكتاب (بنك اللعبة القديمة)"
+      ],
+      [
+        "G1T1-MA-LIVE-003",
+        1,
+        "math",
+        "بنك اللعبه القديمه",
+        "مفيش ربط بكتاب (بنك اللعبة القديمة)"
+      ],
+      [
+        "G1T1-MA-LIVE-004",
+        1,
+        "math",
+        "بنك اللعبه القديمه",
+        "مفيش ربط بكتاب (بنك اللعبة القديمة)"
+      ],
+      [
+        "G1T1-MA-LIVE-005",
+        1,
+        "math",
+        "بنك اللعبه القديمه",
+        "مفيش ربط بكتاب (بنك اللعبة القديمة)"
+      ]
+    ]
+  },
   "defects_by_grade": {
     "1": 3273,
     "2": 3033,
-    "3": 4834,
+    "3": 4812,
     "4": 6469,
     "5": 6783,
     "6": 5113
   },
   "defects_by_subject": {
-    "math": 13627,
+    "math": 13605,
     "english": 4714,
     "arabic": 4343,
     "science": 2944,
@@ -48,7 +166,7 @@
     "3|arabic": 1180,
     "3|english": 1180,
     "3|islamic_religion": 15,
-    "3|math": 2459,
+    "3|math": 2437,
     "4|arabic": 636,
     "4|english": 832,
     "4|ict": 431,
@@ -87,21 +205,27 @@
   },
   "index_books": {
     "1|1|arabic": 65,
+    "1|1|christian": 63,
     "1|1|english": 35,
+    "1|1|islamic_religion": 34,
     "1|1|math": 54,
     "1|2|arabic": 114,
     "1|2|english": 63,
     "1|2|islamic_religion": 24,
     "1|2|math": 45,
     "2|1|arabic": 56,
+    "2|1|christian": 64,
     "2|1|english": 21,
+    "2|1|islamic_religion": 65,
     "2|1|math": 54,
     "2|2|arabic": 54,
     "2|2|english": 33,
     "2|2|islamic_religion": 24,
     "2|2|math": 132,
     "3|1|arabic": 62,
+    "3|1|christian": 60,
     "3|1|english": 18,
+    "3|1|islamic_religion": 59,
     "3|1|math": 93,
     "3|2|arabic": 55,
     "3|2|english": 105,
@@ -111,6 +235,7 @@
     "4|1|christian": 61,
     "4|1|english": 18,
     "4|1|ict": 36,
+    "4|1|islamic_religion": 66,
     "4|1|math": 8,
     "4|1|science": 48,
     "4|1|social_studies": 52,
@@ -125,6 +250,7 @@
     "5|1|christian": 61,
     "5|1|english": 54,
     "5|1|ict": 36,
+    "5|1|islamic_religion": 65,
     "5|1|math": 24,
     "5|1|science": 102,
     "5|1|social_studies": 45,
@@ -135,10 +261,13 @@
     "5|2|science": 92,
     "5|2|social_studies": 22,
     "6|1|arabic": 54,
+    "6|1|christian": 61,
     "6|1|english": 6,
     "6|1|ict": 36,
+    "6|1|islamic_religion": 33,
     "6|1|math": 7,
     "6|1|science": 60,
+    "6|1|social_studies": 25,
     "6|2|arabic": 53,
     "6|2|english": 41,
     "6|2|ict": 26,

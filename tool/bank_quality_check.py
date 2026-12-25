@@ -70,9 +70,27 @@ def norm(text):
 
 
 # ---------- فهارس الكتب (القاعدة ٢) ----------
+AR_SUBJECTS = {
+    "اللغة العربية": "arabic",
+    "الرياضيات باللغة العربية": "math",
+    "الرياضيات باللغة الإنجليزية": "math",
+    "الرياضيات": "math",
+    "اللغة الإنجليزية": "english",
+    "العلوم": "science",
+    "الدراسات الاجتماعية": "social_studies",
+    "التربية الدينية الإسلامية": "islamic_religion",
+    "التربية الدينية المسيحية": "christian",
+    "تكنولوجيا المعلومات والاتصالات": "ict",
+    "المهارات المهنية": "career_skills",
+    "المهارات المهنيه": "career_skills",
+}
+
+
 def _subject_slug(*candidates):
     """اسم المادة زي ما البنك بيسجله: math / arabic / islamic_religion / english ..."""
     for c in candidates:
+        if isinstance(c, str) and c.strip() in AR_SUBJECTS:
+            return AR_SUBJECTS[c.strip()]
         if not c:
             continue
         t = str(c).strip().lower()
@@ -213,9 +231,66 @@ AMBIGUOUS_OPTIONS = ["كل ما سبق", "جميع ما سبق", "كل ما ذك
                      "كل ما ورد", "جميع ما ورد"]
 
 
+AR_STOP = {"في", "من", "على", "الى", "عن", "مع", "ال", "و", "او", "ثم",
+           "الفصل", "الوحده", "الدرس", "الاول", "الثاني", "الثالث", "الرابع",
+           "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر",
+           "الحادي", "الثاني عشر", "جزء", "الجزء", "باب", "الباب"}
+
+
+def content_words(text):
+    """كلمات المحتوى بس: من غير أدوات ولا أرقام الفصول، ومن غير «ال» التعريف."""
+    out = set()
+    for w in norm(text).split():
+        if not w or w.isdigit() or w in AR_STOP:
+            continue
+        if w.startswith("ال") and len(w) > 4:
+            w = w[2:]
+        if len(w) > 2:
+            out.add(w)
+    return out
+
+
+def best_overlap(title, pool):
+    """أكبر عدد كلمات محتوى مشتركة بين عنوان السؤال وأي عنوان في الفهرس."""
+    mine = content_words(title)
+    if not mine:
+        return 0, None
+    best, best_title = 0, None
+    for candidate in pool:
+        shared = len(mine & content_words(candidate))
+        if shared > best:
+            best, best_title = shared, candidate
+    return best, best_title
+
+
+def classify_rule2(q, books, merged):
+    """يرجّع (التصنيف، التفصيل) لسؤال فاشل في القاعدة ٢.
+
+    التصنيفات:
+      naming   — المحتوى موجود في الكتاب، الاسم بس مختلف (طبعة/تسمية)
+      real     — مفيش أي فصل بالمحتوى ده في الكتاب
+      no_link  — السؤال ملزوقش بكتاب أصلًا (بنك اللعبة القديمة)
+    """
+    unit, lesson = q.get("unit") or "", q.get("lesson") or ""
+    if (q.get("source_kind") or "") == "live_game" or norm(unit) == norm("بنك اللعبة القديمة"):
+        return "no_link", "مفيش ربط بكتاب (بنك اللعبة القديمة)"
+    book = books.get((q.get("grade"), q.get("term"), q.get("subject_id")))
+    pool = book["titles"] if book else merged.get((q.get("grade"), q.get("term")), set())
+    if not pool:
+        return "no_link", "مفيش فهرس للكتاب"
+    shared_unit, hit_unit = best_overlap(unit, pool)
+    shared_lesson, hit_lesson = best_overlap(lesson, pool)
+    shared = max(shared_unit, shared_lesson)
+    if shared >= 2:
+        return "naming", f"المحتوى موجود باسم تاني: «{hit_unit or hit_lesson}»"
+    return "real", "مفيش فصل/درس بالمحتوى ده في الكتاب"
+
+
 def check(questions, books, merged):
     defects = []            # (id, grade, term, subject, rule, reason)
     unverifiable = Counter()
+    rule2_classes = Counter()
+    rule2_examples = {}
     per_rule = Counter()
     passed = 0
     for q in questions:
@@ -256,10 +331,16 @@ def check(questions, books, merged):
             elif book is not None and not book["has_lessons"]:
                 # فهرس الكتاب ده فصول بس (زي رياضيات أولى)، فمفيش دروس تتحقق.
                 unverifiable["rule2_lesson_index_missing"] += 1
-            elif not in_index(lesson, pool):
+            elif not (in_index(lesson, pool) or lesson in unit or unit in lesson):
+                # لو اسم الدرس هو نفس اسم الوحدة (زي «Division» جوه
+                # «Chapter 3: Division») يبقى مش عيب.
                 missing.append("الدرس مش في فهرس الكتاب")
             if missing:
                 rules.append((2, " · ".join(missing)))
+                kind2, detail = classify_rule2(q, books, merged)
+                rule2_classes[kind2] += 1
+                rule2_examples.setdefault(kind2, []).append((q["id"], q.get("grade"),
+                                                             q.get("subject_id"), unit, detail))
 
         # ---- القاعدة ٣: مش سؤال عن الكتاب ----
         prompt = q.get("prompt") or ""
@@ -338,7 +419,7 @@ def check(questions, books, merged):
     # عدد الأسئلة اللي ملهاش أي عيب = الإجمالي − الفاشل.
     failed = len(defects)
     passed = len({q["id"] for q in questions}) - failed
-    return defects, per_rule, unverifiable, passed, failed
+    return defects, per_rule, unverifiable, passed, failed, rule2_classes, rule2_examples
 
 
 def main():
@@ -352,7 +433,8 @@ def main():
     pack = data["pack"]
     books, merged = load_index()
 
-    defects, per_rule, unverifiable, passed, failed = check(questions, books, merged)
+    (defects, per_rule, unverifiable, passed, failed,
+     rule2_classes, rule2_examples) = check(questions, books, merged)
 
     by_grade = Counter()
     by_subject = Counter()
@@ -371,6 +453,8 @@ def main():
         "pass_rate": round(100.0 * passed / total, 2) if total else 0,
         "per_rule": {str(k): v for k, v in sorted(per_rule.items())},
         "unverifiable": dict(unverifiable),
+        "rule2_classes": dict(rule2_classes),
+        "rule2_examples": {k: v[:5] for k, v in rule2_examples.items()},
         "defects_by_grade": {str(k): v for k, v in sorted(by_grade.items(), key=lambda x: (x[0] is None, x[0]))},
         "defects_by_subject": dict(sorted(by_subject.items(), key=lambda x: -x[1])),
         "defects_by_grade_subject": {f"{g}|{s}": v for (g, s), v in sorted(by_grade_subject.items())},
