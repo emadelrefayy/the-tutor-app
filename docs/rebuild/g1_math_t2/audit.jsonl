@@ -1,0 +1,100 @@
+{"id": "B-G1-M-T2-001", "concept": "تمييز الأشكال المجسمة", "answer_rule": "الشكل المجسم المطابق لـكرة القدم هو الكرة", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-002", "concept": "تمييز الأشكال المجسمة", "answer_rule": "الشكل المجسم المطابق لـعلبة العصير هو الأسطوانة", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-003", "concept": "تمييز الأشكال المجسمة", "answer_rule": "الشكل المجسم المطابق لـحجر النرد هو المكعب", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-004", "concept": "تمييز الأشكال المجسمة", "answer_rule": "a football is a sphere", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-005", "concept": "تمييز الأشكال المجسمة", "answer_rule": "a juice can is a cylinder", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-006", "concept": "تمييز الأشكال المجسمة", "answer_rule": "a dice is a cube", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-007", "concept": "تكوين أشكال من مجموعة أشكال", "answer_rule": "5 + 5 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-008", "concept": "تكوين أشكال من مجموعة أشكال", "answer_rule": "4 + 3 = 7", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-009", "concept": "تكوين أشكال من مجموعة أشكال", "answer_rule": "4 + 4 = 8", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-010", "concept": "تكوين أشكال من مجموعة أشكال", "answer_rule": "2 + 2 = 4", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-011", "concept": "تكوين أشكال من مجموعة أشكال", "answer_rule": "4 + 3 = 7", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-012", "concept": "تكوين أشكال من مجموعة أشكال", "answer_rule": "3 + 2 = 5", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-013", "concept": "مقارنة السعة (أكثر/أقل)", "answer_rule": "8 > 2 ⇒ الوعاء ب أكثر", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-014", "concept": "مقارنة السعة (أكثر/أقل)", "answer_rule": "8 > 2 ⇒ الوعاء ب أكثر", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-015", "concept": "مقارنة السعة (أكثر/أقل)", "answer_rule": "6 > 5 ⇒ الوعاء ب أكثر", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-016", "concept": "مقارنة السعة (أكثر/أقل)", "answer_rule": "8 > 5 so jar B has more", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-017", "concept": "مقارنة السعة (أكثر/أقل)", "answer_rule": "8 > 7 so jar A has more", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-018", "concept": "مقارنة السعة (أكثر/أقل)", "answer_rule": "7 > 3 so jar A has more", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-019", "concept": "ترتيب الأوعية حسب الكمية", "answer_rule": "ترتيب [2, 4, 3] تصاعديًا", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-020", "concept": "ترتيب الأوعية حسب الكمية", "answer_rule": "ترتيب [1, 7, 6] تصاعديًا", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-021", "concept": "ترتيب الأوعية حسب الكمية", "answer_rule": "ترتيب [4, 3, 2] تصاعديًا", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-022", "concept": "ترتيب الأوعية حسب الكمية", "answer_rule": "ترتيب [1, 6, 2] تصاعديًا", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-023", "concept": "ترتيب الأوعية حسب الكمية", "answer_rule": "ترتيب [1, 3, 6] تصاعديًا", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-024", "concept": "ترتيب الأوعية حسب الكمية", "answer_rule": "ترتيب [1, 4, 7] تصاعديًا", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-025", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "7 + 2 = 9 (تكوين ١٠: 7 + 3 = 10 ثم 10 + -1 = 9)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-026", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "8 + 7 = 15 (تكوين ١٠: 8 + 2 = 10 ثم 10 + 5 = 15)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-027", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "9 + 3 = 12 (تكوين ١٠: 9 + 1 = 10 ثم 10 + 2 = 12)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-028", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "8 + 5 = 13 (تكوين ١٠: 8 + 2 = 10 ثم 10 + 3 = 13)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-029", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "8 + 9 = 17 (make ten: 8 + 2 = 10, then 10 + 7 = 17)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-030", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "9 + 3 = 12 (make ten: 9 + 1 = 10, then 10 + 2 = 12)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-031", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "6 + 2 = 8 (make ten: 6 + 4 = 10, then 10 + -2 = 8)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-032", "concept": "الجمع حتى ٢٠ بتكوين ١٠", "answer_rule": "6 + 7 = 13 (make ten: 6 + 4 = 10, then 10 + 3 = 13)", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-033", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "3 + 2 + 4 = 9", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-034", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "5 + 4 + 1 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-035", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "2 + 3 + 2 = 7", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-036", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "2 + 5 + 3 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-037", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "6 + 3 + 3 = 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-038", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "4 + 3 + 3 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-039", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "3 + 6 + 3 = 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-040", "concept": "جمع ثلاثة أعداد حتى ٢٠", "answer_rule": "5 + 4 + 3 = 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-041", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "11 − 4 = 7", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-042", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "16 − 5 = 11", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-043", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "19 − 2 = 17", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-044", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "15 − 5 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-045", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "15 − 2 = 13", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-046", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "19 − 9 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-047", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "15 − 8 = 7", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-048", "concept": "الطرح حتى ٢٠ باستخدام ١٠", "answer_rule": "18 − 4 = 14", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-049", "concept": "تكوين العشرات", "answer_rule": "10 − 2 = 8", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-050", "concept": "تكوين العشرات", "answer_rule": "10 − 7 = 3", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-051", "concept": "تكوين العشرات", "answer_rule": "10 − 5 = 5", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-052", "concept": "تكوين العشرات", "answer_rule": "10 − 8 = 2", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-053", "concept": "تكوين العشرات", "answer_rule": "10 − 5 = 5", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-054", "concept": "تكوين العشرات", "answer_rule": "10 − 4 = 6", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-055", "concept": "الآحاد والعشرات", "answer_rule": "19 = 1 عشرات + 9 آحاد", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-056", "concept": "الآحاد والعشرات", "answer_rule": "15 − 10 = 5", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-057", "concept": "الآحاد والعشرات", "answer_rule": "11 = 1 عشرات + 1 آحاد", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-058", "concept": "الآحاد والعشرات", "answer_rule": "17 = 1 tens + 7 ones", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-059", "concept": "الآحاد والعشرات", "answer_rule": "11 − 10 = 1", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-060", "concept": "الآحاد والعشرات", "answer_rule": "17 = 1 tens + 7 ones", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-061", "concept": "المئات", "answer_rule": "600 ÷ 100 = 6", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-062", "concept": "المئات", "answer_rule": "100 ÷ 10 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-063", "concept": "المئات", "answer_rule": "200 ÷ 100 = 2", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-064", "concept": "المئات", "answer_rule": "800 ÷ 100 = 8", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-065", "concept": "المئات", "answer_rule": "100 ÷ 10 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-066", "concept": "المئات", "answer_rule": "400 ÷ 100 = 4", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-067", "concept": "تكوين أشكال من أشكال صغيرة", "answer_rule": "مثلثان متساويان يشكلان مربعًا", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-068", "concept": "تكوين أشكال من أشكال صغيرة", "answer_rule": "نعدّ المثلثات في الرسم", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-069", "concept": "تكوين أشكال من أشكال صغيرة", "answer_rule": "نعدّ المربعات في الرسم", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-070", "concept": "تكوين أشكال من أشكال صغيرة", "answer_rule": "two equal triangles make a square", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-071", "concept": "تكوين أشكال من أشكال صغيرة", "answer_rule": "count the triangles in the picture", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-072", "concept": "تكوين أشكال من أشكال صغيرة", "answer_rule": "count the squares in the picture", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-073", "concept": "الساعة الكاملة", "answer_rule": "عقرب الساعة على 1 وعقرب الدقايق على ١٢", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-074", "concept": "الساعة الكاملة", "answer_rule": "عقرب الساعة على 2 وعقرب الدقايق على ١٢", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-075", "concept": "الساعة الكاملة", "answer_rule": "عقرب الساعة على 3 وعقرب الدقايق على ١٢", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-076", "concept": "الساعة الكاملة", "answer_rule": "عقرب الساعة على 4 وعقرب الدقايق على ١٢", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-077", "concept": "الساعة الكاملة", "answer_rule": "hour hand on 1, minute hand on 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-078", "concept": "الساعة الكاملة", "answer_rule": "hour hand on 2, minute hand on 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-079", "concept": "الساعة الكاملة", "answer_rule": "hour hand on 3, minute hand on 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-080", "concept": "الساعة الكاملة", "answer_rule": "hour hand on 4, minute hand on 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-081", "concept": "الساعة والنصف", "answer_rule": "عقرب الساعة بين 1 و2 وعقرب الدقايق على ٦ ⇒ 1:٣٠", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-082", "concept": "الساعة والنصف", "answer_rule": "عقرب الساعة بين 2 و3 وعقرب الدقايق على ٦ ⇒ 2:٣٠", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-083", "concept": "الساعة والنصف", "answer_rule": "عقرب الساعة بين 3 و4 وعقرب الدقايق على ٦ ⇒ 3:٣٠", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-084", "concept": "الساعة والنصف", "answer_rule": "عقرب الساعة بين 4 و5 وعقرب الدقايق على ٦ ⇒ 4:٣٠", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-085", "concept": "الساعة والنصف", "answer_rule": "hour hand between 1 and 2, minute hand on 6 so 1:30", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-086", "concept": "الساعة والنصف", "answer_rule": "hour hand between 2 and 3, minute hand on 6 so 2:30", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-087", "concept": "الساعة والنصف", "answer_rule": "hour hand between 3 and 4, minute hand on 6 so 3:30", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-088", "concept": "الساعة والنصف", "answer_rule": "hour hand between 4 and 5, minute hand on 6 so 4:30", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-089", "concept": "مسائل كلامية بالجمع والطرح", "answer_rule": "4 + 8 = 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-090", "concept": "مسائل كلامية بالجمع والطرح", "answer_rule": "11 − 4 = 7", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-091", "concept": "مسائل كلامية بالجمع والطرح", "answer_rule": "5 + 6 = 11", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-092", "concept": "مسائل كلامية بالجمع والطرح", "answer_rule": "8 + 7 = 15", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-093", "concept": "مسائل كلامية بالجمع والطرح", "answer_rule": "18 − 8 = 10", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-094", "concept": "مسائل كلامية بالجمع والطرح", "answer_rule": "7 + 2 = 9", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-095", "concept": "الترتيب والموقع في المسائل", "answer_rule": "8 + 3 = 11", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-096", "concept": "الترتيب والموقع في المسائل", "answer_rule": "3 + 3 = 6", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-097", "concept": "الترتيب والموقع في المسائل", "answer_rule": "8 + 4 = 12", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-098", "concept": "الترتيب والموقع في المسائل", "answer_rule": "5 + 4 = 9", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-099", "concept": "الترتيب والموقع في المسائل", "answer_rule": "4 + 5 = 9", "source_question_used": null, "generated_from": "concept"}
+{"id": "B-G1-M-T2-100", "concept": "الترتيب والموقع في المسائل", "answer_rule": "3 + 4 = 7", "source_question_used": null, "generated_from": "concept"}

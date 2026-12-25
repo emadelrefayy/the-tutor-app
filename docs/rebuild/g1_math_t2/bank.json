@@ -1,0 +1,1902 @@
+[
+ {
+  "id": "B-G1-M-T2-001",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل العاشر",
+  "concept": "تمييز الأشكال المجسمة",
+  "difficulty": "medium",
+  "stem": "أي شكل يشبه كرة القدم؟",
+  "options": [
+   "الكرة",
+   "متوازي المستطيلات",
+   "الأسطوانة"
+  ],
+  "answer": "الكرة",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-002",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل العاشر",
+  "concept": "تمييز الأشكال المجسمة",
+  "difficulty": "medium",
+  "stem": "أي شكل يشبه علبة العصير؟",
+  "options": [
+   "الكرة",
+   "الأسطوانة",
+   "المكعب"
+  ],
+  "answer": "الأسطوانة",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-003",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل العاشر",
+  "concept": "تمييز الأشكال المجسمة",
+  "difficulty": "medium",
+  "stem": "أي شكل يشبه حجر النرد؟",
+  "options": [
+   "الكرة",
+   "الأسطوانة",
+   "المكعب"
+  ],
+  "answer": "المكعب",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-004",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل العاشر",
+  "concept": "تمييز الأشكال المجسمة",
+  "difficulty": "medium",
+  "stem": "Which shape looks like a football?",
+  "options": [
+   "cylinder",
+   "sphere",
+   "cube"
+  ],
+  "answer": "sphere",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-005",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل العاشر",
+  "concept": "تمييز الأشكال المجسمة",
+  "difficulty": "medium",
+  "stem": "Which shape looks like a juice can?",
+  "options": [
+   "sphere",
+   "cylinder",
+   "cube"
+  ],
+  "answer": "cylinder",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-006",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل العاشر",
+  "concept": "تمييز الأشكال المجسمة",
+  "difficulty": "medium",
+  "stem": "Which shape looks like a dice?",
+  "options": [
+   "cylinder",
+   "cube",
+   "sphere"
+  ],
+  "answer": "cube",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-007",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل العاشر",
+  "concept": "تكوين أشكال من مجموعة أشكال",
+  "difficulty": "medium",
+  "stem": "في المجموعة ٥ مكعبات و٥ أسطوانات. كم شكلًا في المجموعة؟",
+  "options": [
+   "١٢",
+   "١٠",
+   "١١"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-008",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل العاشر",
+  "concept": "تكوين أشكال من مجموعة أشكال",
+  "difficulty": "medium",
+  "stem": "في المجموعة ٤ مكعبات و٣ أسطوانات. كم شكلًا في المجموعة؟",
+  "options": [
+   "٩",
+   "٧",
+   "٨"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-009",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل العاشر",
+  "concept": "تكوين أشكال من مجموعة أشكال",
+  "difficulty": "medium",
+  "stem": "في المجموعة ٤ مكعبات و٤ أسطوانات. كم شكلًا في المجموعة؟",
+  "options": [
+   "٩",
+   "١٠",
+   "٨"
+  ],
+  "answer": "٨",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-010",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل العاشر",
+  "concept": "تكوين أشكال من مجموعة أشكال",
+  "difficulty": "medium",
+  "stem": "There are 2 cubes and 2 cylinders. How many shapes in all?",
+  "options": [
+   "٥",
+   "٦",
+   "٤"
+  ],
+  "answer": "٤",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-011",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل العاشر",
+  "concept": "تكوين أشكال من مجموعة أشكال",
+  "difficulty": "medium",
+  "stem": "There are 4 cubes and 3 cylinders. How many shapes in all?",
+  "options": [
+   "٨",
+   "٧",
+   "٩"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-012",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل العاشر",
+  "concept": "تكوين أشكال من مجموعة أشكال",
+  "difficulty": "medium",
+  "stem": "There are 3 cubes and 2 cylinders. How many shapes in all?",
+  "options": [
+   "٦",
+   "٧",
+   "٥"
+  ],
+  "answer": "٥",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-013",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الحادي عشر",
+  "concept": "مقارنة السعة (أكثر/أقل)",
+  "difficulty": "medium",
+  "stem": "وعاء أ فيه ٢ أكواب ماء ووعاء ب فيه ٨ أكواب. أي الوعاءين فيه ماء أكثر؟",
+  "options": [
+   "أ",
+   "ب",
+   "متساويان"
+  ],
+  "answer": "ب",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-014",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الحادي عشر",
+  "concept": "مقارنة السعة (أكثر/أقل)",
+  "difficulty": "medium",
+  "stem": "وعاء أ فيه ٢ أكواب ماء ووعاء ب فيه ٨ أكواب. أي الوعاءين فيه ماء أكثر؟",
+  "options": [
+   "أ",
+   "ب",
+   "متساويان"
+  ],
+  "answer": "ب",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-015",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الحادي عشر",
+  "concept": "مقارنة السعة (أكثر/أقل)",
+  "difficulty": "medium",
+  "stem": "وعاء أ فيه ٥ أكواب ماء ووعاء ب فيه ٦ أكواب. أي الوعاءين فيه ماء أكثر؟",
+  "options": [
+   "أ",
+   "ب",
+   "متساويان"
+  ],
+  "answer": "ب",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-016",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الحادي عشر",
+  "concept": "مقارنة السعة (أكثر/أقل)",
+  "difficulty": "medium",
+  "stem": "Jar A has 5 cups of water and jar B has 8 cups. Which jar has more water?",
+  "options": [
+   "A",
+   "B",
+   "They are equal"
+  ],
+  "answer": "B",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-017",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الحادي عشر",
+  "concept": "مقارنة السعة (أكثر/أقل)",
+  "difficulty": "medium",
+  "stem": "Jar A has 8 cups of water and jar B has 7 cups. Which jar has more water?",
+  "options": [
+   "A",
+   "B",
+   "They are equal"
+  ],
+  "answer": "A",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-018",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الحادي عشر",
+  "concept": "مقارنة السعة (أكثر/أقل)",
+  "difficulty": "medium",
+  "stem": "Jar A has 7 cups of water and jar B has 3 cups. Which jar has more water?",
+  "options": [
+   "A",
+   "B",
+   "They are equal"
+  ],
+  "answer": "A",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-019",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الحادي عشر",
+  "concept": "ترتيب الأوعية حسب الكمية",
+  "difficulty": "medium",
+  "stem": "رتّب الأوعية من الأقل إلى الأكثر: أ فيه ٢، ب فيه ٤، ج فيه ٣.",
+  "options": [
+   "أ، ب، ج",
+   "أ، ج، ب",
+   "ب، ج، أ"
+  ],
+  "answer": "أ، ج، ب",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-020",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الحادي عشر",
+  "concept": "ترتيب الأوعية حسب الكمية",
+  "difficulty": "medium",
+  "stem": "رتّب الأوعية من الأقل إلى الأكثر: أ فيه ١، ب فيه ٧، ج فيه ٦.",
+  "options": [
+   "ب، ج، أ",
+   "أ، ج، ب",
+   "أ، ب، ج"
+  ],
+  "answer": "أ، ج، ب",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-021",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الحادي عشر",
+  "concept": "ترتيب الأوعية حسب الكمية",
+  "difficulty": "medium",
+  "stem": "رتّب الأوعية من الأقل إلى الأكثر: أ فيه ٤، ب فيه ٣، ج فيه ٢.",
+  "options": [
+   "ج، ب، أ",
+   "أ، ب، ج",
+   "ب، ج، أ"
+  ],
+  "answer": "ج، ب، أ",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-022",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الحادي عشر",
+  "concept": "ترتيب الأوعية حسب الكمية",
+  "difficulty": "medium",
+  "stem": "Order the jars from least to most: A has 1, B has 6, C has 2.",
+  "options": [
+   "A, B, C",
+   "B, C, A",
+   "A, C, B"
+  ],
+  "answer": "A, C, B",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-023",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الحادي عشر",
+  "concept": "ترتيب الأوعية حسب الكمية",
+  "difficulty": "medium",
+  "stem": "Order the jars from least to most: A has 1, B has 3, C has 6.",
+  "options": [
+   "C, A, B",
+   "A, B, C",
+   "B, C, A"
+  ],
+  "answer": "A, B, C",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-024",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الحادي عشر",
+  "concept": "ترتيب الأوعية حسب الكمية",
+  "difficulty": "medium",
+  "stem": "Order the jars from least to most: A has 1, B has 4, C has 7.",
+  "options": [
+   "B, C, A",
+   "A, B, C",
+   "C, A, B"
+  ],
+  "answer": "A, B, C",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-025",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "٧ + ٢ = ؟",
+  "options": [
+   "١٠",
+   "١١",
+   "٩"
+  ],
+  "answer": "٩",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-026",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "٨ + ٧ = ؟",
+  "options": [
+   "١٦",
+   "١٥",
+   "١٧"
+  ],
+  "answer": "١٥",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-027",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "٩ + ٣ = ؟",
+  "options": [
+   "١٣",
+   "١٤",
+   "١٢"
+  ],
+  "answer": "١٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-028",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "٨ + ٥ = ؟",
+  "options": [
+   "١٥",
+   "١٣",
+   "١٤"
+  ],
+  "answer": "١٣",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-029",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "8 + 9 = ?",
+  "options": [
+   "١٧",
+   "١٩",
+   "١٨"
+  ],
+  "answer": "١٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-030",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "9 + 3 = ?",
+  "options": [
+   "١٤",
+   "١٣",
+   "١٢"
+  ],
+  "answer": "١٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-031",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "6 + 2 = ?",
+  "options": [
+   "٩",
+   "٨",
+   "١٠"
+  ],
+  "answer": "٨",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-032",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "الجمع حتى ٢٠ بتكوين ١٠",
+  "difficulty": "hard",
+  "stem": "6 + 7 = ?",
+  "options": [
+   "١٤",
+   "١٥",
+   "١٣"
+  ],
+  "answer": "١٣",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-033",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "٣ + ٢ + ٤ = ؟",
+  "options": [
+   "١٠",
+   "١١",
+   "٩"
+  ],
+  "answer": "٩",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-034",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "٥ + ٤ + ١ = ؟",
+  "options": [
+   "١٢",
+   "١١",
+   "١٠"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-035",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "٢ + ٣ + ٢ = ؟",
+  "options": [
+   "٨",
+   "٧",
+   "٩"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-036",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "٢ + ٥ + ٣ = ؟",
+  "options": [
+   "١٢",
+   "١١",
+   "١٠"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-037",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "6 + 3 + 3 = ?",
+  "options": [
+   "١٤",
+   "١٣",
+   "١٢"
+  ],
+  "answer": "١٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-038",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "4 + 3 + 3 = ?",
+  "options": [
+   "١١",
+   "١٠",
+   "١٢"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-039",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "3 + 6 + 3 = ?",
+  "options": [
+   "١٣",
+   "١٤",
+   "١٢"
+  ],
+  "answer": "١٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-040",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثاني عشر",
+  "concept": "جمع ثلاثة أعداد حتى ٢٠",
+  "difficulty": "hard",
+  "stem": "5 + 4 + 3 = ?",
+  "options": [
+   "١٣",
+   "١٢",
+   "١٤"
+  ],
+  "answer": "١٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-041",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "١١ − ٤ = ؟",
+  "options": [
+   "٨",
+   "٩",
+   "٧"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-042",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "١٦ − ٥ = ؟",
+  "options": [
+   "١٢",
+   "١١",
+   "١٣"
+  ],
+  "answer": "١١",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-043",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "١٩ − ٢ = ؟",
+  "options": [
+   "١٩",
+   "١٨",
+   "١٧"
+  ],
+  "answer": "١٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-044",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "١٥ − ٥ = ؟",
+  "options": [
+   "١٢",
+   "١١",
+   "١٠"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-045",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "15 − 2 = ?",
+  "options": [
+   "١٥",
+   "١٣",
+   "١٤"
+  ],
+  "answer": "١٣",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-046",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "19 − 9 = ?",
+  "options": [
+   "١١",
+   "١٠",
+   "١٢"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-047",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "15 − 8 = ?",
+  "options": [
+   "٩",
+   "٧",
+   "٨"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-048",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الثالث عشر",
+  "concept": "الطرح حتى ٢٠ باستخدام ١٠",
+  "difficulty": "hard",
+  "stem": "18 − 4 = ?",
+  "options": [
+   "١٥",
+   "١٤",
+   "١٦"
+  ],
+  "answer": "١٤",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-049",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "تكوين العشرات",
+  "difficulty": "medium",
+  "stem": "١٠ = ٢ + ؟",
+  "options": [
+   "٩",
+   "١٠",
+   "٨"
+  ],
+  "answer": "٨",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-050",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "تكوين العشرات",
+  "difficulty": "medium",
+  "stem": "١٠ = ٧ + ؟",
+  "options": [
+   "٣",
+   "٥",
+   "٤"
+  ],
+  "answer": "٣",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-051",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "تكوين العشرات",
+  "difficulty": "medium",
+  "stem": "١٠ = ٥ + ؟",
+  "options": [
+   "٧",
+   "٥",
+   "٦"
+  ],
+  "answer": "٥",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-052",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "تكوين العشرات",
+  "difficulty": "medium",
+  "stem": "10 = 8 + ?",
+  "options": [
+   "٢",
+   "٤",
+   "٣"
+  ],
+  "answer": "٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-053",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "تكوين العشرات",
+  "difficulty": "medium",
+  "stem": "10 = 5 + ?",
+  "options": [
+   "٦",
+   "٧",
+   "٥"
+  ],
+  "answer": "٥",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-054",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "تكوين العشرات",
+  "difficulty": "medium",
+  "stem": "10 = 4 + ?",
+  "options": [
+   "٦",
+   "٨",
+   "٧"
+  ],
+  "answer": "٦",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-055",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "الآحاد والعشرات",
+  "difficulty": "medium",
+  "stem": "في العدد ١٩: ما عدد الآحاد؟",
+  "options": [
+   "٩",
+   "١١",
+   "١٠"
+  ],
+  "answer": "٩",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-056",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "الآحاد والعشرات",
+  "difficulty": "medium",
+  "stem": "١٥ = ١٠ + ؟",
+  "options": [
+   "٥",
+   "٦",
+   "٧"
+  ],
+  "answer": "٥",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-057",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "الآحاد والعشرات",
+  "difficulty": "medium",
+  "stem": "في العدد ١١: ما عدد الآحاد؟",
+  "options": [
+   "١",
+   "٢",
+   "٣"
+  ],
+  "answer": "١",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-058",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "الآحاد والعشرات",
+  "difficulty": "medium",
+  "stem": "In the number 17, how many ones?",
+  "options": [
+   "٩",
+   "٧",
+   "٨"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-059",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "الآحاد والعشرات",
+  "difficulty": "medium",
+  "stem": "11 = 10 + ?",
+  "options": [
+   "١",
+   "٢",
+   "٣"
+  ],
+  "answer": "١",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-060",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "الآحاد والعشرات",
+  "difficulty": "medium",
+  "stem": "In the number 17, how many ones?",
+  "options": [
+   "٨",
+   "٧",
+   "٩"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-061",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "المئات",
+  "difficulty": "medium",
+  "stem": "٦٠٠ = ؟ مئات",
+  "options": [
+   "٦",
+   "٧",
+   "٨"
+  ],
+  "answer": "٦",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-062",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "المئات",
+  "difficulty": "medium",
+  "stem": "١٠٠ = ؟ عشرات",
+  "options": [
+   "١١",
+   "١٠",
+   "١٢"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-063",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الرابع عشر",
+  "concept": "المئات",
+  "difficulty": "medium",
+  "stem": "٢٠٠ = ؟ مئات",
+  "options": [
+   "٢",
+   "٤",
+   "٣"
+  ],
+  "answer": "٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-064",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "المئات",
+  "difficulty": "medium",
+  "stem": "800 = ? hundreds",
+  "options": [
+   "٩",
+   "١٠",
+   "٨"
+  ],
+  "answer": "٨",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-065",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "المئات",
+  "difficulty": "medium",
+  "stem": "100 = ? tens",
+  "options": [
+   "١٠",
+   "١٢",
+   "١١"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-066",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الرابع عشر",
+  "concept": "المئات",
+  "difficulty": "medium",
+  "stem": "400 = ? hundreds",
+  "options": [
+   "٤",
+   "٦",
+   "٥"
+  ],
+  "answer": "٤",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-067",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الخامس عشر",
+  "concept": "تكوين أشكال من أشكال صغيرة",
+  "difficulty": "medium",
+  "stem": "كم مثلثًا نحتاج لتكوين مربع؟",
+  "options": [
+   "٤",
+   "٢",
+   "٣"
+  ],
+  "answer": "٢",
+  "visual": "<svg width=\"480\" height=\"96\" viewBox=\"0 0 480 96\"><polygon points=\"48.0,10 86,86 10,86\" fill=\"#EF4444\"/><polygon points=\"144.0,10 182,86 106,86\" fill=\"#EF4444\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-068",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الخامس عشر",
+  "concept": "تكوين أشكال من أشكال صغيرة",
+  "difficulty": "medium",
+  "stem": "كم مثلثًا في الشكل؟",
+  "options": [
+   "٤",
+   "٥",
+   "٣"
+  ],
+  "answer": "٣",
+  "visual": "<svg width=\"480\" height=\"96\" viewBox=\"0 0 480 96\"><polygon points=\"48.0,10 86,86 10,86\" fill=\"#EF4444\"/><polygon points=\"144.0,10 182,86 106,86\" fill=\"#EF4444\"/><polygon points=\"240.0,10 278,86 202,86\" fill=\"#EF4444\"/><rect x=\"298\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-069",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الخامس عشر",
+  "concept": "تكوين أشكال من أشكال صغيرة",
+  "difficulty": "medium",
+  "stem": "كم مربعًا صغيرًا في الشكل؟",
+  "options": [
+   "٦",
+   "٤",
+   "٥"
+  ],
+  "answer": "٤",
+  "visual": "<svg width=\"480\" height=\"96\" viewBox=\"0 0 480 96\"><rect x=\"10\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"106\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"202\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"298\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-070",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الخامس عشر",
+  "concept": "تكوين أشكال من أشكال صغيرة",
+  "difficulty": "medium",
+  "stem": "How many triangles make a square?",
+  "options": [
+   "٢",
+   "٣",
+   "٤"
+  ],
+  "answer": "٢",
+  "visual": "<svg width=\"480\" height=\"96\" viewBox=\"0 0 480 96\"><polygon points=\"48.0,10 86,86 10,86\" fill=\"#EF4444\"/><polygon points=\"144.0,10 182,86 106,86\" fill=\"#EF4444\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-071",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الخامس عشر",
+  "concept": "تكوين أشكال من أشكال صغيرة",
+  "difficulty": "medium",
+  "stem": "How many triangles are in the picture?",
+  "options": [
+   "٥",
+   "٣",
+   "٤"
+  ],
+  "answer": "٣",
+  "visual": "<svg width=\"480\" height=\"96\" viewBox=\"0 0 480 96\"><polygon points=\"48.0,10 86,86 10,86\" fill=\"#EF4444\"/><polygon points=\"144.0,10 182,86 106,86\" fill=\"#EF4444\"/><polygon points=\"240.0,10 278,86 202,86\" fill=\"#EF4444\"/><rect x=\"298\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-072",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل الخامس عشر",
+  "concept": "تكوين أشكال من أشكال صغيرة",
+  "difficulty": "medium",
+  "stem": "How many small squares are in the picture?",
+  "options": [
+   "٦",
+   "٥",
+   "٤"
+  ],
+  "answer": "٤",
+  "visual": "<svg width=\"480\" height=\"96\" viewBox=\"0 0 480 96\"><rect x=\"10\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"106\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"202\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"298\" y=\"10\" width=\"76\" height=\"76\" rx=\"8\" fill=\"#2563EB\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-073",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "١",
+   "٢",
+   "٦"
+  ],
+  "answer": "١",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"162.0\" y2=\"101.9\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-074",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "٣",
+   "٢",
+   "٧"
+  ],
+  "answer": "٢",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"178.1\" y2=\"118.0\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-075",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "٨",
+   "٤",
+   "٣"
+  ],
+  "answer": "٣",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"184.0\" y2=\"140.0\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-076",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "٤",
+   "٩",
+   "٥"
+  ],
+  "answer": "٤",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"178.1\" y2=\"162.0\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-077",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "2",
+   "6",
+   "1"
+  ],
+  "answer": "1",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"162.0\" y2=\"101.9\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-078",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "3",
+   "7",
+   "2"
+  ],
+  "answer": "2",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"178.1\" y2=\"118.0\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-079",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "3",
+   "8",
+   "4"
+  ],
+  "answer": "3",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"184.0\" y2=\"140.0\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-080",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة الكاملة",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "4",
+   "5",
+   "9"
+  ],
+  "answer": "4",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"76.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"178.1\" y2=\"162.0\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-081",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "١",
+   "١ و٣٠",
+   "٢ و٣٠"
+  ],
+  "answer": "١ و٣٠",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"171.1\" y2=\"108.9\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-082",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "٣ و٣٠",
+   "٢ و٣٠",
+   "٢"
+  ],
+  "answer": "٢ و٣٠",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"182.5\" y2=\"128.6\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-083",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "٣ و٣٠",
+   "٤ و٣٠",
+   "٣"
+  ],
+  "answer": "٣ و٣٠",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"182.5\" y2=\"151.4\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-084",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "كم الساعة؟",
+  "options": [
+   "٤",
+   "٤ و٣٠",
+   "٥ و٣٠"
+  ],
+  "answer": "٤ و٣٠",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"171.1\" y2=\"171.1\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-085",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "2:30",
+   "1:00",
+   "1:30"
+  ],
+  "answer": "1:30",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"171.1\" y2=\"108.9\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-086",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "3:30",
+   "2:30",
+   "2:00"
+  ],
+  "answer": "2:30",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"182.5\" y2=\"128.6\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-087",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "3:00",
+   "3:30",
+   "4:30"
+  ],
+  "answer": "3:30",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"182.5\" y2=\"151.4\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-088",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السادس عشر",
+  "concept": "الساعة والنصف",
+  "difficulty": "hard",
+  "stem": "What time is it?",
+  "options": [
+   "4:30",
+   "5:30",
+   "4:00"
+  ],
+  "answer": "4:30",
+  "visual": "<svg width=\"280\" height=\"280\" viewBox=\"0 0 280 280\"><circle cx=\"140.0\" cy=\"140.0\" r=\"136.0\" fill=\"#fff\" stroke=\"#1E293B\" stroke-width=\"5\"/><line x1=\"203.5\" y1=\"30.0\" x2=\"198.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١</text><line x1=\"250.0\" y1=\"76.5\" x2=\"241.3\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٢</text><line x1=\"267.0\" y1=\"140.0\" x2=\"257.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"240.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٣</text><line x1=\"250.0\" y1=\"203.5\" x2=\"241.3\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"226.6\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٤</text><line x1=\"203.5\" y1=\"250.0\" x2=\"198.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"190.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٥</text><line x1=\"140.0\" y1=\"267.0\" x2=\"140.0\" y2=\"257.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"240.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٦</text><line x1=\"76.5\" y1=\"250.0\" x2=\"81.5\" y2=\"241.3\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"226.6\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٧</text><line x1=\"30.0\" y1=\"203.5\" x2=\"38.7\" y2=\"198.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"190.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٨</text><line x1=\"13.0\" y1=\"140.0\" x2=\"23.0\" y2=\"140.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"40.0\" y=\"140.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">٩</text><line x1=\"30.0\" y1=\"76.5\" x2=\"38.7\" y2=\"81.5\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"53.4\" y=\"90.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٠</text><line x1=\"76.5\" y1=\"30.0\" x2=\"81.5\" y2=\"38.7\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"90.0\" y=\"53.4\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١١</text><line x1=\"140.0\" y1=\"13.0\" x2=\"140.0\" y2=\"23.0\" stroke=\"#94A3B8\" stroke-width=\"3\"/><text x=\"140.0\" y=\"40.0\" text-anchor=\"middle\" dominant-baseline=\"central\" font-size=\"21\" font-weight=\"700\" fill=\"#0F172A\" font-family=\"DejaVu Sans\">١٢</text><line x1=\"140.0\" y1=\"140.0\" x2=\"140.0\" y2=\"204.0\" stroke=\"#475569\" stroke-width=\"5\" stroke-linecap=\"round\"/><line x1=\"140.0\" y1=\"140.0\" x2=\"171.1\" y2=\"171.1\" stroke=\"#0F172A\" stroke-width=\"13\" stroke-linecap=\"round\"/><circle cx=\"140.0\" cy=\"140.0\" r=\"8\" fill=\"#0F172A\"/></svg>",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-089",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السابع عشر",
+  "concept": "مسائل كلامية بالجمع والطرح",
+  "difficulty": "medium",
+  "stem": "مع سارة ٤ أقلام، وأعطتها أمها ٨ أقلام. كم قلمًا معها؟",
+  "options": [
+   "١٣",
+   "١٢",
+   "١٤"
+  ],
+  "answer": "١٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-090",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السابع عشر",
+  "concept": "مسائل كلامية بالجمع والطرح",
+  "difficulty": "medium",
+  "stem": "في الصندوق ١١ كرة، أخذنا منه ٤. كم كرة بقيت؟",
+  "options": [
+   "٩",
+   "٧",
+   "٨"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-091",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السابع عشر",
+  "concept": "مسائل كلامية بالجمع والطرح",
+  "difficulty": "medium",
+  "stem": "مع سارة ٥ أقلام، وأعطتها أمها ٦ أقلام. كم قلمًا معها؟",
+  "options": [
+   "١٣",
+   "١١",
+   "١٢"
+  ],
+  "answer": "١١",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-092",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السابع عشر",
+  "concept": "مسائل كلامية بالجمع والطرح",
+  "difficulty": "medium",
+  "stem": "Sara has 8 pencils and gets 7 more. How many now?",
+  "options": [
+   "١٥",
+   "١٦",
+   "١٧"
+  ],
+  "answer": "١٥",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-093",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السابع عشر",
+  "concept": "مسائل كلامية بالجمع والطرح",
+  "difficulty": "medium",
+  "stem": "We take 8 balls out of 18, so how many are left?",
+  "options": [
+   "١١",
+   "١٢",
+   "١٠"
+  ],
+  "answer": "١٠",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-094",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السابع عشر",
+  "concept": "مسائل كلامية بالجمع والطرح",
+  "difficulty": "medium",
+  "stem": "Sara has 7 pencils and gets 2 more. How many now?",
+  "options": [
+   "١٠",
+   "٩",
+   "١١"
+  ],
+  "answer": "٩",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-095",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السابع عشر",
+  "concept": "الترتيب والموقع في المسائل",
+  "difficulty": "medium",
+  "stem": "مريم في الترتيب رقم ٨ من الأمام، ووراءها ٣ أشخاص. كم شخصًا في الصف؟",
+  "options": [
+   "١٣",
+   "١١",
+   "١٢"
+  ],
+  "answer": "١١",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-096",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السابع عشر",
+  "concept": "الترتيب والموقع في المسائل",
+  "difficulty": "medium",
+  "stem": "مريم في الترتيب رقم ٣ من الأمام، ووراءها ٣ أشخاص. كم شخصًا في الصف؟",
+  "options": [
+   "٦",
+   "٧",
+   "٨"
+  ],
+  "answer": "٦",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-097",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل السابع عشر",
+  "concept": "الترتيب والموقع في المسائل",
+  "difficulty": "medium",
+  "stem": "مريم في الترتيب رقم ٨ من الأمام، ووراءها ٤ أشخاص. كم شخصًا في الصف؟",
+  "options": [
+   "١٣",
+   "١٤",
+   "١٢"
+  ],
+  "answer": "١٢",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-098",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السابع عشر",
+  "concept": "الترتيب والموقع في المسائل",
+  "difficulty": "medium",
+  "stem": "Mary is number 5 in the line and 4 are behind her. How many in all?",
+  "options": [
+   "١٠",
+   "٩",
+   "١١"
+  ],
+  "answer": "٩",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-099",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السابع عشر",
+  "concept": "الترتيب والموقع في المسائل",
+  "difficulty": "medium",
+  "stem": "Mary is number 4 in the line and 5 are behind her. How many in all?",
+  "options": [
+   "١٠",
+   "٩",
+   "١١"
+  ],
+  "answer": "٩",
+  "visual": "",
+  "origin": "authored_from_concept"
+ },
+ {
+  "id": "B-G1-M-T2-100",
+  "grade": 1,
+  "term": 2,
+  "subject": "math",
+  "lang": "en",
+  "unit": "الفصل السابع عشر",
+  "concept": "الترتيب والموقع في المسائل",
+  "difficulty": "medium",
+  "stem": "Mary is number 3 in the line and 4 are behind her. How many in all?",
+  "options": [
+   "٨",
+   "٩",
+   "٧"
+  ],
+  "answer": "٧",
+  "visual": "",
+  "origin": "authored_from_concept"
+ }
+]
