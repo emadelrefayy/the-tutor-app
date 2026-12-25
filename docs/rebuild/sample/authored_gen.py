@@ -75,42 +75,42 @@ def build():
 
     # ---------- عربي ----------
     n = 7
-    add(lang="ar", type="عدّ", concept=C1, stem="كام كورة زرقا في الصورة؟",
+    add(lang="ar", type="عدّ", concept=C1, stem="كم كرة زرقاء في الصورة؟",
         visual=shapes_svg(n, "circle", "#2563EB"), options=[ar(n - 1), ar(n), ar(n + 1)],
         answer=ar(n), rule=f"عدد الأشكال المرسومة في الـSVG = {n} (الرسم هو مصدر الإجابة)")
     a1, b1 = 6, 3
-    add(lang="ar", type="جمع", concept=C3, stem=f"في السلة {ar(a1)} تفاحات، وحدّاد حط فيها {ar(b1)} كمان. كام تفاحة بقت في السلة؟",
+    add(lang="ar", type="جمع", concept=C3, stem=f"في السلة {ar(a1)} تفاحات، وأضافت ليلى {ar(b1)} تفاحات. كم تفاحة في السلة الآن؟",
         visual="", options=[ar(a1 + b1), ar(a1 + b1 + 1), ar(a1 + b1 - 1)],
         answer=ar(a1 + b1), rule=f"{a1} + {b1} = {a1 + b1}")
     a2, b2 = 9, 4
-    add(lang="ar", type="طرح", concept=C4, stem=f"كان مع يوسف {ar(a2)} قلم، استخدم {ar(b2)} منهم. كام قلم فضل معه؟",
+    add(lang="ar", type="طرح", concept=C4, stem=f"كان مع يوسف {ar(a2)} أقلام، استخدم {ar(b2)} منها. كم قلمًا بقي مع يوسف؟",
         visual="", options=[ar(a2 - b2), ar(a2 - b2 + 2), ar(a2 - b2 - 1)],
         answer=ar(a2 - b2), rule=f"{a2} − {b2} = {a2 - b2}")
     x1, x2 = 12, 15
-    add(lang="ar", type="مقارنة", concept=C7, stem=f"مين أكبر: {ar(x1)} ولا {ar(x2)}؟",
+    add(lang="ar", type="مقارنة", concept=C7, stem=f"أي العددين أكبر: {ar(x1)} أم {ar(x2)}؟",
         visual="", options=[ar(x1), ar(x2)], answer=ar(x2), rule=f"max({x1}, {x2}) = {x2}")
     num = 18
-    add(lang="ar", type="قيمة مكانية", concept=C7, stem=f"في العدد {ar(num)}، كام آحاد؟",
+    add(lang="ar", type="قيمة مكانية", concept=C7, stem=f"كم آحادًا في العدد {ar(num)}؟",
         visual="", options=[ar(num % 10), ar(num // 10), ar(num % 10 + 2)],
         answer=ar(num % 10), rule=f"{num} mod 10 = {num % 10}")
     s1, s2 = 8, 5
-    add(lang="ar", type="مسألة كلامية", concept=C9, stem=f"في الأتوبيس {ar(s1)} راكب، نزل منهم {ar(s2)} في المحطة. كام راكب فضل؟",
+    add(lang="ar", type="مسألة كلامية", concept=C9, stem=f"في الحافلة {ar(s1)} ركاب، نزل منهم {ar(s2)} في المحطة. كم راكبًا بقي في الحافلة؟",
         visual="", options=[ar(s1 - s2), ar(s1 - s2 + 1), ar(s1 + s2)],
         answer=ar(s1 - s2), rule=f"{s1} − {s2} = {s1 - s2}")
     h0 = 4
-    add(lang="ar", type="وقت", concept=C8, stem=f"عقارب الساعة بتقول {ar(h0)} بالظبط. بعد ساعة واحدة هتبقى كام؟",
+    add(lang="ar", type="وقت", concept=C8, stem="تشير عقارب الساعة إلى الرابعة تمامًا. كم ستكون الساعة بعد ساعة واحدة؟",
         visual="", options=[ar(h0 + 1), ar(h0 + 2), ar(h0)], answer=ar(h0 + 1),
         rule=f"({h0} + 1) = {h0 + 1}")
     n2 = 9
-    add(lang="ar", type="عدّ", concept=C7, stem="كام نجمة صفرا في الصورة؟",
+    add(lang="ar", type="عدّ", concept=C7, stem="كم نجمة صفراء في الصورة؟",
         visual=shapes_svg(n2, "star", "#F59E0B"), options=[ar(n2), ar(n2 + 1), ar(n2 - 2)],
         answer=ar(n2), rule=f"عدد النجوم المرسومة = {n2}")
     g3, t3 = 7, 10
-    add(lang="ar", type="جمع", concept=C3, stem=f"عند مريم {ar(g3)} أزرار، وعندها كمان ___ عشان يبقى معاها {ar(t3)} زرار. كام زرار ناقص؟",
+    add(lang="ar", type="جمع", concept=C3, stem=f"عند مريم {ar(g3)} أزرار، وتريد أن يصبح معها {ar(t3)} أزرار. كم زرارًا تحتاج مريم؟",
         visual="", options=[ar(t3 - g3), ar(t3 - g3 - 1), ar(t3 - g3 + 2)],
         answer=ar(t3 - g3), rule=f"{t3} − {g3} = {t3 - g3}")
     L1, L2 = 6, 9
-    add(lang="ar", type="مقارنة", concept=C5, stem=f"مسطرة كريم طولها {ar(L1)} سنتيمتر، ومسطرة سلمى {ar(L2)} سنتيمتر. مين المسطرة الأطول؟",
+    add(lang="ar", type="مقارنة", concept=C5, stem=f"طول مسطرة كريم {ar(L1)} سنتيمترات، وطول مسطرة سلمى {ar(L2)} سنتيمترات. أي المسطرتين أطول؟",
         visual="", options=["مسطرة كريم", "مسطرة سلمى"], answer="مسطرة سلمى",
         rule=f"max({L1}, {L2}) = {L2} → مسطرة سلمى")
 
