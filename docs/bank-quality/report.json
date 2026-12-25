@@ -16,12 +16,12 @@
     "5": 880
   },
   "unverifiable": {
-    "rule2_assessment_book_missing": 2841,
+    "rule2_assessment_book_missing": 707,
     "rule2_lesson_index_missing": 9882
   },
   "assessment_registry": {
     "weeks_books": 6,
-    "full_books": 4
+    "full_books": 7
   },
   "rule2_classes": {
     "real": 2674,

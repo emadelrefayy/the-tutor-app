@@ -37,7 +37,10 @@ def get(path):
         return json.loads(r.read().decode())
 
 
-def fetch_pack(cache):
+def fetch_pack(cache, pack_file=None):
+    if pack_file:
+        # نسخة محلية (بعد تطبيق تعديل مثلًا) — عشان نتأكد من النتيجة قبل أي لمس للسيرفر.
+        return json.load(open(pack_file))
     if cache and os.path.exists(cache):
         return json.load(open(cache))
     pack = get("/rest/v1/content_packs?select=id,version,label&is_active=is.true")[0]
@@ -122,6 +125,11 @@ def load_assessment_registry():
             if not name.endswith(".pdf"):
                 continue
             m = re.match(r"(\w+)_g(\d)_t(\d)_Assmt\.pdf$", name)
+            if m:
+                full_books[(int(m.group(2)), int(m.group(3)), m.group(1).lower())] = \
+                    os.path.join(root2, name)
+                continue
+            m = re.match(r"(\w+)_ar_prim(\d)_t(\d)_Assmt\.pdf$", name)
             if m:
                 full_books[(int(m.group(2)), int(m.group(3)), m.group(1).lower())] = \
                     os.path.join(root2, name)
@@ -526,10 +534,11 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default="/tmp/pack_v99.json")
+    ap.add_argument("--pack-file", default=None)
     ap.add_argument("--out", default="docs/bank-quality")
     args = ap.parse_args()
 
-    data = fetch_pack(args.cache)
+    data = fetch_pack(args.cache, args.pack_file)
     questions = data["questions"]
     pack = data["pack"]
     books, merged = load_index()
