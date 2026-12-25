@@ -5,12 +5,12 @@
     "label": "بنك الأسئلة الكامل — بنك الدين من تقييمات الوزارة (v99)"
   },
   "total_questions": 37296,
-  "passed": 7629,
-  "failed": 29667,
-  "pass_rate": 20.46,
+  "passed": 10354,
+  "failed": 26942,
+  "pass_rate": 27.76,
   "per_rule": {
     "1": 13017,
-    "2": 14928,
+    "2": 10910,
     "3": 19,
     "4": 12532,
     "5": 880
@@ -25,7 +25,7 @@
   },
   "rule2_classes": {
     "real": 2674,
-    "naming": 7272,
+    "naming": 3254,
     "no_link": 4563
   },
   "rule2_examples": {
@@ -68,39 +68,39 @@
     ],
     "naming": [
       [
-        "g1-en-u2-q054",
+        "g1-ma-u11-q001",
         1,
-        "english",
-        "unit 2 feelings",
-        "المحتوى موجود باسم تاني: «feelings»"
+        "math",
+        "الفصل ١١ كيف نقارن؟",
+        "المحتوى موجود باسم تاني: «الفصل ١١ كيف نقارن؟»"
       ],
       [
-        "g1-en-u2-q055",
+        "g1-ma-u11-q002",
         1,
-        "english",
-        "unit 2 feelings",
-        "المحتوى موجود باسم تاني: «feelings»"
+        "math",
+        "الفصل ١١ كيف نقارن؟",
+        "المحتوى موجود باسم تاني: «الفصل ١١ كيف نقارن؟»"
       ],
       [
-        "g1-en-u2-q056",
+        "g1-ma-u11-q003",
         1,
-        "english",
-        "unit 2 feelings",
-        "المحتوى موجود باسم تاني: «feelings»"
+        "math",
+        "الفصل ١١ كيف نقارن؟",
+        "المحتوى موجود باسم تاني: «الفصل ١١ كيف نقارن؟»"
       ],
       [
-        "g1-en-u2-q057",
+        "g1-ma-u11-q004",
         1,
-        "english",
-        "unit 2 feelings",
-        "المحتوى موجود باسم تاني: «feelings»"
+        "math",
+        "الفصل ١١ كيف نقارن؟",
+        "المحتوى موجود باسم تاني: «الفصل ١١ كيف نقارن؟»"
       ],
       [
-        "g1-en-u2-q058",
+        "g1-ma-u11-q005",
         1,
-        "english",
-        "unit 2 feelings",
-        "المحتوى موجود باسم تاني: «feelings»"
+        "math",
+        "الفصل ١١ كيف نقارن؟",
+        "المحتوى موجود باسم تاني: «الفصل ١١ كيف نقارن؟»"
       ]
     ],
     "no_link": [
@@ -142,55 +142,55 @@
     ]
   },
   "defects_by_grade": {
-    "1": 3322,
-    "2": 3151,
-    "3": 4812,
-    "4": 6486,
-    "5": 6783,
-    "6": 5113
+    "1": 2969,
+    "2": 3028,
+    "3": 4596,
+    "4": 5391,
+    "5": 6248,
+    "6": 4710
   },
   "defects_by_subject": {
-    "math": 13772,
-    "english": 4714,
-    "arabic": 4343,
-    "science": 2961,
+    "math": 12507,
+    "english": 4146,
+    "arabic": 3731,
+    "science": 2851,
     "social_studies": 2351,
-    "ict": 1432,
+    "ict": 1262,
     "islamic_religion": 94
   },
   "defects_by_grade_subject": {
     "1|arabic": 493,
-    "1|english": 620,
+    "1|english": 550,
     "1|islamic_religion": 16,
-    "1|math": 2193,
-    "2|arabic": 674,
+    "1|math": 1910,
+    "2|arabic": 652,
     "2|english": 299,
     "2|islamic_religion": 13,
-    "2|math": 2165,
+    "2|math": 2064,
     "3|arabic": 1180,
-    "3|english": 1180,
+    "3|english": 964,
     "3|islamic_religion": 15,
     "3|math": 2437,
-    "4|arabic": 636,
-    "4|english": 832,
-    "4|ict": 431,
+    "4|arabic": 298,
+    "4|english": 604,
+    "4|ict": 347,
     "4|islamic_religion": 16,
-    "4|math": 2702,
-    "4|science": 1235,
+    "4|math": 2259,
+    "4|science": 1233,
     "4|social_studies": 634,
-    "5|arabic": 642,
+    "5|arabic": 542,
     "5|english": 1274,
-    "5|ict": 494,
+    "5|ict": 434,
     "5|islamic_religion": 18,
-    "5|math": 2775,
+    "5|math": 2400,
     "5|science": 848,
     "5|social_studies": 732,
-    "6|arabic": 718,
-    "6|english": 509,
-    "6|ict": 507,
+    "6|arabic": 566,
+    "6|english": 455,
+    "6|ict": 481,
     "6|islamic_religion": 16,
-    "6|math": 1500,
-    "6|science": 878,
+    "6|math": 1437,
+    "6|science": 770,
     "6|social_studies": 985
   },
   "index_coverage": {
