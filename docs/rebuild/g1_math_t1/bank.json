@@ -158,7 +158,7 @@
   "subject": "math",
   "lang": "ar",
   "unit": "الفصل الثاني",
-  "concept": "الترتيب والموقع (أول/آخر، قبل/بعد)",
+  "concept": "الترتيب والموقع (أول/أخير، قبل/بعد)",
   "difficulty": "easy",
   "stem": "في صف من ٥ أطفال، يوسف هو رقم ١ من البداية. كم طفلًا أمامه؟",
   "options": [
@@ -177,7 +177,7 @@
   "subject": "math",
   "lang": "en",
   "unit": "الفصل الثاني",
-  "concept": "الترتيب والموقع (أول/آخر، قبل/بعد)",
+  "concept": "الترتيب والموقع (أول/أخير، قبل/بعد)",
   "difficulty": "easy",
   "stem": "In a line of 5 children, Yousef is number 1. How many children are before him?",
   "options": [
@@ -196,7 +196,7 @@
   "subject": "math",
   "lang": "ar",
   "unit": "الفصل الثاني",
-  "concept": "الترتيب والموقع (أول/آخر، قبل/بعد)",
+  "concept": "الترتيب والموقع (أول/أخير، قبل/بعد)",
   "difficulty": "medium",
   "stem": "في صف من ٥ أطفال، يوسف هو رقم ٣ من البداية. كم طفلًا أمامه؟",
   "options": [
@@ -215,7 +215,7 @@
   "subject": "math",
   "lang": "en",
   "unit": "الفصل الثاني",
-  "concept": "الترتيب والموقع (أول/آخر، قبل/بعد)",
+  "concept": "الترتيب والموقع (أول/أخير، قبل/بعد)",
   "difficulty": "medium",
   "stem": "In a line of 5 children, Yousef is number 3. How many children are before him?",
   "options": [
@@ -234,7 +234,7 @@
   "subject": "math",
   "lang": "ar",
   "unit": "الفصل الثاني",
-  "concept": "الترتيب والموقع (أول/آخر، قبل/بعد)",
+  "concept": "الترتيب والموقع (أول/أخير، قبل/بعد)",
   "difficulty": "hard",
   "stem": "في صف من ٥ أطفال، يوسف هو رقم ٥ من البداية. كم طفلًا أمامه؟",
   "options": [
@@ -253,7 +253,7 @@
   "subject": "math",
   "lang": "en",
   "unit": "الفصل الثاني",
-  "concept": "الترتيب والموقع (أول/آخر، قبل/بعد)",
+  "concept": "الترتيب والموقع (أول/أخير، قبل/بعد)",
   "difficulty": "hard",
   "stem": "In a line of 5 children, Yousef is number 5. How many children are before him?",
   "options": [

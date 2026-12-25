@@ -167,7 +167,7 @@ def build():
                 stem = f"In a line of {n} children, {PEOPLE_EN[1]} is number {pos}. How many children are before him?"
             ans = pos - 1
             opts = [num(ans, lang), num(ans + 1, lang), num(ans + 2, lang)]
-            emit(lang=lang, concept="الترتيب والموقع (أول/آخر، قبل/بعد)", unit="الفصل الثاني",
+            emit(lang=lang, concept="الترتيب والموقع (أول/أخير، قبل/بعد)", unit="الفصل الثاني",
                  difficulty=diff, stem=stem, options=opts, answer=num(ans, lang),
                  rule=f"{pos} - 1 = {ans}", constant="C-SUB-01", values={"position": pos})
 
