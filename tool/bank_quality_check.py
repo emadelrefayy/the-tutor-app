@@ -167,8 +167,10 @@ def pdf_pages(path):
 
 
 def load_index():
-    """{(grade, term, subject): {"titles": set, "has_lessons": bool}} + merged {(grade,term)}."""
+    """{(grade, term, subject): {"titles": set, "has_lessons": bool}} + merged {(grade,term)}
+    + by_file {اسم ملف الكتاب: نفس الشكل} — عشان كل سؤال يتحقق من طبعة كتابه هو."""
     books = {}
+    by_file = {}
     merged = defaultdict(set)
     root = "/downloads"
 
@@ -206,6 +208,9 @@ def load_index():
                                     meta.get("subject"))
             titles, has_lessons, spans = _titles_in(data)
             add_book(grade, 1, subject, titles, has_lessons, spans)
+            fname = info.get("file")
+            if fname:
+                by_file[fname] = {"titles": titles, "has_lessons": has_lessons, "spans": spans}
 
     # الترم الثاني
     t2 = os.path.join(root, "term2_index")
@@ -221,8 +226,11 @@ def load_index():
             subject = _subject_slug(data.get("subject"))
             titles, has_lessons, spans = _titles_in(data)
             add_book(grade, 2, subject, titles, has_lessons, spans)
+            fname = data.get("book", {}).get("file") if isinstance(data.get("book"), dict) else None
+            if fname:
+                by_file[fname] = {"titles": titles, "has_lessons": has_lessons, "spans": spans}
 
-    return books, merged
+    return books, merged, by_file
 
 
 def _titles_in(book):
@@ -389,11 +397,12 @@ def classify_rule2(q, books, merged):
 
 
 def check(questions, books, merged, assess_weeks, assess_books, book_pages,
-          student_books=None, pdf_by_name=None):
+          student_books=None, pdf_by_name=None, by_file=None):
     defects = []            # (id, grade, term, subject, rule, reason)
     unverifiable = Counter()
     student_books = student_books or {}
     pdf_by_name = pdf_by_name or {}
+    by_file = by_file or {}
     rule2_naming = []
     rule2_classes = Counter()
     rule2_examples = {}
@@ -418,7 +427,9 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
         # ---- القاعدة ٢: الدرس/الوحدة من المنهج ----
         kind = (q.get("source_kind") or "").strip()
         unit, lesson = norm(q.get("unit")), norm(q.get("lesson"))
-        book = books.get((grade, term, subject))
+        src_book = (q.get("source_book") or "").strip()
+        book = by_file.get(src_book) or books.get((grade, term, subject))
+        book_from_file = src_book in by_file
         pool_all = merged.get((grade, term), set())
         if kind == "assessment":
             # ١) التقييمات الأسبوعية: الملف موجود بالسفرة والصف والترم والأسبوع؟
@@ -468,7 +479,7 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
                 rules.append((2, f"صفحة المصدر بره الملف ({sp} من {n})"))
             else:
                 unverifiable["rule2_page_checked_no_lesson_index"] += 1
-        elif q.get("source_book") in EDITION_MISMATCH_BOOKS:
+        elif src_book in EDITION_MISMATCH_BOOKS and not book_from_file:
             # الكتاب اللي السؤال بيستشهد بيه من طبعة ٢٠٢٥/٢٠٢٦، والفهرس عندنا
             # مبني على كتب ٢٠٢٦/٢٠٢٧: مقارنة الدرس/الوحدة مش على نفس الكتاب.
             unverifiable["rule2_edition_mismatch_index"] += 1
@@ -601,7 +612,7 @@ def main():
     data = fetch_pack(args.cache, args.pack_file)
     questions = data["questions"]
     pack = data["pack"]
-    books, merged = load_index()
+    books, merged, by_file = load_index()
     assess_weeks, assess_books, student_books, pdf_by_name = load_assessment_registry()
     book_pages = {path: pdf_pages(path) for path in assess_books.values()}
     book_pages.update({sb[3]: pdf_pages(sb[3]) for sb in student_books.values()})
@@ -609,7 +620,7 @@ def main():
     (defects, per_rule, unverifiable, passed, failed,
      rule2_classes, rule2_examples, rule2_naming) = check(questions, books, merged,
                                             assess_weeks, assess_books, book_pages,
-                                            student_books, pdf_by_name)
+                                            student_books, pdf_by_name, by_file)
 
     by_grade = Counter()
     by_subject = Counter()
@@ -648,6 +659,17 @@ def main():
     json.dump(report, open(os.path.join(args.out, "report.json"), "w"),
               ensure_ascii=False, indent=2)
 
+    with open(os.path.join(args.out, "outcomes.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["question_id", "grade", "term", "subject", "rules", "status"])
+        per_q = {}
+        for qid, _g, _t, _s, rr in defects:
+            per_q.setdefault(qid, set()).update(r for r, _ in rr)
+        for q in questions:
+            rs = sorted(per_q.get(q["id"], set()))
+            w.writerow([q["id"], q.get("grade"), q.get("term"), q.get("subject_id"),
+                        "|".join(str(r) for r in rs),
+                        "failed" if rs else "passed"])
     with open(os.path.join(args.out, "defects.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["question_id", "grade", "term", "subject", "rule", "reason"])

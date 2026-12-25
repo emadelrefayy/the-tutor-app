@@ -5,20 +5,20 @@
     "label": "بنك الأسئلة الكامل — بنك الدين من تقييمات الوزارة (v99)"
   },
   "total_questions": 37296,
-  "passed": 10659,
-  "failed": 26637,
-  "pass_rate": 28.58,
+  "passed": 10606,
+  "failed": 26690,
+  "pass_rate": 28.44,
   "per_rule": {
     "1": 13017,
-    "2": 10001,
+    "2": 10234,
     "3": 19,
     "4": 12532,
     "5": 880
   },
   "unverifiable": {
     "rule2_assessment_book_missing": 462,
-    "rule2_lesson_index_missing": 8709,
-    "rule2_edition_mismatch_index": 2519,
+    "rule2_lesson_index_missing": 7535,
+    "rule2_edition_mismatch_index": 625,
     "rule2_page_checked_no_lesson_index": 409,
     "kind_assessment_but_student_book": 245
   },
@@ -34,8 +34,8 @@
     }
   },
   "rule2_classes": {
-    "real": 2184,
-    "naming": 3254,
+    "real": 2175,
+    "naming": 3453,
     "no_link": 4563
   },
   "rule2_examples": {
@@ -152,15 +152,15 @@
     ]
   },
   "defects_by_grade": {
-    "1": 2920,
+    "1": 2955,
     "2": 2910,
     "3": 4508,
     "4": 5341,
-    "5": 6248,
+    "5": 6266,
     "6": 4710
   },
   "defects_by_subject": {
-    "math": 12219,
+    "math": 12272,
     "english": 4146,
     "arabic": 3731,
     "science": 2834,
@@ -172,7 +172,7 @@
     "1|arabic": 493,
     "1|english": 550,
     "1|islamic_religion": 16,
-    "1|math": 1861,
+    "1|math": 1896,
     "2|arabic": 652,
     "2|english": 299,
     "2|islamic_religion": 13,
@@ -192,7 +192,7 @@
     "5|english": 1274,
     "5|ict": 434,
     "5|islamic_religion": 18,
-    "5|math": 2400,
+    "5|math": 2418,
     "5|science": 848,
     "5|social_studies": 732,
     "6|arabic": 566,
@@ -204,15 +204,15 @@
     "6|social_studies": 985
   },
   "index_coverage": {
-    "1|1": 361,
+    "1|1": 363,
     "1|2": 246,
     "2|1": 246,
     "2|2": 243,
     "3|1": 308,
     "3|2": 281,
-    "4|1": 529,
+    "4|1": 550,
     "4|2": 570,
-    "5|1": 617,
+    "5|1": 672,
     "5|2": 464,
     "6|1": 470,
     "6|2": 405
@@ -222,7 +222,7 @@
     "1|1|christian": 63,
     "1|1|english": 35,
     "1|1|islamic_religion": 34,
-    "1|1|math": 54,
+    "1|1|math": 56,
     "1|2|arabic": 114,
     "1|2|english": 63,
     "1|2|islamic_religion": 24,
@@ -250,7 +250,7 @@
     "4|1|english": 18,
     "4|1|ict": 36,
     "4|1|islamic_religion": 66,
-    "4|1|math": 8,
+    "4|1|math": 32,
     "4|1|science": 48,
     "4|1|social_studies": 52,
     "4|2|arabic": 56,
@@ -265,7 +265,7 @@
     "5|1|english": 54,
     "5|1|ict": 36,
     "5|1|islamic_religion": 65,
-    "5|1|math": 24,
+    "5|1|math": 82,
     "5|1|science": 102,
     "5|1|social_studies": 45,
     "5|2|arabic": 108,

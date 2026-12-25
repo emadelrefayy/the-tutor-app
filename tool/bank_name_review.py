@@ -107,7 +107,7 @@ def main():
 
     data = bqc.fetch_pack(args.cache)
     by = {q["id"]: q for q in data["questions"]}
-    books, merged = bqc.load_index()
+    books, merged, by_file = bqc.load_index()
 
     rows = []
     with open(os.path.join(args.out, "rule2-naming.csv"), newline="") as f:
@@ -117,7 +117,7 @@ def main():
         if not q:
             continue
         key = (q.get("grade"), q.get("term"), q.get("subject_id"))
-        book = books.get(key)
+        book = by_file.get((q.get("source_book") or "").strip()) or books.get(key)
         pool = book["titles"] if book else merged.get((q.get("grade"), q.get("term")), set())
         if not pool:
             continue
