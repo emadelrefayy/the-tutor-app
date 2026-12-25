@@ -1,0 +1,74 @@
+[
+ {
+  "id": "R-G1-M-T1-U1-L1-Q01",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الأول: الأعداد حتى ١٠",
+  "lesson": "١-١ هيا نعد! (من ٦ إلى ١٠)",
+  "source_book": "Math_AR_Prim1_T1.pdf",
+  "source_page": 11,
+  "source_sentence": "نكتب عدد الأشياء التي نراها.",
+  "kind": "image_answer",
+  "image_source": "book_scan",
+  "image_path": "rebuild/images/r_g1_m_t1_u1_l1_q01.png",
+  "image_storage": "bank-rebuild/1/math/t1/r_g1_m_t1_u1_l1_q01.png",
+  "image_sha256": "fa6dc944b3ff3b977ada159b229f0767c3ebef00c20135b8bcddc211fc260021",
+  "prompt": "استعدوا يا أصدقائي: نكتب عدد الأشياء التي نراها — عدد الأرانب في الصورة.",
+  "answer": {
+   "value": "٩",
+   "source_page": 11,
+   "source_sentence": "طريقة الحل: (١) ٩"
+  },
+  "documented": true
+ },
+ {
+  "id": "R-G1-M-T1-U1-L1-Q02",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الأول: الأعداد حتى ١٠",
+  "lesson": "١-١ هيا نعد! (من ٦ إلى ١٠)",
+  "source_book": "Math_AR_Prim1_T1.pdf",
+  "source_page": 11,
+  "source_sentence": "نكتب عدد الأشياء التي نراها.",
+  "kind": "image_answer",
+  "image_source": "book_scan",
+  "image_path": "rebuild/images/r_g1_m_t1_u1_l1_q02.png",
+  "image_storage": "bank-rebuild/1/math/t1/r_g1_m_t1_u1_l1_q02.png",
+  "image_sha256": "233285f0c33b2254de2178f7eabf83722aafa62b51a1d2b350c16f18de28fc62",
+  "prompt": "استعدوا يا أصدقائي: نكتب عدد الأشياء التي نراها — عدد الكرات في الصورة.",
+  "answer": {
+   "value": "٦",
+   "source_page": 11,
+   "source_sentence": "طريقة الحل: (٢) ٦"
+  },
+  "documented": true
+ },
+ {
+  "id": "R-G1-M-T1-U1-L2-Q01",
+  "grade": 1,
+  "term": 1,
+  "subject": "math",
+  "lang": "ar",
+  "unit": "الفصل الأول: الأعداد حتى ١٠",
+  "lesson": "١-٢ ما مكونات العدد ٦؟",
+  "source_book": "Math_AR_Prim1_T1.pdf",
+  "source_page": 13,
+  "source_sentence": "أي عددين يكوّنان العدد ٦؟ نكتب العدد الناقص في المربع.",
+  "kind": "image_answer",
+  "image_source": "book_scan",
+  "image_path": "rebuild/images/r_g1_m_t1_u1_l2_q01.png",
+  "image_storage": "bank-rebuild/1/math/t1/r_g1_m_t1_u1_l2_q01.png",
+  "image_sha256": "0f9020889e1950d1ca34b31ec0e7e0cf21ef13a410c4857800c8eb0112934528",
+  "prompt": "أي عددين يكوّنان العدد ٦؟ نكتب العدد الناقص في المربع — التمرينان (١) و(٢).",
+  "answer": {
+   "value": "(١) ٤ و ٢ يكوّنان ٦ · (٢) ١ و ٥ يكوّنان ٦",
+   "source_page": 13,
+   "source_sentence": "طريقة الحل: نرسم ٦ دوائر. نلوّن العدد المُعطى، ثم نعدّ باقي الدوائر غير الملونة."
+  },
+  "documented": true
+ }
+]
