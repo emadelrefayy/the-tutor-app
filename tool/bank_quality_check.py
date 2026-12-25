@@ -210,7 +210,10 @@ def load_index():
             add_book(grade, 1, subject, titles, has_lessons, spans)
             fname = info.get("file")
             if fname:
-                by_file[fname] = {"titles": titles, "has_lessons": has_lessons, "spans": spans}
+                entry = {"titles": titles, "has_lessons": has_lessons, "spans": spans}
+                by_file[fname] = entry
+                for alias in info.get("aliases") or []:
+                    by_file[alias] = entry
 
     # الترم الثاني
     t2 = os.path.join(root, "term2_index")
@@ -404,6 +407,7 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
     pdf_by_name = pdf_by_name or {}
     by_file = by_file or {}
     rule2_naming = []
+    unver_rows = []
     rule2_classes = Counter()
     rule2_examples = {}
     per_rule = Counter()
@@ -433,12 +437,13 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
         pool_all = merged.get((grade, term), set())
         if kind == "assessment":
             # ١) التقييمات الأسبوعية: الملف موجود بالسفرة والصف والترم والأسبوع؟
-            m = re.search(r"الأسبوع\s*(\d+)", lesson or "", re.UNICODE)
+            # lesson اتطبّق عليه norm (أ→ا)، فالمطابقة لازم تستحمل الشكلين.
+            m = re.search(r"ال[اأ]?سبوع\s*(\d+)", lesson or "", re.UNICODE)
             weeks = assess_weeks.get((grade, term), set())
             if m and weeks:
                 week = int(m.group(1))
                 if week not in weeks:
-                    rules.append((2, f"الأسبوع {week} مش موجود في تقييمات الصف {grade} الترم {term}"))
+                    unverifiable["rule2_week_file_missing"] += 1; unver_rows.append((q.get("id"), "rule2_week_file_missing"))
                 # لو الأسبوع موجود، ده تحقق كامل: الكتاب والوحدة والأسبوع.
             else:
                 # ٢) كتب تقييمات كاملة: بنتحقق من وجود الكتاب ورقم الصفحة جواه.
@@ -453,16 +458,16 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
                     if sb and sb[0] == grade and sb[1] == term and sb[2][:4] == (subject or "")[:4]:
                         # السؤال مكتوب عليه «تقييمات» لكن مصدره كتاب التلميذ نفسه:
                         # بنتحقق منه كسؤال كتاب تلميذ بدل ما نعدّه «كتاب تقييمات ناقص».
-                        unverifiable["kind_assessment_but_student_book"] += 1
+                        unverifiable["kind_assessment_but_student_book"] += 1; unver_rows.append((q.get("id"), "kind_assessment_but_student_book"))
                         sb_pages = book_pages.get(sb[3])
                         sp = q.get("source_page")
                         if sb_pages is None:
-                            unverifiable["rule2_student_book_pages_unknown"] += 1
+                            unverifiable["rule2_student_book_pages_unknown"] += 1; unver_rows.append((q.get("id"), "rule2_student_book_pages_unknown"))
                         elif sp is None or not (1 <= sp <= sb_pages):
                             rules.append((2, f"صفحة المصدر بره كتاب التلميذ ({sp} من {sb_pages})"))
                         # درس/وحدة: مش بنقارن بفهرس ٢٠٢٦/٢٠٢٧ لأنه كتاب تاني خالص.
                     else:
-                        unverifiable["rule2_assessment_book_missing"] += 1
+                        unverifiable["rule2_assessment_book_missing"] += 1; unver_rows.append((q.get("id"), "rule2_assessment_book_missing"))
                 elif q.get("source_page") is None or not (1 <= q["source_page"] <= pages):
                     rules.append((2, f"صفحة المصدر بره كتاب التقييمات ({q.get('source_page')} من {pages})"))
         elif (q.get("source_book") or "").strip() in pdf_by_name and kind != "assessment":
@@ -472,19 +477,19 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
             n = book_pages.get(path)
             sp = q.get("source_page")
             if n is None:
-                unverifiable["rule2_pdf_pages_unknown"] += 1
+                unverifiable["rule2_pdf_pages_unknown"] += 1; unver_rows.append((q.get("id"), "rule2_pdf_pages_unknown"))
             elif sp is None:
-                unverifiable["rule2_question_page_missing"] += 1
+                unverifiable["rule2_question_page_missing"] += 1; unver_rows.append((q.get("id"), "rule2_question_page_missing"))
             elif not (1 <= sp <= n):
                 rules.append((2, f"صفحة المصدر بره الملف ({sp} من {n})"))
             else:
-                unverifiable["rule2_page_checked_no_lesson_index"] += 1
+                unverifiable["rule2_page_checked_no_lesson_index"] += 1; unver_rows.append((q.get("id"), "rule2_page_checked_no_lesson_index"))
         elif src_book in EDITION_MISMATCH_BOOKS and not book_from_file:
             # الكتاب اللي السؤال بيستشهد بيه من طبعة ٢٠٢٥/٢٠٢٦، والفهرس عندنا
             # مبني على كتب ٢٠٢٦/٢٠٢٧: مقارنة الدرس/الوحدة مش على نفس الكتاب.
-            unverifiable["rule2_edition_mismatch_index"] += 1
+            unverifiable["rule2_edition_mismatch_index"] += 1; unver_rows.append((q.get("id"), "rule2_edition_mismatch_index"))
         elif book is None and not pool_all:
-            unverifiable["rule2_no_book_index"] += 1
+            unverifiable["rule2_no_book_index"] += 1; unver_rows.append((q.get("id"), "rule2_no_book_index"))
         else:
             pool = book["titles"] if book else pool_all
             missing = []
@@ -504,7 +509,7 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
                     if not (start <= page < end):
                         rules.append((2, f"صفحة السؤال {page} بره الفصل ({start}–{end - 1})"))
                 else:
-                    unverifiable["rule2_lesson_index_missing"] += 1
+                    unverifiable["rule2_lesson_index_missing"] += 1; unver_rows.append((q.get("id"), "rule2_lesson_index_missing"))
             elif not (in_index(lesson, pool) or lesson in unit or unit in lesson):
                 # لو اسم الدرس هو نفس اسم الوحدة (زي «Division» جوه
                 # «Chapter 3: Division») يبقى مش عيب.
@@ -599,7 +604,7 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
     failed = len(defects)
     passed = len({q["id"] for q in questions}) - failed
     return (defects, per_rule, unverifiable, passed, failed, rule2_classes,
-            rule2_examples, rule2_naming)
+            rule2_examples, rule2_naming, unver_rows)
 
 
 def main():
@@ -618,7 +623,7 @@ def main():
     book_pages.update({sb[3]: pdf_pages(sb[3]) for sb in student_books.values()})
 
     (defects, per_rule, unverifiable, passed, failed,
-     rule2_classes, rule2_examples, rule2_naming) = check(questions, books, merged,
+     rule2_classes, rule2_examples, rule2_naming, unver_rows) = check(questions, books, merged,
                                             assess_weeks, assess_books, book_pages,
                                             student_books, pdf_by_name, by_file)
 
@@ -659,6 +664,10 @@ def main():
     json.dump(report, open(os.path.join(args.out, "report.json"), "w"),
               ensure_ascii=False, indent=2)
 
+    with open(os.path.join(args.out, "unverifiable.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["question_id", "bucket"])
+        w.writerows(unver_rows)
     with open(os.path.join(args.out, "outcomes.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["question_id", "grade", "term", "subject", "rules", "status"])

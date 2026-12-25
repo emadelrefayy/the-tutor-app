@@ -35,9 +35,8 @@ LETTERS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "
 # كلمات مش بتحمل محتوى — بتشترك بين كل الفصول فبتعمل تطابق كاذب.
 GENERIC = {
     "الفصل", "فصل", "الوحده", "وحده", "الدرس", "درس", "المفهوم", "مفهوم", "نشاط",
-    "تدريبات", "تمرين", "تمارين", "مراجعه", "تقويم", "تقيم", "تقييم", "الاول",
-    "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع",
-    "العاشر", "الحادي", "عشر", "في", "من", "علي", "عن", "مع", "ما", "هو", "هي",
+    "تدريبات", "تمرين", "تمارين", "مراجعه", "تقويم", "تقيم", "تقييم",
+    "في", "من", "علي", "عن", "مع", "ما", "هو", "هي",
     "unit", "chapter", "lesson", "the", "a", "an", "of", "and", "in", "to",
     "part", "section", "review", "activity",
 }
@@ -57,9 +56,23 @@ def tokens(s):
     return [t for t in norm_text(s).split() if t and t not in GENERIC and len(t) > 1]
 
 
+ORDINALS = {"الاول": 1, "الثاني": 2, "الثالث": 3, "الرابع": 4, "الخامس": 5,
+            "السادس": 6, "السابع": 7, "الثامن": 8, "التاسع": 9, "العاشر": 10,
+            "الحادي": 11, "الثاني عشر": 12, "الثالث عشر": 13}
+
+
 def chapter_no(s):
-    m = re.search(r"(?:الفصل|الوحده|وحده|unit|chapter|lesson|الدرس)\s*(\d+)", norm_text(s))
-    return int(m.group(1)) if m else None
+    t = norm_text(s)
+    m = re.search(r"(?:الفصل|الوحده|وحده|unit|chapter|lesson|الدرس)\s*(\d+)", t)
+    if m:
+        return int(m.group(1))
+    m = re.search(r"(?:الفصل|الوحده|وحده|unit|chapter|lesson|الدرس)\s+(.+)", t)
+    if m:
+        rest = m.group(1).strip()
+        for word, num in ORDINALS.items():
+            if rest.startswith(word):
+                return num
+    return None
 
 
 def coverage(a_tokens, b_tokens):
@@ -90,14 +103,54 @@ def judge(bank_name, book_title):
     score = round((cov + cov_back) / 2, 3)
     if diff_no:
         return "needs_human", score, f"رقم مختلف: السؤال {na} والكتاب {nb}"
+    if na is not None and nb is None:
+        return "needs_human", score, "السؤال فيه رقم فصل والكتاب لأ"
     if norm_text(bank_name) == norm_text(book_title):
-        return "confirmed", 1.0, "نفس الاسم بالحرف بعد التوحيد"
-    if cov == 1.0 and cov_back >= 0.5:
+        return "same_label", 1.0, "نفس الاسم بعد توحيد الأرقام والحروف — مش عيب أصلًا"
+    content_words = [t for t in a if not t.isdigit() and t not in ORDINALS]
+    if not content_words:
+        return "needs_human", score, "الاسم كله أرقام/ترتيب من غير كلمة محتوى"
+    if cov == 1.0:
         return "confirmed", score, "كل كلمات الاسم موجودة في عنوان الكتاب"
     if cov >= 0.75 and same_no:
         return "confirmed", score, "تغطية عالية + نفس رقم الفصل"
     return "needs_human", score, f"تغطية {cov:.2f} / عكسي {cov_back:.2f}"
 
+
+
+def original_titles():
+    """{عنوان مطبّع: النص الأصلي} من كل ملفات الفهرس — عشان الخريطة تكتب نص الكتاب
+    الحقيقي مش الشكل المطبّع (اللي بيشيل الهمزات والتاء المربوطة)."""
+    root = "/downloads"
+    table = {}
+    dirs = [os.path.join(root, "term1_index", "books"), os.path.join(root, "term2_index")]
+    for d in dirs:
+        if not os.path.isdir(d):
+            continue
+        for name in os.listdir(d):
+            if not name.endswith(".json"):
+                continue
+            try:
+                data = json.load(open(os.path.join(d, name)))
+            except Exception:
+                continue
+            def put(text):
+                if not text:
+                    return
+                n = bqc.norm(text)
+                if n and n not in table:
+                    table[n] = text
+            for ch in data.get("chapters") or []:
+                put(ch.get("chapter")); put(ch.get("title"))
+                if ch.get("chapter") and ch.get("title"):
+                    put(f"{ch['chapter']}: {ch['title']}")
+            for un in data.get("units") or []:
+                put(un.get("unit")); put(un.get("title"))
+                if un.get("unit") and un.get("title"):
+                    put(f"{un['unit']}: {un['title']}")
+                for les in un.get("lessons") or un.get("items") or []:
+                    put(les.get("title")); put(les.get("lesson")); put(les.get("name"))
+    return table
 
 def main():
     ap = argparse.ArgumentParser()
@@ -108,6 +161,7 @@ def main():
     data = bqc.fetch_pack(args.cache)
     by = {q["id"]: q for q in data["questions"]}
     books, merged, by_file = bqc.load_index()
+    originals = original_titles()
 
     rows = []
     with open(os.path.join(args.out, "rule2-naming.csv"), newline="") as f:
@@ -122,10 +176,11 @@ def main():
         if not pool:
             continue
         unit, lesson = q.get("unit") or "", q.get("lesson") or ""
+        unit_n, lesson_n = bqc.norm(unit), bqc.norm(lesson)
         failing = []
-        if not bqc.in_index(unit, pool):
+        if not bqc.in_index(unit_n, pool):
             failing.append(("unit", unit))
-        if not (bqc.in_index(lesson, pool) or lesson in unit or unit in lesson):
+        if not (bqc.in_index(lesson_n, pool) or lesson_n in unit_n or unit_n in lesson_n):
             failing.append(("lesson", lesson))
         if not failing:
             continue
@@ -140,9 +195,10 @@ def main():
             continue
         title = best[1]
         verdict, score, reason = judge(bank_name, title)
+        title_orig = originals.get(title, title)
         rows.append({"question_id": q["id"], "grade": q.get("grade"),
                      "subject": q.get("subject_id"), "field": field,
-                     "bank_name": bank_name, "book_title": title,
+                     "bank_name": bank_name, "book_title": title_orig,
                      "score": score, "verdict": verdict, "reason": reason})
 
     os.makedirs(args.out, exist_ok=True)

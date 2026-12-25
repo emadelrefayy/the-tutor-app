@@ -1,0 +1,10 @@
+{
+  "confirmed_before_gate": 1782,
+  "final_questions": 1782,
+  "final_distinct_pairs": 134,
+  "demoted_to_human": 0,
+  "by_field": {
+    "unit": 741,
+    "lesson": 1041
+  }
+}

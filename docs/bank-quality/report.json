@@ -10,15 +10,13 @@
   "pass_rate": 28.44,
   "per_rule": {
     "1": 13017,
-    "2": 10234,
+    "2": 10235,
     "3": 19,
     "4": 12532,
     "5": 880
   },
   "unverifiable": {
-    "rule2_assessment_book_missing": 462,
     "rule2_lesson_index_missing": 7535,
-    "rule2_edition_mismatch_index": 625,
     "rule2_page_checked_no_lesson_index": 409,
     "kind_assessment_but_student_book": 245
   },
