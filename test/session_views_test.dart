@@ -5,6 +5,7 @@ import 'package:exam_night/features/session/domain/session_models.dart';
 import 'package:exam_night/features/session/presentation/session_controller.dart';
 import 'package:exam_night/features/session/presentation/session_screens.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// الشاشات بتتجرّب هنا على نفس الردود الحقيقية اللي جاية من Postgres محلي،
@@ -42,6 +43,43 @@ void main() {
 
     await tester.tap(find.text('ابدأ'));
     expect(started, isTrue);
+  });
+
+  testWidgets('زرار النسخ بياخد الكود ويقول اتنسخ', (tester) async {
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(() => tester.binding.defaultBinaryMessenger
+        .setMockMethodCallHandler(SystemChannels.platform, null));
+
+    await tester.pumpWidget(wrap(SessionLobbyView(
+      ui: const SessionUiState(
+          phase: SessionPhase.lobby, code: 'DEHAGB', isHost: true),
+      onStart: () {},
+      onLeave: () {},
+    )));
+
+    expect(find.text('انسخ'), findsOneWidget);
+    await tester.tap(find.text('انسخ'));
+    await tester.pump();
+
+    // الكود اللي اتحط في الحافظة هو كود السيشن بالظبط.
+    expect(copied, 'DEHAGB');
+    // والتأكيد ظهر مكان الزرار.
+    expect(find.text('اتنسخ'), findsOneWidget);
+    expect(find.text('انسخ'), findsNothing);
+
+    // بعد ثانيتين بيرجع لشكله الأصلي.
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('انسخ'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('اللاعب مش صاحب السيشن مش بيشوف زرار البدء', (tester) async {

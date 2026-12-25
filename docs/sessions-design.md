@@ -200,7 +200,27 @@ create table v2.session_answers (
 - بعد نافذة السؤال: `current_position = 2` لوحده.
 - إنهاء بالوقت (`ends_at` عدّى) → `finished`، وإنهاء بدري لما الكل يجاوب → `finished`.
 
-### اللي لسه
+### التنفيذ على السيرفر الحقيقي (٢٥ ديسمبر ٢٠٢٦)
 
-الملف `supabase/migrations/20261225000100_session_lockstep.sql` **لسه ما اتنفّذش على مشروع Supabase**:
-مفيش توكن إدارة (PAT) ولا باسورد قاعدة بيانات في الخزنة. محتاج لزقة واحدة في SQL editor.
+الملف `supabase/migrations/20261225000100_session_lockstep.sql` **اتنفّذ على مشروع Supabase**
+(عماد لزقه في SQL editor)، واتأكد بتشغيل حقيقي على السيرفر — مش من الكود:
+
+`tool/session_live_check.py` بيعمل طالبين تجريبيين (`is_test`، أرقام ٩٩٩١/٩٩٩٢) وسيشن ويلعبها:
+
+| الخطوة | رد السيرفر الحقيقي |
+|---|---|
+| `session_start` | `countdown_seconds: 3` · `per_question_seconds: 18` |
+| قبل العدّاد | `current_position: 0` · الإجابة → `not_started` |
+| بعد العدّاد | `current_position: 1` · الباقي ١٧ ثانية |
+| إجابة سؤال ٥ وإحنا في ١ | `not_current` + `current_position: 1` |
+| إجابة صح | `points: 15` (`speed_bonus: 5`) |
+| نفس السؤال تاني | `already_answered` |
+| بعد نافذة السؤال | `current_position: 2` لوحده · `my_score: 15` |
+| إجابة السؤال ٢ | `points: 14` (`speed_bonus: 4`) |
+
+**حاجات اتعلمناها من التشغيل الحقيقي:**
+- `v2.token_hash` على السيرفر = **sha256** (النسخة المحلية القديمة كانت md5). أي سكربت اختبار
+  لازم يستخدم sha256 وإلا هياخد `unauthenticated`.
+- `service_role` عنده SELECT/INSERT على جداول `v2`، لكن **مفيش DELETE ولا UPDATE** على جداول
+  السيشن (وUPDATE على `students` موجود). يعني صفوف السيشن التجريبي مش بتتمسح من الـAPI — بتتقفل
+  بالـ`session_finish`، والطالب التجريبي بيتقاعد (`retired_at`).

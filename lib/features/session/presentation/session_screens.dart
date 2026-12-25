@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/l10n/bidi_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -175,11 +176,31 @@ class SessionLobbyView extends StatelessWidget {
         body: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            Center(
-              child: Text(
-                ui.code,
-                style: const TextStyle(fontSize: 44, fontWeight: FontWeight.bold, letterSpacing: 6),
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // الكود ممكن يطول، فبينضغط لوحده بدل ما يزق الزرار بره الشاشة.
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      ui.code,
+                      style: const TextStyle(
+                          fontSize: 44,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 6),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                // ضغطة واحدة تاخد الكود، عشان يبعته في جروب واتساب.
+                SizedBox(
+                  width: 112,
+                  height: 52,
+                  child: CopyCodeButton(code: ui.code),
+                ),
+              ],
             ),
             const Center(child: Text('قول الكود لأصحابك')),
             const SizedBox(height: 8),
@@ -208,6 +229,52 @@ class SessionLobbyView extends StatelessWidget {
               const Center(child: Text('مستنيين صاحب السيشن يبدأ')),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// زرار «انسخ» جنب كود السيشن.
+///
+/// ضغطة واحدة بتحط الكود في الحافظة، وبعدها الزرار نفسه بيقول «اتنسخ»
+/// ثانيتين — تأكيد صغير إن الضغطة اشتغلت، من غير رسالة بتقفل لوحدها.
+class CopyCodeButton extends StatefulWidget {
+  const CopyCodeButton({super.key, required this.code});
+
+  final String code;
+
+  @override
+  State<CopyCodeButton> createState() => _CopyCodeButtonState();
+}
+
+class _CopyCodeButtonState extends State<CopyCodeButton> {
+  Timer? _reset;
+  bool _copied = false;
+
+  @override
+  void dispose() {
+    _reset?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.code));
+    if (!mounted) return;
+    setState(() => _copied = true);
+    _reset?.cancel();
+    _reset = Timer(const Duration(seconds: 2), () {
+      if (mounted) setState(() => _copied = false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton.tonalIcon(
+      onPressed: _copy,
+      icon: Icon(_copied ? Icons.check : Icons.copy, size: 20),
+      label: Text(_copied ? 'اتنسخ' : 'انسخ'),
+      style: FilledButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       ),
     );
   }

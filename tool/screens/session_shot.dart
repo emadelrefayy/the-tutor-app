@@ -268,6 +268,32 @@ void main() {
           SessionPlayView(ui: mixed, onAnswer: (p, c) async {}),
           '/downloads/session_mixed_$mode.png');
     });
+    testWidgets('lobby copied $mode', (tester) async {
+      // الحافظة مش موجودة في الاختبار، فبنرد على النداء بنفسنا.
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async => null,
+      );
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      tester.view.physicalSize = const Size(1170, 2400);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MaterialApp(
+        theme: entry.value,
+        debugShowCheckedModeBanner: false,
+        locale: const Locale('ar'),
+        home: RepaintBoundary(
+            key: const ValueKey('shot-root'),
+            child: SessionLobbyView(ui: lobby, onStart: () {}, onLeave: () {})),
+      ));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('انسخ'));
+      await tester.pump(const Duration(milliseconds: 100));
+      await _shoot(tester, '/downloads/session_lobby_copied_$mode.png');
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpWidget(const SizedBox());
+    });
     testWidgets('countdown $mode', (tester) async {
       await _pump(tester, entry.value,
           SessionPlayView(ui: countdown, onAnswer: (p, c) async {}),
