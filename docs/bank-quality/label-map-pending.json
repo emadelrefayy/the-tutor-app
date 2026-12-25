@@ -1,0 +1,16 @@
+{
+  "confirmed_questions": 1599,
+  "distinct_pairs": 131,
+  "by_field": {
+    "unit": 558,
+    "lesson": 1041
+  },
+  "by_subject": {
+    "math": 677,
+    "arabic": 620,
+    "english": 156,
+    "ict": 125,
+    "social_studies": 5,
+    "science": 16
+  }
+}

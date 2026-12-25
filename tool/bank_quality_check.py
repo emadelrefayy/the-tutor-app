@@ -122,6 +122,7 @@ def load_assessment_registry():
     weeks = defaultdict(set)
     full_books = {}
     student_books = {}
+    by_name = {}
     root = "/downloads/assess_islamic"
     if os.path.isdir(root):
         for name in os.listdir(root):
@@ -138,10 +139,11 @@ def load_assessment_registry():
                 full_books[(int(m.group(2)), int(m.group(3)), m.group(1).lower())] = \
                     os.path.join(root2, name)
                 continue
-            m = re.match(r"(\w+)_ar_prim(\d)_t(\d)_Assmt\.pdf$", name)
+            m = re.match(r"(\w+)_[Aa][Rr]_prim(\d)_t(\d)_Assmt\.pdf$", name)
             if m:
                 full_books[(int(m.group(2)), int(m.group(3)), m.group(1).lower())] = \
                     os.path.join(root2, name)
+                by_name[name] = os.path.join(root2, name)
                 continue
             # كتب التلميذ اللي البنك بيستشهد بيها — نتحقق منها ككتاب تلميذ
             # مش ككتاب تقييمات (زي Science_AR_prim6_TR1.pdf).
@@ -149,7 +151,8 @@ def load_assessment_registry():
             if m:
                 student_books[name] = (int(m.group(2)), int(m.group(3)),
                                        m.group(1).lower(), os.path.join(root2, name))
-    return weeks, full_books, student_books
+                by_name[name] = os.path.join(root2, name)
+    return weeks, full_books, student_books, by_name
 
 
 def pdf_pages(path):
@@ -386,10 +389,12 @@ def classify_rule2(q, books, merged):
 
 
 def check(questions, books, merged, assess_weeks, assess_books, book_pages,
-          student_books=None):
+          student_books=None, pdf_by_name=None):
     defects = []            # (id, grade, term, subject, rule, reason)
     unverifiable = Counter()
     student_books = student_books or {}
+    pdf_by_name = pdf_by_name or {}
+    rule2_naming = []
     rule2_classes = Counter()
     rule2_examples = {}
     per_rule = Counter()
@@ -449,6 +454,20 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
                         unverifiable["rule2_assessment_book_missing"] += 1
                 elif q.get("source_page") is None or not (1 <= q["source_page"] <= pages):
                     rules.append((2, f"صفحة المصدر بره كتاب التقييمات ({q.get('source_page')} من {pages})"))
+        elif (q.get("source_book") or "").strip() in pdf_by_name and kind != "assessment":
+            # السؤال بيستشهد بملف PDF عندنا: أرقام الصفحات فيه قابلة للتحقق،
+            # وفهرس الدروس مش لازم يكون موجود عشان نتحقق من الصفحة.
+            path = pdf_by_name[q["source_book"].strip()]
+            n = book_pages.get(path)
+            sp = q.get("source_page")
+            if n is None:
+                unverifiable["rule2_pdf_pages_unknown"] += 1
+            elif sp is None:
+                unverifiable["rule2_question_page_missing"] += 1
+            elif not (1 <= sp <= n):
+                rules.append((2, f"صفحة المصدر بره الملف ({sp} من {n})"))
+            else:
+                unverifiable["rule2_page_checked_no_lesson_index"] += 1
         elif q.get("source_book") in EDITION_MISMATCH_BOOKS:
             # الكتاب اللي السؤال بيستشهد بيه من طبعة ٢٠٢٥/٢٠٢٦، والفهرس عندنا
             # مبني على كتب ٢٠٢٦/٢٠٢٧: مقارنة الدرس/الوحدة مش على نفس الكتاب.
@@ -485,6 +504,11 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
                 rule2_classes[kind2] += 1
                 rule2_examples.setdefault(kind2, []).append((q["id"], q.get("grade"),
                                                              q.get("subject_id"), unit, detail))
+                if kind2 == "naming":
+                    rule2_naming.append({"question_id": q["id"], "grade": q.get("grade"),
+                                         "term": q.get("term"), "subject": q.get("subject_id"),
+                                         "unit": unit, "lesson": lesson,
+                                         "book_title": detail})
 
         # ---- القاعدة ٣: مش سؤال عن الكتاب ----
         prompt = q.get("prompt") or ""
@@ -563,7 +587,8 @@ def check(questions, books, merged, assess_weeks, assess_books, book_pages,
     # عدد الأسئلة اللي ملهاش أي عيب = الإجمالي − الفاشل.
     failed = len(defects)
     passed = len({q["id"] for q in questions}) - failed
-    return defects, per_rule, unverifiable, passed, failed, rule2_classes, rule2_examples
+    return (defects, per_rule, unverifiable, passed, failed, rule2_classes,
+            rule2_examples, rule2_naming)
 
 
 def main():
@@ -577,14 +602,14 @@ def main():
     questions = data["questions"]
     pack = data["pack"]
     books, merged = load_index()
-    assess_weeks, assess_books, student_books = load_assessment_registry()
+    assess_weeks, assess_books, student_books, pdf_by_name = load_assessment_registry()
     book_pages = {path: pdf_pages(path) for path in assess_books.values()}
     book_pages.update({sb[3]: pdf_pages(sb[3]) for sb in student_books.values()})
 
     (defects, per_rule, unverifiable, passed, failed,
-     rule2_classes, rule2_examples) = check(questions, books, merged,
+     rule2_classes, rule2_examples, rule2_naming) = check(questions, books, merged,
                                             assess_weeks, assess_books, book_pages,
-                                            student_books)
+                                            student_books, pdf_by_name)
 
     by_grade = Counter()
     by_subject = Counter()
@@ -615,6 +640,11 @@ def main():
     }
 
     os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "rule2-naming.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["question_id", "grade", "term", "subject",
+                                          "unit", "lesson", "book_title"])
+        w.writeheader()
+        w.writerows(rule2_naming)
     json.dump(report, open(os.path.join(args.out, "report.json"), "w"),
               ensure_ascii=False, indent=2)
 

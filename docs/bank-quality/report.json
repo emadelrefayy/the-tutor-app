@@ -5,25 +5,26 @@
     "label": "بنك الأسئلة الكامل — بنك الدين من تقييمات الوزارة (v99)"
   },
   "total_questions": 37296,
-  "passed": 10642,
-  "failed": 26654,
-  "pass_rate": 28.53,
+  "passed": 10659,
+  "failed": 26637,
+  "pass_rate": 28.58,
   "per_rule": {
     "1": 13017,
-    "2": 10227,
+    "2": 10001,
     "3": 19,
     "4": 12532,
     "5": 880
   },
   "unverifiable": {
     "rule2_assessment_book_missing": 462,
-    "rule2_lesson_index_missing": 8785,
-    "rule2_edition_mismatch_index": 2546,
+    "rule2_lesson_index_missing": 8709,
+    "rule2_edition_mismatch_index": 2519,
+    "rule2_page_checked_no_lesson_index": 409,
     "kind_assessment_but_student_book": 245
   },
   "assessment_registry": {
     "weeks_books": 6,
-    "full_books": 7,
+    "full_books": 8,
     "student_books": {
       "Science_AR_prim6_TR1.pdf": [
         6,
@@ -154,7 +155,7 @@
     "1": 2920,
     "2": 2910,
     "3": 4508,
-    "4": 5358,
+    "4": 5341,
     "5": 6248,
     "6": 4710
   },
@@ -162,7 +163,7 @@
     "math": 12219,
     "english": 4146,
     "arabic": 3731,
-    "science": 2851,
+    "science": 2834,
     "social_studies": 2351,
     "ict": 1262,
     "islamic_religion": 94
@@ -185,7 +186,7 @@
     "4|ict": 347,
     "4|islamic_religion": 16,
     "4|math": 2226,
-    "4|science": 1233,
+    "4|science": 1216,
     "4|social_studies": 634,
     "5|arabic": 542,
     "5|english": 1274,
