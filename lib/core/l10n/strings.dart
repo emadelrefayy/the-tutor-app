@@ -390,11 +390,19 @@ class Strings {
   /// (عماد، ٢٦ ديسمبر ٢٠٢٦).
   static const String footerCredit = 'Developer';
 
-  /// لوك-أب هيرو سمارت الذهبي بخط أسود رفيع (~٠.٥px عند ارتفاع ٣٤px) مدموج
-  /// في الصورة نفسها — عشان يبان على الخلفية الفاتحة. الخط في الأصل مش في
-  /// الكود: رسم الصورة ٤ مرات بفلتر أسود بيبطّي الشاشة وبيعمل حواف غير مستوية.
+  /// لوك-أب هيرو سمارت الذهبي بخط أسود رفيع مدموج في الصورة نفسها — عشان
+  /// يبان على الخلفية. الخط في الأصل مش في الكود: رسم الصورة ٤ مرات بفلتر
+  /// أسود بيبطّي الشاشة وبيعمل حواف غير مستوية.
+  ///
+  /// نسختين، لأن الخلفية مختلفة (اختيار عماد، ٢٦ ديسمبر ٢٠٢٦):
+  /// - الفاتح: خط ٠.٢٥px منطقي عند ارتفاع ٣٤px — أقل حاجة لسه بتفصل الذهبي
+  ///   عن الخلفية الفاتحة #F3F8FE.
+  /// - الغامق: خط ٠.٥px منطقي عند نفس الارتفاع.
   /// الأصل من غير خط لسه موجود في assets/icon/hero_smart_lockup.png للرجوع.
-  static const String footerLogoAsset = 'assets/icon/hero_smart_lockup_outlined.png';
+  static const String footerLogoLight =
+      'assets/icon/hero_smart_lockup_outline_light.png';
+  static const String footerLogoDark =
+      'assets/icon/hero_smart_lockup_outline_dark.png';
   static const String playHint = 'مساعدة';
   static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من جنيه السؤال.';
   static const String playSaving = 'بيتبعت للسيرفر...';

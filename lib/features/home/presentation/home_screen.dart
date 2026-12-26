@@ -357,7 +357,11 @@ class _PlayTab extends ConsumerWidget {
                   ),
                   const SizedBox(width: 10),
                   Image.asset(
-                    Strings.footerLogoAsset,
+                    // الفاتح والغامق ليهم أصلين: الوضع الغامق خطه أتخن
+                    // (٠.٥px) عشان يبان على #1B2026، والفاتح أخف (٠.٢٥px).
+                    theme.brightness == Brightness.dark
+                        ? Strings.footerLogoDark
+                        : Strings.footerLogoLight,
                     height: 34,
                     filterQuality: FilterQuality.medium,
                   ),
