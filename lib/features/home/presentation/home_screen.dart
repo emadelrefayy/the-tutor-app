@@ -337,9 +337,10 @@ class _PlayTab extends ConsumerWidget {
           const ContentStatusCard(),
           const SubjectPickerCard(),
           const SizedBox(height: 12),
-          // فوتر الرئيسية: «Developer Hero Smart» وجنبه لوجو الشركة المدوّر
-          // بمقاس ١٨px، سطر واحد سنتر تحت خالص (شكل الفاريانت ١ اللي عماد
-          // اختاره، ٢٦ ديسمبر ٢٠٢٦). اللوجو مش بيتكبر عن ١٨px.
+          // فوتر الرئيسية: «Developer» بلون النص الثانوي + لوك-أب هيرو سمارت
+          // الذهبي (فيه رأس الأسد والكلمة، من غير دايرة) بارتفاع ٢٢px، سطر
+          // واحد سنتر تحت خالص (اختيار عماد، ٢٦ ديسمبر ٢٠٢٦).
+          // اللوك-أب ليه نسبة عرض/ارتفاع ثابتة، فبنحدد الارتفاع بس.
           Padding(
             padding: const EdgeInsets.only(top: 12, bottom: 4),
             child: Directionality(
@@ -354,11 +355,10 @@ class _PlayTab extends ConsumerWidget {
                       letterSpacing: 0.3,
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 10),
                   Image.asset(
                     Strings.footerLogoAsset,
-                    height: 18,
-                    width: 18,
+                    height: 22,
                     filterQuality: FilterQuality.medium,
                   ),
                 ],

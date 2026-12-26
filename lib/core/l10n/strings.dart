@@ -382,14 +382,16 @@ class Strings {
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
   static const String playNoContentForGradeNote =
       'بنك أسئلة صفك بيتضاف أول ما يجهز. لحد ساعتها تقدر تشوف الترتيب والمدرسين، والجولة بتفتح لما الأسئلة توصل.';
-  /// كريدت المطوّر في آخر الرئيسية: نص لاتيني + لوجو الشركة المدوّر.
+  /// فوتر الرئيسية: كلمة «Developer» + لوك-أب هيرو سمارت الذهبي (اللي فيه رأس
+  /// الأسد والكلمة، من غير أي دايرة).
   ///
-  /// النص لاتيني فبيتقرأ من الشمال، واللوجو جنبه على اليمين بمقاس ١٨px
-  /// (مش أكبر — قرار عماد، ٢٦ ديسمبر ٢٠٢٦)، والسطر كله سنتر تحت خالص.
-  static const String footerCredit = 'Developer Hero Smart';
+  /// ليه لوك-أب ومش أسد مدوّر + نص؟ لأن الصورة الذهبية للكلمة طلعت بيكسلات
+  /// ناقصة في المقاس الصغير، والقرار إن الأسد والكلمة ييجوا من أصل واحد
+  /// (عماد، ٢٦ ديسمبر ٢٠٢٦).
+  static const String footerCredit = 'Developer';
 
-  /// لوجو الشركة اللي بيظهر جنب الكريدت (موجود في assets/icon).
-  static const String footerLogoAsset = 'assets/icon/lion_round.png';
+  /// لوك-أب هيرو سمارت (ذهبي على شفاف) — موجود في assets/icon.
+  static const String footerLogoAsset = 'assets/icon/hero_smart_lockup.png';
   static const String playHint = 'مساعدة';
   static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من جنيه السؤال.';
   static const String playSaving = 'بيتبعت للسيرفر...';
