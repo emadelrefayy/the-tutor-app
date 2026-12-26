@@ -337,12 +337,18 @@ class _PlayTab extends ConsumerWidget {
           const ContentStatusCard(),
           const SubjectPickerCard(),
           const SizedBox(height: 12),
+          // كريدت المطوّر: سطر واحد سنتر في آخر الرئيسية، مكان الملاحظة اللي
+          // كانت بتقول إن الجنيه بييجي من السيرفر بعد كل إجابة (اتشالت
+          // بقرار عماد، ٢٦ ديسمبر ٢٠٢٦). النص لاتيني فبيتقرأ من الشمال.
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4),
+            padding: const EdgeInsets.only(top: 12, bottom: 4),
             child: Text(
-              Strings.playLocalNote,
+              Strings.footerCredit,
+              textAlign: TextAlign.center,
+              textDirection: TextDirection.ltr,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
+                letterSpacing: 0.3,
               ),
             ),
           ),

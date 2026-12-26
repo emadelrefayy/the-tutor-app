@@ -382,8 +382,12 @@ class Strings {
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
   static const String playNoContentForGradeNote =
       'بنك أسئلة صفك بيتضاف أول ما يجهز. لحد ساعتها تقدر تشوف الترتيب والمدرسين، والجولة بتفتح لما الأسئلة توصل.';
-  static const String playLocalNote =
-      'الجنيه بييجي من السيرفر بعد كل إجابة، مش من الموبايل. لو النت قطع، الإجابة بتتسجل على الشاشة من غير جنيه.';
+  /// كريدت المطوّر في آخر الرئيسية.
+  ///
+  /// النص لاتيني (اسم علم)، فبيتقرأ من الشمال ويتحط سنتر في سطر واحد.
+  /// مكان ملاحظة «الجنيه بييجي من السيرفر بعد كل إجابة» اللي اتشالت
+  /// بقرار عماد (٢٦ ديسمبر ٢٠٢٦).
+  static const String footerCredit = 'Developer Engineer Emad ELrifai';
   static const String playHint = 'مساعدة';
   static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من جنيه السؤال.';
   static const String playSaving = 'بيتبعت للسيرفر...';
