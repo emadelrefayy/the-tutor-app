@@ -337,18 +337,31 @@ class _PlayTab extends ConsumerWidget {
           const ContentStatusCard(),
           const SubjectPickerCard(),
           const SizedBox(height: 12),
-          // كريدت المطوّر: سطر واحد سنتر في آخر الرئيسية، مكان الملاحظة اللي
-          // كانت بتقول إن الجنيه بييجي من السيرفر بعد كل إجابة (اتشالت
-          // بقرار عماد، ٢٦ ديسمبر ٢٠٢٦). النص لاتيني فبيتقرأ من الشمال.
+          // فوتر الرئيسية: «Developer Hero Smart» وجنبه لوجو الشركة المدوّر
+          // بمقاس ١٨px، سطر واحد سنتر تحت خالص (شكل الفاريانت ١ اللي عماد
+          // اختاره، ٢٦ ديسمبر ٢٠٢٦). اللوجو مش بيتكبر عن ١٨px.
           Padding(
             padding: const EdgeInsets.only(top: 12, bottom: 4),
-            child: Text(
-              Strings.footerCredit,
-              textAlign: TextAlign.center,
+            child: Directionality(
               textDirection: TextDirection.ltr,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-                letterSpacing: 0.3,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    Strings.footerCredit,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      letterSpacing: 0.3,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Image.asset(
+                    Strings.footerLogoAsset,
+                    height: 18,
+                    width: 18,
+                    filterQuality: FilterQuality.medium,
+                  ),
+                ],
               ),
             ),
           ),

@@ -382,12 +382,14 @@ class Strings {
   static const String playNoContentForGrade = 'محتواك لسه ما وصلش';
   static const String playNoContentForGradeNote =
       'بنك أسئلة صفك بيتضاف أول ما يجهز. لحد ساعتها تقدر تشوف الترتيب والمدرسين، والجولة بتفتح لما الأسئلة توصل.';
-  /// كريدت المطوّر في آخر الرئيسية.
+  /// كريدت المطوّر في آخر الرئيسية: نص لاتيني + لوجو الشركة المدوّر.
   ///
-  /// النص لاتيني (اسم علم)، فبيتقرأ من الشمال ويتحط سنتر في سطر واحد.
-  /// مكان ملاحظة «الجنيه بييجي من السيرفر بعد كل إجابة» اللي اتشالت
-  /// بقرار عماد (٢٦ ديسمبر ٢٠٢٦).
-  static const String footerCredit = 'Developer Engineer Emad ELrifai';
+  /// النص لاتيني فبيتقرأ من الشمال، واللوجو جنبه على اليمين بمقاس ١٨px
+  /// (مش أكبر — قرار عماد، ٢٦ ديسمبر ٢٠٢٦)، والسطر كله سنتر تحت خالص.
+  static const String footerCredit = 'Developer Hero Smart';
+
+  /// لوجو الشركة اللي بيظهر جنب الكريدت (موجود في assets/icon).
+  static const String footerLogoAsset = 'assets/icon/lion_round.png';
   static const String playHint = 'مساعدة';
   static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من جنيه السؤال.';
   static const String playSaving = 'بيتبعت للسيرفر...';
