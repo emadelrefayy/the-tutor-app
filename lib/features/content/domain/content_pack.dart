@@ -223,16 +223,21 @@ class ContentPack {
   /// subject because its translation is missing. Every other subject is the
   /// same for both and passes through untouched.
   ContentPack forSchool(SchoolType type) {
+    // المفتاح فيه الترم كمان: مادة ممكن يكون لها نسخة إنجليزي في الترم الأول
+    // ومفيش في التاني. من غير الترم، أسئلة الترم التاني العربي كانت بتتشال
+    // والمادة تختفي خالص من القايمة (خلل اتصلّح، ٢٦ ديسمبر ٢٠٢٦).
     final englishReady = <String>{
       for (final question in questions)
-        if (question.lang == 'en') '${question.subjectId}:${question.grade}',
+        if (question.lang == 'en')
+          '${question.subjectId}:${question.grade}:${question.term}',
     };
     bool keep(Question question) {
       if (!languageSubjects.contains(question.subjectId)) return true;
       if (type == SchoolType.government) return question.lang == 'ar';
       if (question.lang == 'en') return true;
       // No English bank for this subject and grade: the Arabic one stands in.
-      return !englishReady.contains('${question.subjectId}:${question.grade}');
+      return !englishReady.contains(
+          '${question.subjectId}:${question.grade}:${question.term}');
     }
 
     return ContentPack(
@@ -251,11 +256,12 @@ class ContentPack {
   /// True when this subject is shown in Arabic to a language school because the
   /// English bank for that grade has not arrived. The screen says so in one
   /// line instead of pretending.
-  bool isArabicStandIn(String subjectId, int grade) {
+  bool isArabicStandIn(String subjectId, int grade, int term) {
     if (!languageSubjects.contains(subjectId)) return false;
     return !questions.any((question) =>
         question.subjectId == subjectId &&
         question.grade == grade &&
+        question.term == term &&
         question.lang == 'en');
   }
 

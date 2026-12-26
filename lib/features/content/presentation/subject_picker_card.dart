@@ -235,7 +235,7 @@ class _BodyState extends ConsumerState<_Body> {
                 sync: widget.sync,
                 languageStandIn: widget.languageSchool &&
                     widget.pack.isArabicStandIn(
-                        offering.subjectId, widget.grade),
+                        offering.subjectId, widget.grade, offering.term),
                 onTap: offering.isComingSoon
                     ? null
                     : () => _startRound(offering),
