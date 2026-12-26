@@ -50,9 +50,19 @@ class BalanceController extends StateNotifier<StudentBalance?> {
   Future<void> applyDelta(int delta) async {
     final session = _ref.read(currentSessionProvider);
     if (session == null) return;
-    final updated =
-        await _ref.read(balanceRepositoryProvider).applyDelta(session.grade, delta);
-    if (mounted) state = updated;
+    final repository = _ref.read(balanceRepositoryProvider);
+    try {
+      // الأول نتأكد إن فيه صف رصيد على الجهاز وتوكن. `applyDelta` بيرفض يعدّل
+      // رقم مش معروف (عشان ما يمسحش رصيد حقيقي بصفر)، فمن غير السطر ده أول
+      // إجابة بعد التنصيب كانت بتفشل بصمت والحصالة تفضل صفر (باج، ٢٦ ديسمبر).
+      await repository.refresh(session.grade, session.token);
+      final updated = await repository.applyDelta(session.grade, delta);
+      if (mounted) state = updated;
+    } catch (_) {
+      // الشبكة قطعت: الجنيهات لسه على السيرفر في المحاولات، والرصيد هيتزامن
+      // مع أول إجابة تنجح.
+      return;
+    }
     await syncNow();
   }
 
