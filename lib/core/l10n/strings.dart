@@ -390,8 +390,11 @@ class Strings {
   /// (عماد، ٢٦ ديسمبر ٢٠٢٦).
   static const String footerCredit = 'Developer';
 
-  /// لوك-أب هيرو سمارت (ذهبي على شفاف) — موجود في assets/icon.
-  static const String footerLogoAsset = 'assets/icon/hero_smart_lockup.png';
+  /// لوك-أب هيرو سمارت الذهبي بخط أسود رفيع (~١px عند ارتفاع ٣٤px) مدموج
+  /// في الصورة نفسها — عشان يبان على الخلفية الفاتحة. الخط في الأصل مش في
+  /// الكود: رسم الصورة ٤ مرات بفلتر أسود بيبطّي الشاشة وبيعمل حواف غير مستوية.
+  /// الأصل من غير خط لسه موجود في assets/icon/hero_smart_lockup.png للرجوع.
+  static const String footerLogoAsset = 'assets/icon/hero_smart_lockup_outlined.png';
   static const String playHint = 'مساعدة';
   static const String playHintNote = 'المساعدة بتشيل اختيار غلط، والسيرفر بيخصم تمنها من جنيه السؤال.';
   static const String playSaving = 'بيتبعت للسيرفر...';
