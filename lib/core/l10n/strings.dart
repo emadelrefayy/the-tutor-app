@@ -97,6 +97,8 @@ class Strings {
   // تقرير الأداء
   // تحدي اليوم
   static const String dailyTitle = 'تحدي اليوم';
+  static const String dailyEmpty =
+      'مفيش أسئلة كفاية لتحدي اليوم. نزّل المحتوى من كارت المحتوى وجرّب تاني.';
   static const String dailyNote = 'سؤال من كل مادة';
   static const String dailyBest = 'أفضل نتيجة';
   static const String dailyPlays = 'مرات اللعب';

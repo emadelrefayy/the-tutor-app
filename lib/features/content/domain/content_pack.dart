@@ -339,6 +339,29 @@ class ContentPack {
     return terms.isEmpty ? null : terms.first;
   }
 
+  /// أول سؤال من كل مادة من [subjectIds] لصف [grade] — أسئلة «تحدي اليوم».
+  ///
+  /// بيتخطى أي مادة مالهاش أسئلة في الصف ده بدل ما يقع، وبيرجّع ليستة فاضية
+  /// لو مفيش ولا مادة ليها أسئلة. قبل كده الكود كان بياخد أول ترم لأي مادة
+  /// في الباكدج، وأي مادة مالهاش أسئلة في الصف (زي Science لصف أولى) كانت
+  /// بتوقّع الزرار وخلاص (باج، ٢٦ ديسمبر ٢٠٢٦).
+  List<Question> dailyPick(
+    int grade,
+    List<String> subjectIds, {
+    Set<String> locked = const <String>{},
+  }) {
+    final picked = <Question>[];
+    for (final id in subjectIds) {
+      if (locked.contains(id)) continue;
+      final term = defaultTermFor(grade, subjectId: id);
+      if (term == null) continue;
+      final forSubject =
+          playableFor(grade: grade, term: term, subjectId: id).toList();
+      if (forSubject.isNotEmpty) picked.add(forSubject.first);
+    }
+    return picked;
+  }
+
   /// The questions a round may draw: one grade, one term, no written question
   /// below [firstGradeWithWrittenQuestions], and no written question whose
   /// answer could be marked wrong while being right (see written_safety.dart).

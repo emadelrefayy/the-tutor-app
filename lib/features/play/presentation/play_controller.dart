@@ -7,6 +7,7 @@ import '../../balance/presentation/balance_controller.dart';
 import '../../auth/presentation/auth_controller.dart';
 import '../../characters/presentation/characters_controller.dart';
 import '../../content/domain/content_pack.dart';
+import '../../content/domain/curriculum.dart';
 import '../../content/presentation/content_pack_controller.dart';
 import '../../goal/presentation/daily_goal_controller.dart';
 import '../../daily/data/daily_store.dart';
@@ -264,9 +265,15 @@ class PlayController extends StateNotifier<RoundState?> {
     // The answer was scored, so today's points changed: ask the server for the
     // new figure instead of adding it up on the phone.
     _ref.invalidate(dailyGoalProvider);
-    // The purse in the round header is the server's number, so ask for the new
-    // one instead of adding the points up on the phone.
-    unawaited(_ref.read(balanceControllerProvider.notifier).syncNow());
+    // الجنيهات اللي السيرفر منحها بتتضاف للحصالة. قبل كده كنا بنطلب رقم
+    // السيرفر بس، والسيرفر مش بيحسب الحصالة من الإجابات (الحصالة بتتكتب من
+    // الجهاز)، فالحصالة كانت بتفضل صفر للأبد (باج، ٢٦ ديسمبر ٢٠٢٦).
+    final purse = _ref.read(balanceControllerProvider.notifier);
+    if (outcome.points > 0) {
+      unawaited(purse.applyDelta(outcome.points));
+    } else {
+      unawaited(purse.syncNow());
+    }
     final now = state;
     // The student may have moved on while the answer was in flight. Then the
     // outcome belongs to a question that is no longer on screen, and the total
@@ -373,19 +380,15 @@ class PlayController extends StateNotifier<RoundState?> {
     if (pack == null || session == null) return false;
 
     final locked = _ref.read(settingsStoreProvider).lockedSubjects;
-    final questions = <Question>[];
-    for (final subject in pack.subjects) {
-      // المادة المقفولة من الإعدادات مابتظهرش في تحدي اليوم.
-      if (locked.contains(subject.id)) continue;
-      final forSubject = pack
-          .playableFor(
-            grade: session.grade,
-            term: pack.termsFor(session.grade, subjectId: subject.id).first,
-            subjectId: subject.id,
-          )
-          .toList();
-      if (forSubject.isNotEmpty) questions.add(forSubject.first);
-    }
+    // مواد التحدي: اللي في الباكدج، ولو الباكدج مش شايل قائمة مواد بناخد
+    // مواد الصف من المنهج — عشان الزرار ما يبقاش ميت من غير ما الطالب يعرف.
+    final subjectIds = pack.subjects.isNotEmpty
+        ? pack.subjects.map((subject) => subject.id).toList()
+        : (curriculumSubjects[session.grade] ?? const <String>[]);
+    // المادة المقفولة من الإعدادات مابتظهرش، والمادة اللي مالهاش أسئلة في
+    // الصف ده بتتخطى (مش بتوقّع الشاشة).
+    final questions =
+        pack.dailyPick(session.grade, subjectIds, locked: locked);
     if (questions.isEmpty) return false;
     _request = null;
     state = RoundState(

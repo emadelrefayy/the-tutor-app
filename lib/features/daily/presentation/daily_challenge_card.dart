@@ -68,7 +68,13 @@ class DailyChallengeCard extends ConsumerWidget {
               onPressed: () {
                 final started =
                     ref.read(playControllerProvider.notifier).startDaily();
-                if (!started) return;
+                if (!started) {
+                  // بدل الزرار الميت: الطالب يعرف ليه مفيش حاجة فتحت.
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text(Strings.dailyEmpty)),
+                  );
+                  return;
+                }
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const DailyChallengeScreen(),
