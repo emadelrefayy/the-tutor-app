@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -66,15 +67,26 @@ class PlayController extends StateNotifier<RoundState?> {
     _build(pack, request);
   }
 
+  /// مولّد العشوائية بتاع اختيار أسئلة الجولة.
+  final Random _random = Random();
+
+  /// آخر أسئلة فتحت لكل (صف، مادة، ترم) — عشان الجلسة اللي بعدها ما تطلعش
+  /// بنفس الأسئلة، مش بس بترتيب مختلف.
+  final Map<String, Set<String>> _lastRoundIds = {};
+
   void _build(ContentPack pack, PlayRequest request) {
-    final questions = pack
-        .playableFor(
-          grade: request.grade,
-          term: request.term,
-          subjectId: request.subjectId,
-        )
-        .take(roundSize)
-        .toList();
+    final key = '${request.grade}|${request.subjectId}|${request.term}';
+    final questions = pickRound(
+      pack.playableFor(
+        grade: request.grade,
+        term: request.term,
+        subjectId: request.subjectId,
+      ).toList(),
+      roundSize,
+      _random,
+      avoid: _lastRoundIds[key] ?? const <String>{},
+    );
+    _lastRoundIds[key] = questions.map((question) => question.id).toSet();
     state = RoundState(questions: questions, term: request.term);
   }
 
@@ -455,3 +467,24 @@ final roundCharacterProvider = FutureProvider.autoDispose((ref) async {
   }
   return characters.first;
 });
+
+
+/// أسئلة الجولة: بنخلط البنك الأول وبعدين ناخد [size].
+///
+/// قبل كده كنا بناخد أول [size] سؤال في ترتيب الباكدج من غير خلط، فكل جلسة
+/// كانت بتفتح بنفس الأسئلة بالظبط (شكوى عماد، ٢٦ ديسمبر ٢٠٢٦). والخلط كمان
+/// بيقلل إن الطالب يجاوب نفس السؤال مرتين في يوم، والسيرفر بيرفض التكرار
+/// ويدّي صفر نقطة.
+List<Question> pickRound(
+  List<Question> pool,
+  int size,
+  Random random, {
+  Set<String> avoid = const <String>{},
+}) {
+  // أسئلة الجلسة اللي فاتت بنستبعدها لو فيه بدايل كفاية. لو البنك صغير
+  // (أقل من ضعف حجم الجولة) بنرجع للبنك كله بدل ما نطلع جولة ناقصة.
+  final fresh = pool.where((q) => !avoid.contains(q.id)).toList();
+  final source = fresh.length >= size ? fresh : pool;
+  final shuffled = List<Question>.of(source)..shuffle(random);
+  return shuffled.take(size).toList();
+}
