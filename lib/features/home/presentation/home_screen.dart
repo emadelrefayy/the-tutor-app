@@ -338,7 +338,7 @@ class _PlayTab extends ConsumerWidget {
           const SubjectPickerCard(),
           const SizedBox(height: 12),
           // فوتر الرئيسية: «Developer» بلون النص الثانوي + لوك-أب هيرو سمارت
-          // الذهبي (فيه رأس الأسد والكلمة، من غير دايرة) بارتفاع ٢٢px، سطر
+          // الذهبي (فيه رأس الأسد والكلمة، من غير دايرة) بارتفاع ٣٤px، سطر
           // واحد سنتر تحت خالص (اختيار عماد، ٢٦ ديسمبر ٢٠٢٦).
           // اللوك-أب ليه نسبة عرض/ارتفاع ثابتة، فبنحدد الارتفاع بس.
           Padding(
@@ -358,7 +358,7 @@ class _PlayTab extends ConsumerWidget {
                   const SizedBox(width: 10),
                   Image.asset(
                     Strings.footerLogoAsset,
-                    height: 22,
+                    height: 34,
                     filterQuality: FilterQuality.medium,
                   ),
                 ],
